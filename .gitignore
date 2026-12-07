@@ -1,0 +1,20 @@
+.env
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+diapositivas/**/*_files/
+diapositivas/**/*.html
+diapositivas/**/.quarto/
+diapositivas/_site/
+datos/congelados/**/_crudo/
+.DS_Store
+# Generados: python figuras_curso.py  y  python diapositivas/_tema/preparar.py
+figuras/*.png
+diapositivas/_tema/mathjax/
+diapositivas/_tema/fuentes.html
+diapositivas/_tema/licencias-fuentes/
+# Datos sintéticos: se regeneran solos (python -m vivienda sinteticos o al primer cargar())
+datos/prueba/*.csv
+labs/*_ejecutado.ipynb
