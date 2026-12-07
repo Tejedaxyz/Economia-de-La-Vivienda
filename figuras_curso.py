@@ -134,6 +134,10 @@ FIGURAS = {"A1_cuatro_cuadrantes.png": fig_cuatro_cuadrantes,
            "A1_hamilton_vs_hp.png": fig_hamilton_vs_hp,
            "L0_precio_vs_g.png": fig_costo_uso}
 
+from figuras_modelos import FIGURAS_MODELOS  # noqa: E402  (unidades A2–B5)
+
+FIGURAS.update(FIGURAS_MODELOS)
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()

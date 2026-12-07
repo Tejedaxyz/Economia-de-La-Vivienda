@@ -12,14 +12,16 @@ Materiales abiertos y reproducibles del curso *Economía de la Vivienda* (Dr. Le
 
 ```
 Economia-de-La-Vivienda/
-├── src/vivienda/          paquetería del curso: datos, filtros, costo de uso, fichas
+├── src/vivienda/          paquetería: datos, filtros, costo de uso, fichas, espacial,
+│                          econometría (LP, DML, DiD, RD) y mundos simulados
 ├── datos/
 │   ├── fuentes.yaml       catálogo de fuentes: publicador, API, licencia, ficha
 │   ├── congelados/        instantáneas reales + manifiesto.json con sha256
 │   ├── prueba/            datos SINTÉTICOS para pruebas y CI (nunca para conclusiones)
 │   └── muestras/          respuestas de ejemplo de cada API para probar los lectores
-├── labs/                  lab00_costo_uso.ipynb, labA1_indices.ipynb
-├── diapositivas/          Quarto reveal.js: tema, A1 completa, GUION.md de A2–B5
+├── labs/                  11 laboratorios: lab00 (costo de uso), A1, A3–A6, B1–B5
+├── diapositivas/          Quarto reveal.js: tema y las 11 unidades (A1–A6, B1–B5)
+├── documentos/            anexo matemático y enunciados de las Tareas 1–5 (Quarto HTML)
 ├── tests/                 pytest
 ├── sitio/                 página pública del curso
 ├── figuras/               salida de figuras_curso.py (no se versiona)
@@ -41,7 +43,8 @@ Diapositivas (requiere [Quarto](https://quarto.org) ≥ 1.5):
 
 ```bash
 python diapositivas/_tema/preparar.py                 # una vez: MathJax y fuentes locales
-quarto render diapositivas/A1/A1.qmd                  # HTML reveal.js
+quarto render diapositivas                            # las 11 presentaciones
+quarto render documentos                              # anexo matemático y tareas
 quarto render diapositivas/A1/A1.qmd --to pdf         # opcional, requiere TinyTeX
 ```
 
@@ -58,6 +61,12 @@ python -m vivienda estado                           # qué series son reales y c
 ```
 
 Si falta una instantánea real, los laboratorios usan la versión sintética de `datos/prueba/` y **cada figura lo dice en su título**. Ninguna conclusión del curso se escribe con datos sintéticos.
+
+## Laboratorios: primero el mundo simulado
+
+Cada laboratorio de A3 a B5 empieza en un mundo simulado (`vivienda.simulaciones`) con parámetros verdaderos conocidos y comprueba que el estimador los recupera; `tests/test_modelos.py` lo verifica en cada cambio. Después se repite con datos reales congelados. Ninguna cifra de un mundo simulado describe a México ni a la región.
+
+Sitio publicado: https://tejedaxyz.github.io/Economia-de-La-Vivienda/
 
 ## Uso de IA
 
