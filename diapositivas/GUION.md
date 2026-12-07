@@ -1,5 +1,7 @@
 # Guion de diapositivas: unidades A2–B5
 
+> Las 11 unidades ya están desarrolladas en Quarto (`diapositivas/A2/` … `B5/`). Este guion se conserva como índice temático de cada unidad.
+
 Plantilla: `A1/A1.qmd` (tema `_tema/vivienda.scss`, figuras generadas por `figuras_curso.py`).
 Cada unidad sigue la misma estructura: **pregunta → objetivos → modelo → medición en México y la región → identificación → laboratorio → lecturas → créditos**. Entre 22 y 30 láminas por unidad; cada figura sale de código y datos congelados.
 
