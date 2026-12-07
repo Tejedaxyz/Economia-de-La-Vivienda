@@ -29,14 +29,19 @@ jobs:
       - run: pip install -r requirements.txt && pip install -e .
       - run: python diapositivas/_tema/preparar.py
       - run: python figuras_curso.py --verificar-datos
-      - run: quarto render diapositivas/A1/A1.qmd
-      - name: Armar el sitio
+      - run: quarto render diapositivas
+      - run: quarto render documentos
+      - name: Armar el sitio (misma estructura que el repositorio)
         run: |
-          mkdir -p _site/diapositivas
+          mkdir -p _site/diapositivas/_tema _site/documentos/tareas
           cp sitio/index.html _site/index.html
-          cp diapositivas/A1/A1.html _site/diapositivas/A1.html
-          # MathJax local: A1.html lo busca en ../_tema/mathjax/ (Apache-2.0, con su licencia)
-          mkdir -p _site/_tema && cp -r diapositivas/_tema/mathjax _site/_tema/mathjax
+          for u in A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 B5; do
+            mkdir -p _site/diapositivas/$u && cp diapositivas/$u/$u.html _site/diapositivas/$u/
+          done
+          # MathJax local (Apache-2.0, con su licencia): las diapositivas y documentos lo cargan por ruta relativa
+          cp -r diapositivas/_tema/mathjax _site/diapositivas/_tema/mathjax
+          cp documentos/anexo-matematico.html _site/documentos/
+          cp documentos/tareas/*.html _site/documentos/tareas/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
