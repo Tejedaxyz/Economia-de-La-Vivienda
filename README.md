@@ -1,3 +1,6 @@
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/eddc255b-45a4-400c-91c9-5fe40abf54d7" />
+
+
 # Economía de la Vivienda: México y América Latina
 
 Materiales abiertos y reproducibles del curso *Economía de la Vivienda* (Dr. Leonardo González Tejeda, edición primavera 2027): diapositivas en Quarto, laboratorios en Jupyter, la paquetería `vivienda` y la infraestructura para congelar datos oficiales.
