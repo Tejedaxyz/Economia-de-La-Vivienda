@@ -1,0 +1,34 @@
+project:
+  type: default
+
+lang: es
+author: "Dr. Leonardo González Tejeda"
+
+format:
+  revealjs:
+    theme: [default, _tema/vivienda.scss]
+    include-in-header: _tema/fuentes.html
+    slide-number: c/t
+    width: 1600
+    height: 900
+    margin: 0.06
+    transition: none
+    hash: true
+    controls-layout: bottom-right
+    embed-resources: true
+    chalkboard: false
+    footer: "Economía de la Vivienda · México y América Latina · CC BY 4.0"
+    code-copy: true
+    highlight-style: github
+    html-math-method:
+      method: mathjax
+      url: "../_tema/mathjax/tex-svg-full.js"   # MathJax 3.2.2 local (Apache-2.0): ecuaciones sin conexión
+    fig-align: center
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false
+
+jupyter: python3
