@@ -1,0 +1,23 @@
+/*-- scss:defaults --*/
+// Documentos del curso (anexo, tareas): misma identidad que el sitio y las diapositivas.
+$body-bg: #ffffff;
+$body-color: #111110;
+$link-color: #111110;
+$font-family-sans-serif: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", Menlo, Consolas, monospace;
+$headings-font-weight: 800;
+$code-bg: #ececea;
+$border-color: #d8d8d4;
+
+/*-- scss:rules --*/
+body { font-size: 17px; line-height: 1.6; }
+h1.title { font-size: 2.4rem; letter-spacing: -.02em; line-height: 1.05; }
+h2 { border-bottom: 2px solid #111110; padding-bottom: .2em; margin-top: 2.2em; letter-spacing: -.01em; }
+h3 { margin-top: 1.6em; }
+a { text-underline-offset: 3px; }
+.callout { border-left-color: #111110 !important; }
+.resultado { background: #ececea; padding: .8em 1em; border-left: 4px solid #111110; margin: 1em 0; }
+.prueba { border-left: 2px solid #d8d8d4; padding-left: 1em; color: #33332f; }
+table { font-size: .92em; }
+thead th { border-bottom: 2px solid #111110 !important; }
+.sintetico { background: #ffe600; padding: 0 .3em; }
