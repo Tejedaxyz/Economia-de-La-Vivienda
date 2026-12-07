@@ -8,6 +8,9 @@ Módulos:
     costo_uso   costo de uso (Poterba, 1984) y precio fundamental
     ficha       ficha de medición: validación y presentación
     graficas    estilo de figuras del curso
+    espacial    pesos W, I de Moran, SAR por MV e impactos, bloques espaciales
+    econometria proyecciones locales, DML, DiD escalonado, RD local
+    simulaciones mundos simulados con parámetros conocidos para los laboratorios A3-B5
 """
 
 __version__ = "0.1.0"

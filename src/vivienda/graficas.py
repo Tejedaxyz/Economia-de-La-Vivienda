@@ -35,7 +35,7 @@ def estilo() -> None:
     })
 
 
-def titulo(ax, texto: str, sintetico: bool = False, fuente: str = "", nota: bool = True, y_nota: float = -0.16) -> None:
+def titulo(ax, texto: str, sintetico: bool = False, fuente: str = "", nota: bool = True, y_nota: float = -0.22) -> None:
     ax.set_title(texto + ("  [SINTÉTICO]" if sintetico else ""))
     if nota and (fuente or sintetico):
         nota = "Datos sintéticos de práctica; no usar para conclusiones." if sintetico else ""
