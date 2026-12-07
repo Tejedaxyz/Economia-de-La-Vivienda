@@ -18,3 +18,6 @@ diapositivas/_tema/licencias-fuentes/
 # Datos sintéticos: se regeneran solos (python -m vivienda sinteticos o al primer cargar())
 datos/prueba/*.csv
 labs/*_ejecutado.ipynb
+documentos/**/*.html
+documentos/**/*_files/
+documentos/.quarto/
