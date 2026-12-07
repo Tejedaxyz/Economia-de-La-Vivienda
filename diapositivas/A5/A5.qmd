@@ -1,0 +1,160 @@
+---
+title: "A5 · Hedónicos, valuación automática e IA"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semanas 8–9, sesiones 15–18"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['A5_envolvente.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Qué tan bien valúa una máquina una vivienda, cómo se mide honestamente su error y qué decisiones no puede tomar por nosotros?
+:::
+
+1. Interpretar la función hedónica como **envolvente** (Rosen, 1974).
+2. Construir un **AVM** y medir su error con validación **espacial**.
+3. Elegir la valuación según el **juicio** sobre las pérdidas.
+4. Estimar efectos causales con controles flexibles: **doble aprendizaje automático**.
+
+## Rosen (1974)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../../figuras/A5_envolvente.png){width=100%}
+:::
+::: {.column width="45%"}
+$$
+\frac{\partial p(z)}{\partial z_k} = \frac{U_{z_k}}{U_x}
+$$
+
+- La pendiente revela la disposición a pagar **en el punto observado**.
+- La demanda completa por $z_k$ requiere variación exógena del entorno: problema de identificación de Rosen.
+:::
+::::
+
+## De la regresión hedónica al AVM
+
+| | Hedónico econométrico | AVM de aprendizaje automático |
+|---|---|---|
+| Objetivo | Parámetros interpretables $\beta$ | Predicción $\hat p(z)$ |
+| Forma funcional | Elegida por el analista | Aprendida (árboles, boosting, redes) |
+| Error relevante | Errores estándar de $\beta$ | Error **fuera de muestra** |
+| Riesgo | Sesgo de especificación | Sobreajuste y fuga de información |
+
+::: {.fragment .caja}
+Mullainathan y Spiess (2017): los coeficientes de un modelo predictivo no son parámetros causales. Un AVM excelente puede tener «coeficientes» sin interpretación.
+:::
+
+## Medir el error honestamente
+
+- Métrica: **error porcentual mediano** $\text{med}\,|\hat p/p - 1|$ y cobertura de intervalos.
+- **Validación por bloques espaciales**: el pliegue de prueba no comparte celdas con el de entrenamiento.
+- Con calidad de barrio no observada, la validación aleatoria **subestima** el error: los vecinos filtran información.
+- Equidad: revisar el error por **nivel de precio** y por **zona**; los AVM suelen sobrevaluar lo barato y subvaluar lo caro (regresión a la media).
+
+## Juicio: ¿qué cuantil?
+
+Pérdida $c_o$ por sobrevaluar y $c_u$ por subvaluar:
+
+$$
+\hat v^* = F_V^{-1}\!\left(\frac{c_u}{c_u + c_o}\right)
+$$
+
+| Usuario | Error más costoso | Cuantil |
+|---|---|---|
+| Banco que presta con el avalúo como colateral | Sobrevaluar | Bajo |
+| Vendedor que fija precio de lista | Subvaluar | Alto |
+| Autoridad fiscal (catastro) | Depende de la regla de equidad | Declarado |
+
+::: {.fragment .plano}
+El mismo AVM produce decisiones distintas según el juicio. La predicción es barata; el juicio sobre las pérdidas no.
+:::
+
+## Doble aprendizaje automático
+
+$$
+Y = \theta D + g(X) + U, \qquad D = m(X) + V
+$$
+
+1. Predecir $Y$ y $D$ con aprendizaje automático usando $X$, con **ajuste cruzado**.
+2. Regresar residuo sobre residuo: $\hat\theta = \sum \tilde V \tilde Y / \sum \tilde V^2$.
+3. El puntaje es **ortogonal**: errores de primer orden en $\hat g, \hat m$ no sesgan $\hat\theta$.
+
+::: {.fragment .caja}
+Con datos espaciales, los pliegues deben ser **bloques espaciales**. En el laboratorio, la diferencia simple subestima el efecto de una remodelación; DML lo recupera.
+:::
+
+## Efectos de sistema
+
+- Cuando muchos agentes usan el mismo predictor, sus errores se **correlacionan**: compradores, bancos y vendedores se anclan en la misma cifra.
+- Retroalimentación: precios de lista basados en AVM ⇒ transacciones ⇒ datos de entrenamiento del AVM (un «efecto látigo» de la valuación).
+- Gobernanza: documentar datos, versión, error por segmento y uso permitido de cada modelo.
+
+## Datos para AVM en México
+
+| Fuente | Qué aporta | Restricción |
+|---|---|---|
+| Anuncios de portales | Precio pedido y características | Solo con permiso del titular; precio no es cierre |
+| Avalúos (SHF) | Valor de avalúo con crédito | Agregados públicos; microdatos restringidos |
+| Catastro municipal | Valor catastral, superficie | Heterogéneo entre municipios |
+| DENUE, OSM, Censo | Entorno y accesibilidad | Fechas de corte distintas |
+
+## Laboratorio A5
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labA5_avm.ipynb`**
+
+AVM con gradient boosting, validación aleatoria vs. por bloques espaciales, cuantil según pérdidas asimétricas y DML para el efecto de una remodelación.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+**Tarea 3** · se entrega en la semana 10
+
+```bash
+jupyter lab labs/labA5_avm.ipynb
+```
+
+Derivaciones: **anexo matemático**, secciones 7, 9.6, 10 y 15.
+:::
+::::
+
+## Lecturas de A5 {.smaller}
+
+**Obligatorias**
+
+- Rosen, S. (1974). Hedonic Prices and Implicit Markets. *Journal of Political Economy* 82(1).
+- Mullainathan, S., y J. Spiess (2017). Machine Learning: An Applied Econometric Approach. *Journal of Economic Perspectives* 31(2).
+
+**Complementarias**
+
+- Case, K., y R. Shiller (1989). The Efficiency of the Market for Single-Family Homes. *American Economic Review* 79(1).
+- Chernozhukov, V. et al. (2018). Double/Debiased Machine Learning. *Econometrics Journal* 21(1).
+- Gans, J. (2025). Libro sobre la microeconomía de la IA (predicción, juicio y acción). MIT Press.
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad A5. CC BY 4.0.
+:::
