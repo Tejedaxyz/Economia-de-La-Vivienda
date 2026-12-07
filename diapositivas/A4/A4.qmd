@@ -1,0 +1,133 @@
+---
+title: "A4 · Oferta, suelo y regulación"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 7, sesiones 13–14"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['A4_elasticidad.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+Ante el mismo choque de demanda, ¿por qué en unas ciudades suben los precios y en otras se construye?
+:::
+
+1. Usar la **elasticidad de oferta** para predecir el reparto entre precio y cantidad.
+2. Explicar las restricciones **geográficas y regulatorias** (Saiz, 2010).
+3. Medir la **cuña regulatoria**: precio menos costo de construir.
+4. Entender la experiencia mexicana: expansión periférica, abandono y contención urbana.
+
+## El reparto de un choque
+
+$$
+\hat P = \frac{d}{\varepsilon_D + \varepsilon_S}, \qquad \hat Q = \frac{\varepsilon_S\,d}{\varepsilon_D + \varepsilon_S}, \qquad \frac{\hat Q}{\hat P} = \varepsilon_S
+$$
+
+![](../../figuras/A4_elasticidad.png){height="540px"}
+
+## Saiz (2010): geografía y regulación
+
+$$
+\ln \varepsilon_S = \gamma_0 + \gamma_1\,\text{pendiente} + \gamma_2\,\text{agua} + \gamma_3\,\text{regulación}
+$$
+
+- **Pendiente**: proporción del suelo con pendiente > 15% en un radio de 50 km.
+- **Agua**: proporción cubierta por mar, lagos o humedales.
+- **Regulación endógena**: los propietarios votan más restricciones cuando los precios suben; se instrumenta con variables históricas o institucionales.
+
+::: {.fragment .caja}
+La geografía es exógena; la regulación no. Una regresión de precios en regulación sin instrumento confunde causa y efecto.
+:::
+
+## La cuña regulatoria
+
+$$
+\text{cuña} = P - \big(k_{\text{construcción}} + p_L^{\text{marginal}}\big)
+$$
+
+- Glaeser, Gyourko y Saks (2005): en mercados con oferta libre, el precio converge al costo de construir más el suelo marginal.
+- Si el suelo marginal es barato y aun así $P \gg k$, la diferencia es un **impuesto implícito** por restricciones a construir.
+- Medición: costos por m² de construcción por tipo (cámaras de la industria, avalúos) y precios de suelo por zona; ambos con ficha de medición.
+
+## Microgeografía de la oferta
+
+- Baum-Snow y Han (2024): la elasticidad varía **dentro** de la ciudad; es mayor en la periferia (suelo disponible) que en zonas centrales construidas.
+- Implicación: un choque de demanda en el centro se va a precio; en la periferia, a cantidad.
+- Datos modernos: huellas de edificios por satélite (Open Buildings), modelos de elevación y cuerpos de agua para medir restricciones a escala fina.
+
+## México: la transición habitacional
+
+- 2000–2012: expansión del crédito de los fondos de vivienda y producción masiva en la periferia, con suelo barato lejos del empleo.
+- Resultado documentado: vivienda **deshabitada o abandonada** en desarrollos alejados, alta en algunas ciudades.
+- Respuesta de política: **perímetros de contención urbana** (CONAVI) que condicionan subsidios a la ubicación.
+
+::: {.fragment .plano}
+Lectura con el modelo: el suelo periférico hizo la oferta muy elástica *en cantidad*, pero el costo de uso generalizado (vivienda + transporte + tiempo) de esa oferta era alto. La elasticidad que importa es la de vivienda **bien ubicada**.
+:::
+
+## Medir la oferta
+
+| Variable | Fuente | Cuidado |
+|---|---|---|
+| Stock y cambios | Censo 2020, huellas de edificios | Definición de vivienda habitada vs. particular |
+| Producción formal | RUV (EconLab Banxico), SNIIV | Solo vivienda registrada |
+| Pendiente, agua | Modelos de elevación, cartografía INEGI | Radio y umbral declarados en la ficha |
+| Regulación | Planes de desarrollo urbano | Construir un índice reproducible |
+
+## Laboratorio A4
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labA4_oferta.ipynb`**
+
+Elasticidad implícita $\Delta\ln Q/\Delta\ln P$, determinantes geográficos y regulatorios, y la endogeneidad de la regulación.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+Ejercicio de laboratorio · sin tarea asociada
+
+```bash
+jupyter lab labs/labA4_oferta.ipynb
+```
+
+Derivaciones: **anexo matemático**, sección 8.
+:::
+::::
+
+## Lecturas de A4 {.smaller}
+
+**Obligatorias**
+
+- Saiz, A. (2010). The Geographic Determinants of Housing Supply. *Quarterly Journal of Economics* 125(3).
+
+**Complementarias**
+
+- Glaeser, E., J. Gyourko y R. Saks (2005). Why Is Manhattan So Expensive? Regulation and the Rise in Housing Prices. *Journal of Law and Economics* 48(2).
+- Baum-Snow, N., y L. Han (2024). The Microgeography of Housing Supply. *Journal of Political Economy*.
+- Monkkonen, P. (2011). The Housing Transition in Mexico. *Urban Affairs Review* 47(5).
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad A4. CC BY 4.0.
+:::
