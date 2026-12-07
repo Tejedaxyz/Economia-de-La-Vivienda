@@ -6,6 +6,13 @@ import sys
 
 from . import datos, sinteticos
 
+# Consolas de Windows: evitar errores al imprimir caracteres no ASCII
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m vivienda")
