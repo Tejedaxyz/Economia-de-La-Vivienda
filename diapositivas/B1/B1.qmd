@@ -1,0 +1,132 @@
+---
+title: "B1 · Hipotecas, fondos de vivienda e impago"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 11, sesiones 21–22"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['B1_capital_negativo.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Por qué los hogares dejan de pagar su hipoteca, y qué cambia cuando el acreedor es un fondo de los trabajadores?
+:::
+
+1. Describir el contrato hipotecario y su **amortización**.
+2. Modelar el impago como **opción**: capital negativo y choque de liquidez.
+3. Entender las particularidades de **INFONAVIT y FOVISSSTE**.
+4. Medir impago con datos abiertos y reconocer sus límites.
+
+## El contrato
+
+$$
+A = L\,\frac{i}{1-(1+i)^{-T}}, \qquad B_{t+1} = B_t(1+i) - A
+$$
+
+- Tasa fija o variable; plazo; enganche ⇒ **LTV** inicial $B_0/P_0$.
+- Historia mexicana: créditos indexados a salarios mínimos o UDIS; las crisis de los noventa dejaron saldos que crecían más que el ingreso.
+- Reestructuras recientes de saldos en los fondos de vivienda: cambian $B_t$ y, con ello, la opción de impago.
+
+## El impago como opción
+
+$$
+\Pr(P_t < B_t) = \Phi\!\left(\frac{\ln(B_t/P_0) - (\mu - \sigma^2/2)\,t}{\sigma\sqrt t}\right)
+$$
+
+![](../../figuras/B1_capital_negativo.png){height="540px"}
+
+## Doble disparador
+
+| | Sin choque de liquidez | Con choque de liquidez |
+|---|---|---|
+| **Capital positivo** | Paga | Vende o refinancia |
+| **Capital negativo** | Paga, salvo que sea muy negativo (estratégico) | **Impago** |
+
+- Campbell y Cocco (2015): el LTV y la razón pago/ingreso **interactúan**; el impago estratégico requiere capital muy negativo por los costos del impago.
+- El choque de liquidez relevante depende del contrato.
+
+## Descuento por nómina
+
+- En los créditos de los fondos de vivienda, el pago se descuenta del **salario formal**.
+- Mientras el trabajador está en el empleo formal, el impago es casi imposible; al salir, el pago depende de él.
+- El choque de liquidez es la **transición F→I o F→U** del mercado laboral dual (ENOE).
+
+::: {.fragment .caja}
+Por eso el impago en los fondos de vivienda es un fenómeno del mercado laboral tanto como del mercado de vivienda: un modelo que solo use precios omite la variable principal.
+:::
+
+## Crédito y precios
+
+- Mian y Sufi (2009): la expansión del crédito a hogares de menor calificación precedió al auge y al impago en EE. UU.; la identificación usa variación geográfica en la exposición.
+- Pregunta para México: ¿qué parte de la expansión periférica 2000–2012 se explica por reglas de asignación de crédito y qué parte por demanda?
+- Reforma de 2025 a la ley del INFONAVIT: el instituto puede construir y arrendar vivienda; cambia su papel de financiador a productor.
+
+## Medir el impago
+
+| Fuente | Qué permite | Límite |
+|---|---|---|
+| Portafolio de información CNBV | Cartera vencida por banco y producto | Agregado |
+| Datos abiertos INFONAVIT y FOVISSSTE | Créditos, cartera, reestructuras | Sin historia laboral individual |
+| ENOE | Transiciones F/I/U/N | No observa hipotecas |
+| SHF | Precios para capital estimado | Solo vivienda con crédito |
+
+::: {.plano}
+El ejercicio del laboratorio combina estas piezas en un modelo; la versión con datos reales requiere declarar en la ficha cómo se imputó lo que no se observa.
+:::
+
+## Laboratorio B1
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labB1_hipotecas.ipynb`**
+
+Simulación de impago con doble disparador, probabilidad teórica de capital negativo y modelo logit por LTV, región y tipo de crédito.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+Ejercicio de laboratorio · cubierto en el segundo parcial
+
+```bash
+jupyter lab labs/labB1_hipotecas.ipynb
+```
+
+Derivaciones: **anexo matemático**, sección 12.
+:::
+::::
+
+## Lecturas de B1 {.smaller}
+
+**Obligatorias**
+
+- Campbell, J., y J. Cocco (2015). A Model of Mortgage Default. *Journal of Finance* 70(4).
+
+**Complementarias**
+
+- Mian, A., y A. Sufi (2009). The Consequences of Mortgage Credit Expansion. *Quarterly Journal of Economics* 124(4).
+- Monkkonen, P. (2011). The Housing Transition in Mexico. *Urban Affairs Review* 47(5).
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad B1. CC BY 4.0.
+:::
