@@ -7,11 +7,13 @@ on:
 jobs:
   pruebas:
     runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"   # UTF-8 también en Windows
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.11", "3.12", "3.13"]
+        python: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +29,8 @@ jobs:
 
   diapositivas:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
