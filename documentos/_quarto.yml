@@ -1,0 +1,26 @@
+project:
+  type: default
+
+lang: es
+author: "Dr. Leonardo González Tejeda"
+
+format:
+  html:
+    theme: [default, ../diapositivas/_tema/documento.scss]
+    include-in-header: ../diapositivas/_tema/fuentes.html
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    number-sections: true
+    embed-resources: true
+    html-math-method:
+      method: mathjax
+      url: "../diapositivas/_tema/mathjax/tex-svg-full.js"
+    code-copy: true
+    highlight-style: github
+    license: "CC BY"
+    reference-location: margin
+
+execute:
+  echo: false
+  warning: false

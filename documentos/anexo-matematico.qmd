@@ -1,0 +1,283 @@
+---
+title: "Anexo matemático"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027"
+abstract: |
+  Derivaciones completas de los modelos y estimadores del curso, en el orden de las unidades. Cada sección indica la unidad y el laboratorio donde se usa, y el módulo de la paquetería `vivienda` que la implementa. Notación: logaritmos naturales; $\hat x \equiv d\ln x$ es un cambio porcentual; tasas anuales en proporción ($0.116 = 11.6\%$).
+---
+
+# Herramientas {#sec-herramientas}
+
+**Optimización con restricciones.** Para $\max_{x} f(x)$ sujeto a $g(x) = b$, el lagrangiano es $\mathcal L = f(x) + \lambda\,[b - g(x)]$. En un óptimo interior, $\nabla f = \lambda \nabla g$; el multiplicador $\lambda = \partial f^*/\partial b$ es el valor sombra de relajar la restricción.
+
+**Teorema de la envolvente.** Si $V(\theta) = \max_x f(x,\theta)$, entonces $V'(\theta) = \partial f(x^*(\theta),\theta)/\partial\theta$: al evaluar el efecto de un parámetro sobre el valor óptimo se ignora el reajuste de $x^*$. Se usa en el modelo de ciudad (@sec-ciudad) y en hedónicos (@sec-hedonicos).
+
+**Estática comparativa.** Para un sistema $F(y;\theta) = 0$ con jacobiano $J = \partial F/\partial y$ invertible, $dy/d\theta = -J^{-1}\,\partial F/\partial\theta$ (teorema de la función implícita). Con dos ecuaciones lineales en cambios porcentuales se resuelve por la regla de Cramer (@sec-rosen-roback).
+
+**Desigualdad de Jensen.** Si $\varphi$ es convexa, $E[\varphi(X)] \ge \varphi(E[X])$. En el curso: el precio fundamental es convexo en la apreciación esperada (@sec-costo-uso), así que la incertidumbre sobre $g$ sube el valor esperado del precio.
+
+**Valor presente.** Con tasa de descuento constante $r$ y flujo $R_t = R_0(1+g)^t$ pagado al final de cada periodo, $\sum_{t\ge1} R_0(1+g)^{t-1}/(1+r)^t = R_0/(r-g)$ si $r>g$. En tiempo continuo, $\int_0^\infty R_0 e^{gt}e^{-rt}dt = R_0/(r-g)$.
+
+# Costo de uso y precio fundamental (A2, Laboratorio 0) {#sec-costo-uso}
+
+## Arbitraje entre rentar y comprar
+
+Un hogar puede rentar el servicio de una vivienda por $R_t$ al año o comprarla en $P_t$. Comprar cuesta, por peso invertido y por año: el costo de oportunidad o la tasa $i$, el predial $\tau$, la depreciación y el mantenimiento $\delta$, y una prima $\gamma$ por riesgo e iliquidez. A cambio, el propietario recibe la apreciación esperada $g = E_t[P_{t+1}]/P_t - 1$. Si rentar y comprar son sustitutos perfectos para el hogar marginal,
+
+$$
+R_t = P_t\,(i + \tau + \delta + \gamma - g) \equiv P_t\, uc_t, \qquad P_t^* = \frac{R_t}{uc_t}.
+$$ {#eq-uc}
+
+**Impuestos.** Si los intereses hipotecarios son deducibles a la tasa marginal $t_y$ y una fracción $\ell$ del precio está financiada, $i$ se sustituye por $\ell\, i_m (1-t_y) + (1-\ell)\, i_a$, con $i_m$ la tasa hipotecaria e $i_a$ el rendimiento alternativo del enganche (Poterba, 1984). La paquetería implementa el caso $\ell=1$ (`costo_uso(..., t_ingreso, deduce_intereses=True)`).
+
+## Convexidad y burbujas racionales
+
+Como función de $g$, $P^*(g) = R/(c - g)$ con $c \equiv i+\tau+\delta+\gamma$, de modo que
+
+$$
+\frac{\partial P^*}{\partial g} = \frac{R}{(c-g)^2} > 0, \qquad \frac{\partial^2 P^*}{\partial g^2} = \frac{2R}{(c-g)^3} > 0 \quad (g<c).
+$$
+
+Por Jensen, si $g$ es incierta, $E[P^*(g)] > P^*(E[g])$: la *dispersión* de expectativas sube el precio aunque la media no cambie (Laboratorio 0, sección 5).
+
+**Solución general.** La ecuación de arbitraje en tiempo discreto, $P_t = \frac{R_t + E_t P_{t+1}}{1 + c}$ (con $c$ neta de depreciación y predial), tiene la solución
+
+$$
+P_t = \sum_{j\ge 0} \frac{E_t R_{t+j}}{(1+c)^{j+1}} + B_t, \qquad E_t B_{t+1} = (1+c)\,B_t .
+$$
+
+El primer término es el **fundamental**; $B_t$ es una **burbuja racional** que debe crecer a la tasa $c$. La condición de transversalidad, $\lim_{T\to\infty} E_t P_{t+T}/(1+c)^T = 0$, la descarta. Cuando $g \ge c$ en @eq-uc, el fundamental no es finito: es la versión estática de la misma condición.
+
+## Apreciación implícita
+
+Dado un precio observado $P^{obs}$, la $g$ que lo hace fundamental es $g^{imp} = c - R/P^{obs}$ (`g_implicita`). Es la **predicción** que el comprador marginal está haciendo, la compare o no con datos.
+
+# El modelo de cuatro cuadrantes (A1) {#sec-cuatro}
+
+Sea $S$ el stock, $R$ la renta, $P$ el precio y $C$ la construcción por periodo.
+
+$$
+\begin{aligned}
+\text{I. Espacio:}\quad & S = D(R, Y), \quad D_R<0,\ D_Y>0 \\
+\text{II. Activos:}\quad & P = R / uc \\
+\text{III. Construcción:}\quad & C = f(P - k), \quad f'>0,\ k \text{ costo de reposición} \\
+\text{IV. Stock:}\quad & S_{t+1} = (1-\delta) S_t + C_t
+\end{aligned}
+$$
+
+**Equilibrio estacionario.** $S^* = C^*/\delta$. Con formas lineales $S = a - bR + eY$, $C = \phi(P - k)$, el estado estacionario resuelve $\delta S = \phi\left(\frac{a + eY - S}{b\, uc} - k\right)$:
+
+$$
+S^* = \frac{\phi\,(a+eY)/(b\,uc) - \phi k}{\delta + \phi/(b\,uc)}, \qquad
+\frac{\partial S^*}{\partial uc} < 0,\quad \frac{\partial S^*}{\partial Y} > 0,\quad \frac{\partial S^*}{\partial k} < 0 .
+$$
+
+**Dinámica.** Sustituyendo, $S_{t+1} = (1-\delta)S_t + \phi\big(\frac{a+eY-S_t}{b\,uc} - k\big)$, una ecuación en diferencias lineal con coeficiente $\lambda = 1 - \delta - \phi/(b\,uc)$. Converge monótonamente si $0 \le \lambda < 1$ y con oscilaciones amortiguadas si $-1 < \lambda < 0$. Si los constructores forman el precio con **expectativas adaptativas** (extrapolan la renta pasada), aparece un ciclo de telaraña: es el mecanismo de DiPasquale y Wheaton (1994) para los auges y caídas de la construcción.
+
+# Demanda de servicios habitacionales (A2) {#sec-demanda}
+
+El hogar maximiza $U(h, x)$ sujeto a $r\,h + x = y$, con $h$ servicios de vivienda a precio unitario $r$ (renta o costo de uso por unidad). Con $U = h^\alpha x^{1-\alpha}$, $h^* = \alpha y / r$: participación del gasto constante, elasticidad ingreso 1 y elasticidad precio $-1$. Con CES, $\varepsilon_y = 1$ y $\varepsilon_r = -\sigma + (\sigma - 1)\,s_h$, donde $s_h$ es la participación del gasto en vivienda.
+
+**Ingreso permanente y atenuación.** Si $\ln h = \beta \ln y^P + u$ pero se observa $\ln y = \ln y^P + v$, con $v$ transitorio independiente, MCO estima
+
+$$
+\operatorname{plim}\hat\beta = \beta\,\frac{\operatorname{Var}(\ln y^P)}{\operatorname{Var}(\ln y^P) + \operatorname{Var}(v)} < \beta .
+$$
+
+Instrumentos para $\ln y^P$ (educación, ocupación, ingreso de periodos previos) corrigen el sesgo si no entran directamente en la demanda.
+
+# Ciudad monocéntrica (A3) {#sec-ciudad}
+
+$N$ hogares idénticos trabajan en el centro (CBD) y viven a distancia $x$; pagan transporte $t\,x$ y renta $p(x)$ por unidad de vivienda $q$. Cada hogar resuelve $\max_{c,q} U(c,q)$ s.a. $c + p(x)q = y - t x$. En equilibrio espacial la utilidad es igual en todas partes, $U = \bar u$. Por la envolvente aplicada a la función de gasto,
+
+$$
+p'(x) = -\frac{t}{q(x)} \qquad \text{(condición de Alonso–Muth)}.
+$$
+
+La renta cae con la distancia lo justo para compensar el transporte. Como $q$ aumenta con $x$ (la vivienda es más barata lejos), el gradiente es **convexo**. Con $U = c^{1-\alpha}q^{\alpha}$ y transporte lineal, $p(x) = p_0\,\left(1 - \frac{t x}{y}\right)^{1/\alpha}$, aproximadamente $\ln p(x) \approx \ln p_0 - \frac{t}{\alpha y}\, x$ cerca del centro: el **gradiente** semilogarítmico que se estima en el Laboratorio A3.
+
+**Densidad.** Con producción de vivienda $H = A L^{1-\beta}K^{\beta}$, la densidad estructural $K/L$ cae con $x$ y la renta del suelo satisface $r_L(x) \propto p(x)^{1/(1-\beta)}$: el suelo es más sensible a la distancia que la vivienda.
+
+**Ciudad abierta y cerrada.** En la ciudad cerrada ($N$ fijo), mejorar el transporte ($t\downarrow$) aplana el gradiente, expande la frontera $\bar x$ y sube $\bar u$. En la ciudad abierta ($\bar u$ fijo por migración), la mejora se capitaliza en rentas y población.
+
+# Rosen–Roback: salarios, rentas y amenidades (A3) {#sec-rosen-roback}
+
+Ciudades con amenidad $s$. Los hogares igualan la utilidad indirecta, $V(w, r; s) = \bar v$; las empresas igualan el costo unitario, $C(w, r; s) = 1$. Diferenciando y usando la identidad de Roy y el lema de Shephard:
+
+$$
+\begin{aligned}
+-\,s_w\,\hat w + s_h\,\hat r &= \frac{V_s}{\lambda y}\, ds \equiv \text{(valor de la amenidad)} \\
+\theta_N\,\hat w + \theta_L\,\hat r &= -\frac{C_s}{C}\, ds
+\end{aligned}
+$$
+
+donde $s_h$ es la participación de la vivienda en el gasto y $\theta_N, \theta_L$ las participaciones de trabajo y suelo en costos. Si la amenidad solo importa a los hogares ($C_s = 0$), $\hat r > 0$ y $\hat w < 0$: el lugar agradable tiene rentas altas y salarios bajos. La **disposición a pagar** por la amenidad es
+
+$$
+p_s = s_h\,\frac{d\ln r}{ds} - s_w\,\frac{d\ln w}{ds},
+$$
+
+que es la base de los índices de calidad de vida. Ignorar el lado salarial sobreestima o subestima el valor de la amenidad según su efecto productivo.
+
+# Precios hedónicos e índices (A1, A5) {#sec-hedonicos}
+
+**Rosen (1974).** Una vivienda es un vector de características $z$. El hogar con preferencias $\alpha$ resuelve $\max_{z,x} U(z, x;\alpha)$ s.a. $p(z) + x = y$. La función de oferta (bid) $\theta(z; u, y)$ es lo máximo que pagaría manteniendo utilidad $u$. En el óptimo, la curva de precios es tangente a la de oferta:
+
+$$
+\frac{\partial p(z)}{\partial z_k} = \frac{\partial\theta}{\partial z_k} = \frac{U_{z_k}}{U_x} .
+$$
+
+La función hedónica $p(z)$ es la **envolvente** de las curvas de oferta de los compradores y de las de los vendedores; su pendiente revela la disposición a pagar marginal *en el punto observado*. Recuperar la demanda completa por $z_k$ exige una segunda etapa con variación exógena del entorno (problema de identificación de Rosen).
+
+**Índice hedónico por variables de tiempo.** $\ln P_{it} = X_{it}'\beta + \sum_\tau \delta_\tau D_{i\tau} + \varepsilon_{it}$; el índice es $I_t = \exp(\delta_t - \delta_0)$. Si la varianza del error es $\sigma^2$, la corrección de sesgo para el nivel es $\exp(\hat\delta_t - \tfrac12\widehat{\operatorname{Var}}(\hat\delta_t))$.
+
+**Ventas repetidas.** Diferenciando para la vivienda $i$ vendida en $s<t$ con características fijas: $\ln P_{it} - \ln P_{is} = \delta_t - \delta_s + u_{its}$. Si $\ln P_{it} = \delta_t + H_{it} + N_{it}$ con $H$ un paseo aleatorio de la vivienda y $N$ ruido de transacción, $\operatorname{Var}(u_{its}) = 2\sigma_N^2 + (t-s)\sigma_H^2$. Case y Shiller (1987) estiman $\sigma_N^2,\sigma_H^2$ regresando los residuos al cuadrado en $(t-s)$ y reestiman por MCG con pesos inversos.
+
+# Oferta y regulación (A4) {#sec-oferta}
+
+Demanda $\ln Q = a - \varepsilon_D \ln P + \ln D$, oferta $\ln Q = b + \varepsilon_S \ln P$. Ante un choque $d = \hat D$:
+
+$$
+\hat P = \frac{d}{\varepsilon_D + \varepsilon_S}, \qquad \hat Q = \frac{\varepsilon_S\, d}{\varepsilon_D + \varepsilon_S}, \qquad \frac{\hat Q}{\hat P} = \varepsilon_S .
+$$
+
+Con oferta inelástica el choque se va a precios; con oferta elástica, a cantidades. Saiz (2010) modela $\ln\varepsilon_S = \gamma_0 + \gamma_1\,\text{pendiente} + \gamma_2\,\text{agua} + \gamma_3\,\text{regulación}$ y trata la regulación como endógena (los propietarios votan más regulación cuando los precios suben), instrumentándola.
+
+**Cuña regulatoria.** Glaeser, Gyourko y Saks (2005) comparan el precio con el costo de construir: $P - (k_{\text{construcción}} + p_L^{\text{marginal}})$. Si el suelo marginal es barato y aun así $P \gg k$, la diferencia es un impuesto implícito por restricciones a construir.
+
+# Econometría espacial (A3, A6) {#sec-espacial}
+
+## Matrices de pesos
+
+$W$ es $n\times n$ con $w_{ii}=0$; se estandariza por renglón, $\sum_j w_{ij} = 1$, de modo que $(Wy)_i$ es el promedio de los vecinos. Elecciones habituales: $k$ vecinos más cercanos, banda de distancia, contigüidad.
+
+## Modelos
+
+$$
+\begin{aligned}
+\text{SAR:}\quad & y = \rho W y + X\beta + \varepsilon &\Rightarrow\quad y = (I-\rho W)^{-1}(X\beta + \varepsilon)\\
+\text{SEM:}\quad & y = X\beta + u,\ u = \lambda W u + \varepsilon\\
+\text{SDM:}\quad & y = \rho W y + X\beta + W X\theta + \varepsilon
+\end{aligned}
+$$
+
+En el SAR, $Wy$ está correlacionado con $\varepsilon$: MCO es inconsistente.
+
+## Máxima verosimilitud
+
+Con $\varepsilon \sim N(0,\sigma^2 I)$ y el jacobiano $|I - \rho W| = \prod_i (1 - \rho\,\omega_i)$ ($\omega_i$ valores propios de $W$),
+
+$$
+\ln L(\rho,\beta,\sigma^2) = -\frac n2 \ln(2\pi\sigma^2) + \sum_i \ln|1-\rho\,\omega_i| - \frac{1}{2\sigma^2}\,\|(I-\rho W)y - X\beta\|^2 .
+$$
+
+Para $\rho$ dado, $\hat\beta(\rho) = \hat\beta_0 - \rho\,\hat\beta_L$ con $\hat\beta_0 = (X'X)^{-1}X'y$ y $\hat\beta_L = (X'X)^{-1}X'Wy$; sustituyendo queda una verosimilitud concentrada en un solo parámetro, que se maximiza en $\rho \in (1/\omega_{\min}, 1/\omega_{\max})$ (Ord, 1975). Implementación: `vivienda.espacial.sar`.
+
+## Impactos (LeSage y Pace, 2009)
+
+El efecto de cambiar $x_k$ en todas las unidades es la matriz $S_k = (I-\rho W)^{-1}\beta_k$. Se resume en
+
+$$
+\text{directo} = \frac1n \operatorname{tr}(S_k), \qquad \text{total} = \frac1n \mathbf 1' S_k \mathbf 1 = \frac{\beta_k}{1-\rho}, \qquad \text{indirecto} = \text{total} - \text{directo}.
+$$
+
+La igualdad del total usa que $W$ estandarizada por renglón tiene $W\mathbf 1 = \mathbf 1$, así que $(I-\rho W)^{-1}\mathbf 1 = \mathbf 1/(1-\rho)$. Interpretar $\beta_k$ como efecto marginal es un error común.
+
+## I de Moran y errores de Conley
+
+$I = \frac{n}{S_0}\frac{z'Wz}{z'z}$, con $z$ centrada y $S_0 = \sum_{ij}w_{ij}$; bajo independencia, $E[I] = -1/(n-1)$. La inferencia por permutaciones evita supuestos de normalidad. Con dependencia espacial en los errores, Conley (1999) estima $\operatorname{Var}(\hat\beta) = (X'X)^{-1}\big(\sum_i\sum_j K(d_{ij})\,x_i \hat e_i \hat e_j x_j'\big)(X'X)^{-1}$, con un kernel $K$ que se anula más allá de una distancia de corte.
+
+## Validación espacial por bloques
+
+Si $y$ está autocorrelacionada, una partición aleatoria deja vecinos casi idénticos en entrenamiento y prueba, y el error fuera de muestra se **subestima**. Asignar pliegues por celdas espaciales (`bloques`) aproxima el error de predecir en zonas no vistas, que es el que importa para valuar.
+
+# Identificación causal (A6, B3, B4, B5) {#sec-causal}
+
+**Resultados potenciales.** $Y_i(1), Y_i(0)$; el efecto promedio en los tratados es $ATT = E[Y(1)-Y(0)\mid D=1]$.
+
+**Diferencias en diferencias 2×2.** Con tendencias paralelas, $E[Y_{t}(0)-Y_{t-1}(0)\mid D=1] = E[Y_{t}(0)-Y_{t-1}(0)\mid D=0]$,
+
+$$
+ATT = \big(\bar Y^{D=1}_{post} - \bar Y^{D=1}_{pre}\big) - \big(\bar Y^{D=0}_{post} - \bar Y^{D=0}_{pre}\big).
+$$
+
+**Adopción escalonada.** Con cohortes que se tratan en distintos años y efectos que cambian en el tiempo, la regresión de efectos fijos bidireccionales promedia comparaciones 2×2 con pesos que pueden ser negativos, porque usa como control a unidades ya tratadas (Goodman-Bacon, 2021). La solución es estimar $ATT(g,t)$ por cohorte $g$ contra unidades **aún no tratadas** y agregarlos por tiempo de exposición $e = t - g$ (Callaway y Sant'Anna, 2021): `vivienda.econometria.did_escalonado`. Los coeficientes con $e<-1$ son una prueba de tendencias previas.
+
+**Regresión discontinua.** Si el tratamiento cambia de forma nítida en $x=c$ y los resultados potenciales son continuos en $c$, $\tau = \lim_{x\downarrow c}E[Y\mid x] - \lim_{x\uparrow c}E[Y\mid x]$. Se estima con regresiones lineales locales a cada lado, kernel triangular y ancho de banda $h$ (`rd_local`); la elección óptima de $h$ y la inferencia robusta están en Calonico, Cattaneo y Titiunik (2014).
+
+**Variables instrumentales y LATE.** Con instrumento $Z$ binario, monotonicidad y exclusión, $\frac{E[Y\mid Z=1]-E[Y\mid Z=0]}{E[D\mid Z=1]-E[D\mid Z=0]}$ es el efecto en los cumplidores (Imbens y Angrist, 1994).
+
+**Instrumentos de participación por desplazamiento (shift-share).** $z_{it} = s_i\, G_t$, con $s_i$ una exposición inicial y $G_t$ un choque agregado. La exogeneidad puede venir de los choques (Borusyak, Hull y Jaravel, 2022) o de las exposiciones (Goldsmith-Pinkham, Sorkin y Swift, 2020); hay que decir cuál se supone. Es el diseño del Laboratorio B5, a la manera de Barron, Kung y Proserpio (2021).
+
+**Doble aprendizaje automático.** Modelo parcialmente lineal $Y = \theta D + g(X) + U$, $D = m(X) + V$. El estimador usa el puntaje ortogonal de Neyman
+
+$$
+\psi(W;\theta,\eta) = \big(Y - \ell(X) - \theta\,(D - m(X))\big)\,(D - m(X)), \qquad \ell(X) = E[Y\mid X],
+$$
+
+cuya derivada respecto a las funciones auxiliares $\eta=(\ell,m)$ es cero en el verdadero valor: los errores de primer orden del aprendizaje automático no sesgan $\hat\theta$. Con ajuste cruzado (estimar $\ell,m$ en unos pliegues y evaluar en otros), $\hat\theta = \frac{\sum \tilde V_i \tilde Y_i}{\sum \tilde V_i^2}$ es $\sqrt n$-consistente (Chernozhukov et al., 2018). Con datos espaciales, los pliegues deben ser bloques espaciales.
+
+# Series de tiempo y ciclo (A1, B2) {#sec-series}
+
+**Filtro de Hamilton (2018).** Ciclo $= \hat v_{t+h}$ en $y_{t+h} = \beta_0 + \sum_{j=0}^{p-1}\beta_{j+1}y_{t-j} + v_{t+h}$. Si $y$ es un paseo aleatorio, $\operatorname{plim}\hat\beta = (0,1,0,\dots,0)$ y el ciclo es $y_{t+h} - y_t$ centrado: la suma de los choques de dos años. A diferencia de HP, no usa datos posteriores a $t$ para definir la tendencia del final de muestra.
+
+**Proyecciones locales (Jordà, 2005).** Para cada horizonte $h$,
+
+$$
+y_{t+h} - y_{t-1} = \alpha_h + \beta_h\, s_t + \sum_{j=1}^{p}\big(\gamma_{hj}\,\Delta y_{t-j} + \phi_{hj}\, s_{t-j}\big) + u_{t+h},
+$$
+
+y $\{\beta_h\}$ es la respuesta al impulso acumulada. Los errores $u_{t+h}$ están autocorrelacionados hasta el rezago $h$ por construcción: se usa Newey-West con al menos $h+1$ rezagos. Con los mismos rezagos, las proyecciones locales y un VAR identifican la misma respuesta poblacional (Plagborg-Møller y Wolf, 2021); difieren en el equilibrio sesgo-varianza en muestras finitas.
+
+# Hipotecas e impago (B1) {#sec-hipotecas}
+
+**Anualidad.** Un crédito $L$ a tasa $i$ y $T$ años tiene pago $A = L\,\frac{i}{1-(1+i)^{-T}}$; el saldo evoluciona como $B_{t+1} = B_t(1+i) - A$.
+
+**Opción de impago.** Si el precio sigue $dP/P = \mu\,dt + \sigma\,dW$ y el saldo es $B_t$, el capital es negativo cuando $P_t < B_t$. Bajo el proceso lognormal,
+
+$$
+\Pr(P_t < B_t) = \Phi\!\left(\frac{\ln(B_t/P_0) - (\mu - \sigma^2/2)\,t}{\sigma\sqrt t}\right),
+$$
+
+creciente en el LTV inicial ($B_0/P_0$) y en la volatilidad $\sigma$. El impago **estratégico** ejerce la opción de venta cuando el capital es suficientemente negativo para cubrir los costos de impago; el **doble disparador** requiere capital negativo y un choque de liquidez (desempleo, enfermedad). Campbell y Cocco (2015) muestran que el LTV y el pago respecto al ingreso interactúan.
+
+**Descuento por nómina.** En créditos con pago descontado del salario formal (INFONAVIT, FOVISSSTE), el choque de liquidez relevante es la **salida del empleo formal**: la transición F→I/U en el mercado laboral dual (ENOE). Por eso la probabilidad de impago depende de la informalidad, no solo del desempleo.
+
+# Colateral y ciclo (B2) {#sec-colateral}
+
+Iacoviello (2005): un hogar impaciente con factor $\beta' < \beta$ enfrenta $b_t \le m\, E_t\!\left[\frac{q_{t+1}\, h_t}{R_t}\right]$, con $q$ el precio de la vivienda y $m$ el LTV máximo. La restricción se cumple con igualdad cerca del estado estacionario porque $\beta' R < 1$. Un choque que baja $q$ reduce la capacidad de endeudamiento y el consumo de los hogares restringidos; si la deuda es nominal, la deflación aumenta la carga real (deuda-deflación de Fisher). La política monetaria afecta $q$ vía $R$ y transmite a la demanda vía el colateral.
+
+En modelos con agentes heterogéneos (Kaplan, Mitman y Violante, 2020), los auges de precios se explican sobre todo por **creencias** sobre la apreciación futura, no por la relajación del crédito; el crédito determina quién compra y el apalancamiento resultante.
+
+# Incidencia de la política de vivienda (B3) {#sec-incidencia}
+
+Un subsidio a la demanda $\sigma$ por unidad desplaza la demanda. En cambios porcentuales, con $\hat P^c = \hat P - \sigma$ el precio que paga el comprador,
+
+$$
+\hat P = \frac{\varepsilon_D}{\varepsilon_D + \varepsilon_S}\,\sigma, \qquad \hat P^c = -\frac{\varepsilon_S}{\varepsilon_D + \varepsilon_S}\,\sigma .
+$$
+
+Con oferta inelástica ($\varepsilon_S \to 0$) el subsidio se capitaliza en el precio y no beneficia al comprador. Un programa de **oferta directa** desplaza la curva III del modelo de cuatro cuadrantes; su efecto en bienestar depende de la **localización**: una vivienda barata lejos del empleo puede tener un costo de uso generalizado (renta + transporte + tiempo) mayor que una cara bien ubicada.
+
+**Accesibilidad gravitacional.** $A_j = \sum_k E_k\, e^{-\beta\, t_{jk}}$, con $E_k$ empleos y $t_{jk}$ tiempo de traslado. La función costo-beneficio del Laboratorio B3 compara sitios por costo de suelo por unidad de accesibilidad.
+
+# Predicción, juicio y decisión (A5, transversal) {#sec-ia}
+
+Siguiendo a Gans (2025), una decisión combina **predicción** (estimar un estado incierto), **juicio** (asignar pérdidas a los errores) y **acción**. La IA reduce el costo de la predicción; el juicio determina qué predicción conviene.
+
+**Pérdida asimétrica y cuantiles.** Si sobrevaluar una vivienda cuesta $c_o$ por peso y subvaluarla $c_u$, la regla que minimiza la pérdida esperada $E[c_o (\hat v - V)^+ + c_u (V - \hat v)^+]$ es el cuantil
+
+$$
+\hat v^* = F_V^{-1}\!\left(\frac{c_u}{c_u + c_o}\right).
+$$
+
+Un banco que teme más sobrevaluar el colateral ($c_o > c_u$) debe usar un cuantil bajo, no la media. El mismo AVM produce decisiones distintas según el juicio, y una regresión a la media no es neutral.
+
+**Valor de una mejor predicción.** Si la varianza del error cae de $\sigma_1^2$ a $\sigma_2^2$ y la pérdida es cuadrática, la ganancia esperada es $\sigma_1^2 - \sigma_2^2$ por decisión. Cuando muchos agentes usan el mismo predictor, los errores se correlacionan: el efecto de sistema (precios que se retroalimentan con las valuaciones) se discute en la unidad A5.
+
+# Referencias del anexo {.unnumbered}
+
+Borusyak, K., P. Hull y X. Jaravel (2022), *Review of Economic Studies*. Callaway, B. y P. Sant'Anna (2021), *Journal of Econometrics*. Calonico, S., M. Cattaneo y R. Titiunik (2014), *Econometrica*. Campbell, J. y J. Cocco (2015), *Journal of Finance*. Case, K. y R. Shiller (1987), *New England Economic Review*. Chernozhukov, V. et al. (2018), *Econometrics Journal*. Conley, T. (1999), *Journal of Econometrics*. DiPasquale, D. y W. Wheaton (1992, 1994). Gans, J. (2025), MIT Press. Glaeser, E., J. Gyourko y R. Saks (2005), *Journal of Law and Economics*. Goldsmith-Pinkham, P., I. Sorkin y H. Swift (2020), *American Economic Review*. Goodman-Bacon, A. (2021), *Journal of Econometrics*. Hamilton, J. (2018), *Review of Economics and Statistics*. Iacoviello, M. (2005), *American Economic Review*. Imbens, G. y J. Angrist (1994), *Econometrica*. Jordà, Ò. (2005), *American Economic Review*. Kaplan, G., K. Mitman y G. Violante (2020), *Journal of Political Economy*. LeSage, J. y R. K. Pace (2009), CRC Press. Ord, K. (1975), *Journal of the American Statistical Association*. Plagborg-Møller, M. y C. Wolf (2021), *Econometrica*. Poterba, J. (1984), *Quarterly Journal of Economics*. Roback, J. (1982), *Journal of Political Economy*. Rosen, S. (1974), *Journal of Political Economy*. Saiz, A. (2010), *Quarterly Journal of Economics*.
+
+::: {.callout-note appearance="minimal"}
+Anexo bajo licencia CC BY 4.0. Verifique años y volúmenes con la biblioteca institucional antes de citarlos en trabajos propios.
+:::
