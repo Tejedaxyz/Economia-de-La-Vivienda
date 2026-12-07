@@ -1,0 +1,52 @@
+---
+title: "Tarea 5 · Evaluación ex ante de la localización de vivienda social"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Unidad B3"
+---
+
+| Se publica | Se entrega | Peso | Laboratorio base |
+|---|---|---|---|
+| Semana 14 | Semana 15 | 6% de la calificación (30% del curso entre 5 tareas) | `labs/labB3_localizacion.ipynb` |
+
+# Objetivo
+
+Evaluar la localización de proyectos de vivienda social respecto al empleo y proponer una regla de selección de sitios con supuestos explícitos.
+
+# Pasos
+
+1. **Proyectos.** Ubica proyectos de un programa de vivienda social en una zona metropolitana (SNIIV, CONAVI, información pública del programa). Distingue contratados, en construcción y entregados, con fecha de corte.
+2. **Empleo.** Ubica el empleo con DENUE (personal ocupado por establecimiento).
+3. **Tiempos.** Calcula tiempos de traslado por red vial y, si es posible, transporte público.
+4. **Accesibilidad.** $A_j = \sum_k E_k e^{-\beta t_{jk}}$ con tres valores de $\beta$; justifica el central.
+5. **Costo generalizado.** Para un hogar tipo: pago de vivienda + transporte + valor del tiempo.
+6. **Reglas.** Compara la localización observada con las tres reglas del laboratorio y con una propia.
+7. **Incidencia.** Discute quién captura el beneficio si la oferta de suelo bien ubicado es inelástica.
+
+# Preguntas
+
+- ¿Cuánto acceso al empleo se sacrifica por costo de suelo en la localización observada?
+- ¿Qué regla propondrías y cuál sería su costo fiscal adicional?
+- ¿Qué indicadores de seguimiento recomendarías, con qué fuente y periodicidad?
+
+# Entrega
+
+- Un notebook ejecutado de principio a fin (`Kernel → Restart & Run All`) en una máquina limpia con `requirements.txt`.
+- Al inicio, la **ficha de medición** de cada serie usada y de cada serie transformada; `Ficha.validar()` sin problemas.
+- Datos reales congelados con `python -m vivienda congelar` y su sha256 en el manifiesto. Los datos sintéticos solo sirven para depurar el código.
+- Al final, la **declaración de uso de IA** en primera persona: qué pediste, qué aceptaste, qué verificaste a mano y cómo.
+- Se sube por Canvas con el nombre `T5_apellido_nombre.ipynb`.
+
+# Rúbrica
+
+| Criterio | Peso | Excelente | Suficiente | Insuficiente |
+|---|---:|---|---|---|
+| Corrección económica | 30% | Modelo bien planteado; interpretación con unidades y signos correctos | Errores menores de interpretación | Confunde conceptos centrales |
+| Medición | 20% | Fichas completas; sesgos de cada fuente discutidos | Fichas completas, discusión breve | Fichas incompletas o cifras sin fuente |
+| Identificación e inferencia | 20% | Supuesto explícito, prueba de falsificación, errores estándar adecuados | Supuesto explícito sin prueba | Sin supuesto o inferencia incorrecta |
+| Reproducibilidad | 20% | Corre sin errores ni conexión; semillas y versiones fijas | Corre con ajustes menores | No corre |
+| Comunicación | 10% | Figuras con título-hallazgo, fuente y unidades; prosa clara | Figuras correctas sin hallazgo | Figuras ilegibles o sin fuente |
+
+Retrasos: hasta 48 horas con 10% menos por día. La solución se publica al cerrar esa ventana.
+
+::: {.callout-note appearance="minimal"}
+Enunciado bajo licencia CC BY 4.0. Código de apoyo bajo licencia MIT.
+:::

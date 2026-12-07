@@ -1,0 +1,52 @@
+---
+title: "Tarea 1 · Costo de uso y medición de precios"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Unidades A1–A2"
+---
+
+| Se publica | Se entrega | Peso | Laboratorio base |
+|---|---|---|---|
+| Semana 1 | Semana 3 | 6% de la calificación (30% del curso entre 5 tareas) | `labs/lab00_costo_uso.ipynb` y `labs/labA1_indices.ipynb` |
+
+# Objetivo
+
+Decidir, con datos reales y supuestos explícitos, si los precios de vivienda en México están por encima de su valor fundamental, y comparar la medición de precios entre tres países.
+
+# Parte A · Costo de uso (40%)
+
+1. Congela la tasa de créditos a la vivienda (Banxico SIE) y el Índice SHF nacional. Documenta en `datos/fuentes.yaml` qué serie de tasa elegiste y por qué.
+2. Recalcula el escenario base del Laboratorio 0 con datos reales. Reporta $uc$, $P^*$, la brecha y la razón precio/renta.
+3. Calcula la apreciación implícita $g^{imp}$ y compárala con la media y la desviación estándar de la apreciación anual de los últimos cinco años.
+4. Resuelve los ejercicios 1–5 del Laboratorio 0.
+5. **Juicio.** En no más de 300 palabras: ¿qué supuesto de $\gamma$ defenderías para un hogar con empleo informal y uno con crédito INFONAVIT? ¿Cambia la conclusión?
+
+# Parte B · Tres índices (60%)
+
+1. Congela SHF, DANE IPVN e IVG-R (o FipeZap, revisando sus términos). Confirma cada identificador en el catálogo del publicador antes de congelar.
+2. Construye los índices reales de México y Brasil y agrega el IPC de Colombia al catálogo para construir el real del DANE.
+3. Calcula el ciclo de Hamilton ($h=8$, $p=4$) y el de HP; cuantifica la revisión de HP en tiempo real.
+4. Mide la sincronía de los ciclos y propón, **antes** de cualquier explicación económica, una explicación de medición para cada diferencia.
+5. Resuelve los ejercicios 1–5 del Laboratorio A1.
+
+# Entrega
+
+- Un notebook ejecutado de principio a fin (`Kernel → Restart & Run All`) en una máquina limpia con `requirements.txt`.
+- Al inicio, la **ficha de medición** de cada serie usada y de cada serie transformada; `Ficha.validar()` sin problemas.
+- Datos reales congelados con `python -m vivienda congelar` y su sha256 en el manifiesto. Los datos sintéticos solo sirven para depurar el código.
+- Al final, la **declaración de uso de IA** en primera persona: qué pediste, qué aceptaste, qué verificaste a mano y cómo.
+- Se sube por Canvas con el nombre `T1_apellido_nombre.ipynb`.
+
+# Rúbrica
+
+| Criterio | Peso | Excelente | Suficiente | Insuficiente |
+|---|---:|---|---|---|
+| Corrección económica | 30% | Modelo bien planteado; interpretación con unidades y signos correctos | Errores menores de interpretación | Confunde conceptos centrales |
+| Medición | 20% | Fichas completas; sesgos de cada fuente discutidos | Fichas completas, discusión breve | Fichas incompletas o cifras sin fuente |
+| Identificación e inferencia | 20% | Supuesto explícito, prueba de falsificación, errores estándar adecuados | Supuesto explícito sin prueba | Sin supuesto o inferencia incorrecta |
+| Reproducibilidad | 20% | Corre sin errores ni conexión; semillas y versiones fijas | Corre con ajustes menores | No corre |
+| Comunicación | 10% | Figuras con título-hallazgo, fuente y unidades; prosa clara | Figuras correctas sin hallazgo | Figuras ilegibles o sin fuente |
+
+Retrasos: hasta 48 horas con 10% menos por día. La solución se publica al cerrar esa ventana.
+
+::: {.callout-note appearance="minimal"}
+Enunciado bajo licencia CC BY 4.0. Código de apoyo bajo licencia MIT.
+:::

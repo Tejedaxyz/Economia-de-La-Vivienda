@@ -1,0 +1,53 @@
+---
+title: "Tarea 2 · Gradiente de precios en una zona metropolitana mexicana"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Unidad A3"
+---
+
+| Se publica | Se entrega | Peso | Laboratorio base |
+|---|---|---|---|
+| Semana 3 | Semana 5 | 6% de la calificación (30% del curso entre 5 tareas) | `labs/labA3_gradiente.ipynb` |
+
+# Objetivo
+
+Estimar el gradiente de precios y de densidad de una zona metropolitana mexicana, distinguiendo la estructura monocéntrica de la policéntrica, y diagnosticar la dependencia espacial.
+
+# Pasos
+
+1. **Elige** una zona metropolitana (Metrópolis de México 2020) y justifica la elección.
+2. **Unidad espacial.** Construye celdas H3 de resolución fija o usa AGEB del Censo 2020. Declara la elección en la ficha.
+3. **Centros de empleo.** Con DENUE, ubica el centro principal y los subcentros: celdas con densidad de personal ocupado por encima de un umbral y un mínimo total. Reporta el algoritmo.
+4. **Distancias.** Calcula distancia euclidiana y tiempo por red vial (OpenStreetMap) al centro y al subcentro más cercano.
+5. **Precios.** Usa una fuente de precios con licencia o convenio documentado (índice SHF municipal para contexto; anuncios solo con permiso del titular).
+6. **Estimación.** Gradiente simple, gradiente con subcentros y gradiente hedónico. Prueba convexidad.
+7. **Dependencia espacial.** I de Moran de los residuos con dos matrices $W$ distintas.
+8. **Densidad.** Gradiente de densidad de vivienda (Censo) y comparación con el de precios.
+
+# Preguntas
+
+- ¿El gradiente es consistente con Alonso–Muth? ¿Qué implica sobre el costo de transporte?
+- ¿Qué parte del gradiente simple era en realidad estructura policéntrica?
+- ¿Qué dicen los residuos sobre variables omitidas?
+
+# Entrega
+
+- Un notebook ejecutado de principio a fin (`Kernel → Restart & Run All`) en una máquina limpia con `requirements.txt`.
+- Al inicio, la **ficha de medición** de cada serie usada y de cada serie transformada; `Ficha.validar()` sin problemas.
+- Datos reales congelados con `python -m vivienda congelar` y su sha256 en el manifiesto. Los datos sintéticos solo sirven para depurar el código.
+- Al final, la **declaración de uso de IA** en primera persona: qué pediste, qué aceptaste, qué verificaste a mano y cómo.
+- Se sube por Canvas con el nombre `T2_apellido_nombre.ipynb`.
+
+# Rúbrica
+
+| Criterio | Peso | Excelente | Suficiente | Insuficiente |
+|---|---:|---|---|---|
+| Corrección económica | 30% | Modelo bien planteado; interpretación con unidades y signos correctos | Errores menores de interpretación | Confunde conceptos centrales |
+| Medición | 20% | Fichas completas; sesgos de cada fuente discutidos | Fichas completas, discusión breve | Fichas incompletas o cifras sin fuente |
+| Identificación e inferencia | 20% | Supuesto explícito, prueba de falsificación, errores estándar adecuados | Supuesto explícito sin prueba | Sin supuesto o inferencia incorrecta |
+| Reproducibilidad | 20% | Corre sin errores ni conexión; semillas y versiones fijas | Corre con ajustes menores | No corre |
+| Comunicación | 10% | Figuras con título-hallazgo, fuente y unidades; prosa clara | Figuras correctas sin hallazgo | Figuras ilegibles o sin fuente |
+
+Retrasos: hasta 48 horas con 10% menos por día. La solución se publica al cerrar esa ventana.
+
+::: {.callout-note appearance="minimal"}
+Enunciado bajo licencia CC BY 4.0. Código de apoyo bajo licencia MIT.
+:::

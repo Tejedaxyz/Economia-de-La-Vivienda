@@ -1,0 +1,51 @@
+---
+title: "Tarea 4 · Transmisión monetaria a la vivienda con proyecciones locales"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Unidad B2"
+---
+
+| Se publica | Se entrega | Peso | Laboratorio base |
+|---|---|---|---|
+| Semana 13 | Semana 14 | 6% de la calificación (30% del curso entre 5 tareas) | `labs/labB2_proyecciones.ipynb` |
+
+# Objetivo
+
+Estimar la respuesta del precio real de la vivienda y del crédito hipotecario a un choque de política monetaria identificado en México.
+
+# Pasos
+
+1. **Choque.** Construye o recupera una serie de sorpresas monetarias de Banxico (alta frecuencia alrededor de anuncios, o narrativa) y escribe su ficha de medición: ventana, fuente, añada.
+2. **Variables.** Índice SHF real (trimestral) o una serie mensual de precios; crédito hipotecario (banca y fondos de vivienda por separado); tasa hipotecaria.
+3. **Proyecciones locales** con HAC para $h = 0,\dots,12$ trimestres. Reporta bandas de 68% y 90%.
+4. **Robustez.** Rezagos (2 y 4), muestra sin pandemia, choque alternativo.
+5. **Régimen.** Interactúa el choque con un indicador de tasas altas y reporta multiplicadores por régimen.
+6. **Opcional.** Replica con `puremacro` (LP-IV o VAR con identificación por proxy) y compara.
+
+# Preguntas
+
+- ¿Responde más el precio o la cantidad de crédito? ¿Difiere entre banca y fondos de vivienda?
+- ¿Es la respuesta consistente con el canal de colateral de Iacoviello (2005)?
+- ¿Qué tan sensible es el resultado a la definición del choque?
+
+# Entrega
+
+- Un notebook ejecutado de principio a fin (`Kernel → Restart & Run All`) en una máquina limpia con `requirements.txt`.
+- Al inicio, la **ficha de medición** de cada serie usada y de cada serie transformada; `Ficha.validar()` sin problemas.
+- Datos reales congelados con `python -m vivienda congelar` y su sha256 en el manifiesto. Los datos sintéticos solo sirven para depurar el código.
+- Al final, la **declaración de uso de IA** en primera persona: qué pediste, qué aceptaste, qué verificaste a mano y cómo.
+- Se sube por Canvas con el nombre `T4_apellido_nombre.ipynb`.
+
+# Rúbrica
+
+| Criterio | Peso | Excelente | Suficiente | Insuficiente |
+|---|---:|---|---|---|
+| Corrección económica | 30% | Modelo bien planteado; interpretación con unidades y signos correctos | Errores menores de interpretación | Confunde conceptos centrales |
+| Medición | 20% | Fichas completas; sesgos de cada fuente discutidos | Fichas completas, discusión breve | Fichas incompletas o cifras sin fuente |
+| Identificación e inferencia | 20% | Supuesto explícito, prueba de falsificación, errores estándar adecuados | Supuesto explícito sin prueba | Sin supuesto o inferencia incorrecta |
+| Reproducibilidad | 20% | Corre sin errores ni conexión; semillas y versiones fijas | Corre con ajustes menores | No corre |
+| Comunicación | 10% | Figuras con título-hallazgo, fuente y unidades; prosa clara | Figuras correctas sin hallazgo | Figuras ilegibles o sin fuente |
+
+Retrasos: hasta 48 horas con 10% menos por día. La solución se publica al cerrar esa ventana.
+
+::: {.callout-note appearance="minimal"}
+Enunciado bajo licencia CC BY 4.0. Código de apoyo bajo licencia MIT.
+:::

@@ -1,0 +1,51 @@
+---
+title: "Tarea 3 · Valuación automática con validación espacial y DML"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Unidad A5"
+---
+
+| Se publica | Se entrega | Peso | Laboratorio base |
+|---|---|---|---|
+| Semana 8 | Semana 10 | 6% de la calificación (30% del curso entre 5 tareas) | `labs/labA5_avm.ipynb` |
+
+# Objetivo
+
+Construir un modelo de valuación automática con error medido honestamente, decidir qué cuantil usar según el juicio de un usuario concreto y estimar el efecto de una característica con doble aprendizaje automático.
+
+# Pasos
+
+1. **Datos.** Muestra de viviendas con precio y características obtenida con permiso del titular o de una fuente abierta. Documenta términos de uso, fecha de corte, cobertura y si el precio es de cierre, de avalúo o de anuncio.
+2. **Limpieza.** Reglas de exclusión explícitas y reproducibles (duplicados, precios atípicos, superficies imposibles).
+3. **Modelos.** Línea base hedónica lineal y un modelo de gradient boosting.
+4. **Validación.** Aleatoria y por bloques espaciales de al menos dos tamaños. Reporta el error porcentual mediano, el error por quintil de precio y por zona.
+5. **Juicio.** Elige un usuario (banco, vendedor, catastro), justifica $c_o$ y $c_u$, y aplica el cuantil correspondiente.
+6. **DML.** Estima el efecto de una característica (por ejemplo, estacionamiento, amenidad o remodelación) con pliegues espaciales. Compara con la diferencia simple y con MCO.
+
+# Preguntas
+
+- ¿Cuánto subestima la validación aleatoria el error de valuar en zonas nuevas?
+- ¿El modelo sobrevalúa lo barato y subvalúa lo caro? ¿Qué implica para la equidad de un catastro automatizado?
+- ¿Qué confusor corrige DML en tu aplicación y por qué el puntaje ortogonal ayuda?
+
+# Entrega
+
+- Un notebook ejecutado de principio a fin (`Kernel → Restart & Run All`) en una máquina limpia con `requirements.txt`.
+- Al inicio, la **ficha de medición** de cada serie usada y de cada serie transformada; `Ficha.validar()` sin problemas.
+- Datos reales congelados con `python -m vivienda congelar` y su sha256 en el manifiesto. Los datos sintéticos solo sirven para depurar el código.
+- Al final, la **declaración de uso de IA** en primera persona: qué pediste, qué aceptaste, qué verificaste a mano y cómo.
+- Se sube por Canvas con el nombre `T3_apellido_nombre.ipynb`.
+
+# Rúbrica
+
+| Criterio | Peso | Excelente | Suficiente | Insuficiente |
+|---|---:|---|---|---|
+| Corrección económica | 30% | Modelo bien planteado; interpretación con unidades y signos correctos | Errores menores de interpretación | Confunde conceptos centrales |
+| Medición | 20% | Fichas completas; sesgos de cada fuente discutidos | Fichas completas, discusión breve | Fichas incompletas o cifras sin fuente |
+| Identificación e inferencia | 20% | Supuesto explícito, prueba de falsificación, errores estándar adecuados | Supuesto explícito sin prueba | Sin supuesto o inferencia incorrecta |
+| Reproducibilidad | 20% | Corre sin errores ni conexión; semillas y versiones fijas | Corre con ajustes menores | No corre |
+| Comunicación | 10% | Figuras con título-hallazgo, fuente y unidades; prosa clara | Figuras correctas sin hallazgo | Figuras ilegibles o sin fuente |
+
+Retrasos: hasta 48 horas con 10% menos por día. La solución se publica al cerrar esa ventana.
+
+::: {.callout-note appearance="minimal"}
+Enunciado bajo licencia CC BY 4.0. Código de apoyo bajo licencia MIT.
+:::
