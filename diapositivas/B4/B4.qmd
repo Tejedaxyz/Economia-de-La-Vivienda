@@ -1,0 +1,116 @@
+---
+title: "B4 · Informalidad, suelo ejidal y titulación"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 15, sesiones 29–30"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['B4_rd.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Dar títulos de propiedad cambia el trabajo, la inversión y la migración de los hogares?
+:::
+
+1. Describir la **informalidad** habitacional y la autoproducción.
+2. Explicar los canales de los **derechos de propiedad**.
+3. Leer la evidencia de Perú, Argentina y México.
+4. Estimar efectos con **regresión discontinua** y discutir su validez.
+
+## Informalidad habitacional
+
+- Una parte importante de la vivienda en América Latina se produce por **autoconstrucción progresiva** en suelo sin título pleno.
+- En México, el **suelo ejidal** en la periferia urbana ha sido una fuente principal de suelo para vivienda de bajo ingreso.
+- Medición difícil: el Censo y la ENIGH preguntan por tenencia y escrituras; las respuestas mezclan situación legal y percepción.
+
+## Canales de los derechos de propiedad
+
+| Canal | Mecanismo | Predicción |
+|---|---|---|
+| Seguridad | Menor riesgo de expropiación | Más inversión en la vivienda |
+| Colateral | El título permite endeudarse | Más crédito (evidencia débil) |
+| Tiempo | No hace falta «cuidar» la propiedad | Más trabajo fuera de casa |
+| Movilidad | Se puede vender o rentar | Más migración |
+
+## Evidencia
+
+- **Perú, Field (2007)**: la titulación masiva urbana aumentó la oferta laboral fuera del hogar; el canal es el tiempo liberado de proteger la propiedad.
+- **Argentina, Galiani y Schargrodsky (2010)**: un experimento natural por expropiación con litigios distintos; los hogares titulados invirtieron más en la vivienda y redujeron el tamaño del hogar, con poco efecto en el crédito.
+- **México, de Janvry et al. (2015)**: la certificación de derechos ejidales (PROCEDE) aumentó la migración de los hogares, porque desvinculó el derecho a la tierra de su uso.
+
+## Regresión discontinua
+
+$$
+\tau = \lim_{x\downarrow c}E[Y\mid x] - \lim_{x\uparrow c}E[Y\mid x]
+$$
+
+![](../../figuras/B4_rd.png){height="470px"}
+
+## Validez del diseño
+
+- **Manipulación**: ¿pueden los hogares cambiar la variable de asignación (fecha de asentamiento)? Prueba de densidad en el corte.
+- **Covariables previas**: no deben saltar en el corte.
+- **Ancho de banda**: reportar sensibilidad; inferencia robusta (Calonico, Cattaneo y Titiunik, 2014).
+- **Externalidad**: el efecto es local al corte; generalizar requiere supuestos adicionales.
+
+## Conexión con el mercado laboral dual
+
+- Si el título libera tiempo, ¿se va a empleo **formal** o **informal**? La respuesta cambia el acceso futuro a crédito de los fondos de vivienda (unidad B1).
+- La ENOE permite medir transiciones F/I/U/N; combinarla con información de tenencia requiere imputación declarada en la ficha.
+
+## Laboratorio B4
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labB4_titulacion.ipynb`**
+
+Regresión discontinua nítida lineal local con sensibilidad al ancho de banda, para horas de trabajo e inversión en la vivienda.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+Ejercicio de laboratorio · insumo del proyecto final
+
+```bash
+jupyter lab labs/labB4_titulacion.ipynb
+```
+
+Derivaciones: **anexo matemático**, sección 10.
+:::
+::::
+
+## Lecturas de B4 {.smaller}
+
+**Obligatorias**
+
+- Field, E. (2007). Entitled to Work: Urban Property Rights and Labor Supply in Peru. *Quarterly Journal of Economics* 122(4).
+
+**Complementarias**
+
+- Galiani, S., y E. Schargrodsky (2010). Property Rights for the Poor: Effects of Land Titling. *Journal of Public Economics* 94(9–10).
+- de Janvry, A., K. Emerick, M. Gonzalez-Navarro y E. Sadoulet (2015). Delinking Land Rights from Land Use: Certification and Migration in Mexico. *American Economic Review* 105(10).
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad B4. CC BY 4.0.
+:::
