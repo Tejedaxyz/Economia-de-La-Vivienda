@@ -1,0 +1,60 @@
+/*-- scss:defaults --*/
+// Identidad del curso: monografía de arquitectura. Blanco, negro, concreto y un acento amarillo de obra.
+// Fuentes: _tema/fuentes.html (incrustadas, OFL 1.1), cargado con include-in-header.
+
+$body-bg: #ffffff;
+$body-color: #111110;
+$link-color: #111110;
+$selection-bg: #ffe600;
+$presentation-heading-color: #111110;
+$presentation-heading-font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+$font-family-sans-serif: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", Menlo, Consolas, monospace;
+$presentation-font-size-root: 40px;
+$presentation-heading-font-weight: 800;
+$presentation-h1-font-size: 2.1em;
+$presentation-h2-font-size: 1.35em;
+$presentation-h3-font-size: 1.05em;
+$presentation-heading-line-height: 1.08;
+$presentation-heading-letter-spacing: -0.02em;
+$code-block-bg: #ececea;
+$code-block-border-color: #d8d8d4;
+
+/*-- scss:rules --*/
+$concreto: #d8d8d4;
+$concreto2: #ececea;
+$amarillo: #ffe600;
+$gris: #55554f;
+
+.reveal h2 { border-bottom: 3px solid #111110; padding-bottom: .18em; margin-bottom: .6em; }
+.reveal .slide-number { font-family: $font-family-sans-serif; color: $gris; background: transparent; }
+.reveal .footer { font-size: .45em; color: $gris; }
+.reveal a { text-decoration: underline; text-underline-offset: 3px; }
+.reveal small, .reveal .nota { font-size: .6em; color: $gris; }
+.reveal .fuente { font-size: .5em; color: $gris; margin-top: .4em; }
+.reveal strong { font-weight: 800; }
+.reveal ul { line-height: 1.35; }
+.reveal table { font-size: .74em; }
+.reveal table td, .reveal table th { padding: .35em .6em .35em 0; vertical-align: top; }
+.reveal table th { border-bottom: 2px solid #111110; }
+
+// Portada y separadores: plano de concreto a sangre
+.reveal .slide-background.portada, .reveal .slide-background.seccion { background: $concreto; }
+.reveal section.portada h1 { font-size: 2.3em; max-width: 14ch; }
+.reveal section.seccion h2 { border: 0; font-size: 2em; }
+
+// Un solo acento amarillo por lámina
+.reveal .acento { background: $amarillo; color: #111110; padding: 0 .2em; }
+.reveal .caja { border: 3px solid #111110; padding: .5em .7em; }
+.reveal .caja.amarilla { background: $amarillo; }
+.reveal .plano { background: $concreto2; padding: .5em .7em; }
+.reveal .grande { font-size: 2.4em; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.reveal .pregunta { font-size: 1.25em; font-weight: 700; line-height: 1.2; }
+.reveal .sintetico { font-size: .5em; background: $amarillo; display: inline-block; padding: .1em .4em; }
+
+// Fragmentos: aparecen sin movimiento lateral
+.reveal .fragment.resaltar.visible { background: $amarillo; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section { transition: none !important; }
+}
