@@ -1,0 +1,54 @@
+name: sitio
+
+# Publica la página del curso en GitHub Pages con cada cambio en main:
+# sitio/index.html + diapositivas generadas desde Quarto con datos congelados.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: python diapositivas/_tema/preparar.py
+      - run: python figuras_curso.py --verificar-datos
+      - run: quarto render diapositivas/A1/A1.qmd
+      - name: Armar el sitio
+        run: |
+          mkdir -p _site/diapositivas
+          cp sitio/index.html _site/index.html
+          cp diapositivas/A1/A1.html _site/diapositivas/A1.html
+          # MathJax local: A1.html lo busca en ../_tema/mathjax/ (Apache-2.0, con su licencia)
+          mkdir -p _site/_tema && cp -r diapositivas/_tema/mathjax _site/_tema/mathjax
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
