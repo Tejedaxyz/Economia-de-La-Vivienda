@@ -1,0 +1,153 @@
+# Catálogo de fuentes del curso.
+# Cada entrada declara cómo se descarga, con qué licencia y su ficha de medición base.
+# verificado: false  -> el identificador o la URL debe confirmarse en el catálogo del
+#                       publicador ANTES de congelar. `python -m vivienda congelar` se niega
+#                       a descargar entradas no verificadas salvo con --forzar.
+# Al confirmar un identificador, cambia verificado a true y anota la fecha en `nota`.
+
+banxico_tasa_objetivo:
+  nombre: Tasa objetivo de política monetaria
+  publicador: Banco de México (SIE)
+  pais: MX
+  tipo: banxico_sie
+  serie: SF61745
+  frecuencia: diaria
+  agregar_a: mensual          # promedio del mes
+  unidad: porcentaje anual
+  licencia: Términos de uso del SIE de Banxico; reutilización citando la fuente
+  url_terminos: https://www.banxico.org.mx/SieAPIRest/service/v1/
+  verificado: true
+  nota: Identificador ampliamente documentado; reconfirmar al congelar.
+
+banxico_tiie28:
+  nombre: TIIE a 28 días
+  publicador: Banco de México (SIE)
+  pais: MX
+  tipo: banxico_sie
+  serie: SF43783
+  frecuencia: diaria
+  agregar_a: mensual
+  unidad: porcentaje anual
+  licencia: Términos de uso del SIE de Banxico; reutilización citando la fuente
+  url_terminos: https://www.banxico.org.mx/SieAPIRest/service/v1/
+  verificado: true
+
+banxico_inpc:
+  nombre: Índice Nacional de Precios al Consumidor, general
+  publicador: INEGI, difundido en el SIE de Banxico
+  pais: MX
+  tipo: banxico_sie
+  serie: SP1
+  frecuencia: mensual
+  unidad: índice
+  licencia: Términos de libre uso de la información del INEGI
+  url_terminos: https://www.inegi.org.mx/inegi/terminos.html
+  verificado: true
+
+banxico_tasa_hipotecaria:
+  nombre: Tasa de interés de créditos a la vivienda (banca, pesos, tasa fija)
+  publicador: Banco de México (SIE)
+  pais: MX
+  tipo: banxico_sie
+  serie: null                 # buscar en SIE: Sistema financiero > Tasas de interés de créditos a la vivienda
+  frecuencia: mensual
+  unidad: porcentaje anual
+  licencia: Términos de uso del SIE de Banxico; reutilización citando la fuente
+  url_terminos: https://www.banxico.org.mx/SieAPIRest/service/v1/
+  verificado: false
+  nota: Elegir la serie (tasa promedio ponderada o CAT) y documentar la elección en la ficha.
+
+shf_ipv_nacional:
+  nombre: Índice SHF de Precios de la Vivienda, nacional
+  publicador: Sociedad Hipotecaria Federal
+  pais: MX
+  tipo: url_csv
+  url: null                   # copiar la URL del CSV de datos abiertos de la SHF
+  columnas: {fecha: null, valor: null}
+  frecuencia: trimestral
+  unidad: índice
+  licencia: Libre Uso MX (datos abiertos del Gobierno de México)
+  url_terminos: https://datos.gob.mx/libreusomx
+  verificado: false
+  ficha:
+    cobertura: viviendas con crédito hipotecario garantizado (avalúo)
+    metodo: hedónico sobre avalúos
+    sesgos: excluye compraventa en efectivo, autoproducción y vivienda informal
+
+dane_ipvn:
+  nombre: Índice de Precios de la Vivienda Nueva (IPVN), total
+  publicador: DANE (Colombia)
+  pais: CO
+  tipo: url_xlsx
+  url: null                   # anexo estadístico del boletín trimestral del IPVN
+  hoja: null
+  columnas: {fecha: null, valor: null}
+  frecuencia: trimestral
+  unidad: índice
+  licencia: Términos de uso de datos abiertos del DANE; citar la fuente
+  url_terminos: https://www.dane.gov.co
+  verificado: false
+  ficha:
+    cobertura: vivienda nueva en proceso de construcción o terminada sin vender
+    metodo: precios de proyectos de vivienda nueva
+    sesgos: no cubre vivienda usada; cambia la cobertura geográfica en 2015
+
+bcb_ipca:
+  nombre: IPCA, variación mensual
+  publicador: IBGE, difundido en el SGS del Banco Central do Brasil
+  pais: BR
+  tipo: bcb_sgs
+  serie: 433
+  frecuencia: mensual
+  unidad: porcentaje mensual
+  licencia: Datos abiertos del Banco Central do Brasil; citar la fuente
+  url_terminos: https://dadosabertos.bcb.gov.br
+  verificado: true
+
+bcb_ivgr:
+  nombre: Índice de Valores de Garantía de Inmuebles Residenciales (IVG-R)
+  publicador: Banco Central do Brasil (SGS)
+  pais: BR
+  tipo: bcb_sgs
+  serie: 21340
+  frecuencia: mensual
+  unidad: índice
+  licencia: Datos abiertos del Banco Central do Brasil; citar la fuente
+  url_terminos: https://dadosabertos.bcb.gov.br
+  verificado: false
+  nota: "Confirmar el código en el SGS. Alternativa de anuncios: FipeZap (descarga manual; revisar términos de FIPE)."
+  ficha:
+    cobertura: inmuebles residenciales dados en garantía de financiamientos
+    metodo: avalúos de garantía
+    sesgos: solo crédito formal
+
+bis_rpp_mx:
+  nombre: Precios de inmuebles residenciales, México, reales
+  publicador: Bank for International Settlements (Selected property prices)
+  pais: MX
+  tipo: bis_sdmx
+  flujo: WS_SPP
+  clave: Q.MX.R.628
+  frecuencia: trimestral
+  unidad: índice 2010=100, real
+  licencia: Términos de uso del BIS; citar la fuente y al compilador nacional
+  url_terminos: https://www.bis.org/terms_conditions.htm
+  verificado: false
+  nota: Confirmar flujo y clave en el portal de datos del BIS. Repetir para CO, BR, CL, PE.
+
+fipezap_venda:
+  nombre: Índice FipeZap de venta residencial
+  publicador: FIPE (Brasil)
+  pais: BR
+  tipo: manual
+  instrucciones: "Descargar la serie histórica desde el sitio de FIPE, guardar como datos/congelados/fipezap_venda/crudo.xlsx y ejecutar python -m vivienda congelar --fuente fipezap_venda --forzar"
+  columnas: {fecha: null, valor: null}
+  frecuencia: mensual
+  unidad: índice
+  licencia: Términos de FIPE; verificar si permiten redistribuir antes de subir al repositorio
+  url_terminos: https://www.fipe.org.br
+  verificado: false
+  ficha:
+    cobertura: precios de anuncio en portales, ciudades seleccionadas
+    metodo: mediana estratificada de precio por m2 de anuncios
+    sesgos: precio de anuncio, no de cierre
