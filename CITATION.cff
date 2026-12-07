@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si usas estos materiales, cítalos con la versión etiquetada que usaste."
+title: "Economía de la Vivienda: México y América Latina"
+type: software
+authors:
+  - family-names: "González Tejeda"
+    given-names: "Leonardo"
+version: "0.1.0"
+date-released: "2026-12-07"
+license: MIT
+keywords:
+  - economía de la vivienda
+  - housing economics
+  - economía urbana
+  - México
+  - América Latina
+  - reproducibilidad
+abstract: >-
+  Materiales abiertos y reproducibles del curso Economía de la Vivienda:
+  diapositivas Quarto (CC BY 4.0), laboratorios y paquetería en Python (MIT)
+  e infraestructura para congelar datos oficiales con verificación por sha256.

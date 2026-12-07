@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vivienda"
+version = "0.1.0"
+description = "Paquetería del curso Economía de la Vivienda: México y América Latina"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Leonardo González Tejeda"}]
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scipy", "statsmodels", "matplotlib", "pyyaml", "requests", "openpyxl"]
+
+[project.optional-dependencies]
+labs = ["jupyter", "ipykernel", "nbclient", "nbformat"]
+bloqueB = ["puremacro>=6.3"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:.*DATOS SINTÉTICOS.*:UserWarning"]
