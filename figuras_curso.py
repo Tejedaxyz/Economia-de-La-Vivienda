@@ -27,6 +27,13 @@ from vivienda.graficas import estilo, titulo, AMARILLO, TINTA, GRIS  # noqa: E40
 
 SALIDA = Path(__file__).resolve().parent / "figuras"
 
+# Consolas de Windows: evitar errores al imprimir caracteres no ASCII
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 
 def fig_cuatro_cuadrantes(ruta):
     """Diagrama de DiPasquale y Wheaton: espacio (renta), activos (precio), construcción, stock."""

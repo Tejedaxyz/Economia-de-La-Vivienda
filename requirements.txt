@@ -1,4 +1,4 @@
-# Versiones fijadas con las que se probó el curso (Python 3.13). La CI corre 3.11-3.13.
+# Versiones fijadas con las que se probó el curso (Python 3.13). La CI corre 3.12 y 3.13 en Linux, macOS y Windows.
 # Bloque B: pip install "puremacro>=6.3"
 numpy==2.5.3
 pandas==3.0.5
