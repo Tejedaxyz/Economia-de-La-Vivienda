@@ -1,0 +1,152 @@
+---
+title: "B3 · Política de vivienda y subsidios"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 14, sesiones 27–28"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['B3_incidencia.png', 'B3_frontera.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Qué funciona mejor: subsidiar al comprador, al constructor o construir directamente? ¿Y dónde?
+:::
+
+1. Calcular la **incidencia** de un subsidio con oferta inelástica.
+2. Evaluar programas de **oferta directa** y su **localización**.
+3. Conocer la evidencia de **mejoramiento** (Piso Firme) y de **control de rentas**.
+4. Diseñar una **evaluación ex ante** con supuestos explícitos.
+
+## Incidencia de un subsidio a la demanda
+
+:::: {.columns}
+::: {.column width="58%"}
+![](../../figuras/B3_incidencia.png){width=100%}
+:::
+::: {.column width="42%"}
+$$
+\hat P = \frac{\varepsilon_D}{\varepsilon_D+\varepsilon_S}\,\sigma
+$$
+
+- Con $\varepsilon_S \to 0$, el subsidio se va al precio.
+- Un subsidio a la demanda donde la oferta es inelástica beneficia a los **propietarios del suelo**.
+:::
+::::
+
+## Instrumentos en la región
+
+| Tipo | Ejemplos | Riesgo principal |
+|---|---|---|
+| Subsidio a la demanda | Mi Casa Ya (Colombia), Techo Propio (Perú), subsidios habitacionales de Chile | Capitalización en precios |
+| Oferta directa | Vivienda para el Bienestar (México), Minha Casa Minha Vida (Brasil) | Localización periférica |
+| Mejoramiento | Piso Firme (México), mejoramiento en asentamientos | Escala y focalización |
+| Regulación de rentas | Control de rentas | Reducción de la oferta en renta |
+
+## Vivienda para el Bienestar
+
+- Programa federal de **oferta directa** con meta sexenal de 1.8 millones de viviendas, ejecutado por CONAVI y los fondos de vivienda.
+- Focalizado en hogares de ingresos bajos, incluidos trabajadores sin acceso previo a crédito.
+- Para evaluar: **localización** respecto al empleo, costo fiscal por vivienda, sustitución de producción privada, ocupación efectiva.
+
+::: {.fragment .plano}
+Las cifras de avance se publican en conferencias y en SNIIV; cite cada una con fecha y fuente, y distinga contratadas, en construcción y entregadas.
+:::
+
+## Lo barato está lejos
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../../figuras/B3_frontera.png){width=100%}
+:::
+::: {.column width="45%"}
+Accesibilidad gravitacional:
+
+$$
+A_j = \sum_k E_k\, e^{-\beta\, t_{jk}}
+$$
+
+- Elegir por costo de suelo minimiza el gasto del programa y **maximiza** el costo de transporte del hogar.
+- El costo de uso generalizado incluye tiempo y transporte.
+:::
+::::
+
+## Evidencia: mejoramiento
+
+- Cattaneo et al. (2009): sustituir pisos de tierra por cemento en México mejoró indicadores de **salud infantil** (parasitosis, diarrea, anemia) y el **bienestar** reportado de los adultos.
+- Identificación: variación geográfica en la expansión del programa entre ciudades comparables.
+- Galiani et al. (2017): viviendas de emergencia en asentamientos de El Salvador, México y Uruguay mejoraron bienestar y seguridad percibida, con efectos menores en otros resultados.
+
+## Evidencia: control de rentas
+
+- Diamond, McQuade y Qian (2019): la expansión del control de rentas en San Francisco benefició a los inquilinos cubiertos (menos mudanzas), pero los propietarios **retiraron vivienda** del mercado de renta (conversión, redesarrollo).
+- Resultado de equilibrio: menor oferta en renta y rentas más altas para quienes no están cubiertos.
+
+::: {.fragment .caja}
+Lección general: una política que fija precios o subsidia sin tocar la oferta traslada el beneficio, no lo crea. La pregunta de evaluación es siempre **quién** lo captura.
+:::
+
+## Evaluación ex ante: plantilla
+
+1. **Población objetivo** y regla de elegibilidad medible.
+2. **Contrafactual**: qué habría hecho el hogar sin el programa (rentar, autoproducir, compartir).
+3. **Localización**: accesibilidad, servicios, riesgo climático.
+4. **Equilibrio**: elasticidad de oferta local; efectos en precios vecinos.
+5. **Costo fiscal** por hogar beneficiado y por unidad de accesibilidad.
+6. **Indicadores de seguimiento** con fuente y periodicidad.
+
+## Laboratorio B3
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labB3_localizacion.ipynb`**
+
+Accesibilidad gravitacional, frontera costo–accesibilidad y tres reglas para elegir sitios de vivienda social.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+**Tarea 5** · se entrega en la semana 15
+
+```bash
+jupyter lab labs/labB3_localizacion.ipynb
+```
+
+Derivaciones: **anexo matemático**, secciones 10 y 14.
+:::
+::::
+
+## Lecturas de B3 {.smaller}
+
+**Obligatorias**
+
+- Cattaneo, M., S. Galiani, P. Gertler, S. Martínez y R. Titiunik (2009). Housing, Health, and Happiness. *American Economic Journal: Economic Policy* 1(1).
+- Diamond, R., T. McQuade y F. Qian (2019). The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality. *American Economic Review* 109(9).
+
+**Complementarias**
+
+- Galiani, S., P. Gertler, R. Undurraga, R. Cooper, S. Martínez y A. Ross (2017). Shelter from the Storm: Upgrading Housing Infrastructure in Latin American Slums. *Journal of Urban Economics* 98.
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad B3. CC BY 4.0.
+:::
