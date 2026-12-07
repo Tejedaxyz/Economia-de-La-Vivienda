@@ -1,0 +1,153 @@
+---
+title: "A3 · Equilibrio espacial y economía urbana"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semanas 4–5, sesiones 7–10"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['A3_alonso_muth.png', 'A3_rosen_roback.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Por qué un metro cuadrado cuesta varias veces más en una colonia que en otra de la misma ciudad?
+:::
+
+1. Derivar la condición de **Alonso–Muth** y el gradiente de precios.
+2. Explicar el equilibrio **Rosen–Roback** entre salarios, rentas y amenidades.
+3. Entender la lógica de los **modelos cuantitativos espaciales**.
+4. Estimar gradientes y detectar dependencia espacial en ciudades mexicanas.
+
+## Ciudad monocéntrica
+
+Hogares idénticos trabajan en el centro y viven a distancia $x$:
+
+$$
+\max_{c,q}\ U(c,q) \quad \text{s.a.} \quad c + p(x)\,q = y - t\,x, \qquad U(c^*,q^*) = \bar u\ \ \forall x
+$$
+
+Por la envolvente aplicada a la función de gasto:
+
+$$
+p'(x) = -\frac{t}{q(x)} \qquad \text{(Alonso–Muth)}
+$$
+
+::: {.fragment .plano}
+La renta cae lo justo para compensar el transporte. Como $q$ crece con $x$, el gradiente es **convexo**: cae rápido cerca del centro y despacio en la periferia.
+:::
+
+## El gradiente y el costo de transporte
+
+![](../../figuras/A3_alonso_muth.png){height="610px"}
+
+## Estática comparativa
+
+| Cambio | Ciudad cerrada ($N$ fijo) | Ciudad abierta ($\bar u$ fijo) |
+|---|---|---|
+| Baja el costo de transporte $t$ | Gradiente más plano, frontera se expande, $\bar u$ sube | Se capitaliza en rentas; llega población |
+| Sube el ingreso $y$ | Más demanda de espacio: suburbanización | Rentas y población suben |
+| Sube la población $N$ | Rentas suben en todas partes | — |
+
+- **Suelo vs. vivienda**: con producción $H = A L^{1-\beta}K^\beta$, la renta del suelo es más sensible a la distancia que el precio de la vivienda; la **densidad** cae con $x$.
+
+## Ciudades policéntricas
+
+- Las zonas metropolitanas mexicanas tienen **subcentros** de empleo: el gradiente es local a cada uno.
+- Medición: DENUE (establecimientos y personal ocupado) para ubicar subcentros; tiempos de traslado por red vial (OpenStreetMap), no distancia euclidiana.
+- Unidad espacial: AGEB del Censo o celdas H3 de tamaño fijo, para no depender de límites administrativos.
+
+::: {.fragment .caja}
+Una regresión con solo distancia al centro histórico mezcla el gradiente con la estructura policéntrica: es un sesgo de variable omitida.
+:::
+
+## Rosen–Roback: salarios, rentas y amenidades
+
+:::: {.columns}
+::: {.column width="52%"}
+![](../../figuras/A3_rosen_roback.png){width=100%}
+:::
+::: {.column width="48%"}
+Hogares: $V(w,r;s) = \bar v$ · Empresas: $C(w,r;s) = 1$
+
+$$
+p_s = s_h\,\frac{d\ln r}{ds} - s_w\,\frac{d\ln w}{ds}
+$$
+
+- Amenidad que solo valoran los hogares: rentas **arriba**, salarios **abajo**.
+- La disposición a pagar suma ambos lados.
+:::
+::::
+
+## Modelos cuantitativos espaciales
+
+- Ahlfeldt et al. (2015): bloques de Berlín con conmutación, productividad y amenidades **endógenas** a la densidad.
+- La separación y reunificación de Berlín es un experimento natural: identifica **economías de aglomeración**.
+- Ingredientes: gravedad de la conmutación $\pi_{ij} \propto (w_j/\kappa_{ij})^\epsilon$, precios del suelo, derrames con decaimiento espacial.
+
+::: {.fragment .plano}
+En México: grandes proyectos de transporte (Metrobús, Cablebús, Tren Interurbano) y cambios de uso de suelo son variación útil para estos modelos; la unidad A6 desarrolla la identificación.
+:::
+
+## Del gradiente a la dependencia espacial
+
+- Residuos de un modelo hedónico casi siempre tienen **autocorrelación espacial**: barrios, derrames, variables omitidas con estructura geográfica.
+- I de Moran: $I = \frac{n}{S_0}\frac{z'Wz}{z'z}$, con inferencia por permutaciones.
+- Si $I>0$ y significativo: los errores estándar de MCO son demasiado pequeños y hay información que un modelo espacial puede usar.
+
+## Laboratorio A3
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labA3_gradiente.ipynb`**
+
+Gradiente semilogarítmico, convexidad, gradiente hedónico y autocorrelación espacial de los residuos con la I de Moran.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+**Tarea 2** · se entrega en la semana 5
+
+```bash
+jupyter lab labs/labA3_gradiente.ipynb
+```
+
+Derivaciones: **anexo matemático**, secciones 5, 6 y 9.
+:::
+::::
+
+## Lecturas de A3 {.smaller}
+
+**Obligatorias**
+
+- Roback, J. (1982). Wages, Rents, and the Quality of Life. *Journal of Political Economy* 90(6).
+- Ahlfeldt, G., S. Redding, D. Sturm y N. Wolf (2015). The Economics of Density: Evidence from the Berlin Wall. *Econometrica* 83(6).
+
+**Complementarias**
+
+- Alonso, W. (1964). *Location and Land Use*. Harvard University Press.
+- Brueckner, J. K. (2011). *Lectures on Urban Economics*. MIT Press, caps. 2–3.
+- Redding, S., y E. Rossi-Hansberg (2017). Quantitative Spatial Economics. *Annual Review of Economics* 9.
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad A3. CC BY 4.0.
+:::
