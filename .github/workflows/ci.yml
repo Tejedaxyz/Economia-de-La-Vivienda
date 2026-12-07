@@ -1,0 +1,42 @@
+name: reproducibilidad
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: pytest -q
+      - run: python figuras_curso.py --verificar-datos
+      - name: Ejecutar laboratorios de principio a fin
+        run: |
+          jupyter nbconvert --to notebook --execute labs/lab00_costo_uso.ipynb --output lab00_ejecutado
+          jupyter nbconvert --to notebook --execute labs/labA1_indices.ipynb --output labA1_ejecutado
+
+  diapositivas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - run: pip install -r requirements.txt && pip install -e .
+      - run: python diapositivas/_tema/preparar.py
+      - run: quarto render diapositivas/A1/A1.qmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diapositivas-A1
+          path: diapositivas/A1/
