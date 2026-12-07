@@ -1,0 +1,136 @@
+---
+title: "B2 · Vivienda y ciclo macroeconómico"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 13, sesiones 25–26"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['B2_irf.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Cómo llega un aumento de la tasa de Banxico al precio y al crédito de vivienda, y qué tan grande es el efecto?
+:::
+
+1. Conocer los **hechos**: vivienda y crédito hipotecario en el ciclo.
+2. Derivar la **restricción de colateral** y su papel amplificador.
+3. Entender por qué en modelos con heterogeneidad las **creencias** explican los auges.
+4. Estimar respuestas al impulso con **proyecciones locales** y una ficha de medición del choque.
+
+## Hechos
+
+- Leamer (2007): la inversión residencial anticipa las recesiones en EE. UU.
+- Jordà, Schularick y Taylor (2016): en el largo plazo, el crédito hipotecario creció más que el resto del crédito bancario en economías avanzadas, y los auges hipotecarios predicen crisis más profundas.
+- En México el crédito hipotecario es menor como proporción del PIB y está dominado por los fondos de vivienda: la transmisión monetaria a la vivienda debe ser distinta.
+
+## Colateral (Iacoviello, 2005)
+
+$$
+b_t \le m\, E_t\!\left[\frac{q_{t+1}\,h_t}{R_t}\right]
+$$
+
+- Hogares impacientes ($\beta' R < 1$) están restringidos: la restricción se cumple con igualdad.
+- Una baja en el precio $q$ reduce la capacidad de endeudamiento y el consumo.
+- Con deuda nominal, la deflación sube la carga real (**deuda-deflación**).
+- La política monetaria actúa por la tasa $R$ **y** por el valor del colateral.
+
+## Creencias vs. crédito
+
+- Kaplan, Mitman y Violante (2020): en un modelo con agentes heterogéneos y mercados de vivienda en renta y propiedad, el auge y la caída de 2000–2010 en EE. UU. se explican sobre todo por **cambios en creencias** sobre la apreciación futura.
+- La relajación del crédito explica **quién** compra y cuánto se apalanca, no el nivel de precios.
+
+::: {.fragment .caja}
+Conexión con A2: el precio depende de $g$ esperada. Medir expectativas (encuestas, precios de lista, búsquedas) es tan importante como medir tasas.
+:::
+
+## Ficha de medición del choque
+
+| Elemento | Opciones | Qué declarar |
+|---|---|---|
+| Choque | Alta frecuencia (anuncios de Banxico), narrativo, proxy-IV | Ventana, fuente, añada |
+| Variable de precio | Índice SHF real, BIS | Deflactor, frecuencia |
+| Variable de crédito | Saldo hipotecario, nuevos créditos | Banca vs. fondos de vivienda |
+| Ciclo | Hamilton $h,p$ | Muestra completa vs. tiempo real |
+
+## Proyecciones locales
+
+$$
+y_{t+h} - y_{t-1} = \alpha_h + \beta_h\, s_t + \sum_{j=1}^{p}\big(\gamma_{hj}\Delta y_{t-j} + \phi_{hj} s_{t-j}\big) + u_{t+h}
+$$
+
+- $\{\beta_h\}$: respuesta acumulada; errores Newey-West con al menos $h+1$ rezagos.
+- Con los mismos rezagos, LP y VAR identifican la misma respuesta poblacional; difieren en sesgo y varianza finitos.
+- Multiplicadores **por régimen** (tasas altas/bajas, auge/caída): interactuar $s_t$ con un indicador de estado.
+
+## Recuperar la respuesta verdadera
+
+![](../../figuras/B2_irf.png){height="600px"}
+
+## Implementación
+
+- Laboratorio: `vivienda.econometria.proyecciones_locales` (transparente, para ver el mecanismo).
+- Investigación: **puremacro** (Alonso-Ortiz, MIT): LP-HAC, LP-IV, proyecciones locales suavizadas, VAR con identificación por signos, narrativa y proxy; conectores de Banxico e INEGI.
+
+```python
+from vivienda.econometria import proyecciones_locales
+irf = proyecciones_locales(log_precio_real, sorpresa, H=36, rezagos=2)
+```
+
+## Laboratorio B2
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labB2_proyecciones.ipynb`**
+
+Proyecciones locales con HAC, comparación con la respuesta verdadera y Monte Carlo de sesgo y dispersión.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+**Tarea 4** · se entrega en la semana 14
+
+```bash
+jupyter lab labs/labB2_proyecciones.ipynb
+```
+
+Derivaciones: **anexo matemático**, secciones 11 y 13.
+:::
+::::
+
+## Lecturas de B2 {.smaller}
+
+**Obligatorias**
+
+- Iacoviello, M. (2005). House Prices, Borrowing Constraints, and Monetary Policy in the Business Cycle. *American Economic Review* 95(3).
+- Kaplan, G., K. Mitman y G. Violante (2020). The Housing Boom and Bust: Model Meets Evidence. *Journal of Political Economy* 128(9).
+
+**Complementarias**
+
+- Jordà, Ò. (2005). Estimation and Inference of Impulse Responses by Local Projections. *American Economic Review* 95(1).
+- Jordà, Ò., M. Schularick y A. Taylor (2016). The Great Mortgaging. *Economic Policy* 31(85).
+- Leamer, E. (2007). Housing IS the Business Cycle. Jackson Hole Economic Symposium.
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad B2. CC BY 4.0.
+:::
