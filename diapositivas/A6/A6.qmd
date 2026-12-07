@@ -1,0 +1,144 @@
+---
+title: "A6 · Econometría espacial e identificación"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 10, sesiones 19–20"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['A6_evento.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Cuánto vale estar cerca de una estación nueva, y cómo se separa el efecto causal de los derrames espaciales?
+:::
+
+1. Especificar **SAR, SEM y SDM** y estimarlos por máxima verosimilitud.
+2. Reportar **impactos** directos e indirectos, no coeficientes.
+3. Estimar con **diferencias en diferencias escalonadas** y leer un estudio de eventos.
+4. Elegir errores estándar con dependencia espacial (**Conley**).
+
+## Tres modelos
+
+$$
+\begin{aligned}
+\text{SAR:}\ & y = \rho W y + X\beta + \varepsilon \\
+\text{SEM:}\ & y = X\beta + u,\ \ u = \lambda W u + \varepsilon \\
+\text{SDM:}\ & y = \rho W y + X\beta + W X\theta + \varepsilon
+\end{aligned}
+$$
+
+- $W$: pesos espaciales estandarizados por renglón ($k$ vecinos, banda, contigüidad).
+- En el SAR, $Wy$ es endógena: **MCO es inconsistente**.
+- Elección entre modelos: teoría del derrame (¿precios de vecinos o características de vecinos?) y pruebas LM robustas.
+
+## Máxima verosimilitud
+
+$$
+\ln L = -\frac n2\ln(2\pi\sigma^2) + \sum_i \ln|1-\rho\,\omega_i| - \frac{1}{2\sigma^2}\|(I-\rho W)y - X\beta\|^2
+$$
+
+- El **jacobiano** $\prod_i(1-\rho\,\omega_i)$ usa los valores propios de $W$.
+- Concentrando $\beta$ y $\sigma^2$ queda una búsqueda en un solo parámetro $\rho$ (Ord, 1975).
+- Implementación transparente: `vivienda.espacial.sar`; para muestras grandes, PySAL (`spreg`).
+
+## Impactos, no coeficientes
+
+$$
+S_k = (I-\rho W)^{-1}\beta_k, \qquad
+\text{directo} = \tfrac1n\operatorname{tr}(S_k), \qquad
+\text{total} = \frac{\beta_k}{1-\rho}
+$$
+
+::: {.fragment .caja}
+Con $\rho = 0.35$, el efecto total de una característica es 54% mayor que su coeficiente. Reportar $\beta_k$ como «efecto marginal» es el error más común en la literatura aplicada.
+:::
+
+- El impacto **indirecto** es el derrame: cambiar $x$ en todas las viviendas mueve los precios a través de los vecinos.
+
+## Una línea de transporte: diseño
+
+- Cohortes: colonias a ≤ 1.2 km de estaciones que abren en años distintos.
+- Controles: colonias **aún no tratadas** (no las ya tratadas).
+- Estimador $ATT(g,t)$ por cohorte y agregación por tiempo de exposición $e = t - g$.
+- Prueba: coeficientes con $e < -1$ cercanos a cero (sin tendencias previas).
+
+::: {.fragment .plano}
+TWFE con tratamiento binario promedia comparaciones con pesos que pueden ser negativos cuando el efecto crece con el tiempo (Goodman-Bacon, 2021).
+:::
+
+## Estudio de eventos
+
+![](../../figuras/A6_evento.png){height="600px"}
+
+## Errores estándar y RD espacial
+
+- **Conley (1999)**: varianza tipo sándwich con kernel que se anula más allá de una distancia de corte; reportar la distancia elegida y la sensibilidad.
+- **RD espacial**: fronteras administrativas (municipios, distritos escolares, perímetros de contención) donde cambia una regla; comparar viviendas a ambos lados con polinomios en la distancia a la frontera.
+- **MGWR**: coeficientes que varían en el espacio con anchos de banda propios por variable; útil para describir, no para identificar.
+
+## Casos mexicanos para el proyecto final
+
+| Intervención | Variación | Fuente de precios |
+|---|---|---|
+| Cablebús y Trolebús elevado (CDMX) | Apertura por estación | Índices por colonia, anuncios bajo convenio |
+| Tren Maya | Estaciones en ciudades medias | SHF por municipio, catastro |
+| Perímetros de contención urbana | Frontera de elegibilidad de subsidios | RUV, SNIIV |
+
+## Laboratorio A6
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labA6_espacial.ipynb`**
+
+SAR por máxima verosimilitud con impactos directos e indirectos; diferencias en diferencias escalonadas para una línea de transporte.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+Ejercicio de laboratorio · insumo del proyecto final
+
+```bash
+jupyter lab labs/labA6_espacial.ipynb
+```
+
+Derivaciones: **anexo matemático**, secciones 9 y 10.
+:::
+::::
+
+## Lecturas de A6 {.smaller}
+
+**Obligatorias**
+
+- LeSage, J., y R. K. Pace (2009). *Introduction to Spatial Econometrics*. CRC Press, caps. 1–2.
+
+**Complementarias**
+
+- Anselin, L. (1988). *Spatial Econometrics: Methods and Models*. Kluwer.
+- Conley, T. (1999). GMM Estimation with Cross Sectional Dependence. *Journal of Econometrics* 92(1).
+- Fotheringham, A. S., W. Yang y W. Kang (2017). Multiscale Geographically Weighted Regression. *Annals of the AAG* 107(6).
+- Callaway, B., y P. Sant'Anna (2021). Difference-in-Differences with Multiple Time Periods. *Journal of Econometrics* 225(2).
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad A6. CC BY 4.0.
+:::
