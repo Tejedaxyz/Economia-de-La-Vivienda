@@ -1,0 +1,429 @@
+---
+title: "A1 · Hechos estilizados y medición de precios"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semanas 1–2, sesiones 1–4"
+
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda import cargar
+from vivienda.graficas import estilo
+estilo()
+FIG = RAIZ / "figuras"
+FIG.mkdir(exist_ok=True)
+for nombre, fn in F.FIGURAS.items():
+    fn(FIG / nombre)
+SINT = any(cargar(f)[1].sintetico for f in ["shf_ipv_nacional", "dane_ipvn", "bcb_ivgr"])
+```
+
+## Tres preguntas ordenan el curso
+
+:::: {.columns}
+::: {.column width="33%"}
+### ¿Por qué cuesta lo que cuesta?
+Costo de uso, expectativas, oferta restringida.
+
+[**Hoy empezamos aquí:** medir el precio.]{.acento}
+:::
+::: {.column width="33%"}
+### ¿Quién accede y cómo se financia?
+Tenencia, ONAVIS, banca, informalidad y autoproducción.
+:::
+::: {.column width="33%"}
+### ¿Qué puede hacer la política?
+Subsidios, vivienda social, regulación, titulación, con identificación creíble.
+:::
+::::
+
+## Qué vas a poder hacer al terminar A1
+
+1. Explicar por qué la vivienda es **dos mercados**: espacio (renta) y activos (precio).
+2. Usar el **modelo de cuatro cuadrantes** para predecir la respuesta de rentas, precios, construcción y stock a un choque.
+3. Distinguir índices **hedónicos, de ventas repetidas, de avalúos y de anuncios**, y sus sesgos.
+4. Escribir una **ficha de medición** antes de usar cualquier cifra.
+5. Separar tendencia y ciclo con **Hamilton (2018)** y saber por qué HP reescribe el pasado.
+
+::: {.nota}
+Lab A1 y Tarea 1 · Lecturas obligatorias: DiPasquale y Wheaton (1992); Glaeser y Gyourko (2018); Piazzesi y Schneider (2016).
+:::
+
+# La vivienda es cuatro cosas a la vez {.seccion background-color="#d8d8d4"}
+
+## Un bien, un activo, un colateral, una política
+
+| Rol | Qué implica | Dónde lo vemos en el curso |
+|---|---|---|
+| **Bien durable** que produce servicios | La renta (pagada o imputada) es el precio del servicio | A2 costo de uso, A3 equilibrio espacial |
+| **Activo** principal de la mayoría de los hogares | El precio descuenta rentas futuras y expectativas | A2, B2 |
+| **Colateral** del sistema hipotecario | Precios y crédito se refuerzan; transmisión monetaria | B1 hipotecas, B2 macro |
+| **Objeto de política** y derecho | Subsidios, ONAVIS, regulación de suelo | A4, B3, B4 |
+
+::: {.fragment}
+[Consecuencia:]{.acento} un índice de precios mezcla los cuatro roles. Medir bien es decidir **cuál** de ellos queremos ver.
+:::
+
+## Dos mercados: espacio y activos
+
+:::: {.columns}
+::: {.column width="50%"}
+**Mercado de espacio** (usuarios)
+
+- Demanda por servicios habitacionales: hogares, ingreso, empleo
+- Oferta de corto plazo: el **stock** existente, casi fijo
+- Precio: la **renta** $R$
+:::
+::: {.column width="50%"}
+**Mercado de activos** (propietarios e inversionistas)
+
+- Demanda por poseer el inmueble: tasas, expectativas, crédito
+- Oferta de largo plazo: **construcción** nueva
+- Precio: el **valor** $P$
+:::
+::::
+
+::: {.fragment .caja}
+El vínculo entre los dos: $P = R / uc$, donde $uc$ es el **costo de uso** (Poterba, 1984). Lo derivamos en A2 y lo exploramos hoy en el Laboratorio 0.
+:::
+
+## El modelo de cuatro cuadrantes
+
+:::: {.columns}
+::: {.column width="45%"}
+![](../../figuras/A1_cuatro_cuadrantes.png){height="640px"}
+:::
+::: {.column width="55%"}
+- **I.** Renta que vacía el mercado de espacio, dado el stock $S$.
+- **II.** Precio que la capitaliza: $P = R/uc$.
+- **III.** Construcción rentable a ese precio.
+- **IV.** Stock de equilibrio: $C = \delta S$.
+
+::: {.fragment .plano}
+El equilibrio es el **rectángulo** que cierra: el stock que se supuso en I es el que produce la construcción de IV.
+:::
+:::
+::::
+
+::: {.fuente}
+DiPasquale y Wheaton (1992), *Journal of the AREUEA*; figura de elaboración propia, generada por `figuras_curso.py`.
+:::
+
+## Tres choques para practicar
+
+| Choque | Cuadrante que se mueve | Corto plazo | Largo plazo |
+|---|---|---|---|
+| **Sube la tasa de interés** | II: rota hacia el eje de rentas ($uc$ ↑) | $P$ ↓, $C$ ↓ | $S$ ↓, $R$ ↑ parcialmente |
+| **Sube el ingreso o el empleo** | I: la demanda se desplaza hacia afuera | $R$ ↑, $P$ ↑ | $C$ ↑, $S$ ↑, $R$ regresa parcialmente |
+| **Sube el costo de construir o se restringe el suelo** | III: la curva se desplaza | $C$ ↓ | $S$ ↓, $R$ ↑, $P$ ↑ |
+
+::: {.fragment}
+**Pregunta para la sesión 2.** En México, la mayor parte del aumento reciente de la tasa de política coincidió con precios SHF al alza. ¿Qué cuadrante tendría que haberse movido al mismo tiempo para que eso sea consistente con el modelo?
+:::
+
+## México y América Latina: qué cambia en el modelo
+
+- **Informalidad y autoproducción.** Una parte grande del stock no pasa por el mercado formal ni por un índice de precios: entra a III por fuera de la curva.
+- **Fondos de vivienda de los trabajadores.** INFONAVIT y FOVISSSTE asignan crédito con reglas distintas a la banca: $uc$ difiere por tipo de hogar.
+- **Política de oferta directa.** Vivienda para el Bienestar plantea una meta sexenal de 1.8 millones de viviendas: un desplazamiento de III decidido fuera del precio.
+- **Suelo ejidal y regularización** cambian la oferta de suelo urbanizable (B4).
+
+::: {.fuente}
+Meta del programa según lo informado por el Gobierno de México en 2026. Ver unidades B1, B3 y B4.
+:::
+
+# Medir el precio de algo que nunca se repite {.seccion background-color="#d8d8d4"}
+
+## El problema: cada vivienda es distinta
+
+- Las casas que se venden este trimestre **no son** las del trimestre pasado.
+- Si este trimestre se venden más casas grandes o mejor ubicadas, el promedio sube **aunque ningún precio haya cambiado**.
+
+::: {.fragment .caja}
+**Sesgo de composición.** Un índice útil compara viviendas *equivalentes* en el tiempo. Hay tres maneras de hacerlo, y cada publicador eligió una distinta.
+:::
+
+::: {.fragment}
+Pregunta: el precio medio nacional de la SHF y la variación de su **índice** pueden diferir en el mismo trimestre. ¿Por qué?
+:::
+
+## Opción 1 · Índices hedónicos
+
+Se regresa el precio sobre las características y efectos de tiempo:
+
+$$
+\ln P_{it} = \alpha + X_{it}'\beta + \sum_{\tau} \delta_\tau \, D_{i\tau} + \varepsilon_{it}
+$$
+
+- El índice es $\exp(\delta_t)$: el precio de una vivienda **de características fijas**.
+- Variante de **imputación**: estimar $\beta_t$ por periodo y valorar una canasta fija.
+
+::: {.fragment}
+**Supuestos que importan:** las características observadas capturan la calidad; la forma funcional es correcta; la ubicación entra bien (colonia, AGEB, celda H3).
+:::
+
+::: {.fuente}
+Rosen (1974, *JPE*). La SHF construye su índice con un método hedónico sobre avalúos (ver ficha en `datos/fuentes.yaml`).
+:::
+
+## Opción 2 · Ventas repetidas
+
+Solo usa viviendas vendidas dos veces; la calidad se cancela:
+
+$$
+\ln P_{it} - \ln P_{is} = \delta_t - \delta_s + u_{its}
+$$
+
+- Bailey, Muth y Nourse (1963); Case y Shiller (1987, 1989): errores ponderados por el tiempo entre ventas.
+- **Ventaja:** no requiere características.
+- **Sesgos:** las casas que se revenden no son representativas; remodelaciones; depreciación confundida con precio.
+
+::: {.fragment .plano}
+En México y gran parte de la región faltan registros públicos de transacciones repetidas con precio real de cierre: por eso dominan avalúos y anuncios.
+:::
+
+## Opción 3 · Avalúos, vivienda nueva y anuncios
+
+| Índice | Qué observa | Ventaja | Sesgo principal |
+|---|---|---|---|
+| **SHF** (México) | Avalúos de viviendas con crédito hipotecario | Cobertura nacional, metodología hedónica | Solo crédito formal; el avalúo suaviza |
+| **DANE IPVN** (Colombia) | Precios de proyectos de vivienda nueva | Seguimiento por proyecto | No cubre vivienda usada |
+| **IVG-R** (Brasil) | Valores de garantía de créditos | Serie larga del banco central | Solo crédito formal |
+| **FipeZap** (Brasil) | Precios de anuncio en portales | Oportuno, por ciudad | Precio pedido, no de cierre |
+| **BIS** (comparativo) | Series nacionales armonizadas | Comparable entre países | Hereda los sesgos de cada fuente |
+
+::: {.fragment}
+[Regla del curso:]{.acento} nunca compares dos índices sin poner sus fichas lado a lado.
+:::
+
+## La ficha de medición
+
+:::: {.columns}
+::: {.column width="45%"}
+Toda cifra declara:
+
+- serie y **publicador**
+- **añada** y fecha de descarga
+- unidad, geografía, frecuencia
+- **transformación** y deflactor
+- filtro de **ciclo** y sus parámetros
+- cobertura, método y **sesgos**
+- **licencia** y sha256 de la instantánea
+:::
+::: {.column width="55%"}
+```yaml
+serie: Índice SHF de Precios de la Vivienda
+publicador: Sociedad Hipotecaria Federal
+anada: 3T2026 (descarga AAAA-MM-DD)
+unidad: índice
+geografia: nacional
+frecuencia: trimestral
+transformacion: log(SHF/INPC×100); ciclo
+deflactor: INPC general, prom. trimestral
+ciclo: Hamilton (2018), h=8, p=4
+sesgos: solo crédito formal; excluye
+  autoproducción y compraventa en efectivo
+licencia: Libre Uso MX
+sha256: 3f9a…
+```
+:::
+::::
+
+::: {.nota}
+En el código: `vivienda.Ficha(...).validar()` devuelve la lista de problemas. Una entrega con problemas no se califica.
+:::
+
+## Nominal, real, y por qué importa el deflactor
+
+- **Nominal → real:** $\;p^{real}_t = \ln(P_t / IPC_t)$.
+- Promedia el IPC mensual al trimestre del índice; no tomes el último mes.
+- En economías con inflación alta y variable, la mayor parte del «auge» nominal puede ser inflación.
+- Para comparar **entre países** usa crecimientos reales en moneda local o el índice real del BIS; evita convertir a dólares salvo que la pregunta sea de inversionista extranjero.
+
+::: {.fragment .plano}
+Un dato real para anclar: el Índice SHF registró un alza nominal anual de 7% en el 3T2026. ¿Cuánto fue en términos reales? Esa es la primera línea de la Tarea 1.
+:::
+
+::: {.fuente}
+SHF, Índice de Precios de la Vivienda en México, tercer trimestre de 2026.
+:::
+
+# Tendencia y ciclo {.seccion background-color="#d8d8d4"}
+
+## Por qué no usar HP
+
+El filtro de Hodrick-Prescott minimiza
+
+$$
+\sum_t (y_t - \tau_t)^2 + \lambda \sum_t \left[(\tau_{t+1}-\tau_t) - (\tau_t - \tau_{t-1})\right]^2 .
+$$
+
+Hamilton (2018) muestra tres problemas:
+
+1. Produce **ciclos espurios** que no están en el proceso generador.
+2. Es de **dos lados**: el ciclo de hoy depende de datos futuros, así que el final de la muestra se revisa.
+3. $\lambda = 1600$ no corresponde a ningún supuesto estadístico razonable.
+
+## El filtro de regresión de Hamilton
+
+$$
+y_{t+h} = \beta_0 + \beta_1 y_t + \beta_2 y_{t-1} + \dots + \beta_p y_{t-p+1} + v_{t+h}
+$$
+
+- **Ciclo** $= \hat v_{t+h}$: lo que no se pudo prever con dos años de anticipación.
+- Trimestral: $h = 8$, $p = 4$. Mensual: $h = 24$, $p = 12$.
+- Se pierden las primeras $h + p - 1$ observaciones.
+- Para un paseo aleatorio, el ciclo es $y_{t+h} - y_t$ centrado.
+
+```python
+from vivienda import hamilton
+ciclo = hamilton(np.log(ipv_real))["ciclo"]      # h, p por defecto según frecuencia
+```
+
+## Hamilton vs. HP en el precio real de México
+
+![](../../figuras/A1_hamilton_vs_hp.png){height="620px"}
+
+```{python}
+#| output: asis
+if SINT:
+    print('[Figura con datos sintéticos de práctica: rehacer con la instantánea real antes de interpretar.]{.sintetico}')
+```
+
+## Tres índices, tres ciclos
+
+![](../../figuras/A1_indices_y_ciclos.png){height="660px"}
+
+```{python}
+#| output: asis
+if SINT:
+    print('[Figura con datos sintéticos de práctica: rehacer con la instantánea real antes de interpretar.]{.sintetico}')
+```
+
+## Antes de decir «los ciclos están sincronizados»
+
+Una correlación baja entre ciclos puede deberse a:
+
+- **medición**: avalúo vs. anuncio vs. vivienda nueva tienen rezagos distintos;
+- **composición**: crédito formal vs. todo el mercado;
+- **frecuencia y suavizamiento**: el avalúo suaviza, el anuncio reacciona antes;
+- **economía**: choques distintos (términos de intercambio, tasas, migración).
+
+::: {.fragment .caja .amarilla}
+Ordena las explicaciones de la más barata a la más cara de descartar, y descarta primero las de medición.
+:::
+
+# Fundamentales o burbuja {.seccion background-color="#d8d8d4"}
+
+## Razones que se usan y lo que no dicen
+
+| Indicador | Qué compara | Lo que no dice |
+|---|---|---|
+| Precio / renta | Valor vs. servicio | Ignora cambios en $uc$: tasas y expectativas |
+| Precio / ingreso | Valor vs. capacidad de pago | Ignora plazo y tasa del crédito |
+| Pago mensual / ingreso | Asequibilidad del crédito | Ignora el enganche y la informalidad |
+| Brecha $P$ vs. $P^* = 12R/uc$ | Valor vs. fundamental | Depende de $g$ esperada, que no se observa |
+
+::: {.fragment}
+Himmelberg, Mayer y Sinai (2005): una razón precio/renta alta **no** implica burbuja si $uc$ es bajo. El Laboratorio 0 hace esta cuenta con datos de México.
+:::
+
+## Laboratorio 0: la predicción implícita del mercado
+
+:::: {.columns}
+::: {.column width="62%"}
+![](../../figuras/L0_precio_vs_g.png){width=100%}
+:::
+::: {.column width="38%"}
+- $P^*$ es **convexo** en $g$: pequeños errores de predicción, grandes errores de precio.
+- Invertir la fórmula da la $g$ **implícita** en el precio observado: la predicción que el comprador está haciendo.
+- En el laboratorio: sensibilidad, $g$ implícita y simulación con la desigualdad de Jensen.
+:::
+::::
+
+## Predicción, juicio y acción (Gans, 2025)
+
+:::: {.columns}
+::: {.column width="33%"}
+### Predicción
+$g$, renta futura, tasa futura, permanencia.
+
+**Se abarata** con AVM, portales e IA.
+:::
+::: {.column width="33%"}
+### Juicio
+Costo de equivocarse hacia arriba o hacia abajo; prima $\gamma$; horizonte.
+
+**No se abarata** con más datos.
+:::
+::: {.column width="33%"}
+### Acción
+Comprar, rentar, esperar; enganche y plazo.
+
+**Irreversible**, con costos de transacción.
+:::
+::::
+
+::: {.fragment .plano}
+Cuando la predicción se abarata, sube el valor del juicio. Por eso las tareas piden defender supuestos, no solo producir números.
+:::
+
+## Laboratorio A1 y Tarea 1
+
+:::: {.columns}
+::: {.column width="50%"}
+**Laboratorio A1** (`labs/labA1_indices.ipynb`)
+
+1. Cargar SHF, DANE IPVN, IVG-R, FipeZap y leer sus fichas
+2. Homologar frecuencia y deflactar
+3. Hamilton vs. HP; revisión de HP en tiempo real
+4. Sincronía de ciclos con rezagos
+5. Ficha de la serie transformada
+:::
+::: {.column width="50%"}
+**Tarea 1** · se entrega en la semana 3
+
+- Parte A: Laboratorio 0, ejercicios 1–5
+- Parte B: Laboratorio A1, ejercicios 1–5
+- Con instantáneas **reales** congeladas
+- Fichas validadas y declaración de uso de IA
+
+```bash
+python -m vivienda congelar --fuente todas
+python figuras_curso.py --verificar-datos
+```
+:::
+::::
+
+## Lecturas de A1 {.smaller}
+
+**Obligatorias**
+
+- DiPasquale, D., y W. C. Wheaton (1992). The Markets for Real Estate Assets and Space: A Conceptual Framework. *Journal of the American Real Estate and Urban Economics Association* 20(2).
+- Glaeser, E. L., y J. Gyourko (2018). The Economic Implications of Housing Supply. *Journal of Economic Perspectives* 32(1).
+- Piazzesi, M., y M. Schneider (2016). Housing and Macroeconomics. *Handbook of Macroeconomics*, vol. 2.
+
+**Complementarias**
+
+- Hamilton, J. D. (2018). Why You Should Never Use the Hodrick-Prescott Filter. *Review of Economics and Statistics* 100(5).
+- Case, K. E., y R. J. Shiller (1989). The Efficiency of the Market for Single-Family Homes. *American Economic Review* 79(1).
+- Rosen, S. (1974). Hedonic Prices and Implicit Markets. *Journal of Political Economy* 82(1).
+- Monkkonen, P. (2011). The Housing Transition in Mexico. *Urban Affairs Review* 47(5).
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Recurso relacionado: MIT OpenCourseWare, 11.433J Real Estate Economics (Wheaton), enlazado, no reproducido.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Todas las figuras se generan con `figuras_curso.py` desde datos congelados con sha256. Ninguna imagen de terceros.
+- Si las figuras dicen **[SINTÉTICO]**, se usaron datos de práctica: congela los datos reales antes de presentar.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad A1. CC BY 4.0.
+:::
