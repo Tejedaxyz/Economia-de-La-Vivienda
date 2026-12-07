@@ -1,0 +1,165 @@
+---
+title: "A2 · Costo de uso, tenencia y demanda"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 3, sesiones 5–6"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['A2_precio_renta.png', 'L0_precio_vs_g.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Por qué un hogar renta o compra, cuánta vivienda demanda y qué precio es consistente con lo que paga de renta?
+:::
+
+1. Derivar el **costo de uso** y el precio fundamental $P^* = R/uc$.
+2. Explicar por qué la razón precio/renta cambia con **tasas y expectativas**.
+3. Estimar elasticidades ingreso de la demanda con **ingreso permanente**.
+4. Identificar dónde falla el arbitraje en México: crédito, informalidad, fondos de vivienda.
+
+## Arbitraje entre rentar y comprar
+
+Comprar cuesta, por peso y por año: tasa $i$, predial $\tau$, depreciación y mantenimiento $\delta$, prima de riesgo e iliquidez $\gamma$; a cambio se gana la apreciación $g$.
+
+$$
+R = P\,(i + \tau + \delta + \gamma - g) \equiv P\,uc
+\qquad\Longrightarrow\qquad
+P^* = \frac{R}{uc}
+$$
+
+::: {.fragment .caja}
+El precio es el valor de un activo: depende de la renta **y** de la tasa de descuento y de las expectativas. Una razón precio/renta alta no prueba una burbuja.
+:::
+
+## Tasas, expectativas y la razón precio/renta
+
+![](../../figuras/A2_precio_renta.png){height="600px"}
+
+## Convexidad y burbujas racionales
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../../figuras/L0_precio_vs_g.png){width=100%}
+:::
+::: {.column width="45%"}
+- $\partial^2 P^*/\partial g^2 > 0$: por **Jensen**, la dispersión de expectativas sube el precio esperado.
+- Si $g \ge i+\tau+\delta+\gamma$, el fundamental no es finito: condición de **burbuja racional**.
+- Solución general: $P_t = \sum_j \frac{E_t R_{t+j}}{(1+c)^{j+1}} + B_t$, con $E_tB_{t+1} = (1+c)B_t$.
+:::
+::::
+
+## Impuestos y apalancamiento
+
+$$
+i \;\longrightarrow\; \ell\, i_m (1 - t_y) + (1-\ell)\, i_a
+$$
+
+- $\ell$: fracción financiada; $i_m$: tasa hipotecaria; $t_y$: tasa marginal si los intereses son deducibles; $i_a$: rendimiento alternativo del enganche.
+- En México la deducción de **intereses reales** existe con topes; su peso en $uc$ es menor que en EE. UU. (Ejercicio 2 del Laboratorio 0).
+- Para un trabajador con crédito INFONAVIT, $i_m$ es la tasa del instituto y el «enganche» incluye la **subcuenta de vivienda**: su costo de oportunidad es el rendimiento de esa subcuenta.
+
+## Demanda de servicios habitacionales
+
+$$
+\max_{h,x}\ U(h,x) \quad \text{s.a.} \quad r\,h + x = y
+\qquad\Rightarrow\qquad h^* = \alpha\,\frac{y}{r}\ \ \text{(Cobb–Douglas)}
+$$
+
+- Elasticidad ingreso $\varepsilon_y$ y precio $\varepsilon_r$; con CES, $\varepsilon_r = -\sigma + (\sigma-1)s_h$.
+- **Ingreso permanente**: con ingreso corriente medido con error transitorio, MCO **atenúa** $\hat\beta$:
+
+$$
+\operatorname{plim}\hat\beta = \beta\,\frac{\operatorname{Var}(\ln y^P)}{\operatorname{Var}(\ln y^P)+\operatorname{Var}(v)}
+$$
+
+- Instrumentos: educación, ocupación, ingreso de periodos previos.
+
+## Tenencia en México y la región
+
+| Rasgo | Implicación para el modelo |
+|---|---|
+| Alta proporción de vivienda propia, también en hogares de ingreso bajo | La tenencia no responde solo al arbitraje $R$ vs. $P\,uc$ |
+| Vivienda prestada o familiar | Un tercer estado que el modelo de dos opciones omite |
+| Autoproducción progresiva | La «compra» es una secuencia de inversiones, no un acto |
+| Crédito vía fondos de los trabajadores | $uc$ distinto para formales e informales |
+
+::: {.fragment .plano}
+Medición: ENIGH (tenencia, gasto, renta imputada), ENVI 2020 (necesidades y financiamiento). Cada porcentaje que se cite requiere su ficha de medición y su añada.
+:::
+
+## Cuándo falla el arbitraje
+
+- **Restricción de crédito**: el hogar quiere comprar pero no puede financiar ⇒ $R < P\,uc$ para él.
+- **Informalidad**: sin historial de ingreso formal no hay crédito hipotecario; la alternativa es autoproducir o rentar en el mercado informal.
+- **Costos de transacción**: impuestos, escrituración y búsqueda hacen que la decisión dependa del **horizonte** de permanencia.
+- **Riesgo**: la vivienda concentra la riqueza del hogar; $\gamma$ es mayor para quien no puede diversificar.
+
+## Predicción, juicio y acción
+
+| | En la decisión de comprar |
+|---|---|
+| **Predicción** | $g$, renta futura, tasa futura, probabilidad de quedarse |
+| **Juicio** | Costo de equivocarse en cada dirección; prima $\gamma$; horizonte |
+| **Acción** | Comprar, rentar, esperar; enganche y plazo |
+
+::: {.caja .amarilla}
+Las plataformas y los AVM abaratan la predicción. El valor se desplaza al juicio: qué supuesto de $g$ y de $\gamma$ es defendible para *este* hogar.
+:::
+
+## Laboratorio A2
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/lab00_costo_uso.ipynb`**
+
+Precio fundamental, sensibilidad a $i$ y $g$, apreciación implícita, simulación de Jensen y el marco predicción–juicio–acción.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+**Tarea 1, parte A** · se entrega en la semana 3
+
+```bash
+jupyter lab labs/lab00_costo_uso.ipynb
+```
+
+Derivaciones: **anexo matemático**, secciones 2 y 4.
+:::
+::::
+
+## Lecturas de A2 {.smaller}
+
+**Obligatorias**
+
+- Poterba, J. (1984). Tax Subsidies to Owner-Occupied Housing: An Asset-Market Approach. *Quarterly Journal of Economics* 99(4).
+- Himmelberg, C., C. Mayer y T. Sinai (2005). Assessing High House Prices: Bubbles, Fundamentals and Misperceptions. *Journal of Economic Perspectives* 19(4).
+
+**Complementarias**
+
+- Glaeser, E. L., y J. Gyourko (2018). The Economic Implications of Housing Supply. *JEP* 32(1).
+- Piazzesi, M., y M. Schneider (2016). Housing and Macroeconomics. *Handbook of Macroeconomics*, vol. 2.
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad A2. CC BY 4.0.
+:::
