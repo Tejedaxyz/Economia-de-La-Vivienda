@@ -9,6 +9,7 @@
 <meta name="keywords" content="economía de la vivienda, housing economics, economía urbana, precios de vivienda, costo de uso, econometría espacial, hipotecas, INFONAVIT, política de vivienda, México, América Latina">
 <meta property="og:title" content="Economía de la Vivienda: México y América Latina">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://tejedaxyz.github.io/Economia-de-La-Vivienda/">
 <meta property="og:description" content="Curso abierto y reproducible: teoría, datos oficiales y código para entender precios, acceso y política de vivienda en México y América Latina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -71,7 +72,7 @@ pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",monospace;font-siz
 <div class="top">
 <h1>Economía de la Vivienda: México y América Latina</h1>
 <div><p>Un curso para explicar por qué la vivienda cuesta lo que cuesta, quién accede a ella y qué puede lograr la política pública. Cada modelo se lleva a datos mexicanos y latinoamericanos con código abierto, fuentes oficiales citadas y fichas de medición declaradas. Día, horario y salón se anuncian en Canvas.</p>
-<div class="dl"><a class="p" href="#programa">Programa</a><a href="#descarga">Descargar el curso</a><a href="#citar">Citar este curso</a></div></div>
+<div class="dl"><a class="p" href="#programa">Programa</a><a href="diapositivas/A1.html">Diapositivas A1</a><a href="https://github.com/Tejedaxyz/Economia-de-La-Vivienda">Repositorio</a><a href="#descarga">Descargar el curso</a><a href="#citar">Citar</a></div></div>
 </div>
 <dl class="info">
 <div><dt>Profesor</dt><dd>Dr. Leonardo González Tejeda</dd></div>
@@ -458,22 +459,24 @@ python figuras_curso.py --verificar-datos
 <div>
 <h3 id="citar">Citar este curso</h3>
 <div class="cp"><span class="note">Formato de texto</span><button type="button" id="copyc">Copiar</button></div>
-<pre class="cite" id="cite">González Tejeda, Leonardo. Economía de la Vivienda: México y América Latina. Primavera 2027. Diapositivas CC BY 4.0; código MIT. Repositorio del curso, versión etiquetada usada.</pre>
+<pre class="cite" id="cite">González Tejeda, Leonardo. Economía de la Vivienda: México y América Latina. Primavera 2027. Diapositivas CC BY 4.0; código MIT. https://github.com/Tejedaxyz/Economia-de-La-Vivienda (versión etiquetada usada).</pre>
 <div class="scroll"><pre class="cite"><code>@misc{gonzalez_tejeda_vivienda_2027,
   author = {Gonz{\'a}lez Tejeda, Leonardo},
   title  = {Econom{\'i}a de la Vivienda: M{\'e}xico y Am{\'e}rica Latina},
   year   = {2027},
   note   = {Primavera 2027. Diapositivas CC BY 4.0; c{\'o}digo MIT},
-  howpublished = {Repositorio del curso, versi{\'o}n etiquetada}
+  url    = {https://github.com/Tejedaxyz/Economia-de-La-Vivienda}
 }</code></pre></div>
-<p class="note">Cite la versión etiquetada (tag) que usó. Al publicar el repositorio se añaden URL, DOI de Zenodo y CITATION.cff.</p>
+<p class="note">Cite la versión etiquetada (tag) que usó. El repositorio incluye CITATION.cff; el DOI de Zenodo se añade con la primera versión etiquetada.</p>
 <h3 id="descarga">Descargar el curso</h3>
-<p>Cada edición se congela como un paquete .zip con el mismo contenido que la versión en línea: diapositivas, notas en PDF y HTML, notebooks, datos congelados con su hash, FUENTES.md, rúbricas y soluciones publicadas. Se abre sin conexión con <code>index.html</code>.</p>
+<p>El repositorio completo se descarga como .zip con el mismo contenido que la versión en línea: código, laboratorios, fuentes de las diapositivas, catálogo de datos y licencias. Al cierre de cada edición se publica una versión etiquetada con las diapositivas en PDF y las soluciones.</p>
+<div class="dl"><a class="p" href="https://github.com/Tejedaxyz/Economia-de-La-Vivienda/archive/refs/heads/main.zip">Descargar .zip</a><a href="https://github.com/Tejedaxyz/Economia-de-La-Vivienda">Ver en GitHub</a></div>
 <h3>Recursos relacionados</h3>
 <ul class="refs">
 <li><a href="https://ocw.mit.edu/courses/11-433j-real-estate-economics-fall-2008/">MIT OCW 11.433J Real Estate Economics</a> (Wheaton, otoño 2008): mercado de espacio y de activos, ciclos inmobiliarios.</li>
 <li><a href="https://jorgealonsoortiz.work/macro-avanzada/">Macroeconomía Avanzada</a> (Alonso-Ortiz, ITAM, otoño 2026): modelo de estructura, réplica y licencias.</li>
 <li><a href="https://github.com/jalonso1979/puremacro">puremacro</a>: biblioteca usada en el bloque B.</li>
+<li><a href="https://github.com/Tejedaxyz/Economia-de-La-Vivienda">Repositorio del curso</a>: código, laboratorios, diapositivas y datos.</li>
 </ul>
 </div>
 </div>
@@ -536,8 +539,11 @@ const U=[
 ['B4','15','Informalidad, suelo ejidal y titulación','Asentamientos informales, derechos de propiedad y mercado laboral. Ejido, PROCEDE y regularización en México; COFOPRI en Perú; títulos en Argentina.',['★ Field (2007), Entitled to Work, QJE','Galiani y Schargrodsky (2010), Property Rights for the Poor, J. Public Economics','de Janvry, Emerick, González-Navarro y Sadoulet (2015), Delinking Land Rights from Land Use, AER'],'Expansión informal detectada con huellas de edificios y luces nocturnas; vínculo con ENOE (F/I/U/N).','Open Buildings · VIIRS · ENOE · IPUMS-I'],
 ['B5','16','Frontera: plataformas, clima y trabajo remoto','Renta de corto plazo, iBuyers y PropTech; riesgo climático capitalizado; demanda tras el trabajo remoto. Presentaciones del proyecto final.',['★ Barron, Kung y Proserpio (2021), The Effect of Home-Sharing on House Prices and Rents, Marketing Science','Bernstein, Gustafson y Lewis (2019), Disaster on the Horizon, JFE','Mondragon y Wieland (2022), Housing Demand and Remote Work, NBER WP'],'Airbnb y rentas de largo plazo en CDMX, Cancún y Medellín con Inside Airbnb.','Inside Airbnb · Atlas de Riesgos · OSM']]}];
 const TP={A1:'Tarea 1',A3:'Tarea 2',A5:'Tarea 3',B2:'Tarea 4',B3:'Tarea 5'};
+const RB='https://github.com/Tejedaxyz/Economia-de-La-Vivienda/blob/main/';
+const MAT={A1:{'Diapositivas':'diapositivas/A1.html','Laboratorio':RB+'labs/labA1_indices.ipynb','Guion':RB+'diapositivas/A1/A1.qmd'},A2:{'Laboratorio 0':RB+'labs/lab00_costo_uso.ipynb','Guion':RB+'diapositivas/GUION.md'}};
+const mat=id=>{const m=MAT[id]||{'Guion':RB+'diapositivas/GUION.md'};const ks=Object.keys(m);const pend=['Diapositivas','Laboratorio'].filter(k=>!ks.some(x=>x.startsWith(k)));return ks.map(k=>`<a class="tag on" href="${m[k]}">${k}</a>`).join('')+pend.map(k=>`<span class="tag off">${k}: en preparación</span>`).join('')+(TP[id]?`<span class="tag">${TP[id]}</span>`:'')};
 const ses=w=>{const [a,b]=w.split('–').map(Number);const e=b||a;return 'Sesiones '+(2*a-1)+'–'+(2*e)};
-$('blocks').innerHTML=U.map(g=>`<div class="blk"><h3>${g.b}</h3>${g.items.map(([id,w,t,d,r,l,src])=>`<div class="u"><div class="id">${id}<small>Semana${w.includes('–')?'s':''} ${w}<br>${ses(w)}</small></div><div><h4>${t}</h4><p>${d}</p><div class="rt">${['Diapositivas','Notas','Laboratorio'].concat(TP[id]?[TP[id]]:[]).map(x=>`<span class="tag">${x}</span>`).join('')}</div><div class="lab"><b>Laboratorio</b>${l}<br><span class="note">Datos: ${src}</span></div></div><div><p class="h">Lecturas</p><ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div>`).join('');
+$('blocks').innerHTML=U.map(g=>`<div class="blk"><h3>${g.b}</h3>${g.items.map(([id,w,t,d,r,l,src])=>`<div class="u"><div class="id">${id}<small>Semana${w.includes('–')?'s':''} ${w}<br>${ses(w)}</small></div><div><h4>${t}</h4><p>${d}</p><div class="rt">${mat(id)}</div><div class="lab"><b>Laboratorio</b>${l}<br><span class="note">Datos: ${src}</span></div></div><div><p class="h">Lecturas</p><ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div>`).join('');
 
 /* ---------- Calendario ---------- */
 const C=[['A1','Hechos'],['A1','Medición'],['A2','Costo de uso'],['A3','Espacial I'],['A3','Espacial II'],['x','Parcial 1'],['A4','Oferta'],['A5','Hedónicos'],['A5','AVM e IA'],['A6','Espacial'],['B1','Hipotecas'],['x','Parcial 2'],['B2','Macro'],['B3','Política'],['B4','Informal'],['B5','Frontera · proyecto']];
