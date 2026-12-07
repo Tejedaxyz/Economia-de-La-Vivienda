@@ -103,22 +103,22 @@ def test_ficha_sintetica_lleva_aviso():
 # ---------------------------------------------------------------- lectores
 
 def test_lector_banxico():
-    s = lectores.banxico_sie((MUESTRAS / "banxico_sie.json").read_text(), "SF61745")
+    s = lectores.banxico_sie((MUESTRAS / "banxico_sie.json").read_text(encoding="utf-8"), "SF61745")
     assert len(s) == 4 and s.isna().sum() == 1 and s.iloc[-1] == 6.75
 
 
 def test_lector_inegi_trimestral():
-    s = lectores.inegi_bie((MUESTRAS / "inegi_bie.json").read_text())
+    s = lectores.inegi_bie((MUESTRAS / "inegi_bie.json").read_text(encoding="utf-8"))
     assert s.index[0] == pd.Timestamp("2025-07-01") and s.isna().sum() == 1
 
 
 def test_lector_bcb():
-    s = lectores.bcb_sgs((MUESTRAS / "bcb_sgs.json").read_text())
+    s = lectores.bcb_sgs((MUESTRAS / "bcb_sgs.json").read_text(encoding="utf-8"))
     assert s.iloc[2] == pytest.approx(0.51)
 
 
 def test_lector_bis():
-    s = lectores.bis_sdmx_csv((MUESTRAS / "bis_sdmx.csv").read_text())
+    s = lectores.bis_sdmx_csv((MUESTRAS / "bis_sdmx.csv").read_text(encoding="utf-8"))
     assert s.index[1] == pd.Timestamp("2025-10-01") and np.isnan(s.iloc[2])
 
 
