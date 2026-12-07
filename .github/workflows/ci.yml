@@ -3,6 +3,11 @@ name: reproducibilidad
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   pruebas:
@@ -22,10 +27,13 @@ jobs:
       - run: pip install -r requirements.txt && pip install -e .
       - run: pytest -q
       - run: python figuras_curso.py --verificar-datos
-      - name: Ejecutar laboratorios de principio a fin
+      - name: Ejecutar los 11 laboratorios de principio a fin
+        shell: bash
         run: |
-          jupyter nbconvert --to notebook --execute labs/lab00_costo_uso.ipynb --output lab00_ejecutado
-          jupyter nbconvert --to notebook --execute labs/labA1_indices.ipynb --output labA1_ejecutado
+          for nb in labs/lab*.ipynb; do
+            case "$nb" in *_ejecutado.ipynb) continue;; esac
+            jupyter nbconvert --to notebook --execute "$nb" --output "$(basename "$nb" .ipynb)_ejecutado" --ExecutePreprocessor.timeout=900
+          done
 
   diapositivas:
     runs-on: ubuntu-latest
@@ -39,8 +47,11 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
       - run: pip install -r requirements.txt && pip install -e .
       - run: python diapositivas/_tema/preparar.py
-      - run: quarto render diapositivas/A1/A1.qmd
+      - run: quarto render diapositivas
+      - run: quarto render documentos
       - uses: actions/upload-artifact@v4
         with:
-          name: diapositivas-A1
-          path: diapositivas/A1/
+          name: diapositivas-y-documentos
+          path: |
+            diapositivas/*/*.html
+            documentos/**/*.html
