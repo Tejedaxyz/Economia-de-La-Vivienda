@@ -10,6 +10,8 @@
 <meta property="og:title" content="Economía de la Vivienda: México y América Latina">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tejedaxyz.github.io/Economia-de-La-Vivienda/">
+<link rel="alternate" hreflang="es" href="https://tejedaxyz.github.io/Economia-de-La-Vivienda/">
+<link rel="alternate" hreflang="en" href="https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/">
 <meta property="og:description" content="Curso abierto y reproducible: teoría, datos oficiales y código para entender precios, acceso y política de vivienda en México y América Latina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -42,14 +44,18 @@ pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",monospace;font-siz
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 .nav .in{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);max-width:none}
-.brand{font-weight:800;white-space:nowrap}
+.brand{font-weight:800;white-space:nowrap;flex-shrink:0}
 .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
-.links a{text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0}
+.links a{text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0;flex-shrink:0}
+.links{flex:1 1 auto}
+.lang{flex-shrink:0}
 .links a:hover{text-decoration:underline}
 @media(max-width:900px){.nav{position:static}}
+.lang{margin-left:auto;font-weight:800;border:2px solid var(--line);padding:4px 10px!important;text-decoration:none!important}
+.lang:hover{background:var(--y);color:#111}
 </style>
 <nav class="nav"><div class="in"><span class="brand">Vivienda&nbsp;MX·LatAm</span><div class="links">
-<a href="#programa">Programa</a><a href="#preguntas">Preguntas</a><a href="#unidades">Unidades y lecturas</a><a href="#calendario">Calendario</a><a href="#tareas">Tareas y exámenes</a><a href="#evaluacion">Evaluación</a><a href="#datos">Datos y APIs</a><a href="#trabajo">Cómo se trabaja</a><a href="#docentes">Notas para docentes</a><a href="documentos/anexo-matematico.html">Anexo matemático</a><a href="#licencias">Licencias y cita</a><a href="#contacto">Contacto</a></div></div></nav>
+<a href="#programa">Programa</a><a href="#preguntas">Preguntas</a><a href="#unidades">Unidades y lecturas</a><a href="#calendario">Calendario</a><a href="#tareas">Tareas y exámenes</a><a href="#evaluacion">Evaluación</a><a href="#datos">Datos y APIs</a><a href="#trabajo">Cómo se trabaja</a><a href="#docentes">Notas para docentes</a><a href="documentos/anexo-matematico.html">Anexo matemático</a><a href="#licencias">Licencias y cita</a><a href="#contacto">Contacto</a></div><a href="en/" hreflang="en" lang="en" class="lang" title="English version">EN</a></div></nav>
 
 <style>
 .hero{background:var(--con);border-bottom:2px solid var(--line)}
