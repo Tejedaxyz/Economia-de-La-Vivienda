@@ -6,6 +6,13 @@ __pycache__/
 .ipynb_checkpoints/
 diapositivas/**/*_files/
 diapositivas/**/*.html
+!diapositivas/_tema/idioma.html
+en/diapositivas/**/*.html
+en/documentos/**/*.html
+en/labs/*_ejecutado.ipynb
+en/**/.quarto/
+**/*.quarto_ipynb
+figuras/en/*.png
 diapositivas/**/.quarto/
 diapositivas/_site/
 datos/congelados/**/_crudo/
