@@ -1,0 +1,27 @@
+<!-- Selector ES | EN: enlaza la versión equivalente en el otro idioma (/en/ espeja la estructura). -->
+<style>
+#idioma-curso{position:fixed;top:12px;right:16px;z-index:9999;display:flex;border:2px solid #111110;background:#fff;font:700 14px/1 "Hanken Grotesk",system-ui,sans-serif}
+#idioma-curso a,#idioma-curso span{padding:6px 10px;text-decoration:none;color:#111110}
+#idioma-curso span{background:#111110;color:#fff}
+#idioma-curso a:hover,#idioma-curso a:focus-visible{background:#ffe600;outline:none}
+@media print{#idioma-curso{display:none}}
+</style>
+<script>
+(function(){
+  var p = location.pathname, m = p.match(/\/(diapositivas|documentos)\//);
+  if(!m) return;
+  var i = m.index, en = p.slice(Math.max(0,i-3), i) === "/en";
+  var otro = en ? p.slice(0,i-3) + p.slice(i) : p.slice(0,i) + "/en" + p.slice(i);
+  var d = document.createElement("nav");
+  d.id = "idioma-curso"; d.setAttribute("aria-label", en ? "Language" : "Idioma");
+  d.innerHTML = en
+    ? '<a href="'+otro+location.hash+'" hreflang="es" lang="es" title="Versión en español">ES</a><span aria-current="true">EN</span>'
+    : '<span aria-current="true">ES</span><a href="'+otro+location.hash+'" hreflang="en" lang="en" title="English version">EN</a>';
+  document.body.appendChild(d);
+  // En presentaciones, conservar la diapositiva por índice (los id de las diapositivas cambian con el idioma).
+  var a = d.querySelector("a");
+  a.addEventListener("click", function(){
+    if (window.Reveal && Reveal.getIndices) { var ix = Reveal.getIndices(); a.href = otro + "#/" + ix.h + (ix.v ? "/" + ix.v : ""); }
+  });
+})();
+</script>
