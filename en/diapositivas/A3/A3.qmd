@@ -1,0 +1,153 @@
+---
+title: "A3 · Spatial equilibrium and urban economics"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Weeks 4–5, sessions 7–10"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['A3_alonso_muth.png', 'A3_rosen_roback.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+Why does a square meter cost several times more in one neighborhood than in another in the same city?
+:::
+
+1. Derive the **Alonso–Muth** condition and the price gradient.
+2. Explain the **Rosen–Roback** equilibrium among wages, rents and amenities.
+3. Understand the logic of **quantitative spatial models**.
+4. Estimate gradients and detect spatial dependence in Mexican cities.
+
+## The monocentric city
+
+Identical households work in the center and live at distance $x$:
+
+$$
+\max_{c,q}\ U(c,q) \quad \text{s.t.} \quad c + p(x)\,q = y - t\,x, \qquad U(c^*,q^*) = \bar u\ \ \forall x
+$$
+
+By the envelope theorem applied to the expenditure function:
+
+$$
+p'(x) = -\frac{t}{q(x)} \qquad \text{(Alonso–Muth)}
+$$
+
+::: {.fragment .plano}
+Rent falls just enough to compensate for commuting. Since $q$ rises with $x$, the gradient is **convex**: it falls fast near the center and slowly at the periphery.
+:::
+
+## The gradient and the commuting cost
+
+![](../../../figuras/en/A3_alonso_muth.png){height="610px"}
+
+## Comparative statics
+
+| Change | Closed city ($N$ fixed) | Open city ($\bar u$ fixed) |
+|---|---|---|
+| Commuting cost $t$ falls | Flatter gradient, the edge expands, $\bar u$ rises | Capitalized into rents; population arrives |
+| Income $y$ rises | More demand for space: suburbanization | Rents and population rise |
+| Population $N$ rises | Rents rise everywhere | — |
+
+- **Land vs. housing**: with production $H = A L^{1-\beta}K^\beta$, land rent is more sensitive to distance than the price of housing; **density** falls with $x$.
+
+## Polycentric cities
+
+- Mexican metropolitan areas have employment **subcenters**: the gradient is local to each.
+- Measurement: DENUE (establishments and employment) to locate subcenters; travel times on the road network (OpenStreetMap), not Euclidean distance.
+- Spatial unit: Census AGEBs or fixed-size H3 cells, so as not to depend on administrative boundaries.
+
+::: {.fragment .caja}
+A regression with only distance to the historic center mixes the gradient with polycentric structure: it is omitted-variable bias.
+:::
+
+## Rosen–Roback: wages, rents and amenities
+
+:::: {.columns}
+::: {.column width="52%"}
+![](../../../figuras/en/A3_rosen_roback.png){width=100%}
+:::
+::: {.column width="48%"}
+Households: $V(w,r;s) = \bar v$ · Firms: $C(w,r;s) = 1$
+
+$$
+p_s = s_h\,\frac{d\ln r}{ds} - s_w\,\frac{d\ln w}{ds}
+$$
+
+- An amenity valued only by households: rents **up**, wages **down**.
+- Willingness to pay adds both sides.
+:::
+::::
+
+## Quantitative spatial models
+
+- Ahlfeldt et al. (2015): Berlin blocks with commuting, and productivity and amenities **endogenous** to density.
+- Berlin's division and reunification is a natural experiment: it identifies **agglomeration economies**.
+- Ingredients: commuting gravity $\pi_{ij} \propto (w_j/\kappa_{ij})^\epsilon$, land prices, spillovers with spatial decay.
+
+::: {.fragment .plano}
+In Mexico: large transit projects (Metrobús, Cablebús, Tren Interurbano) and land-use changes are useful variation for these models; unit A6 develops the identification.
+:::
+
+## From the gradient to spatial dependence
+
+- Residuals from a hedonic model almost always show **spatial autocorrelation**: neighborhoods, spillovers, omitted variables with geographic structure.
+- Moran's I: $I = \frac{n}{S_0}\frac{z'Wz}{z'z}$, with permutation inference.
+- If $I>0$ and significant: OLS standard errors are too small, and there is information a spatial model can use.
+
+## Lab A3
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labA3_gradiente.ipynb`**
+
+Semi-log gradient, convexity, hedonic gradient and spatial autocorrelation of residuals with Moran's I.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+**Assignment 2** · due in week 5
+
+```bash
+jupyter lab en/labs/labA3_gradiente.ipynb
+```
+
+Derivations: **mathematical appendix**, sections 5, 6 and 9.
+:::
+::::
+
+## A3 readings {.smaller}
+
+**Required**
+
+- Roback, J. (1982). Wages, Rents, and the Quality of Life. *Journal of Political Economy* 90(6).
+- Ahlfeldt, G., S. Redding, D. Sturm and N. Wolf (2015). The Economics of Density: Evidence from the Berlin Wall. *Econometrica* 83(6).
+
+**Supplementary**
+
+- Alonso, W. (1964). *Location and Land Use*. Harvard University Press.
+- Brueckner, J. K. (2011). *Lectures on Urban Economics*. MIT Press, chs. 2–3.
+- Redding, S., and E. Rossi-Hansberg (2017). Quantitative Spatial Economics. *Annual Review of Economics* 9.
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit A3. CC BY 4.0.
+:::
