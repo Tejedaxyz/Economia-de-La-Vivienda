@@ -1,0 +1,135 @@
+---
+title: "B2 · Housing and the business cycle"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 13, sessions 25–26"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['B2_irf.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+How does a Banxico rate increase reach house prices and mortgage credit, and how large is the effect?
+:::
+
+1. Know the **facts**: housing and mortgage credit over the cycle.
+2. Derive the **collateral constraint** and its amplifying role.
+3. Understand why, in models with heterogeneity, **beliefs** explain booms.
+4. Estimate impulse responses with **local projections** and a measurement sheet for the shock.
+
+## Facts
+
+- Leamer (2007): residential investment leads recessions in the US.
+- Jordà, Schularick and Taylor (2016): over the long run, mortgage credit grew faster than other bank credit in advanced economies, and mortgage booms predict deeper crises.
+- In Mexico mortgage credit is smaller as a share of GDP and dominated by the housing funds: monetary transmission to housing should be different.
+
+## Collateral (Iacoviello, 2005)
+
+$$
+b_t \le m\, E_t\!\left[\frac{q_{t+1}\,h_t}{R_t}\right]
+$$
+
+- Impatient households ($\beta' R < 1$) are constrained: the constraint binds.
+- A fall in the price $q$ reduces borrowing capacity and consumption.
+- With nominal debt, deflation raises the real burden (**debt deflation**).
+- Monetary policy acts through the rate $R$ **and** through the value of collateral.
+
+## Beliefs vs. credit
+
+- Kaplan, Mitman and Violante (2020): in a heterogeneous-agent model with rental and owner-occupied housing markets, the 2000–2010 US boom and bust is explained mostly by **changes in beliefs** about future appreciation.
+- Credit relaxation explains **who** buys and how leveraged they are, not the level of prices.
+
+::: {.fragment .caja}
+Connection with A2: price depends on expected $g$. Measuring expectations (surveys, list prices, searches) is as important as measuring rates.
+:::
+
+## Measurement sheet for the shock
+
+| Element | Options | What to declare |
+|---|---|---|
+| Shock | High-frequency (Banxico announcements), narrative, proxy-IV | Window, source, vintage |
+| Price variable | Real SHF index, BIS | Deflator, frequency |
+| Credit variable | Mortgage balance, new loans | Banks vs. housing funds |
+| Cycle | Hamilton $h,p$ | Full sample vs. real time |
+
+## Local projections
+
+$$
+y_{t+h} - y_{t-1} = \alpha_h + \beta_h\, s_t + \sum_{j=1}^{p}\big(\gamma_{hj}\Delta y_{t-j} + \phi_{hj} s_{t-j}\big) + u_{t+h}
+$$
+
+- $\{\beta_h\}$: cumulative response; Newey-West errors with at least $h+1$ lags.
+- With the same lags, LPs and VARs identify the same population response; they differ in finite-sample bias and variance.
+- **State-dependent** multipliers (high/low rates, boom/bust): interact $s_t$ with a state indicator.
+
+## Recovering the true response
+
+![](../../../figuras/en/B2_irf.png){height="600px"}
+
+## Implementation
+
+- Lab: `vivienda.econometria.proyecciones_locales` (transparent, to see the mechanism).
+- Research: **puremacro** (Alonso-Ortiz, MIT): LP-HAC, LP-IV, smooth local projections, VARs identified by sign restrictions, narrative and proxy; Banxico and INEGI connectors.
+
+```python
+from vivienda.econometria import proyecciones_locales
+irf = proyecciones_locales(log_precio_real, sorpresa, H=36, rezagos=2)
+```
+
+## Lab B2
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labB2_proyecciones.ipynb`**
+
+Local projections with HAC, comparison with the true response, and a Monte Carlo of bias and dispersion.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+**Assignment 4** · due in week 14
+
+```bash
+jupyter lab en/labs/labB2_proyecciones.ipynb
+```
+
+Derivations: **mathematical appendix**, sections 11 and 13.
+:::
+::::
+
+## B2 readings {.smaller}
+
+**Required**
+
+- Iacoviello, M. (2005). House Prices, Borrowing Constraints, and Monetary Policy in the Business Cycle. *American Economic Review* 95(3).
+- Kaplan, G., K. Mitman and G. Violante (2020). The Housing Boom and Bust: Model Meets Evidence. *Journal of Political Economy* 128(9).
+
+**Supplementary**
+
+- Jordà, Ò. (2005). Estimation and Inference of Impulse Responses by Local Projections. *American Economic Review* 95(1).
+- Jordà, Ò., M. Schularick and A. Taylor (2016). The Great Mortgaging. *Economic Policy* 31(85).
+- Leamer, E. (2007). Housing IS the Business Cycle. Jackson Hole Economic Symposium.
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit B2. CC BY 4.0.
+:::
