@@ -18,3 +18,4 @@
 - **A3–B5** empiezan en un *mundo simulado* con parámetros conocidos (`df.attrs["verdad"]`) para comprobar que el estimador recupera la verdad; los ejercicios piden repetirlo con datos reales.
 - Los notebooks se guardan **sin salidas**; la integración continua los ejecuta de principio a fin.
 - Entrega: notebook ejecutado, fichas validadas y declaración de uso de IA. Enunciados en `documentos/tareas/`.
+- Versión en inglés: [`../en/labs/`](../en/labs/).
