@@ -1,0 +1,144 @@
+---
+title: "A6 · Spatial econometrics and identification"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 10, sessions 19–20"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['A6_evento.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+How much is it worth to be close to a new station, and how do we separate the causal effect from spatial spillovers?
+:::
+
+1. Specify **SAR, SEM and SDM** models and estimate them by maximum likelihood.
+2. Report direct and indirect **impacts**, not coefficients.
+3. Estimate with **staggered difference-in-differences** and read an event study.
+4. Choose standard errors with spatial dependence (**Conley**).
+
+## Three models
+
+$$
+\begin{aligned}
+\text{SAR:}\ & y = \rho W y + X\beta + \varepsilon \\
+\text{SEM:}\ & y = X\beta + u,\ \ u = \lambda W u + \varepsilon \\
+\text{SDM:}\ & y = \rho W y + X\beta + W X\theta + \varepsilon
+\end{aligned}
+$$
+
+- $W$: row-standardized spatial weights ($k$ neighbors, distance band, contiguity).
+- In the SAR, $Wy$ is endogenous: **OLS is inconsistent**.
+- Choosing among models: the theory of the spillover (neighbors' prices or neighbors' attributes?) and robust LM tests.
+
+## Maximum likelihood
+
+$$
+\ln L = -\frac n2\ln(2\pi\sigma^2) + \sum_i \ln|1-\rho\,\omega_i| - \frac{1}{2\sigma^2}\|(I-\rho W)y - X\beta\|^2
+$$
+
+- The **Jacobian** $\prod_i(1-\rho\,\omega_i)$ uses the eigenvalues of $W$.
+- Concentrating out $\beta$ and $\sigma^2$ leaves a one-parameter search over $\rho$ (Ord, 1975).
+- Transparent implementation: `vivienda.espacial.sar`; for large samples, PySAL (`spreg`).
+
+## Impacts, not coefficients
+
+$$
+S_k = (I-\rho W)^{-1}\beta_k, \qquad
+\text{direct} = \tfrac1n\operatorname{tr}(S_k), \qquad
+\text{total} = \frac{\beta_k}{1-\rho}
+$$
+
+::: {.fragment .caja}
+With $\rho = 0.35$, the total effect of an attribute is 54% larger than its coefficient. Reporting $\beta_k$ as a "marginal effect" is the most common mistake in the applied literature.
+:::
+
+- The **indirect** impact is the spillover: changing $x$ in every home moves prices through the neighbors.
+
+## A transit line: design
+
+- Cohorts: neighborhoods within 1.2 km of stations that open in different years.
+- Controls: **not-yet-treated** neighborhoods (not already-treated ones).
+- Estimator $ATT(g,t)$ by cohort, aggregated by exposure time $e = t - g$.
+- Test: coefficients with $e < -1$ close to zero (no pre-trends).
+
+::: {.fragment .plano}
+TWFE with a binary treatment averages comparisons with weights that can be negative when the effect grows over time (Goodman-Bacon, 2021).
+:::
+
+## Event study
+
+![](../../../figuras/en/A6_evento.png){height="600px"}
+
+## Standard errors and spatial RD
+
+- **Conley (1999)**: sandwich-type variance with a kernel that vanishes beyond a cutoff distance; report the chosen distance and the sensitivity.
+- **Spatial RD**: administrative borders (municipalities, school districts, containment perimeters) where a rule changes; compare homes on both sides with polynomials in distance to the border.
+- **MGWR**: coefficients that vary over space with their own bandwidth per variable; useful to describe, not to identify.
+
+## Mexican cases for the final project
+
+| Intervention | Variation | Price source |
+|---|---|---|
+| Cablebús and elevated Trolebús (Mexico City) | Opening by station | Neighborhood indices, listings under agreement |
+| Tren Maya | Stations in mid-sized cities | SHF by municipality, cadastre |
+| Urban containment perimeters | Subsidy eligibility border | RUV, SNIIV |
+
+## Lab A6
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labA6_espacial.ipynb`**
+
+SAR by maximum likelihood with direct and indirect impacts; staggered difference-in-differences for a transit line.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+Lab exercise · input to the final project
+
+```bash
+jupyter lab en/labs/labA6_espacial.ipynb
+```
+
+Derivations: **mathematical appendix**, sections 9 and 10.
+:::
+::::
+
+## A6 readings {.smaller}
+
+**Required**
+
+- LeSage, J., and R. K. Pace (2009). *Introduction to Spatial Econometrics*. CRC Press, chs. 1–2.
+
+**Supplementary**
+
+- Anselin, L. (1988). *Spatial Econometrics: Methods and Models*. Kluwer.
+- Conley, T. (1999). GMM Estimation with Cross Sectional Dependence. *Journal of Econometrics* 92(1).
+- Fotheringham, A. S., W. Yang and W. Kang (2017). Multiscale Geographically Weighted Regression. *Annals of the AAG* 107(6).
+- Callaway, B., and P. Sant'Anna (2021). Difference-in-Differences with Multiple Time Periods. *Journal of Econometrics* 225(2).
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit A6. CC BY 4.0.
+:::
