@@ -1,0 +1,131 @@
+---
+title: "B1 · Mortgages, housing funds and default"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 11, sessions 21–22"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['B1_capital_negativo.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+Why do households stop paying their mortgage, and what changes when the lender is a workers' fund?
+:::
+
+1. Describe the mortgage contract and its **amortization**.
+2. Model default as an **option**: negative equity and a liquidity shock.
+3. Understand the specifics of **INFONAVIT and FOVISSSTE**.
+4. Measure default with open data and recognize its limits.
+
+## The contract
+
+$$
+A = L\,\frac{i}{1-(1+i)^{-T}}, \qquad B_{t+1} = B_t(1+i) - A
+$$
+
+- Fixed or variable rate; term; down payment ⇒ initial **LTV** $B_0/P_0$.
+- Mexican history: loans indexed to minimum wages or UDIs; the crises of the 1990s left balances that grew faster than income.
+- Recent balance restructurings at the housing funds: they change $B_t$ and, with it, the default option.
+
+## Default as an option
+
+$$
+\Pr(P_t < B_t) = \Phi\!\left(\frac{\ln(B_t/P_0) - (\mu - \sigma^2/2)\,t}{\sigma\sqrt t}\right)
+$$
+
+![](../../../figuras/en/B1_capital_negativo.png){height="540px"}
+
+## Double trigger
+
+| | No liquidity shock | Liquidity shock |
+|---|---|---|
+| **Positive equity** | Pays | Sells or refinances |
+| **Negative equity** | Pays, unless deeply negative (strategic) | **Default** |
+
+- Campbell and Cocco (2015): LTV and the payment-to-income ratio **interact**; strategic default requires deeply negative equity because of the costs of default.
+- The relevant liquidity shock depends on the contract.
+
+## Payroll deduction
+
+- For housing-fund loans, the payment is deducted from the **formal wage**.
+- While the worker is formally employed, default is almost impossible; on leaving, payment depends on the worker.
+- The liquidity shock is the **F→I or F→U transition** in the dual labor market (ENOE).
+
+::: {.fragment .caja}
+That is why default at the housing funds is a labor-market phenomenon as much as a housing-market one: a model that uses only prices omits the main variable.
+:::
+
+## Credit and prices
+
+- Mian and Sufi (2009): the expansion of credit to lower-score households preceded the boom and the defaults in the US; identification uses geographic variation in exposure.
+- Question for Mexico: how much of the 2000–2012 peripheral expansion is explained by credit-allocation rules, and how much by demand?
+- The 2025 reform of the INFONAVIT law: the fund may build and rent housing; its role shifts from financier to producer.
+
+## Measuring default
+
+| Source | What it allows | Limit |
+|---|---|---|
+| CNBV information portfolio | Non-performing loans by bank and product | Aggregate |
+| INFONAVIT and FOVISSSTE open data | Loans, portfolio, restructurings | No individual labor history |
+| ENOE | F/I/U/N transitions | Does not observe mortgages |
+| SHF | Prices for estimated equity | Mortgaged housing only |
+
+::: {.plano}
+The lab exercise combines these pieces in a model; the version with real data requires declaring in the sheet how what is not observed was imputed.
+:::
+
+## Lab B1
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labB1_hipotecas.ipynb`**
+
+Double-trigger default simulation, the theoretical probability of negative equity, and a logit model by LTV, region and loan type.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+Lab exercise · covered on the second midterm
+
+```bash
+jupyter lab en/labs/labB1_hipotecas.ipynb
+```
+
+Derivations: **mathematical appendix**, section 12.
+:::
+::::
+
+## B1 readings {.smaller}
+
+**Required**
+
+- Campbell, J., and J. Cocco (2015). A Model of Mortgage Default. *Journal of Finance* 70(4).
+
+**Supplementary**
+
+- Mian, A., and A. Sufi (2009). The Consequences of Mortgage Credit Expansion. *Quarterly Journal of Economics* 124(4).
+- Monkkonen, P. (2011). The Housing Transition in Mexico. *Urban Affairs Review* 47(5).
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit B1. CC BY 4.0.
+:::
