@@ -1,0 +1,52 @@
+---
+title: "Assignment 5 · Ex ante evaluation of social-housing location"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Unit B3"
+---
+
+| Released | Due | Weight | Base lab |
+|---|---|---|---|
+| Week 14 | Week 15 | 6% of the grade (30% of the course across 5 assignments) | `en/labs/labB3_localizacion.ipynb` |
+
+# Objective
+
+Evaluate the location of social-housing projects relative to jobs and propose a site-selection rule with explicit assumptions.
+
+# Steps
+
+1. **Projects.** Locate the projects of a social-housing program in a metropolitan area (SNIIV, CONAVI, public program information). Distinguish contracted, under construction and delivered, with a cutoff date.
+2. **Jobs.** Locate employment with DENUE (employment by establishment).
+3. **Times.** Compute road-network travel times and, if possible, public-transit times.
+4. **Accessibility.** $A_j = \sum_k E_k e^{-\beta t_{jk}}$ with three values of $\beta$; justify the central one.
+5. **Generalized cost.** For a typical household: housing payment + transport + value of time.
+6. **Rules.** Compare the observed location with the lab's three rules and one of your own.
+7. **Incidence.** Discuss who captures the benefit if the supply of well-located land is inelastic.
+
+# Questions
+
+- How much access to jobs is given up for land cost in the observed location?
+- What rule would you propose, and what would its additional fiscal cost be?
+- What monitoring indicators would you recommend, with what source and frequency?
+
+# Submission
+
+- A notebook executed from top to bottom (`Kernel → Restart & Run All`) on a clean machine with `requirements.txt`.
+- At the top, the **measurement sheet** for every series used and every transformed series; `Ficha.validar()` with no problems.
+- Real data frozen with `python -m vivienda congelar` and their sha256 in the manifest. Synthetic data are only for debugging code.
+- At the end, a first-person **AI-use statement**: what you asked, what you accepted, what you checked by hand and how.
+- Upload to Canvas named `T5_lastname_firstname.ipynb`.
+
+# Rubric
+
+| Criterion | Weight | Excellent | Adequate | Insufficient |
+|---|---:|---|---|---|
+| Economic correctness | 30% | Model well set up; interpretation with correct units and signs | Minor interpretation errors | Confuses core concepts |
+| Measurement | 20% | Complete sheets; each source's biases discussed | Complete sheets, brief discussion | Incomplete sheets or unsourced numbers |
+| Identification and inference | 20% | Explicit assumption, falsification test, appropriate standard errors | Explicit assumption without a test | No assumption or incorrect inference |
+| Reproducibility | 20% | Runs without errors or a connection; fixed seeds and versions | Runs with minor fixes | Does not run |
+| Communication | 10% | Figures with a finding-as-title, source and units; clear prose | Correct figures without a finding | Illegible or unsourced figures |
+
+Late work: up to 48 hours with a 10% penalty per day. The solution is published when that window closes.
+
+::: {.callout-note appearance="minimal"}
+Instructions licensed CC BY 4.0. Supporting code licensed MIT. Spanish version: `documentos/tareas/T5.qmd`.
+:::

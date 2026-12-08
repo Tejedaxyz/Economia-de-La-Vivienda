@@ -1,0 +1,51 @@
+---
+title: "Assignment 3 · Automated valuation with spatial validation and DML"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Unit A5"
+---
+
+| Released | Due | Weight | Base lab |
+|---|---|---|---|
+| Week 8 | Week 10 | 6% of the grade (30% of the course across 5 assignments) | `en/labs/labA5_avm.ipynb` |
+
+# Objective
+
+Build an automated valuation model with honestly measured error, decide which quantile to use according to a specific user's judgment, and estimate the effect of an attribute with double machine learning.
+
+# Steps
+
+1. **Data.** A sample of homes with price and attributes obtained with the owner's permission or from an open source. Document terms of use, cutoff date, coverage, and whether the price is a closing, appraisal or asking price.
+2. **Cleaning.** Explicit, reproducible exclusion rules (duplicates, outlier prices, impossible floor areas).
+3. **Models.** A linear hedonic baseline and a gradient-boosting model.
+4. **Validation.** Random and by spatial blocks of at least two sizes. Report the median percentage error, the error by price quintile and by zone.
+5. **Judgment.** Choose a user (bank, seller, cadastre), justify $c_o$ and $c_u$, and apply the corresponding quantile.
+6. **DML.** Estimate the effect of an attribute (for example, parking, an amenity or a remodel) with spatial folds. Compare with the simple difference and with OLS.
+
+# Questions
+
+- How much does random validation understate the error of valuing in new areas?
+- Does the model overvalue cheap homes and undervalue expensive ones? What does that imply for the equity of an automated cadastre?
+- What confounder does DML correct in your application, and why does the orthogonal score help?
+
+# Submission
+
+- A notebook executed from top to bottom (`Kernel → Restart & Run All`) on a clean machine with `requirements.txt`.
+- At the top, the **measurement sheet** for every series used and every transformed series; `Ficha.validar()` with no problems.
+- Real data frozen with `python -m vivienda congelar` and their sha256 in the manifest. Synthetic data are only for debugging code.
+- At the end, a first-person **AI-use statement**: what you asked, what you accepted, what you checked by hand and how.
+- Upload to Canvas named `T3_lastname_firstname.ipynb`.
+
+# Rubric
+
+| Criterion | Weight | Excellent | Adequate | Insufficient |
+|---|---:|---|---|---|
+| Economic correctness | 30% | Model well set up; interpretation with correct units and signs | Minor interpretation errors | Confuses core concepts |
+| Measurement | 20% | Complete sheets; each source's biases discussed | Complete sheets, brief discussion | Incomplete sheets or unsourced numbers |
+| Identification and inference | 20% | Explicit assumption, falsification test, appropriate standard errors | Explicit assumption without a test | No assumption or incorrect inference |
+| Reproducibility | 20% | Runs without errors or a connection; fixed seeds and versions | Runs with minor fixes | Does not run |
+| Communication | 10% | Figures with a finding-as-title, source and units; clear prose | Correct figures without a finding | Illegible or unsourced figures |
+
+Late work: up to 48 hours with a 10% penalty per day. The solution is published when that window closes.
+
+::: {.callout-note appearance="minimal"}
+Instructions licensed CC BY 4.0. Supporting code licensed MIT. Spanish version: `documentos/tareas/T3.qmd`.
+:::

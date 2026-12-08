@@ -1,0 +1,5 @@
+format:
+  html:
+    html-math-method:
+      method: mathjax
+      url: "../../../diapositivas/_tema/mathjax/tex-svg-full.js"
