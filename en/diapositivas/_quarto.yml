@@ -1,0 +1,35 @@
+project:
+  type: default
+
+lang: en
+author: "Dr. Leonardo González Tejeda"
+
+format:
+  revealjs:
+    theme: [default, ../../diapositivas/_tema/vivienda.scss]
+    include-in-header: ../../diapositivas/_tema/fuentes.html
+    include-after-body: ../../diapositivas/_tema/idioma.html
+    slide-number: c/t
+    width: 1600
+    height: 900
+    margin: 0.06
+    transition: none
+    hash: true
+    controls-layout: bottom-right
+    embed-resources: true
+    chalkboard: false
+    footer: "Housing Economics · Mexico and Latin America · CC BY 4.0"
+    code-copy: true
+    highlight-style: github
+    html-math-method:
+      method: mathjax
+      url: "../../../diapositivas/_tema/mathjax/tex-svg-full.js"   # local MathJax 3.2.2 (Apache-2.0): offline equations
+    fig-align: center
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false
+
+jupyter: python3
