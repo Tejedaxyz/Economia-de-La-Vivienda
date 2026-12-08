@@ -1,0 +1,115 @@
+---
+title: "B4 · Informality, ejido land and titling"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 15, sessions 29–30"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['B4_rd.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+Does granting property titles change households' work, investment and migration?
+:::
+
+1. Describe housing **informality** and self-building.
+2. Explain the channels of **property rights**.
+3. Read the evidence from Peru, Argentina and Mexico.
+4. Estimate effects with **regression discontinuity** and discuss its validity.
+
+## Housing informality
+
+- A large share of housing in Latin America is produced by **incremental self-building** on land without full title.
+- In Mexico, **ejido land** on the urban periphery has been a main source of land for low-income housing.
+- Hard to measure: the Census and ENIGH ask about tenure and deeds; answers mix legal status and perception.
+
+## Channels of property rights
+
+| Channel | Mechanism | Prediction |
+|---|---|---|
+| Security | Lower risk of expropriation | More investment in the home |
+| Collateral | The title allows borrowing | More credit (weak evidence) |
+| Time | No need to "guard" the property | More work outside the home |
+| Mobility | The home can be sold or rented | More migration |
+
+## Evidence
+
+- **Peru, Field (2007)**: mass urban titling raised labor supply outside the home; the channel is time freed from protecting the property.
+- **Argentina, Galiani and Schargrodsky (2010)**: a natural experiment from an expropriation with different litigation outcomes; titled households invested more in their homes and reduced household size, with little effect on credit.
+- **Mexico, de Janvry et al. (2015)**: certification of ejido rights (PROCEDE) raised household migration, because it delinked the right to the land from its use.
+
+## Regression discontinuity
+
+$$
+\tau = \lim_{x\downarrow c}E[Y\mid x] - \lim_{x\uparrow c}E[Y\mid x]
+$$
+
+![](../../../figuras/en/B4_rd.png){height="470px"}
+
+## Validity of the design
+
+- **Manipulation**: can households change the running variable (settlement date)? Density test at the cutoff.
+- **Pre-determined covariates**: they should not jump at the cutoff.
+- **Bandwidth**: report sensitivity; robust inference (Calonico, Cattaneo and Titiunik, 2014).
+- **External validity**: the effect is local to the cutoff; generalizing requires additional assumptions.
+
+## Connection with the dual labor market
+
+- If the title frees up time, does it go to **formal** or **informal** employment? The answer changes future access to housing-fund credit (unit B1).
+- ENOE measures F/I/U/N transitions; combining it with tenure information requires an imputation declared in the sheet.
+
+## Lab B4
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labB4_titulacion.ipynb`**
+
+Sharp local-linear regression discontinuity with bandwidth sensitivity, for hours of work and investment in the home.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+Lab exercise · input to the final project
+
+```bash
+jupyter lab en/labs/labB4_titulacion.ipynb
+```
+
+Derivations: **mathematical appendix**, section 10.
+:::
+::::
+
+## B4 readings {.smaller}
+
+**Required**
+
+- Field, E. (2007). Entitled to Work: Urban Property Rights and Labor Supply in Peru. *Quarterly Journal of Economics* 122(4).
+
+**Supplementary**
+
+- Galiani, S., and E. Schargrodsky (2010). Property Rights for the Poor: Effects of Land Titling. *Journal of Public Economics* 94(9–10).
+- de Janvry, A., K. Emerick, M. Gonzalez-Navarro and E. Sadoulet (2015). Delinking Land Rights from Land Use: Certification and Migration in Mexico. *American Economic Review* 105(10).
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit B4. CC BY 4.0.
+:::
