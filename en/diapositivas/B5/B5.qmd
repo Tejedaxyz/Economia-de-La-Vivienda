@@ -1,0 +1,132 @@
+---
+title: "B5 · Frontier: platforms, climate and remote work"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 16, sessions 31–32"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['B5_renta_corta.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+What is changing the housing market this decade, and how do we measure it credibly?
+:::
+
+1. Estimate the effect of **short-term rentals** with an exposure instrument.
+2. Understand how **climate risk is capitalized**.
+3. Analyze **demand after remote work**.
+4. Discuss **AI and PropTech** with the prediction, judgment and action framework.
+
+## Short-term rentals
+
+- A home that moves to short-term rental leaves the long-term rental market: **lower supply** for residents.
+- Problem: listings grow where local demand also grows ⇒ OLS **overstates** the effect.
+- Barron, Kung and Proserpio (2021): instrument = the neighborhood's tourist appeal × global interest in the platform.
+
+## Exposure × global shock
+
+![](../../../figuras/en/B5_renta_corta.png){height="600px"}
+
+## Exogeneity of the instrument
+
+$$
+z_{it} = s_i \times G_t
+$$
+
+| Source of exogeneity | What must be true |
+|---|---|
+| Shocks $G_t$ (Borusyak, Hull and Jaravel, 2022) | Global interest does not respond to local rent shocks |
+| Shares $s_i$ (Goldsmith-Pinkham, Sorkin and Swift, 2020) | Tourist appeal does not predict rent trends through other channels |
+
+::: {.fragment .caja}
+You must say which of the two you assume and propose a falsification test: an outcome that should not respond to the instrument.
+:::
+
+## Climate risk
+
+- Bernstein, Gustafson and Lewis (2019): homes exposed to sea-level rise sell at a **discount**, larger among sophisticated buyers.
+- In Mexico: flooding, extreme heat, water availability and hurricanes; the National Risk Atlas and satellite data allow exposure to be measured.
+- Questions: is the risk capitalized into prices? Do appraisals and insurance incorporate it? What happens to mortgage collateral?
+
+## Remote work
+
+- Mondragon and Wieland (2022): the rise in remote work explains a large part of the increase in US house prices after 2020, through higher demand for space.
+- In the monocentric model: fewer commutes is equivalent to a lower $t$ ⇒ a flatter gradient and demand toward the periphery.
+- For Mexico: measure with ENOE (place of work) and changes in prices by distance to the center.
+
+## AI and PropTech: system effects
+
+| Component | What AI makes cheaper | System risk |
+|---|---|---|
+| Valuation | Price prediction | Errors correlated across agents |
+| Search | Buyer–home matching | Concentration of attention |
+| Credit | Default prediction | Exclusion from biased data |
+| Policy | Targeting | Opaque rules |
+
+::: {.plano}
+Judgment about losses, data governance and accountability are not automated: they are the complement of cheap prediction.
+:::
+
+## Final project
+
+- A short paper (≤ 6,000 words) and a repository that regenerates every number offline.
+- One question, one identification strategy with its assumption, and one falsification test.
+- Measurement sheets for every series and an AI-use statement.
+- A 12-minute presentation in week 16.
+
+## Lab B5
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labB5_renta_corta.ipynb`**
+
+OLS bias, an exposure × global-shock instrument, the first stage and the exogeneity argument.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+**Final project** · presentations in week 16
+
+```bash
+jupyter lab en/labs/labB5_renta_corta.ipynb
+```
+
+Derivations: **mathematical appendix**, sections 10 and 15.
+:::
+::::
+
+## B5 readings {.smaller}
+
+**Required**
+
+- Barron, K., E. Kung and D. Proserpio (2021). The Effect of Home-Sharing on House Prices and Rents: Evidence from Airbnb. *Marketing Science* 40(1).
+
+**Supplementary**
+
+- Bernstein, A., M. Gustafson and R. Lewis (2019). Disaster on the Horizon: The Price Effect of Sea Level Rise. *Journal of Financial Economics* 134(2).
+- Mondragon, J., and J. Wieland (2022). Housing Demand and Remote Work. NBER Working Paper.
+- Borusyak, K., P. Hull and X. Jaravel (2022). Quasi-Experimental Shift-Share Research Designs. *Review of Economic Studies* 89(1).
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit B5. CC BY 4.0.
+:::
