@@ -1,0 +1,160 @@
+---
+title: "A5 · Hedonics, automated valuation and AI"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Weeks 8–9, sessions 15–18"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['A5_envolvente.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+How well does a machine value a home, how do we honestly measure its error, and which decisions can it not make for us?
+:::
+
+1. Interpret the hedonic function as an **envelope** (Rosen, 1974).
+2. Build an **AVM** and measure its error with **spatial** validation.
+3. Choose the valuation according to **judgment** about losses.
+4. Estimate causal effects with flexible controls: **double machine learning**.
+
+## Rosen (1974)
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../../../figuras/en/A5_envolvente.png){width=100%}
+:::
+::: {.column width="45%"}
+$$
+\frac{\partial p(z)}{\partial z_k} = \frac{U_{z_k}}{U_x}
+$$
+
+- The slope reveals willingness to pay **at the observed point**.
+- The full demand for $z_k$ requires exogenous variation in the environment: Rosen's identification problem.
+:::
+::::
+
+## From hedonic regression to AVM
+
+| | Econometric hedonic | Machine-learning AVM |
+|---|---|---|
+| Goal | Interpretable parameters $\beta$ | Prediction $\hat p(z)$ |
+| Functional form | Chosen by the analyst | Learned (trees, boosting, networks) |
+| Relevant error | Standard errors of $\beta$ | **Out-of-sample** error |
+| Risk | Specification bias | Overfitting and leakage |
+
+::: {.fragment .caja}
+Mullainathan and Spiess (2017): the coefficients of a predictive model are not causal parameters. An excellent AVM can have "coefficients" with no interpretation.
+:::
+
+## Measuring error honestly
+
+- Metric: **median percentage error** $\text{med}\,|\hat p/p - 1|$ and interval coverage.
+- **Spatial block validation**: the test fold shares no cells with the training fold.
+- With unobserved neighborhood quality, random validation **understates** the error: neighbors leak information.
+- Equity: check the error by **price level** and by **zone**; AVMs tend to overvalue cheap homes and undervalue expensive ones (regression to the mean).
+
+## Judgment: which quantile?
+
+Loss $c_o$ from overvaluing and $c_u$ from undervaluing:
+
+$$
+\hat v^* = F_V^{-1}\!\left(\frac{c_u}{c_u + c_o}\right)
+$$
+
+| User | Costlier error | Quantile |
+|---|---|---|
+| Bank lending against the appraisal as collateral | Overvaluing | Low |
+| Seller setting a list price | Undervaluing | High |
+| Tax authority (cadastre) | Depends on the equity rule | Declared |
+
+::: {.fragment .plano}
+The same AVM yields different decisions depending on judgment. Prediction is cheap; judgment about losses is not.
+:::
+
+## Double machine learning
+
+$$
+Y = \theta D + g(X) + U, \qquad D = m(X) + V
+$$
+
+1. Predict $Y$ and $D$ with machine learning using $X$, with **cross-fitting**.
+2. Regress residual on residual: $\hat\theta = \sum \tilde V \tilde Y / \sum \tilde V^2$.
+3. The score is **orthogonal**: first-order errors in $\hat g, \hat m$ do not bias $\hat\theta$.
+
+::: {.fragment .caja}
+With spatial data, the folds must be **spatial blocks**. In the lab, the simple difference understates the effect of a remodel; DML recovers it.
+:::
+
+## System effects
+
+- When many agents use the same predictor, their errors become **correlated**: buyers, banks and sellers anchor on the same number.
+- Feedback: AVM-based list prices ⇒ transactions ⇒ AVM training data (a valuation "bullwhip").
+- Governance: document data, version, error by segment and permitted use of each model.
+
+## Data for AVMs in Mexico
+
+| Source | What it provides | Restriction |
+|---|---|---|
+| Portal listings | Asking price and attributes | Only with the owner's permission; asking is not closing |
+| Appraisals (SHF) | Appraised value with a mortgage | Public aggregates; restricted microdata |
+| Municipal cadastre | Cadastral value, area | Heterogeneous across municipalities |
+| DENUE, OSM, Census | Surroundings and accessibility | Different cutoff dates |
+
+## Lab A5
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labA5_avm.ipynb`**
+
+AVM with gradient boosting, random vs. spatial block validation, the quantile under asymmetric losses, and DML for the effect of a remodel.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+**Assignment 3** · due in week 10
+
+```bash
+jupyter lab en/labs/labA5_avm.ipynb
+```
+
+Derivations: **mathematical appendix**, sections 7, 9.6, 10 and 15.
+:::
+::::
+
+## A5 readings {.smaller}
+
+**Required**
+
+- Rosen, S. (1974). Hedonic Prices and Implicit Markets. *Journal of Political Economy* 82(1).
+- Mullainathan, S., and J. Spiess (2017). Machine Learning: An Applied Econometric Approach. *Journal of Economic Perspectives* 31(2).
+
+**Supplementary**
+
+- Case, K., and R. Shiller (1989). The Efficiency of the Market for Single-Family Homes. *American Economic Review* 79(1).
+- Chernozhukov, V. et al. (2018). Double/Debiased Machine Learning. *Econometrics Journal* 21(1).
+- Gans, J. (2025). Book on the microeconomics of AI (prediction, judgment and action). MIT Press.
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit A5. CC BY 4.0.
+:::
