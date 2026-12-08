@@ -8,6 +8,7 @@ format:
   html:
     theme: [default, ../diapositivas/_tema/documento.scss]
     include-in-header: ../diapositivas/_tema/fuentes.html
+    include-after-body: ../diapositivas/_tema/idioma.html
     toc: true
     toc-depth: 2
     toc-location: left
