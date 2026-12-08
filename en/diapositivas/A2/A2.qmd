@@ -1,0 +1,165 @@
+---
+title: "A2 · User cost, tenure and demand"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 3, sessions 5–6"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['A2_precio_renta.png', 'L0_precio_vs_g.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+Why does a household rent or buy, how much housing does it demand, and what price is consistent with the rent it pays?
+:::
+
+1. Derive the **user cost** and the fundamental price $P^* = R/uc$.
+2. Explain why the price-to-rent ratio changes with **rates and expectations**.
+3. Estimate income elasticities of demand with **permanent income**.
+4. Identify where arbitrage fails in Mexico: credit, informality, housing funds.
+
+## Arbitrage between renting and buying
+
+Buying costs, per peso and per year: the rate $i$, property tax $\tau$, depreciation and maintenance $\delta$, a risk and illiquidity premium $\gamma$; in exchange one earns appreciation $g$.
+
+$$
+R = P\,(i + \tau + \delta + \gamma - g) \equiv P\,uc
+\qquad\Longrightarrow\qquad
+P^* = \frac{R}{uc}
+$$
+
+::: {.fragment .caja}
+Price is the value of an asset: it depends on rent **and** on the discount rate and expectations. A high price-to-rent ratio does not prove a bubble.
+:::
+
+## Rates, expectations and the price-to-rent ratio
+
+![](../../../figuras/en/A2_precio_renta.png){height="600px"}
+
+## Convexity and rational bubbles
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../../../figuras/en/L0_precio_vs_g.png){width=100%}
+:::
+::: {.column width="45%"}
+- $\partial^2 P^*/\partial g^2 > 0$: by **Jensen**, dispersion in expectations raises the expected price.
+- If $g \ge i+\tau+\delta+\gamma$, the fundamental is not finite: the **rational bubble** condition.
+- General solution: $P_t = \sum_j \frac{E_t R_{t+j}}{(1+c)^{j+1}} + B_t$, with $E_tB_{t+1} = (1+c)B_t$.
+:::
+::::
+
+## Taxes and leverage
+
+$$
+i \;\longrightarrow\; \ell\, i_m (1 - t_y) + (1-\ell)\, i_a
+$$
+
+- $\ell$: financed share; $i_m$: mortgage rate; $t_y$: marginal tax rate if interest is deductible; $i_a$: alternative return on the down payment.
+- In Mexico the deduction of **real interest** exists with caps; its weight in $uc$ is smaller than in the US (Lab 0, exercise 2).
+- For a worker with an INFONAVIT loan, $i_m$ is the fund's rate and the "down payment" includes the **housing sub-account**: its opportunity cost is that sub-account's return.
+
+## Demand for housing services
+
+$$
+\max_{h,x}\ U(h,x) \quad \text{s.t.} \quad r\,h + x = y
+\qquad\Rightarrow\qquad h^* = \alpha\,\frac{y}{r}\ \ \text{(Cobb–Douglas)}
+$$
+
+- Income elasticity $\varepsilon_y$ and price elasticity $\varepsilon_r$; with CES, $\varepsilon_r = -\sigma + (\sigma-1)s_h$.
+- **Permanent income**: with current income measured with transitory error, OLS **attenuates** $\hat\beta$:
+
+$$
+\operatorname{plim}\hat\beta = \beta\,\frac{\operatorname{Var}(\ln y^P)}{\operatorname{Var}(\ln y^P)+\operatorname{Var}(v)}
+$$
+
+- Instruments: education, occupation, income in earlier periods.
+
+## Tenure in Mexico and the region
+
+| Feature | Implication for the model |
+|---|---|
+| High ownership share, also among low-income households | Tenure does not respond only to arbitrage $R$ vs. $P\,uc$ |
+| Borrowed or family housing | A third state that the two-option model omits |
+| Incremental self-building | "Buying" is a sequence of investments, not a single act |
+| Credit through workers' funds | Different $uc$ for formal and informal workers |
+
+::: {.fragment .plano}
+Measurement: ENIGH (tenure, spending, imputed rent), ENVI 2020 (needs and financing). Every percentage cited requires its measurement sheet and its vintage.
+:::
+
+## When arbitrage fails
+
+- **Credit constraints**: the household wants to buy but cannot finance it ⇒ $R < P\,uc$ for that household.
+- **Informality**: without a formal income history there is no mortgage; the alternative is to self-build or rent in the informal market.
+- **Transaction costs**: taxes, titling and search make the decision depend on the expected **length of stay**.
+- **Risk**: housing concentrates household wealth; $\gamma$ is higher for those who cannot diversify.
+
+## Prediction, judgment and action
+
+| | In the decision to buy |
+|---|---|
+| **Prediction** | $g$, future rent, future rate, probability of staying |
+| **Judgment** | Cost of being wrong in each direction; premium $\gamma$; horizon |
+| **Action** | Buy, rent, wait; down payment and term |
+
+::: {.caja .amarilla}
+Platforms and AVMs make prediction cheaper. Value shifts to judgment: which assumption on $g$ and $\gamma$ is defensible for *this* household.
+:::
+
+## Lab A2
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/lab00_costo_uso.ipynb`**
+
+Fundamental price, sensitivity to $i$ and $g$, implied appreciation, a Jensen simulation and the prediction–judgment–action framework.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+**Assignment 1, part A** · due in week 3
+
+```bash
+jupyter lab en/labs/lab00_costo_uso.ipynb
+```
+
+Derivations: **mathematical appendix**, sections 2 and 4.
+:::
+::::
+
+## A2 readings {.smaller}
+
+**Required**
+
+- Poterba, J. (1984). Tax Subsidies to Owner-Occupied Housing: An Asset-Market Approach. *Quarterly Journal of Economics* 99(4).
+- Himmelberg, C., C. Mayer and T. Sinai (2005). Assessing High House Prices: Bubbles, Fundamentals and Misperceptions. *Journal of Economic Perspectives* 19(4).
+
+**Supplementary**
+
+- Glaeser, E. L., and J. Gyourko (2018). The Economic Implications of Housing Supply. *JEP* 32(1).
+- Piazzesi, M., and M. Schneider (2016). Housing and Macroeconomics. *Handbook of Macroeconomics*, vol. 2.
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit A2. CC BY 4.0.
+:::
