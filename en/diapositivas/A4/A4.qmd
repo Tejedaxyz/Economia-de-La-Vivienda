@@ -1,0 +1,133 @@
+---
+title: "A4 · Supply, land and regulation"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 7, sessions 13–14"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['A4_elasticidad.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+Faced with the same demand shock, why do prices rise in some cities while others build?
+:::
+
+1. Use the **supply elasticity** to predict the split between price and quantity.
+2. Explain **geographic and regulatory** constraints (Saiz, 2010).
+3. Measure the **regulatory tax**: price minus the cost of building.
+4. Understand the Mexican experience: peripheral expansion, abandonment and urban containment.
+
+## How a shock is split
+
+$$
+\hat P = \frac{d}{\varepsilon_D + \varepsilon_S}, \qquad \hat Q = \frac{\varepsilon_S\,d}{\varepsilon_D + \varepsilon_S}, \qquad \frac{\hat Q}{\hat P} = \varepsilon_S
+$$
+
+![](../../../figuras/en/A4_elasticidad.png){height="540px"}
+
+## Saiz (2010): geography and regulation
+
+$$
+\ln \varepsilon_S = \gamma_0 + \gamma_1\,\text{slope} + \gamma_2\,\text{water} + \gamma_3\,\text{regulation}
+$$
+
+- **Slope**: share of land with slope > 15% within a 50 km radius.
+- **Water**: share covered by sea, lakes or wetlands.
+- **Endogenous regulation**: owners vote for more restrictions when prices rise; it is instrumented with historical or institutional variables.
+
+::: {.fragment .caja}
+Geography is exogenous; regulation is not. A regression of prices on regulation without an instrument confuses cause and effect.
+:::
+
+## The regulatory tax
+
+$$
+\text{tax} = P - \big(k_{\text{construction}} + p_L^{\text{marginal}}\big)
+$$
+
+- Glaeser, Gyourko and Saks (2005): in markets with unconstrained supply, price converges to construction cost plus marginal land.
+- If marginal land is cheap and still $P \gg k$, the difference is an **implicit tax** from restrictions on building.
+- Measurement: construction costs per m² by type (industry chambers, appraisals) and land prices by zone; both with a measurement sheet.
+
+## The microgeography of supply
+
+- Baum-Snow and Han (2024): elasticity varies **within** the city; it is higher at the periphery (available land) than in built-up central areas.
+- Implication: a demand shock in the center goes to price; at the periphery, to quantity.
+- Modern data: satellite building footprints (Open Buildings), elevation models and water bodies to measure constraints at fine scale.
+
+## Mexico: the housing transition
+
+- 2000–2012: expansion of housing-fund credit and mass production at the periphery, on cheap land far from jobs.
+- Documented outcome: **uninhabited or abandoned** housing in distant developments, high in some cities.
+- Policy response: **urban containment perimeters** (CONAVI) that make subsidies conditional on location.
+
+::: {.fragment .plano}
+Reading it with the model: peripheral land made supply very elastic *in quantity*, but the generalized user cost (housing + commuting + time) of that supply was high. The elasticity that matters is that of **well-located** housing.
+:::
+
+## Measuring supply
+
+| Variable | Source | Caveat |
+|---|---|---|
+| Stock and changes | Census 2020, building footprints | Definition of inhabited vs. private dwelling |
+| Formal production | RUV (Banxico EconLab), SNIIV | Registered housing only |
+| Slope, water | Elevation models, INEGI cartography | Radius and threshold declared in the sheet |
+| Regulation | Urban development plans | Build a reproducible index |
+
+## Lab A4
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labA4_oferta.ipynb`**
+
+Implied elasticity $\Delta\ln Q/\Delta\ln P$, geographic and regulatory determinants, and the endogeneity of regulation.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+Lab exercise · no associated assignment
+
+```bash
+jupyter lab en/labs/labA4_oferta.ipynb
+```
+
+Derivations: **mathematical appendix**, section 8.
+:::
+::::
+
+## A4 readings {.smaller}
+
+**Required**
+
+- Saiz, A. (2010). The Geographic Determinants of Housing Supply. *Quarterly Journal of Economics* 125(3).
+
+**Supplementary**
+
+- Glaeser, E., J. Gyourko and R. Saks (2005). Why Is Manhattan So Expensive? Regulation and the Rise in Housing Prices. *Journal of Law and Economics* 48(2).
+- Baum-Snow, N., and L. Han (2024). The Microgeography of Housing Supply. *Journal of Political Economy*.
+- Monkkonen, P. (2011). The Housing Transition in Mexico. *Urban Affairs Review* 47(5).
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit A4. CC BY 4.0.
+:::
