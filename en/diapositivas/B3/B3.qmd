@@ -1,0 +1,151 @@
+---
+title: "B3 · Housing policy and subsidies"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 14, sessions 27–28"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['B3_incidencia.png', 'B3_frontera.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+What works better: subsidizing the buyer, the builder, or building directly? And where?
+:::
+
+1. Compute the **incidence** of a subsidy with inelastic supply.
+2. Evaluate **direct supply** programs and their **location**.
+3. Know the evidence on **upgrading** (Piso Firme) and on **rent control**.
+4. Design an **ex ante evaluation** with explicit assumptions.
+
+## Incidence of a demand subsidy
+
+:::: {.columns}
+::: {.column width="58%"}
+![](../../../figuras/en/B3_incidencia.png){width=100%}
+:::
+::: {.column width="42%"}
+$$
+\hat P = \frac{\varepsilon_D}{\varepsilon_D+\varepsilon_S}\,\sigma
+$$
+
+- With $\varepsilon_S \to 0$, the subsidy goes into price.
+- A demand subsidy where supply is inelastic benefits **landowners**.
+:::
+::::
+
+## Instruments in the region
+
+| Type | Examples | Main risk |
+|---|---|---|
+| Demand subsidy | Mi Casa Ya (Colombia), Techo Propio (Peru), Chile's housing subsidies | Capitalization into prices |
+| Direct supply | Vivienda para el Bienestar (Mexico), Minha Casa Minha Vida (Brazil) | Peripheral location |
+| Upgrading | Piso Firme (Mexico), upgrading in settlements | Scale and targeting |
+| Rent regulation | Rent control | Lower rental supply |
+
+## Vivienda para el Bienestar
+
+- A federal **direct supply** program with a six-year target of 1.8 million homes, run by CONAVI and the housing funds.
+- Targeted at low-income households, including workers with no prior access to credit.
+- To evaluate: **location** relative to jobs, fiscal cost per home, crowding out of private production, actual occupancy.
+
+::: {.fragment .plano}
+Progress figures are published in press conferences and on SNIIV; cite each with date and source, and distinguish contracted, under construction and delivered.
+:::
+
+## Cheap land is far away
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../../../figuras/en/B3_frontera.png){width=100%}
+:::
+::: {.column width="45%"}
+Gravity accessibility:
+
+$$
+A_j = \sum_k E_k\, e^{-\beta\, t_{jk}}
+$$
+
+- Choosing by land cost minimizes program spending and **maximizes** the household's commuting cost.
+- The generalized user cost includes time and transport.
+:::
+::::
+
+## Evidence: upgrading
+
+- Cattaneo et al. (2009): replacing dirt floors with cement in Mexico improved **child health** indicators (parasites, diarrhea, anemia) and adults' reported **well-being**.
+- Identification: geographic variation in program rollout between comparable cities.
+- Galiani et al. (2017): emergency housing in settlements in El Salvador, Mexico and Uruguay improved well-being and perceived safety, with smaller effects on other outcomes.
+
+## Evidence: rent control
+
+- Diamond, McQuade and Qian (2019): the expansion of rent control in San Francisco benefited covered tenants (fewer moves), but landlords **withdrew housing** from the rental market (conversion, redevelopment).
+- Equilibrium result: lower rental supply and higher rents for those not covered.
+
+::: {.fragment .caja}
+General lesson: a policy that fixes prices or subsidizes without touching supply transfers the benefit, it does not create it. The evaluation question is always **who** captures it.
+:::
+
+## Ex ante evaluation: template
+
+1. **Target population** and a measurable eligibility rule.
+2. **Counterfactual**: what the household would have done without the program (rent, self-build, share).
+3. **Location**: accessibility, services, climate risk.
+4. **Equilibrium**: local supply elasticity; effects on neighboring prices.
+5. **Fiscal cost** per household served and per unit of accessibility.
+6. **Monitoring indicators** with source and frequency.
+
+## Lab B3
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labB3_localizacion.ipynb`**
+
+Gravity accessibility, the cost–accessibility frontier and three rules for choosing social-housing sites.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+**Assignment 5** · due in week 15
+
+```bash
+jupyter lab en/labs/labB3_localizacion.ipynb
+```
+
+Derivations: **mathematical appendix**, sections 10 and 14.
+:::
+::::
+
+## B3 readings {.smaller}
+
+**Required**
+
+- Cattaneo, M., S. Galiani, P. Gertler, S. Martínez and R. Titiunik (2009). Housing, Health, and Happiness. *American Economic Journal: Economic Policy* 1(1).
+- Diamond, R., T. McQuade and F. Qian (2019). The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality. *American Economic Review* 109(9).
+
+**Supplementary**
+
+- Galiani, S., P. Gertler, R. Undurraga, R. Cooper, S. Martínez and A. Ross (2017). Shelter from the Storm: Upgrading Housing Infrastructure in Latin American Slums. *Journal of Urban Economics* 98.
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit B3. CC BY 4.0.
+:::
