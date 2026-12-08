@@ -1,7 +1,7 @@
 name: sitio
 
-# Publica la página del curso en GitHub Pages con cada cambio en main:
-# sitio/index.html + diapositivas generadas desde Quarto con datos congelados.
+# Publica la página del curso en GitHub Pages con cada cambio en main, en dos idiomas:
+# español en la raíz (sitio/index.html, diapositivas/, documentos/) e inglés en en/ (misma estructura).
 
 on:
   push:
@@ -31,17 +31,23 @@ jobs:
       - run: python figuras_curso.py --verificar-datos
       - run: quarto render diapositivas
       - run: quarto render documentos
-      - name: Armar el sitio (misma estructura que el repositorio)
+      - run: quarto render en/diapositivas
+      - run: quarto render en/documentos
+      - name: Armar el sitio (misma estructura que el repositorio; inglés en en/)
         run: |
-          mkdir -p _site/diapositivas/_tema _site/documentos/tareas
+          mkdir -p _site/diapositivas/_tema
           cp sitio/index.html _site/index.html
-          for u in A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 B5; do
-            mkdir -p _site/diapositivas/$u && cp diapositivas/$u/$u.html _site/diapositivas/$u/
+          mkdir -p _site/en && cp en/index.html _site/en/index.html
+          for L in "" "en/"; do
+            mkdir -p _site/${L}documentos/tareas
+            for u in A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 B5; do
+              mkdir -p _site/${L}diapositivas/$u && cp ${L}diapositivas/$u/$u.html _site/${L}diapositivas/$u/
+            done
+            cp ${L}documentos/anexo-matematico.html _site/${L}documentos/
+            cp ${L}documentos/tareas/*.html _site/${L}documentos/tareas/
           done
-          # MathJax local (Apache-2.0, con su licencia): las diapositivas y documentos lo cargan por ruta relativa
+          # MathJax local (Apache-2.0, con su licencia): ambos idiomas lo cargan por ruta relativa desde aquí
           cp -r diapositivas/_tema/mathjax _site/diapositivas/_tema/mathjax
-          cp documentos/anexo-matematico.html _site/documentos/
-          cp documentos/tareas/*.html _site/documentos/tareas/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
