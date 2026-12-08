@@ -1,7 +1,10 @@
 """Estilo de figuras del curso: el mismo de las diapositivas y del sitio.
 
 Blanco, negro, concreto y un solo acento amarillo de obra. Las figuras con datos sintéticos
-llevan la marca en el título y una franja diagonal discreta.
+llevan la marca en el título.
+
+Bilingüe: `estilo(idioma="en")` o `idioma("en")` cambia los textos generados por `titulo` y por
+`t("texto en español", "English text")`, que usan las figuras del curso. Por omisión, español.
 """
 from __future__ import annotations
 
@@ -13,6 +16,21 @@ CONCRETO = "#d8d8d4"
 GRIS = "#6b6b66"
 AMARILLO = "#ffe600"
 SERIES = [TINTA, "#8a8a84", "#b9a400", "#4d4d49"]
+_IDIOMA = {"actual": "es"}
+
+
+def idioma(nuevo: str | None = None) -> str:
+    """Fija ("es" o "en") o consulta el idioma de las figuras."""
+    if nuevo is not None:
+        if nuevo not in ("es", "en"):
+            raise ValueError("idioma debe ser 'es' o 'en'")
+        _IDIOMA["actual"] = nuevo
+    return _IDIOMA["actual"]
+
+
+def t(es: str, en: str) -> str:
+    """Texto en el idioma activo."""
+    return en if _IDIOMA["actual"] == "en" else es
 
 
 def _fuente() -> list[str]:
@@ -22,7 +40,9 @@ def _fuente() -> list[str]:
     return ["Hanken Grotesk", "DejaVu Sans"] if "Hanken Grotesk" in disponibles else ["DejaVu Sans"]
 
 
-def estilo() -> None:
+def estilo(idioma_figuras: str | None = None) -> None:
+    if idioma_figuras:
+        idioma(idioma_figuras)
     mpl.rcParams.update({
         "figure.figsize": (8, 4.2), "figure.dpi": 120, "savefig.dpi": 200,
         "savefig.bbox": "tight", "font.family": _fuente(),
@@ -36,10 +56,12 @@ def estilo() -> None:
 
 
 def titulo(ax, texto: str, sintetico: bool = False, fuente: str = "", nota: bool = True, y_nota: float = -0.22) -> None:
-    ax.set_title(texto + ("  [SINTÉTICO]" if sintetico else ""))
+    ax.set_title(texto + (t("  [SINTÉTICO]", "  [SYNTHETIC]") if sintetico else ""))
     if nota and (fuente or sintetico):
-        nota = "Datos sintéticos de práctica; no usar para conclusiones." if sintetico else ""
-        ax.annotate(" ".join(x for x in (f"Fuente: {fuente}." if fuente else "", nota) if x),
+        nota = t("Datos sintéticos de práctica; no usar para conclusiones.",
+                 "Synthetic practice data; not for conclusions.") if sintetico else ""
+        etiqueta = t("Fuente", "Source")
+        ax.annotate(" ".join(x for x in (f"{etiqueta}: {fuente}." if fuente else "", nota) if x),
                     xy=(0, y_nota), xycoords="axes fraction", fontsize=9, color=GRIS, ha="left")
 
 
