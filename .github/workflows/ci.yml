@@ -27,10 +27,10 @@ jobs:
       - run: pip install -r requirements.txt && pip install -e .
       - run: pytest -q
       - run: python figuras_curso.py --verificar-datos
-      - name: Ejecutar los 11 laboratorios de principio a fin
+      - name: Ejecutar los 22 laboratorios (español e inglés) de principio a fin
         shell: bash
         run: |
-          for nb in labs/lab*.ipynb; do
+          for nb in labs/lab*.ipynb en/labs/lab*.ipynb; do
             case "$nb" in *_ejecutado.ipynb) continue;; esac
             jupyter nbconvert --to notebook --execute "$nb" --output "$(basename "$nb" .ipynb)_ejecutado" --ExecutePreprocessor.timeout=900
           done
@@ -49,9 +49,13 @@ jobs:
       - run: python diapositivas/_tema/preparar.py
       - run: quarto render diapositivas
       - run: quarto render documentos
+      - run: quarto render en/diapositivas
+      - run: quarto render en/documentos
       - uses: actions/upload-artifact@v4
         with:
           name: diapositivas-y-documentos
           path: |
             diapositivas/*/*.html
             documentos/**/*.html
+            en/diapositivas/*/*.html
+            en/documentos/**/*.html
