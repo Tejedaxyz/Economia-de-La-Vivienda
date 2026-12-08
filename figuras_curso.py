@@ -1,6 +1,7 @@
 """Regenera todas las figuras del curso sin conexión.
 
-    python figuras_curso.py                    # figuras en figuras/
+    python figuras_curso.py                    # figuras en figuras/ (es) y figuras/en/ (en)
+    python figuras_curso.py --idioma en        # solo inglés
     python figuras_curso.py --verificar-datos  # primero verifica sha256 de las instantáneas
 
 Si una serie no tiene instantánea real, la figura usa datos sintéticos y lo dice en su título.
@@ -23,7 +24,7 @@ import pandas as pd  # noqa: E402
 from vivienda import cargar, hamilton, hp  # noqa: E402
 from vivienda import datos as D  # noqa: E402
 from vivienda.costo_uso import Supuestos, costo_uso, precio_fundamental  # noqa: E402
-from vivienda.graficas import estilo, titulo, AMARILLO, TINTA, GRIS  # noqa: E402
+from vivienda.graficas import estilo, titulo, idioma, t, AMARILLO, TINTA, GRIS  # noqa: E402
 
 SALIDA = Path(__file__).resolve().parent / "figuras"
 
@@ -55,14 +56,14 @@ def fig_cuatro_cuadrantes(ruta):
     ax.plot(*zip(*pts), "o", color=AMARILLO, mec=TINTA, ms=9, zorder=5)
     kw = dict(fontsize=11, color=TINTA)
     ax.text(0.97, -0.05, "Stock S", ha="right", va="top", **kw)
-    ax.text(0.03, 0.97, "Renta R", va="top", **kw)
-    ax.text(-0.97, -0.05, "Precio P", ha="left", va="top", **kw)
-    ax.text(0.03, -0.97, "Construcción C", va="bottom", **kw)
-    ax.text(0.62, 0.72, "I. Mercado de espacio\nR = D(S, Y)", fontsize=10)
-    ax.text(-0.95, 0.12, "II. Mercado de activos\nP = R / uc", fontsize=10)
-    ax.text(-0.55, -0.92, "III. Construcción\nC = f(P − costo)", fontsize=10)
+    ax.text(0.03, 0.97, t("Renta R", "Rent R"), va="top", **kw)
+    ax.text(-0.97, -0.05, t("Precio P", "Price P"), ha="left", va="top", **kw)
+    ax.text(0.03, -0.97, t("Construcción C", "Construction C"), va="bottom", **kw)
+    ax.text(0.62, 0.72, t("I. Mercado de espacio\nR = D(S, Y)", "I. Space market\nR = D(S, Y)"), fontsize=10)
+    ax.text(-0.95, 0.12, t("II. Mercado de activos\nP = R / uc", "II. Asset market\nP = R / uc"), fontsize=10)
+    ax.text(-0.55, -0.92, t("III. Construcción\nC = f(P − costo)", "III. Construction\nC = f(P − cost)"), fontsize=10)
     ax.text(0.45, -0.75, "IV. Stock\nΔS = C − δS", fontsize=10)
-    ax.set_title("Modelo de cuatro cuadrantes (DiPasquale y Wheaton, 1992)")
+    ax.set_title(t("Modelo de cuatro cuadrantes (DiPasquale y Wheaton, 1992)", "Four-quadrant model (DiPasquale and Wheaton, 1992)"))
     fig.savefig(ruta)
     plt.close(fig)
 
@@ -72,9 +73,9 @@ def fig_indices(ruta):
     series, sint = {}, False
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        for fid, et in [("shf_ipv_nacional", "SHF (México, avalúos)"),
-                        ("dane_ipvn", "DANE IPVN (Colombia, vivienda nueva)"),
-                        ("bcb_ivgr", "BCB IVG-R (Brasil, garantías)")]:
+        for fid, et in [("shf_ipv_nacional", t("SHF (México, avalúos)", "SHF (Mexico, appraisals)")),
+                        ("dane_ipvn", t("DANE IPVN (Colombia, vivienda nueva)", "DANE IPVN (Colombia, new housing)")),
+                        ("bcb_ivgr", t("BCB IVG-R (Brasil, garantías)", "BCB IVG-R (Brazil, collateral values)"))]:
             s, f = cargar(fid)
             sint |= f.sintetico
             q = s.resample("QS").mean()
@@ -83,11 +84,11 @@ def fig_indices(ruta):
     for et, s in series.items():
         a.plot(s.index, s, label=et)
         b.plot(s.index, 100 * hamilton(s)["ciclo"], label=et)
-    titulo(a, "Precios de vivienda nominales, log (2010 = 0)", sint, nota=False)
+    titulo(a, t("Precios de vivienda nominales, log (2010 = 0)", "Nominal house prices, log (2010 = 0)"), sint, nota=False)
     a.legend(loc="upper left", fontsize=9)
     b.axhline(0, color=TINTA, lw=0.8)
-    titulo(b, "Ciclo de Hamilton (h = 8, p = 4), % de la tendencia", sint,
-           "SHF, DANE, BCB; elaboración propia")
+    titulo(b, t("Ciclo de Hamilton (h = 8, p = 4), % de la tendencia", "Hamilton cycle (h = 8, p = 4), % of trend"), sint,
+           t("SHF, DANE, BCB; elaboración propia", "SHF, DANE, BCB; own calculations"))
     fig.savefig(ruta)
     plt.close(fig)
 
@@ -103,8 +104,8 @@ def fig_hamilton_vs_hp(ruta):
     ax.plot(real.index, 100 * hp(real)["ciclo"], label="HP (λ = 1600)", ls="--")
     ax.axhline(0, color=TINTA, lw=0.8)
     ax.legend()
-    titulo(ax, "Ciclo del precio real de vivienda en México: Hamilton vs. HP", f.sintetico,
-           "SHF e INEGI (INPC); elaboración propia")
+    titulo(ax, t("Ciclo del precio real de vivienda en México: Hamilton vs. HP", "Real house price cycle in Mexico: Hamilton vs. HP"), f.sintetico,
+           t("SHF e INEGI (INPC); elaboración propia", "SHF and INEGI (CPI); own calculations"))
     fig.savefig(ruta)
     plt.close(fig)
 
@@ -117,14 +118,14 @@ def fig_costo_uso(ruta):
     fig, ax = plt.subplots()
     ax.plot(100 * g, pf, color=TINTA)
     ax.axvline(100 * s.g, color=AMARILLO, lw=6, alpha=0.6)
-    ax.set_xlabel("Apreciación nominal esperada g (% anual)")
-    ax.set_ylabel("Precio fundamental (millones de pesos)")
+    ax.set_xlabel(t("Apreciación nominal esperada g (% anual)", "Expected nominal appreciation g (% per year)"))
+    ax.set_ylabel(t("Precio fundamental (millones de pesos)", "Fundamental price (million pesos)"))
     ax.set_ylim(0, 12)
-    ax.annotate("escenario base g = 7%", xy=(7, float(precio_fundamental(10_000, costo_uso(
+    ax.annotate(t("escenario base g = 7%", "baseline g = 7%"), xy=(7, float(precio_fundamental(10_000, costo_uso(
         s.i, s.tau, s.delta, s.gamma, s.g)) / 1e6)), xytext=(1, 6), fontsize=10,
         arrowprops=dict(arrowstyle="-", color=GRIS))
-    titulo(ax, "Precio fundamental con renta de $10,000/mes, según g", False,
-           "supuestos ilustrativos del Laboratorio 0 (i=11.6%, τ=0.1%, δ=2.5%, γ=2%)", y_nota=-0.24)
+    titulo(ax, t("Precio fundamental con renta de $10,000/mes, según g", "Fundamental price with rent of $10,000/month, by g"), False,
+           t("supuestos ilustrativos del Laboratorio 0 (i=11.6%, τ=0.1%, δ=2.5%, γ=2%)", "illustrative Lab 0 assumptions (i=11.6%, τ=0.1%, δ=2.5%, γ=2%)"), y_nota=-0.24)
     fig.savefig(ruta)
     plt.close(fig)
 
@@ -142,6 +143,8 @@ FIGURAS.update(FIGURAS_MODELOS)
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verificar-datos", action="store_true")
+    ap.add_argument("--idioma", choices=["es", "en", "ambos"], default="ambos",
+                    help="es: figuras/; en: figuras/en/; ambos (por omisión)")
     a = ap.parse_args(argv)
     codigo = 0
     if a.verificar_datos:
@@ -152,11 +155,14 @@ def main(argv=None) -> int:
             print(v.to_string(index=False))
             codigo = 0 if v["ok"].all() else 1
         print(D.estado()[["fuente", "datos", "verificado"]].to_string(index=False))
-    estilo()
-    SALIDA.mkdir(exist_ok=True)
-    for nombre, fn in FIGURAS.items():
-        fn(SALIDA / nombre)
-        print("✓", nombre)
+    for lang in (["es", "en"] if a.idioma == "ambos" else [a.idioma]):
+        estilo(lang)
+        salida = SALIDA if lang == "es" else SALIDA / "en"
+        salida.mkdir(parents=True, exist_ok=True)
+        for nombre, fn in FIGURAS.items():
+            fn(salida / nombre)
+            print("✓", lang, nombre)
+    idioma("es")
     return codigo
 
 

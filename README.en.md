@@ -1,0 +1,81 @@
+# Housing Economics: Mexico and Latin America
+
+[Español](README.md) · **English**
+
+Open, reproducible materials for the course *Housing Economics: Mexico and Latin America* (*Economía de la Vivienda*; Dr. Leonardo González Tejeda, spring 2027 edition): Quarto slides, Jupyter labs, the `vivienda` package and the infrastructure to freeze official data. The course is bilingual: the English version lives in `en/` with the same structure as the Spanish one.
+
+Published site: https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/ · Spanish: https://tejedaxyz.github.io/Economia-de-La-Vivienda/
+
+| Content | License |
+|---|---|
+| Slides, notes, assignments and site (`diapositivas/`, `sitio/`, `en/`, lab text) | [CC BY 4.0](LICENSE-CONTENIDO.md) |
+| Code (`src/`, `tests/`, `figuras_curso.py`, lab code cells) | [MIT](LICENSE) |
+| Data (`datos/congelados/`) | Each publisher's; see [FUENTES.md](FUENTES.md) |
+
+## Structure
+
+```
+Economia-de-La-Vivienda/
+├── src/vivienda/          package: data, filters, user cost, measurement sheets, spatial,
+│                          econometrics (LP, DML, DiD, RD) and simulated worlds
+├── datos/                 source catalog (fuentes.yaml), frozen snapshots with sha256,
+│                          SYNTHETIC test data, API response samples
+├── labs/ · en/labs/       11 labs (Spanish · English): lab00 (user cost), A1, A3–A6, B1–B5
+├── diapositivas/ · en/diapositivas/   Quarto reveal.js: the 11 units (A1–A6, B1–B5)
+├── documentos/ · en/documentos/       mathematical appendix and Assignments 1–5
+├── sitio/index.html · en/index.html   public course page
+├── tests/                 pytest (includes bilingual parity checks)
+├── figuras/               output of figuras_curso.py: Spanish in figuras/, English in figuras/en/
+└── figuras_curso.py       regenerates every figure offline, in both languages
+```
+
+Function, variable and measurement-sheet field names stay in Spanish in both versions, because they are the `vivienda` package's API (for example, `costo_uso` = user cost, `ficha` = measurement sheet, `cargar` = load, `congelar` = freeze).
+
+## Reproduce it on your computer
+
+```bash
+git clone --filter=blob:none https://github.com/Tejedaxyz/Economia-de-La-Vivienda.git
+cd Economia-de-La-Vivienda
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt && pip install -e .
+python figuras_curso.py --verificar-datos             # offline; --idioma en for English only
+pytest -q
+```
+
+Slides and documents (requires [Quarto](https://quarto.org) ≥ 1.5):
+
+```bash
+python diapositivas/_tema/preparar.py                 # once: local MathJax and fonts
+quarto render en/diapositivas                         # the 11 English decks
+quarto render en/documentos                           # appendix and assignments in English
+```
+
+## Data: freeze, verify, never depend on the network on exam day
+
+1. Copy `.env.example` to `.env` and add your tokens (Banxico SIE and INEGI are free, with registration).
+2. Review the entries in `datos/fuentes.yaml` marked `verificado: false`: identifiers or URLs that must be confirmed in the publisher's catalog before freezing.
+3. Freeze and verify:
+
+```bash
+python -m vivienda congelar --fuente todas          # download, save CSV and record sha256
+python -m vivienda verificar                        # recompute hashes against the manifest
+python -m vivienda estado                           # which series are real and which synthetic
+```
+
+If a real snapshot is missing, the labs fall back to the synthetic version in `datos/prueba/` and **every figure says so in its title**. No course conclusion is ever written with synthetic data.
+
+## Labs: the simulated world first
+
+Every lab from A3 to B5 starts in a simulated world (`vivienda.simulaciones`) with known true parameters and checks that the estimator recovers them; `tests/test_modelos.py` verifies this on every change. Then it is repeated with frozen real data. No number from a simulated world describes Mexico or the region. Continuous integration runs all 22 notebooks (Spanish and English) from top to bottom on Linux, Windows and macOS.
+
+## AI use
+
+Every submission includes a brief first-person statement of what was asked of an AI assistant and what was checked by hand. See the course site.
+
+## Cite
+
+See [CITATION.cff](CITATION.cff). Cite the tagged version you used.
+
+## Credits
+
+The structure (three questions, blocks A/B, offline replication, CC BY 4.0 + MIT) follows Jorge Alonso-Ortiz's Advanced Macroeconomics course (ITAM). The course info, published solutions, instructor notes and downloadable package follow MIT OpenCourseWare practices. Neither institution endorses this course. The course does not incorporate OCW material (CC BY-NC-SA 4.0) into its slides; it only links to it.

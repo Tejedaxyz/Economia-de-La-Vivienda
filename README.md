@@ -1,7 +1,6 @@
-<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/eddc255b-45a4-400c-91c9-5fe40abf54d7" />
-
-
 # Economía de la Vivienda: México y América Latina
+
+**Español** · [English](README.en.md)
 
 Materiales abiertos y reproducibles del curso *Economía de la Vivienda* (Dr. Leonardo González Tejeda, edición primavera 2027): diapositivas en Quarto, laboratorios en Jupyter, la paquetería `vivienda` y la infraestructura para congelar datos oficiales.
 
@@ -27,7 +26,9 @@ Economia-de-La-Vivienda/
 ├── documentos/            anexo matemático y enunciados de las Tareas 1–5 (Quarto HTML)
 ├── tests/                 pytest
 ├── sitio/                 página pública del curso
-├── figuras/               salida de figuras_curso.py (no se versiona)
+├── en/                    versión en inglés con la misma estructura: index.html,
+│                          diapositivas/, documentos/ y labs/
+├── figuras/               salida de figuras_curso.py: es en figuras/, en en figuras/en/ (no se versiona)
 └── figuras_curso.py       regenera todas las figuras sin conexión
 ```
 
@@ -48,6 +49,7 @@ Diapositivas (requiere [Quarto](https://quarto.org) ≥ 1.5):
 python diapositivas/_tema/preparar.py                 # una vez: MathJax y fuentes locales
 quarto render diapositivas                            # las 11 presentaciones
 quarto render documentos                              # anexo matemático y tareas
+quarto render en/diapositivas && quarto render en/documentos   # versión en inglés
 quarto render diapositivas/A1/A1.qmd --to pdf         # opcional, requiere TinyTeX
 ```
 
@@ -69,7 +71,11 @@ Si falta una instantánea real, los laboratorios usan la versión sintética de 
 
 Cada laboratorio de A3 a B5 empieza en un mundo simulado (`vivienda.simulaciones`) con parámetros verdaderos conocidos y comprueba que el estimador los recupera; `tests/test_modelos.py` lo verifica en cada cambio. Después se repite con datos reales congelados. Ninguna cifra de un mundo simulado describe a México ni a la región.
 
-Sitio publicado: https://tejedaxyz.github.io/Economia-de-La-Vivienda/
+Sitio publicado: https://tejedaxyz.github.io/Economia-de-La-Vivienda/ · en inglés: https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/
+
+## Curso bilingüe
+
+Todo el material existe en español e inglés: sitio, 11 presentaciones, anexo matemático, 5 tareas y 11 laboratorios. La versión en inglés vive en `en/` con la misma estructura, y cada página publicada tiene un selector **ES | EN** que lleva a la página equivalente. Las figuras se generan en ambos idiomas (`figuras_curso.py --idioma es|en|ambos`; en código, `vivienda.graficas.estilo("en")`). Los nombres de funciones, variables y campos de la ficha de medición quedan en español en ambas versiones, porque son la interfaz de la paquetería `vivienda`. `tests/test_bilingue.py` comprueba que cada material en español tenga su par en inglés con la misma estructura.
 
 ## Uso de IA
 
