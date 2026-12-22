@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hechos empíricos · Economía de la Vivienda MX·LatAm</title>
+<link rel="alternate" hreflang="es" href="https://tejedaxyz.github.io/Economia-de-La-Vivienda/hechos.html">
+<link rel="alternate" hreflang="en" href="https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/hechos.html">
+<meta name="claude:search" content="Fact sheet interactivo con los principales hechos empíricos del mercado de vivienda en México y América Latina: precios reales y nominales, tenencia, autoproducción, financiamiento, asequibilidad, déficit habitacional, stock y política pública. Cada cifra trae su ficha de medición (publicador, añada, unidad, cobertura, sesgos) y su unidad del curso. Incluye calculadora de ingreso requerido, tabla comparativa de déficit por país y catálogo de fuentes y APIs. Estilo de monografía de arquitectura: blanco, negro, concreto y amarillo de obra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#eeeeea);--mute:light-dark(#55554f,#a9a9a2);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#ececea,#232322);--y:#ffe600;--line:light-dark(#111110,#eeeeea);--rule:light-dark(#c4c4bf,#3d3d3a);--g:light-dark(#8a8a84,#7a7a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{max-width:72ch;color:var(--mute);font-size:17px;margin:0 0 20px}
+.note{font-size:13.5px;color:var(--mute)}
+.scroll{overflow-x:auto}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.u{display:inline-block;font-size:12.5px;font-weight:800;border:1.5px solid var(--line);padding:0 6px;margin-right:4px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{border-bottom:2px solid var(--line);background:var(--bg)}
+.nav .in{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);max-width:none}
+.brand{font-weight:800;white-space:nowrap;flex-shrink:0}
+.links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.links a{text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0;flex-shrink:0}
+.links a:hover{text-decoration:underline}
+.lang{flex-shrink:0;font-weight:800;border:2px solid var(--line);padding:4px 10px;text-decoration:none;font-size:14px}
+@media(min-width:901px){.nav{position:sticky;top:0;z-index:5}}
+</style>
+<nav class="nav"><div class="in"><a class="brand" href="./" style="text-decoration:none">← Vivienda&nbsp;MX·LatAm</a><div class="links">
+<a href="#precios">Precios</a><a href="#tenencia">Tenencia y producción</a><a href="#credito">Crédito</a><a href="#asequibilidad">Asequibilidad</a><a href="#deficit">Déficit</a><a href="#stock">Stock y política</a><a href="#hechos">Hechos estilizados</a><a href="#fuentes">Fuentes y APIs</a></div><a href="en/hechos.html" hreflang="en" lang="en" class="lang" title="English version">EN</a></div></nav>
+
+<style>
+.hero{background:var(--con);border-bottom:2px solid var(--line)}
+.hg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,4.4vw,54px);font-weight:800;max-width:17ch;margin-bottom:16px}
+.hero p{margin:0 0 12px;max-width:58ch;font-size:17px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:18px}
+.kf div{border-top:2px solid var(--line);padding-top:8px}
+.kf strong{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kf span{font-size:14px;display:block;margin-top:4px}
+.kf .y strong{background:var(--y);color:#111;display:table;padding:0 6px}
+.pic{background:var(--bg);border:2px solid var(--line);padding:18px}
+.pic h3{font-size:18px;margin-bottom:2px}
+.tg{display:flex;gap:0;margin:10px 0 14px;border:2px solid var(--line);width:max-content;max-width:100%}
+.tg button{min-height:44px;padding:0 14px;border:0;background:var(--bg);cursor:pointer;font-size:14px;font-weight:700}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sb{display:flex;height:84px;border:2px solid var(--line)}
+.sb div{display:flex;flex-direction:column;justify-content:center;padding:0 8px;border-right:2px solid var(--line);overflow:hidden;transition:flex-basis .35s}
+.sb div:last-child{border-right:0}
+.sb b{font-size:clamp(18px,2.2vw,26px);font-weight:800;line-height:1}
+.sb span{font-size:12.5px;line-height:1.15;margin-top:3px}
+.rows{display:grid;gap:7px;margin-top:16px}
+.r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.r i{display:block;height:16px;background:var(--ink);transition:width .35s}
+.r i.y{background:var(--y);border:1px solid #111}
+.r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.r{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em}}
+</style>
+<header class="band hero"><div class="in hg">
+<div>
+<h1>En México la vivienda se autoproduce, se paga con ahorro propio y se encarece más rápido que el ingreso</h1>
+<p>Cuatro hechos ordenan el mercado mexicano y, con matices, el latinoamericano: la mitad de las viviendas propias se construyó por sus dueños; siete de cada diez se financiaron con recursos propios; los precios con crédito suben en términos reales de forma sostenida; y el déficit es sobre todo cualitativo, no de unidades faltantes. El crédito hipotecario es pequeño, concentrado en el empleo formal y dominado por el Infonavit.</p>
+<p class="note">Corte de información: 22 de diciembre de 2026. Cada cifra lleva su ficha de medición; ábrala antes de comparar series de publicadores distintos.</p>
+<div class="kf">
+<div><strong>52.3%</strong><span>de las viviendas propias fue construida por sus dueños (ENVI 2026; 57.3% en 2020)</span></div>
+<div><strong>72.5%</strong><span>se adquirió o construyó con recursos propios; el Infonavit financió 20.5% y la banca 8.7%</span></div>
+<div class="y"><strong>+7.0%</strong><span>variación anual del Índice SHF, 3T2026; real ≈ +3% según el BIS (2T2026)</span></div>
+<div><strong>21.9%</strong><span>del parque en rezago habitacional en 2024: 8.38 millones de viviendas (27.3% en 2018)</span></div>
+</div>
+</div>
+<div class="pic">
+<h3>Cómo se obtuvieron las viviendas propias en México</h3>
+<div class="note">Viviendas propias, por forma de adquisición; y fuente de recursos (respuesta múltiple)</div>
+<div class="tg" role="group" aria-label="Año de la encuesta"><button type="button" id="y26" aria-pressed="true">ENVI 2026</button><button type="button" id="y20" aria-pressed="false">ENVI 2020</button></div>
+<div class="sb" id="acq" role="img" aria-label="Distribución de viviendas propias por forma de adquisición"></div>
+<div class="rows" id="fin"></div>
+<p class="note" style="margin:12px 0 0">Fuente: INEGI–Infonavit, Encuesta Nacional de Vivienda 2020 y 2026. Los porcentajes de financiamiento suman más de 100 porque una vivienda puede combinar fuentes.</p>
+</div>
+</div></header>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;align-items:center}
+.chips span{font-size:14px;color:var(--mute);margin-right:4px}
+.chips button{min-height:44px;padding:0 12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5em),1fr));gap:14px}
+.fc{background:var(--bg);border:2px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:opacity .2s}
+.fc.dim{opacity:.28}
+.fc .v{font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.fc .v.y{background:var(--y);color:#111;display:table;padding:0 5px}
+.fc h3{font-size:16.5px;line-height:1.25}
+.fc p{margin:0;font-size:14.5px}
+.fc details{margin-top:auto;border-top:1px solid var(--rule);padding-top:6px;font-size:13.5px}
+.fc summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center;gap:8px}
+.fc dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:3px 8px;margin:6px 0 0}
+.fc dt{color:var(--mute)}
+.fc dd{margin:0}
+.fc a{font-weight:700}
+</style>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,3.5vw,44px);align-items:start;margin-bottom:22px}
+.ch{border:2px solid var(--line);background:var(--bg);padding:12px 10px 6px 4px}
+#bis{width:100%;height:330px;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px 10px}
+.lg button{min-height:40px;padding:0 10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.lg button[aria-pressed=false]{opacity:.4}
+.lg i{display:inline-block;width:20px;height:4px;background:currentColor}
+.nb{display:grid;gap:8px}
+.nb .r{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.6em}
+.nb .r small{display:block;color:var(--mute);font-size:12.5px}
+</style>
+<section class="band" id="precios"><div class="in">
+<h2>Los precios con crédito suben en términos reales en México mientras Brasil y Lima se estancan</h2>
+<p class="lead">El BIS publica series de precios reales comparables entre países. México suma varios trimestres con crecimiento real de 3 a 5% anual; en el agregado regional el alza es más moderada. Las tasas nominales de cada país no son comparables entre sí: cada índice mide algo distinto (avalúos, vivienda nueva, anuncios), exactamente el problema de la unidad A1.</p>
+<div class="two">
+<div class="ch">
+<div class="lg" id="lg" role="group" aria-label="Series"></div>
+<svg id="bis" role="img" aria-label="Variación anual real de precios residenciales, BIS"></svg>
+<p class="note" style="margin:4px 10px 6px">Variación anual real, %. Fuente: BIS, Residential property price statistics (ediciones 2T2025 a 2T2026). «Estable» en el comentario del BIS se grafica como 0. Cada edición puede revisar trimestres previos; el 1T2026 regional se publicó como 5.0 y luego se revisó a 3.0.</p>
+</div>
+<div>
+<h3 style="margin-bottom:10px">Última variación anual por índice nacional</h3>
+<div class="nb" id="nom"></div>
+<p class="note" style="margin-top:10px">Nominal salvo Lima (soles constantes). Chile no publica un índice comparable en esta lista; su indicador de asequibilidad aparece en Asequibilidad.</p>
+</div>
+</div>
+<div class="chips" role="group" aria-label="Filtrar por unidad del curso"><span>Unidad del curso:</span></div>
+<div class="cards" data-s="precios"></div>
+</div></section>
+
+<style>
+.ten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);margin-bottom:22px}
+.tb{display:flex;height:56px;border:2px solid var(--line);margin:8px 0 6px}
+.tb div{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;border-right:2px solid var(--line);white-space:nowrap;overflow:hidden}
+.tb div:last-child{border-right:0}
+.tl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px}
+</style>
+<section class="band" id="tenencia" style="background:var(--con2)"><div class="in">
+<h2>Dos de cada tres viviendas son propias, pero la propiedad se construye por etapas y a menudo sin escritura</h2>
+<p class="lead">La tenencia en propiedad domina, como en toda la región. Pero «propia» no significa comprada con hipoteca: es mayoritariamente autoproducida, incremental y, en uno de cada cuatro casos, sin escritura a nombre del ocupante. Por eso el modelo de dos opciones (rentar o comprar) de la unidad A2 omite el estado más frecuente.</p>
+<div class="ten">
+<div>
+<h3>Tenencia de la vivienda en México, 2026</h3>
+<div class="tb" id="tenb" role="img" aria-label="Tenencia de la vivienda"></div>
+<div class="tl" id="tenl"></div>
+<p class="note">Fuente: INEGI–Infonavit, ENVI 2026 (39.1 millones de viviendas habitadas). «Prestada y otra» es el residuo de las categorías publicadas.</p>
+</div>
+<div>
+<h3>Hogares que rentan en la región</h3>
+<div class="rows" id="rent" style="margin-top:8px"></div>
+<p class="note">México: ENVI 2026. Colombia: BID, Alquiler en números (2015, con datos 2011), el país con mayor proporción de inquilinos. Región: BID, Se busca vivienda en alquiler (2014): uno de cada cinco hogares.</p>
+</div>
+</div>
+<div class="cards" data-s="tenencia"></div>
+</div></section>
+
+<style>
+.cr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--line);background:var(--bg);margin-bottom:22px}
+.cr>div{padding:16px;border-right:2px solid var(--line)}
+.cr>div:last-child{border-right:0}
+.cr h3{font-size:16px;margin-bottom:8px}
+.pair{display:grid;gap:6px}
+.pair .r{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.2em}
+@media(max-width:860px){.cr{grid-template-columns:minmax(0,1fr)}.cr>div{border-right:0;border-bottom:2px solid var(--line)}.cr>div:last-child{border-bottom:0}}
+</style>
+<section class="band" id="credito"><div class="in">
+<h2>El crédito hipotecario es chico, público y atado al empleo formal; la banca presta poco y caro</h2>
+<p class="lead">La deuda hipotecaria de la región ronda 8% del PIB, frente a más de 40% en Europa y más de 50% en Estados Unidos. En México el Infonavit coloca dos de cada tres créditos pero menos de la mitad del monto; su morosidad es siete veces la bancaria. Con 55.7% de los ocupados en la informalidad, el acceso al crédito es en buena medida un problema del mercado laboral (unidades B1 y B4).</p>
+<div class="cr">
+<div><h3>Deuda hipotecaria, % del PIB</h3><div class="pair" id="mgdp"></div><p class="note" style="margin:8px 0 0">Fuente: BID, cooperación técnica RG-T4497.</p></div>
+<div><h3>Infonavit frente a la banca</h3><div class="pair" id="inf"></div><p class="note" style="margin:8px 0 0">Participación enero–agosto 2025 (El Contribuyente con datos del Infonavit); crédito promedio 2025 (BBVA Research).</p></div>
+<div><h3>Morosidad hipotecaria, cierre 2025</h3><div class="pair" id="mor"></div><p class="note" style="margin:8px 0 0">Banca ≈3%; Infonavit 21.1% (reporte al Congreso, citado por El Cronista y Excélsior).</p></div>
+</div>
+<div class="cards" data-s="credito"></div>
+</div></section>
+
+<style>
+.aq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:2px solid var(--line);background:var(--bg);margin-bottom:22px}
+.aq .ctl{padding:18px;border-right:2px solid var(--line);display:grid;gap:12px;align-content:start}
+.aq .rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.aq label{font-size:15px}
+.aq output{font-weight:700;font-variant-numeric:tabular-nums}
+.aq input{grid-column:1/-1;width:100%;height:28px;accent-color:var(--ink)}
+.aq .res{padding:18px;display:grid;gap:14px;align-content:start}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.big div{border-top:2px solid var(--line);padding-top:6px}
+.big span{display:block;font-size:13.5px;color:var(--mute)}
+.big strong{font-size:clamp(24px,3vw,34px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big .y strong{background:var(--y);color:#111;padding:0 5px}
+.cmp{display:grid;gap:6px}
+.cmp .r{grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.4em}
+@media(max-width:820px){.aq{grid-template-columns:minmax(0,1fr)}.aq .ctl{border-right:0;border-bottom:2px solid var(--line)}}
+</style>
+<section class="band" id="asequibilidad" style="background:var(--con2)"><div class="in">
+<h2>Solo cuatro de cada diez hogares pueden comprar la vivienda promedio, y con intereses son menos</h2>
+<p class="lead">La Conavi estima que 38.7% de los hogares puede adquirir una vivienda en el mercado formal, con un ingreso mínimo de $24,116 al mes para el precio promedio de 2024. Ese cálculo omite los intereses. La calculadora rehace la cuenta con un crédito real: tasa, plazo, enganche y regla de pago a ingreso.</p>
+<div class="aq">
+<div class="ctl">
+<div class="rr"><label for="ap">Precio de la vivienda</label><output id="op"></output><input id="ap" type="range" min="600000" max="5000000" step="1" value="1736349"></div>
+<div class="rr"><label for="ai">Tasa hipotecaria anual</label><output id="oi"></output><input id="ai" type="range" min="6" max="16" step="0.1" value="11.6"></div>
+<div class="rr"><label for="at">Plazo (años)</label><output id="ot"></output><input id="at" type="range" min="10" max="30" step="1" value="20"></div>
+<div class="rr"><label for="al">Financiamiento (LTV)</label><output id="ol"></output><input id="al" type="range" min="50" max="100" step="1" value="90"></div>
+<div class="rr"><label for="ad">Pago máximo sobre ingreso</label><output id="od"></output><input id="ad" type="range" min="20" max="40" step="1" value="30"></div>
+</div>
+<div class="res" aria-live="polite">
+<div class="big">
+<div><span>Pago mensual</span><strong id="rp"></strong></div>
+<div class="y"><span>Ingreso mensual requerido</span><strong id="ri"></strong></div>
+<div><span>Enganche</span><strong id="re"></strong></div>
+</div>
+<div class="cmp" id="cmp"></div>
+<p class="note" style="margin:0">Cálculo: anualidad mensual sobre el monto financiado; ingreso = pago / regla de pago. Precio base: promedio nacional 2024 de la Conavi. Tasa base: promedio hipotecario 3T2025 reportado por la SHF (11.64%). La banca pide entre $36,000 y más de $63,000 al mes para ese precio, según Expansión (agosto de 2026).</p>
+</div>
+</div>
+<div class="cards" data-s="asequibilidad"></div>
+</div></section>
+
+<style>
+.dt{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
+.dt th{text-align:left;border-bottom:2px solid var(--line);padding:6px 8px 6px 0;font-size:13.5px}
+.dt th button{border:0;background:none;padding:0;cursor:pointer;font-weight:700;font-size:13.5px;min-height:36px;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.dt th button[aria-pressed=true]{text-decoration:underline;text-decoration-style:solid;text-decoration-thickness:3px;text-decoration-color:var(--y)}
+.dt td{border-bottom:1px solid var(--rule);padding:6px 8px 6px 0;vertical-align:middle;font-variant-numeric:tabular-nums}
+.dt td:first-child{font-weight:700;white-space:nowrap}
+.dt tr.mx td{background:var(--y);color:#111}
+.st{display:flex;height:16px;min-width:180px;border:1px solid var(--line)}
+.st i{display:block;height:100%}
+.st .q1{background:var(--ink)}.st .q2{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px)}
+tr.mx .st{border-color:#111}tr.mx .st .q1{background:#111}tr.mx .st .q2{background:repeating-linear-gradient(135deg,#111 0 2px,transparent 2px 5px)}
+.dk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}
+.dk div{border-top:2px solid var(--line);padding-top:6px}
+.dk strong{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1}
+.dk span{font-size:14px}
+@media(max-width:700px){.dk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="deficit"><div class="in">
+<h2>El déficit regional es cualitativo: faltan cuartos, materiales y servicios más que viviendas</h2>
+<p class="lead">De 69.5 millones de viviendas con algún déficit en América Latina y el Caribe, 78% necesita mejoramiento, no reposición. México tiene el déficit cuantitativo más bajo de la tabla, y casi todo su rezago es cualitativo: la política de construcción masiva ataca la parte pequeña del problema si no viene acompañada de mejoramiento (unidad B3).</p>
+<div class="dk">
+<div><strong>69.5 M</strong><span>viviendas con déficit en la región; 15.1 M cuantitativo y 54.4 M cualitativo (BID, IV Foro Regional de Vivienda 2026)</span></div>
+<div><strong>21%</strong><span>de la población urbana regional vive en asentamientos informales: al menos 120 millones de personas (BID, 2026)</span></div>
+<div><strong>8.2%</strong><span>del PIB es la deuda hipotecaria promedio de la región, la contracara financiera del déficit (BID)</span></div>
+</div>
+<div class="scroll"><table class="dt"><thead><tr><th>País (año)</th><th><button type="button" data-k="q" aria-pressed="false">Cuantitativo %</button></th><th><button type="button" data-k="c" aria-pressed="false">Cualitativo %</button></th><th><button type="button" data-k="t" aria-pressed="true">Total %</button></th><th>Composición</th></tr></thead><tbody id="dtb"></tbody></table></div>
+<p class="note">Porcentaje de hogares en déficit. Fuente: BID, cooperación técnica RG-T4497, con base en encuestas de hogares e institutos de estadística. Honduras se omite: su total publicado (59.2%) no cuadra con sus componentes. Las definiciones y años difieren entre países; solo México, Chile y República Dominicana tienen metodología oficial de déficit.</p>
+<div class="cards" data-s="deficit" style="margin-top:20px"></div>
+</div></section>
+
+<style>
+.pg{border:2px solid var(--line);background:var(--bg);padding:18px;margin-bottom:22px}
+.pgb{position:relative;height:54px;border:2px solid var(--line);background:var(--con2);margin:10px 0 8px}
+.pgb i{position:absolute;left:0;top:0;bottom:0;display:block}
+.pgb .a{background:var(--con)}.pgb .b{background:var(--ink)}.pgb .c{background:var(--y)}
+.pgl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.pgl span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid var(--line)}
+.pgl .a::before{background:var(--con)}.pgl .b::before{background:var(--ink)}.pgl .c::before{background:var(--y)}
+</style>
+<section class="band" id="stock" style="background:var(--con2)"><div class="in">
+<h2>México tiene seis millones de viviendas vacías y un programa para construir 1.8 millones más</h2>
+<p class="lead">El parque crece más rápido que la población (2.2% anual de viviendas habitadas entre 2020 y 2025), pero 14% de las viviendas censadas en 2020 estaba deshabitada, buena parte en desarrollos periféricos financiados en los 2000. El programa Vivienda para el Bienestar cambia la oferta por decisión pública: el cuadrante III del modelo de cuatro cuadrantes se mueve fuera del sistema de precios.</p>
+<div class="pg">
+<h3>Vivienda para el Bienestar: avance contra la meta sexenal de 1.8 millones</h3>
+<div class="pgb" role="img" aria-label="Avance del programa"><i class="a" style="width:37.1%"></i><i class="b" style="width:15.2%"></i><i class="c" style="width:2.8%"></i></div>
+<div class="pgl"><span class="a">Contratadas: 667 mil (37%, sep. 2026)</span><span class="b">En construcción: 274 mil (jun. 2026)</span><span class="c">Primeras entregas previstas: 50 mil a fin de 2026</span></div>
+<p class="note" style="margin:8px 0 0">Fuentes: Sedatu (septiembre de 2026) y conferencias de Presidencia (junio–julio de 2026). Cifras administrativas sin auditoría independiente; distinga contratada, en obra y entregada. Las barras se superponen: cada etapa es un subconjunto de la anterior.</p>
+</div>
+<div class="cards" data-s="stock"></div>
+</div></section>
+
+<style>
+.hs{display:grid;gap:0;border-top:2px solid var(--line)}
+.hi{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,10em);gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:start}
+.hi b{font-size:18px;line-height:1.2;display:block}
+.hi p{margin:4px 0 0;font-size:15px}
+.hi .ev{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.hi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="hechos"><div class="in">
+<h2>Siete hechos estilizados para el curso, cada uno con la unidad que lo explica</h2>
+<p class="lead">Síntesis de las cifras de arriba en el formato del curso: hecho, evidencia y unidad. Los hechos 3 y 4 confirman las dos lecciones centrales de Duca, Muellbauer y Murphy (2021): el crédito y la oferta explican la heterogeneidad, no la tasa sola.</p>
+<div class="hs" id="hs"></div>
+</div></section>
+
+<style>
+.ft{width:100%;border-collapse:collapse;font-size:14.5px}
+.ft th{text-align:left;border-bottom:2px solid var(--line);padding:7px 10px 7px 0;font-size:13.5px}
+.ft td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+.ft td:first-child{font-weight:700}
+.ft .k{display:inline-block;font-size:12.5px;font-weight:700;border:1px solid var(--line);padding:0 6px;white-space:nowrap}
+.ft .k.api{background:var(--y);color:#111;border-color:#111}
+footer{border-top:2px solid var(--line)}
+</style>
+<section class="band" id="fuentes" style="background:var(--con)"><div class="in">
+<h2>Fuentes, APIs y cómo congelar cada serie en el repositorio del curso</h2>
+<p class="lead">Las series con API están en <code>datos/fuentes.yaml</code>, se descargan con <code>python -m vivienda congelar</code> y quedan con su sha256 en el manifiesto; las de documento (encuestas, boletines) entran como tabla con su ficha en <code>datos/hechos/</code> y se leen con <code>vivienda.datos.hechos()</code>. Ninguna cifra de este fact sheet debe usarse en una tarea sin congelarla primero.</p>
+<div class="scroll"><table class="ft stack"><thead><tr><th>Fuente</th><th>Qué aporta aquí</th><th>Acceso</th><th>Frecuencia y añada usada</th><th>Unidad</th></tr></thead><tbody id="ftb"></tbody></table></div>
+<p class="note" style="margin-top:14px">Las cifras de prensa (avance de Vivienda para el Bienestar, morosidad del Infonavit, participación de mercado) citan a la fuente oficial que las reporta; verifíquelas contra el documento original antes de usarlas en el proyecto final. Texto CC BY 4.0; datos con la licencia de cada publicador.</p>
+</div></section>
+<footer class="band"><div class="in"><p class="note" style="margin:0">Economía de la Vivienda · México y América Latina · fact sheet empírico, diciembre de 2026 · complemento de las unidades A1–B5 · <a href="./">volver al curso</a> · <a href="https://github.com/Tejedaxyz/Economia-de-La-Vivienda/tree/main/datos/hechos">datos en el repositorio</a>.</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mxn=v=>'$'+Math.round(v).toLocaleString('es-MX');
+
+/* ---------- Hero: adquisición y financiamiento ---------- */
+const ACQ={y26:[['Construida',52.3],['Comprada nueva',18.8],['Comprada usada',15.5],['Herencia, regalo u otra',13.4]],y20:[['Construida',57.3],['Comprada nueva',20.8],['Comprada usada',14.6],['Herencia, regalo u otra',7.2]]};
+const FIN={y26:[['Recursos propios',72.5],['Crédito Infonavit',20.5],['Crédito bancario',8.7],['Préstamo familiar',4.9],['Crédito Fovissste',2.9],['Subsidio',2.6]],y20:[['Recursos propios',70.5],['Crédito Infonavit',19.4],['Crédito bancario',9.8],['Préstamo familiar',4.9],['Crédito Fovissste',2.9],['Subsidio',3.1]]};
+const shade=['var(--ink)','var(--g)','var(--con)','var(--bg)'],tx=['var(--bg)','#fff','var(--ink)','var(--ink)'];
+function hero(y){
+ $('acq').innerHTML=ACQ[y].map(([n,v],i)=>`<div style="flex:0 0 ${v}%;background:${shade[i]};color:${tx[i]}"><b>${v}%</b><span>${n}</span></div>`).join('');
+ $('fin').innerHTML=FIN[y].map(([n,v],i)=>`<div class="r"><span>${n}</span><i class="${i===0?'y':''}" style="width:${v/75*100}%"></i><em>${v}%</em></div>`).join('');
+ ['y26','y20'].forEach(k=>$(k).setAttribute('aria-pressed',k===y));
+}
+$('y26').addEventListener('click',()=>hero('y26'));$('y20').addEventListener('click',()=>hero('y20'));
+
+/* ---------- Fichas: hechos con su ficha de medición ---------- */
+const F=[
+{s:'precios',u:'A1',v:'+7.0%',y:1,t:'Índice SHF nacional, variación anual al 3T2026',d:'Desacelera desde 8.9% en el 3T2025. Enero–septiembre de 2026: vivienda nueva +7.9%, usada +7.3%.',f:['Sociedad Hipotecaria Federal','3T2026 (nov. 2026)','índice, var. % anual nominal','viviendas con crédito hipotecario, 74 municipios','excluye autoproducción y compra en efectivo; avalúos suavizan'],l:'https://www.liderempresarial.com/precio-de-vivienda-en-aguascalientes-sube-10-1-en-2026-es-el-cuarto-mayor-aumento-del-pais/'},
+{s:'precios',u:'A1',v:'+22%',t:'Precio real en México frente al 4T2019',d:'Entre las mayores alzas reales posteriores a la pandemia en el panel del BIS, junto con Australia; más de 50% sobre el nivel posterior a la crisis financiera. Brasil sigue 9% por debajo de ese nivel.',f:['BIS, Residential property prices','4T2025 (mayo 2026)','índice real, deflactado por IPC','nacional, comparable entre países','hereda los sesgos de la serie nacional (SHF)'],l:'https://www.bis.org/statistics/pp_residential_2605.pdf'},
+{s:'precios',u:'A1',v:'14.0%',t:'Dispersión regional: Quintana Roo lidera el 3T2025',d:'Frente a 8.9% nacional. En el 1T2026 la Ciudad de México tuvo el menor crecimiento (4.47%). El promedio nacional esconde mercados con ciclos propios.',f:['SHF (vía IIEG y prensa)','3T2025 y 1T2026','var. % anual por entidad','entidades federativas','muestras estatales pequeñas en algunos trimestres'],l:'https://www.poresto.com/quintana-roo/2025/11/13/quintana-roo-lidera-el-alza-nacional-en-precios-de-vivienda-con-un-incremento-del-14.html'},
+{s:'tenencia',u:'B4',v:'26.2%',t:'Viviendas propias sin escritura a nombre del ocupante',d:'De las propias o en pago. La Sedatu reporta 337 mil escrituras entregadas en el sexenio a septiembre de 2026 (34% de la meta de certeza jurídica).',f:['Conavi, Programa Institucional 2025–2030 (vía Expansión); Sedatu','2025–2026','% de viviendas propias','nacional','autodeclaración del hogar'],l:'https://expansion.mx/economia/2026/08/04/solo-4-de-cada-10-mexicanos-pueden-comprar-una-casa'},
+{s:'tenencia',u:'A2',v:'59.2%',t:'Viviendas rentadas con contrato vigente',d:'De 6.6 millones rentadas. Motivos para rentar: falta de dinero 33.4%, renta menor que una hipoteca 19.1%, sin acceso a Infonavit o Fovissste 9.6%.',f:['INEGI–Infonavit, ENVI 2026','2025 (publ. nov. 2026)','% de viviendas rentadas','nacional, viviendas particulares','motivo único declarado'],l:'https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/envi/ENVI2026_CP.pdf'},
+{s:'tenencia',u:'A4',v:'62.3%',t:'Viviendas con al menos un problema estructural',d:'Humedad o filtraciones 44.2%, grietas en techos o muros 40.8%. 58.2% de las propias necesita construir o ampliar y 71.4% reparar o mejorar.',f:['INEGI–Infonavit, ENVI 2026','2025','% de viviendas','nacional','percepción del informante, no peritaje'],l:'https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/envi/ENVI2026_CP.pdf'},
+{s:'tenencia',u:'B4',v:'38.6%',t:'Hogares con alguien que necesita o planea rentar, comprar o construir',d:'20.6 millones de personas de 15 años o más; la necesidad es mayor entre 30 y 44 años (29.0%). Estado de México, Ciudad de México y Jalisco concentran la demanda absoluta.',f:['INEGI–Infonavit, ENVI 2026','2025','% de 39.8 millones de hogares','nacional','intención declarada, no demanda efectiva'],l:'https://inegi.org.mx/contenidos/saladeprensa/boletines/2026/envi/ENVI2026_CP.pdf'},
+{s:'credito',u:'B1',v:'−2.9%',t:'Monto hipotecario colocado en 2025, real',d:'Número de créditos −0.5%. En el primer semestre de 2026 el mercado se estancó: créditos +0.3%, monto −0.1% real. El sector público crece y la banca se contrae.',f:['BBVA Research, Situación Inmobiliaria México','2025 y 1S2026','var. % real anual','Infonavit, Fovissste, banca','no incluye originadores no regulados'],l:'https://www.bbvaresearch.com/publicaciones/mexico-situacion-inmobiliaria-segundo-semestre-2026/'},
+{s:'credito',u:'B1',v:'$1.51 bn',t:'Saldo de crédito hipotecario bancario, mayo 2026',d:'Crecimiento de solo 1% real anual. El crédito bancario promedio para adquisición fue de $2.54 millones en 2025; el de los organismos públicos, cerca de $716 mil.',f:['BBVA Research con datos de CNBV (vía análisis publicado)','mayo 2026','billones de pesos corrientes','banca múltiple','excluye Infonavit y Fovissste'],l:'https://www.bbvaresearch.com/publicaciones/mexico-situacion-inmobiliaria-segundo-semestre-2026/'},
+{s:'credito',u:'B4',v:'55.7%',y:1,t:'Tasa de informalidad laboral, octubre 2026',d:'33.8 millones de ocupados sin acceso a seguridad social, y por tanto sin subcuenta de vivienda ni crédito por descuento de nómina. Urbana: 45.0%.',f:['INEGI, ENOE','octubre 2026','% de la población ocupada','nacional; urbana por separado','informalidad laboral (TIL1), no sector informal'],l:'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf'},
+{s:'credito',u:'B1',v:'4.85 M',t:'Créditos del Infonavit reestructurados en 2025',d:'Créditos en veces salario mínimo considerados impagables; 261 mil se liquidaron al haber cubierto 80% del saldo. La cartera en etapa 3 subió 346 puntos base en 2025.',f:['Infonavit (vía Excélsior)','2025','número de créditos','cartera del Infonavit','cifra administrativa; ver informe al Congreso'],l:'https://www.excelsior.com.mx/nacional/escala-21-cartera-vencida-infonavit-morosidad-alta'},
+{s:'asequibilidad',u:'A2',v:'38.7%',y:1,t:'Hogares que pueden adquirir una vivienda en el mercado formal',d:'El 61.3% restante queda excluido por ingreso y barreras de financiamiento. Precio promedio 2024: $1,736,349.',f:['Conavi, Programa Institucional 2025–2030 (vía Expansión)','2024–2025','% de hogares','nacional','supone pago ≤30% del ingreso sin intereses'],l:'https://expansion.mx/economia/2026/08/04/solo-4-de-cada-10-mexicanos-pueden-comprar-una-casa'},
+{s:'asequibilidad',u:'A2',v:'≈4×',t:'Precio frente a ingreso, 2016–2025',d:'Los precios crecieron cerca de cuatro veces más rápido que el ingreso; la brecha de asequibilidad llegó a 83.6 puntos.',f:['BBVA Research, Situación Inmobiliaria 2S2026','2016–2025','índices, puntos de brecha','nacional','precio de vivienda con crédito; ingreso de encuesta'],l:'https://www.bbvaresearch.com/publicaciones/mexico-situacion-inmobiliaria-segundo-semestre-2026/'},
+{s:'asequibilidad',u:'B3',v:'32.6%',t:'Ingreso que los hogares más pobres destinan a la renta',d:'Cuatro de cada diez hogares no habitan una vivienda propia; la renta pesa más donde el ingreso es menor.',f:['INEGI, ENIGH 2024 (vía El Imparcial)','2024','% del ingreso','hogares de menor ingreso que rentan','nueva serie ENIGH 2024; no comparable directo con 2022'],l:'https://www.elimparcial.com/mexico/2025/08/04/en-mexico-4-de-cada-10-familias-no-tienen-vivienda-propia-segun-la-enigh-2024/'},
+{s:'asequibilidad',u:'A2',v:'11.4 años',t:'Chile: años de ingreso para comprar la vivienda promedio',d:'Subió desde 7.6 en 2019. Por encima de cinco años la vivienda se considera severamente no asequible; Estados Unidos marca 4.1.',f:['Cámara Chilena de la Construcción, PIR','2024','años de ingreso familiar','Chile, mercado privado','precio de encuestas inmobiliarias; ingreso CASEN'],l:'https://www.df.cl/empresas/banca-instituciones-financieras/el-tiempo-de-ahorro-para-que-una-familia-acceda-a-una-vivienda-en-chile'},
+{s:'deficit',u:'B3',v:'8.38 M',y:1,t:'Viviendas en rezago habitacional en México, 2024',d:'21.9% del parque, desde 9.24 millones (27.3%) en 2018. 71.6% del rezago requiere mejoramiento; 16.3% sustitución.',f:['Conavi–Sedatu con ENIGH 2024','2024','viviendas y % del parque','nacional','materiales, hacinamiento (>2.5 por cuarto) y sanitario'],l:'https://www.cmic.org.mx/sectores/vivienda/noticmic.cfm?selection=1967'},
+{s:'deficit',u:'B3',v:'23.7%',t:'Jóvenes de 12 a 29 años en viviendas con rezago, 2024',d:'8.9 millones de personas; dos años antes eran 9.86 millones.',f:['Conavi, diagnóstico de jóvenes','2024','% de la población de 12–29 años','nacional','misma definición de rezago'],l:'https://www.publimetro.com.mx/nacional/2026/10/04/dia-mundial-del-habitat-237-de-jovenes-vive-en-rezago-en-mexico/'},
+{s:'stock',u:'A4',v:'39.7 M',t:'Viviendas particulares habitadas en 2025',d:'Desde 35.2 millones en 2020: 2.2% anual, más que la población (130.9 millones de habitantes). Hogares más pequeños empujan la demanda de unidades.',f:['INEGI, Encuesta Intercensal 2025','oct. 2025 (publ. sep. 2026)','viviendas','nacional, municipios','encuesta por muestreo, no censo'],l:'https://www.inegi.org.mx/contenidos/programas/eic/2025/doc/eic2025_tema_vivienda.pdf'},
+{s:'stock',u:'A4',v:'6.1 M',y:1,t:'Viviendas deshabitadas en el Censo 2020',d:'14% de 43.9 millones de viviendas particulares; además 2.5 millones de uso temporal. El Infonavit reportaba unas 600 mil abandonadas: la diferencia es de definición.',f:['INEGI, Censo de Población y Vivienda 2020','2020','viviendas','nacional, AGEB','incluye vivienda en venta o renta al momento del censo'],l:'https://www.eluniversal.com.mx/cartera/61-millones-de-viviendas-estan-deshabitadas-en-el-pais-inegi/'},
+{s:'stock',u:'B3',v:'579 mil',t:'Créditos y apoyos de mejoramiento entregados',d:'32.2% de la meta sexenal a junio de 2026. El Infonavit prevé unos 408 mil créditos de mejora en 2026, contra 105 mil en 2025.',f:['Presidencia; Infonavit','jun. 2026','número de acciones','nacional','cifras administrativas'],l:'https://www.unotv.com/nacional/vivienda-para-el-bienestar-suma-274-mil-viviendas-en-construccion-y-beneficia-a-7-millones-de-personas-sheinbaum/'}
+];
+const FL=['Publicador','Añada','Unidad','Cobertura','Sesgos'];
+function cards(){document.querySelectorAll('.cards').forEach(c=>{c.innerHTML=F.filter(x=>x.s===c.dataset.s).map(x=>`<article class="fc" data-u="${x.u}"><div class="v${x.y?' y':''}">${esc(x.v)}</div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><details><summary><span class="u">${x.u}</span>Ficha de medición</summary><dl>${x.f.map((v,i)=>`<dt>${FL[i]}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p style="margin:6px 0 0"><a href="${x.l}">Documento fuente</a></p></details></article>`).join('')})}
+const UN=[['','Todas'],['A1','A1 precios'],['A2','A2 costo de uso'],['A4','A4 oferta'],['B1','B1 hipotecas'],['B3','B3 política'],['B4','B4 informalidad']];
+let uf='';
+const chips=document.querySelector('.chips');
+chips.insertAdjacentHTML('beforeend',UN.map(([k,n])=>`<button type="button" data-u="${k}" aria-pressed="${k===uf}">${n}</button>`).join(''));
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uf=b.dataset.u;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.fc').forEach(c=>c.classList.toggle('dim',!!uf&&c.dataset.u!==uf))});
+
+/* ---------- Precios: BIS ---------- */
+const Q=['4T24','1T25','2T25','3T25','4T25','1T26','2T26'];
+const S=[{n:'México',v:[4,4,4,5,5,4,3],c:'#ffe600',w:5,on:true},{n:'América Latina',v:[3.1,1.9,1.9,2.0,2.6,3.0,2.2],c:'currentColor',w:3,on:true},{n:'Brasil',v:[2,1,0,-0.4,-0.1,5,1],c:'currentColor',w:2.5,d:'6 4',on:true}];
+$('lg').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="true"><i style="${i===0?'background:#ffe600;outline:1px solid currentColor':s.d?'background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px)':''}"></i>${s.n}</button>`).join('');
+$('lg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=S[b.dataset.i];s.on=!s.on;b.setAttribute('aria-pressed',s.on);draw()});
+function draw(){
+ const svg=$('bis'),W=svg.clientWidth,H=svg.clientHeight,nw=W<520,m={l:34,r:nw?14:24,t:14,b:30},y0=-2,y1=6;
+ const X=i=>m.l+i/(Q.length-1)*(W-m.l-m.r),Y=v=>m.t+(1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+ let s='';
+ for(let v=-2;v<=6;v+=2)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="${v===0?0.7:0.15}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".7">${v}</text>`;
+ Q.forEach((q,i)=>{if(!nw||i%2===0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".7">${q}</text>`});
+ S.forEach((r,k)=>{if(!r.on)return;const p=r.v.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  if(k===0)s+=`<polyline points="${p}" fill="none" stroke="#111110" stroke-width="8" stroke-linejoin="round"/>`;
+  s+=`<polyline points="${p}" fill="none" stroke="${r.c}" stroke-width="${r.w}" ${r.d?`stroke-dasharray="${r.d}"`:''} stroke-linejoin="round"/>`;
+  r.v.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${k===0?5:3.5}" fill="${k===0?'#ffe600':'var(--bg)'}" stroke="currentColor" stroke-width="1.5"><title>${r.n} ${Q[i]}: ${v}%</title></circle>`});
+ });
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.color=getComputedStyle(document.body).color;svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe($('bis'));
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const NOM=[['Colombia','IPVN, vivienda nueva · 3T2026',9.97],['México','Índice SHF, con crédito · 3T2026',7.0],['Brasil','FipeZap, anuncios · 2025',6.52],['Lima','BCRP, soles constantes · 3T2025',-4.2]];
+$('nom').innerHTML=NOM.map(([p,d,v])=>`<div class="r"><span><b>${p}</b><small>${d}</small></span><i class="${p==='México'?'y':''}" style="width:${Math.abs(v)/10*100}%;${v<0?'background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 5px);border:1px solid var(--ink)':''}"></i><em>${v>0?'+':''}${v}%</em></div>`).join('');
+
+/* ---------- Tenencia ---------- */
+const TEN=[['Propia pagada',56.5,'var(--ink)','var(--bg)'],['Propia en pago',10.2,'var(--g)','#fff'],['Rentada',16.8,'var(--y)','#111'],['Prestada y otra',16.5,'var(--con)','var(--ink)']];
+$('tenb').innerHTML=TEN.map(([n,v,c,t])=>`<div style="flex:0 0 ${v}%;background:${c};color:${t}">${v}%</div>`).join('');
+$('tenl').innerHTML=TEN.map(([n,v,c])=>`<span><i style="display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);background:${c}"></i>${n}</span>`).join('');
+const RENT=[['Colombia (2011)',39],['América Latina (≈)',20],['México (2026)',16.8]];
+$('rent').innerHTML=RENT.map(([n,v])=>`<div class="r"><span>${n}</span><i class="${n.startsWith('México')?'y':''}" style="width:${v/40*100}%"></i><em>${v}%</em></div>`).join('');
+
+/* ---------- Crédito ---------- */
+const bar=(rows,max,fmt)=>rows.map(([n,v,y])=>`<div class="r"><span>${n}</span><i class="${y?'y':''}" style="width:${v/max*100}%"></i><em>${fmt(v)}</em></div>`).join('');
+$('mgdp').innerHTML=bar([['EE. UU.',53.1],['Europa',41.7],['Am. Latina',8.2,1]],55,v=>v+'%');
+$('inf').innerHTML=bar([['% de créditos',66.1,1],['% del monto',45.1,1]],100,v=>v+'%')+bar([['Prom. público',716,1],['Prom. banca',2540]],2540,v=>'$'+(v/1000).toFixed(2)+' M');
+$('mor').innerHTML=bar([['Banca',3],['Infonavit',21.1,1]],22,v=>(v===3?'≈':'')+v+'%');
+
+/* ---------- Asequibilidad ---------- */
+const ids=['ap','ai','at','al','ad'];
+function afford(){
+ const P=+$('ap').value,i=+$('ai').value/1200,n=+$('at').value*12,L=+$('al').value/100,d=+$('ad').value/100;
+ const loan=P*L,pay=loan*i/(1-(1+i)**-n),inc=pay/d,cona=P/(20*12)/0.30;
+ $('op').textContent=mxn(P);$('oi').textContent=(+$('ai').value).toFixed(1)+'%';$('ot').textContent=$('at').value;$('ol').textContent=$('al').value+'%';$('od').textContent=$('ad').value+'%';
+ $('rp').textContent=mxn(pay);$('ri').textContent=mxn(inc);$('re').textContent=mxn(P*(1-L));
+ const rows=[['Conavi, sin intereses (100% en 20 años)',cona],['Con crédito y los supuestos elegidos',inc,1],['Rango bancario reportado (mínimo)',36000],['Rango bancario reportado (máximo)',63000]];
+ const mx=Math.max(...rows.map(r=>r[1]));
+ $('cmp').innerHTML=rows.map(([n,v,y])=>`<div class="r"><span>${n}</span><i class="${y?'y':''}" style="width:${v/mx*100}%"></i><em>${mxn(v)}</em></div>`).join('');
+}
+ids.forEach(k=>$(k).addEventListener('input',afford));
+
+/* ---------- Déficit ---------- */
+const D=[['Argentina',2023,5.72,19.73,25.45],['Bolivia',2019,1.53,43.67,45.20],['Brasil',2022,8.30,35.40,43.70],['Chile',2022,7.89,18.06,25.94],['Colombia',2021,7.47,23.52,30.99],['Costa Rica',2021,1.04,9.96,11.00],['Ecuador',2019,13.92,43.47,57.39],['El Salvador',2022,3.78,50.17,53.95],['Guatemala',2023,2.29,55.62,57.91],['México',2022,0.89,23.40,24.28],['Nicaragua',2014,12.54,71.46,84.00],['Panamá',2019,7.02,28.85,35.87],['Paraguay',2022,3.21,53.31,56.51],['Perú',2020,4.84,11.21,16.05],['Rep. Dominicana',2018,11.79,32.31,44.10]];
+let dk='t';
+function deficit(){
+ const k={q:2,c:3,t:4}[dk];
+ $('dtb').innerHTML=[...D].sort((a,b)=>b[k]-a[k]).map(r=>`<tr class="${r[0]==='México'?'mx':''}"><td>${r[0]} (${r[1]})</td><td>${r[2].toFixed(1)}</td><td>${r[3].toFixed(1)}</td><td><b>${r[4].toFixed(1)}</b></td><td><div class="st"><i class="q1" style="width:${r[2]}%"></i><i class="q2" style="width:${r[3]}%"></i></div></td></tr>`).join('');
+ document.querySelectorAll('.dt th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===dk));
+}
+document.querySelector('.dt thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dk=b.dataset.k;deficit()});
+
+/* ---------- Hechos estilizados ---------- */
+const H=[
+['La vivienda propia se autoproduce','52.3% de las viviendas propias fue construida por sus dueños; 72.5% se pagó con recursos propios.','A2 · B4'],
+['El precio con crédito sube en términos reales de forma persistente','+22% real sobre el 4T2019 (BIS); 3 a 5% real anual en 2025–2026, con fuerte dispersión regional.','A1 · A4'],
+['El crédito es chico, público y atado al empleo formal','Deuda hipotecaria regional ≈8% del PIB; Infonavit 66% de los créditos; informalidad laboral 55.7%.','B1 · B4'],
+['La oferta formal no llega a la demanda de bajo ingreso','38.7% de los hogares puede comprar; precios ≈4× el ingreso desde 2016; 6.1 M viviendas deshabitadas en 2020.','A4 · B3'],
+['El déficit es cualitativo','78% del déficit regional es de mejoramiento; en México, 71.6% del rezago y 62.3% de viviendas con problemas estructurales.','B3'],
+['La renta es minoritaria pero relevante para los pobres','16.8% de hogares rentan en México y 39% en Colombia; los hogares más pobres destinan hasta 32.6% del ingreso a la renta.','A2 · B3'],
+['La política vuelve a la oferta directa','Vivienda para el Bienestar: 667 mil contratadas de 1.8 M; reestructura de 4.85 M créditos del Infonavit; el Estado como productor.','B1 · B3']];
+$('hs').innerHTML=H.map(([t,e,u])=>`<div class="hi"><div><b>${t}</b></div><p class="ev">${e}</p><div>${u.split(' · ').map(x=>`<span class="u">${x}</span>`).join('')}</div></div>`).join('');
+
+/* ---------- Fuentes ---------- */
+const FT=[
+['INEGI · ENVI 2026','Tenencia, adquisición, financiamiento, problemas estructurales, necesidades','Microdatos y tabulados','Trienal aprox.; 2025 (publ. nov. 2026)','A2 · B4'],
+['INEGI · Encuesta Intercensal 2025 y Censo 2020','Stock, viviendas deshabitadas, población','API BISE con token; microdatos','Quinquenal; 2025 y 2020','A4'],
+['INEGI · ENOE','Informalidad laboral (F/I/U/N)','API con token; microdatos','Mensual y trimestral; oct. 2026','B1 · B4'],
+['INEGI · ENIGH 2024','Ingreso, gasto en renta, renta imputada','Microdatos','Bienal; 2024','A2 · B3'],
+['SHF · Índice de Precios de la Vivienda','Precios con crédito por entidad, ZM y municipio','Datos abiertos (CSV)','Trimestral; 3T2026','A1'],
+['Banxico · SIE','Tasas hipotecarias, crédito a la vivienda, morosidad bancaria','API con token','Mensual','B1 · B2'],
+['BIS · Residential property prices','Precios reales comparables, 5 países de la región','SDMX API, sin token','Trimestral; 2T2026 (publ. nov. 2026)','A1 · B2'],
+['DANE · IPVN','Precios de vivienda nueva, Colombia','Boletín y anexos','Trimestral; 3T2026','A1'],
+['Fipe · FipeZap','Precios de anuncios, 56 ciudades de Brasil','Informe y series','Mensual; dic. 2025','A1'],
+['BCRP · BCRPData','Precio por m² en Lima, PER','API pública sin token','Trimestral; 3T2025','A1'],
+['CChC · PIR','Años de ingreso para comprar, Chile','Informe','Anual; 2024','A2'],
+['BID · Foro Regional 2026 y RG-T4497','Déficit por país, informalidad, deuda hipotecaria/PIB','Documentos','Varios años por país','B3 · B4'],
+['Conavi–Sedatu','Rezago habitacional, asequibilidad, Vivienda para el Bienestar','SNIIV (portal y datos abiertos); comunicados','Bienal (rezago); administrativo','B3'],
+['BBVA Research','Originación hipotecaria, crédito promedio, asequibilidad','Informes semestrales','Semestral; 2S2026','B1']];
+$('ftb').innerHTML=FT.map(([a,b,c,d,e])=>`<tr><td>${a}</td><td>${b}</td><td><span class="k${/API/.test(c)?' api':''}">${c}</span></td><td>${d}</td><td>${e.split(' · ').map(x=>`<span class="u">${x}</span>`).join('')}</td></tr>`).join('');
+
+hero('y26');cards();draw();afford();deficit();
+}
+</script>
+</body>
+</html>
