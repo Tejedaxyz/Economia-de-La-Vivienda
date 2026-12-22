@@ -20,13 +20,14 @@ Economia-de-La-Vivienda/
 │   ├── fuentes.yaml       catálogo de fuentes: publicador, API, licencia, ficha
 │   ├── congelados/        instantáneas reales + manifiesto.json con sha256
 │   ├── prueba/            datos SINTÉTICOS para pruebas y CI (nunca para conclusiones)
-│   └── muestras/          respuestas de ejemplo de cada API para probar los lectores
+│   ├── muestras/          respuestas de ejemplo de cada API para probar los lectores
+│   └── hechos/            cifras de documento con su ficha (respaldo del fact sheet)
 ├── labs/                  11 laboratorios: lab00 (costo de uso), A1, A3–A6, B1–B5
 ├── diapositivas/          Quarto reveal.js: tema y las 11 unidades (A1–A6, B1–B5)
 ├── documentos/            anexo matemático y enunciados de las Tareas 1–5 (Quarto HTML)
 ├── tests/                 pytest
-├── sitio/                 página pública del curso
-├── en/                    versión en inglés con la misma estructura: index.html,
+├── sitio/                 página pública del curso y fact sheet empírico (hechos.html)
+├── en/                    versión en inglés con la misma estructura: index.html, hechos.html,
 │                          diapositivas/, documentos/ y labs/
 ├── figuras/               salida de figuras_curso.py: es en figuras/, en en figuras/en/ (no se versiona)
 └── figuras_curso.py       regenera todas las figuras sin conexión
@@ -66,6 +67,8 @@ python -m vivienda estado                           # qué series son reales y c
 ```
 
 Si falta una instantánea real, los laboratorios usan la versión sintética de `datos/prueba/` y **cada figura lo dice en su título**. Ninguna conclusión del curso se escribe con datos sintéticos.
+
+Las cifras de documento (encuestas, boletines, informes) viven en `datos/hechos/` con su ficha de medición y alimentan el [fact sheet empírico](https://tejedaxyz.github.io/Economia-de-La-Vivienda/hechos.html) del sitio (`sitio/hechos.html`, `en/hechos.html`).
 
 ## Laboratorios: primero el mundo simulado
 

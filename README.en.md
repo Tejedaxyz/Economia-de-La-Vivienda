@@ -24,6 +24,7 @@ Economia-de-La-Vivienda/
 ├── diapositivas/ · en/diapositivas/   Quarto reveal.js: the 11 units (A1–A6, B1–B5)
 ├── documentos/ · en/documentos/       mathematical appendix and Assignments 1–5
 ├── sitio/index.html · en/index.html   public course page
+├── sitio/hechos.html · en/hechos.html empirical fact sheet (data in datos/hechos/)
 ├── tests/                 pytest (includes bilingual parity checks)
 ├── figuras/               output of figuras_curso.py: Spanish in figuras/, English in figuras/en/
 └── figuras_curso.py       regenerates every figure offline, in both languages
@@ -63,6 +64,8 @@ python -m vivienda estado                           # which series are real and 
 ```
 
 If a real snapshot is missing, the labs fall back to the synthetic version in `datos/prueba/` and **every figure says so in its title**. No course conclusion is ever written with synthetic data.
+
+Document-based figures (surveys, bulletins, reports) live in `datos/hechos/` with their measurement sheet and feed the site's [empirical fact sheet](https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/hechos.html) (`sitio/hechos.html`, `en/hechos.html`).
 
 ## Labs: the simulated world first
 
