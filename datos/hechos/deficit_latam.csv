@@ -1,0 +1,19 @@
+# Déficit habitacional, % de hogares. Fuente: BID, cooperación técnica RG-T4497 (encuestas de hogares).
+# Honduras: el total publicado no cuadra con sus componentes (consistente=False); el fact sheet la omite.
+pais,anio,cuantitativo,cualitativo,total,consistente
+Argentina,2023,5.72,19.73,25.45,True
+Bolivia,2019,1.53,43.67,45.2,True
+Brasil,2022,8.3,35.4,43.7,True
+Chile,2022,7.89,18.06,25.94,True
+Colombia,2021,7.47,23.52,30.99,True
+Costa Rica,2021,1.04,9.96,11.0,True
+Ecuador,2019,13.92,43.47,57.39,True
+El Salvador,2022,3.78,50.17,53.95,True
+Guatemala,2023,2.29,55.62,57.91,True
+Honduras,2020,1.41,36.58,59.2,False
+México,2022,0.89,23.4,24.28,True
+Nicaragua,2014,12.54,71.46,84.0,True
+Panamá,2019,7.02,28.85,35.87,True
+Paraguay,2022,3.21,53.31,56.51,True
+Perú,2020,4.84,11.21,16.05,True
+República Dominicana,2018,11.79,32.31,44.1,True
