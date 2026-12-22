@@ -132,8 +132,12 @@ bis_rpp_mx:
   unidad: índice 2010=100, real
   licencia: Términos de uso del BIS; citar la fuente y al compilador nacional
   url_terminos: https://www.bis.org/terms_conditions.htm
-  verificado: false
-  nota: Confirmar flujo y clave en el portal de datos del BIS. Repetir para CO, BR, CL, PE.
+  verificado: true
+  nota: "Clave confirmada 2026-12-22 (código de origen Q:MX:R:628, índice real deflactado por IPC, vivienda nueva y usada, todo el país). Reconfirmar el flujo SDMX al congelar."
+  ficha:
+    cobertura: vivienda nueva y usada, nacional (compilador SHF)
+    metodo: serie nacional seleccionada por el BIS, deflactada con el IPC
+    sesgos: hereda los de la serie SHF (solo viviendas con crédito y avalúo)
 
 fipezap_venda:
   nombre: Índice FipeZap de venta residencial
@@ -151,3 +155,145 @@ fipezap_venda:
     cobertura: precios de anuncio en portales, ciudades seleccionadas
     metodo: mediana estratificada de precio por m2 de anuncios
     sesgos: precio de anuncio, no de cierre
+
+# ------------------------------------------------------------------------------------------
+# Series añadidas con el fact sheet empírico (diciembre de 2026, sitio/hechos.html).
+# Las cifras de documento (encuestas, boletines) no van aquí: viven en datos/hechos/*.csv.
+
+bis_rpp_co:
+  nombre: Precios de inmuebles residenciales, Colombia, reales
+  publicador: Bank for International Settlements (Selected property prices)
+  pais: CO
+  tipo: bis_sdmx
+  flujo: WS_SPP
+  clave: Q.CO.R.628
+  frecuencia: trimestral
+  unidad: índice 2010=100, real
+  licencia: Términos de uso del BIS; citar la fuente y al compilador nacional
+  url_terminos: https://www.bis.org/terms_conditions.htm
+  verificado: false
+  nota: Clave construida con el patrón confirmado de México (Q.{país}.R.628); confirmar en data.bis.org.
+
+bis_rpp_br:
+  nombre: Precios de inmuebles residenciales, Brasil, reales
+  publicador: Bank for International Settlements (Selected property prices)
+  pais: BR
+  tipo: bis_sdmx
+  flujo: WS_SPP
+  clave: Q.BR.R.628
+  frecuencia: trimestral
+  unidad: índice 2010=100, real
+  licencia: Términos de uso del BIS; citar la fuente y al compilador nacional
+  url_terminos: https://www.bis.org/terms_conditions.htm
+  verificado: false
+  nota: Clave construida con el patrón confirmado de México; confirmar en data.bis.org.
+
+bis_rpp_cl:
+  nombre: Precios de inmuebles residenciales, Chile, reales
+  publicador: Bank for International Settlements (Selected property prices)
+  pais: CL
+  tipo: bis_sdmx
+  flujo: WS_SPP
+  clave: Q.CL.R.628
+  frecuencia: trimestral
+  unidad: índice 2010=100, real
+  licencia: Términos de uso del BIS; citar la fuente y al compilador nacional
+  url_terminos: https://www.bis.org/terms_conditions.htm
+  verificado: false
+  nota: Clave construida con el patrón confirmado de México; confirmar en data.bis.org.
+
+bis_rpp_pe:
+  nombre: Precios de inmuebles residenciales, Perú, reales
+  publicador: Bank for International Settlements (Selected property prices)
+  pais: PE
+  tipo: bis_sdmx
+  flujo: WS_SPP
+  clave: Q.PE.R.628
+  frecuencia: trimestral
+  unidad: índice 2010=100, real
+  licencia: Términos de uso del BIS; citar la fuente y al compilador nacional
+  url_terminos: https://www.bis.org/terms_conditions.htm
+  verificado: false
+  nota: Clave construida con el patrón confirmado de México; confirmar en data.bis.org.
+
+bis_rpp_mx_var_real:
+  nombre: Precios de inmuebles residenciales, México, variación anual real
+  publicador: Bank for International Settlements (Selected property prices)
+  pais: MX
+  tipo: bis_sdmx
+  flujo: WS_SPP
+  clave: Q.MX.R.771
+  frecuencia: trimestral
+  unidad: porcentaje anual, real
+  licencia: Términos de uso del BIS; citar la fuente y al compilador nacional
+  url_terminos: https://www.bis.org/terms_conditions.htm
+  verificado: false
+  nota: "Unidad 771 = variación anual (documentación del BIS). Es la serie de la gráfica de precios del fact sheet; confirmar la clave."
+
+bcrp_precio_m2_lima:
+  nombre: Precio por m2 de departamentos en venta, Lima (12 distritos), soles constantes de 2009
+  publicador: Banco Central de Reserva del Perú (BCRPData), con datos de Urbania
+  pais: PE
+  tipo: bcrp
+  serie: PD37945PQ
+  frecuencia: trimestral
+  unidad: soles de 2009 por m2
+  licencia: Condiciones de uso de BCRPData; citar la fuente
+  url_terminos: https://estadisticas.bcrp.gob.pe/estadisticas/series/ayuda/condiciones-de-uso
+  verificado: true
+  nota: Código confirmado 2026-12-22 en el catálogo "Mercado inmobiliario" de BCRPData (T1-2013 en adelante). La serie de 5 distritos (PD04744PQ) está descontinuada.
+  ficha:
+    cobertura: Barranco, La Molina, Miraflores, San Borja, San Isidro, Surco, Jesús María, Lince, Magdalena, Pueblo Libre, San Miguel y Surquillo
+    metodo: promedio ponderado de medianas de precio de anuncio por m2
+    sesgos: precio de oferta, no de cierre; distritos de ingreso medio y alto
+
+inegi_informalidad:
+  nombre: Tasa de informalidad laboral (TIL1)
+  publicador: INEGI, Encuesta Nacional de Ocupación y Empleo (ENOE)
+  pais: MX
+  tipo: inegi_bie
+  serie: null                 # buscar en el Constructor de consultas del BIE: Ocupación y empleo > ENOE > informalidad
+  banco: BIE
+  area: "0700"
+  frecuencia: mensual
+  unidad: porcentaje de la población ocupada
+  licencia: Términos de libre uso de la información del INEGI
+  url_terminos: https://www.inegi.org.mx/inegi/terminos.html
+  verificado: false
+  nota: "Elegir serie original o desestacionalizada y anotarlo en la ficha. Es la F/I del mercado laboral dual (unidad B4)."
+  ficha:
+    cobertura: población ocupada de 15 años y más, nacional
+    metodo: informalidad laboral (sector informal + otras modalidades sin seguridad social)
+    sesgos: encuesta de hogares; cambio de marco muestral en 2020-2022
+
+banxico_imor_vivienda:
+  nombre: Índice de morosidad del crédito a la vivienda (banca múltiple)
+  publicador: Banco de México (SIE), con datos de la CNBV
+  pais: MX
+  tipo: banxico_sie
+  serie: null                 # buscar en SIE: Sistema financiero > Calidad de cartera > vivienda
+  frecuencia: mensual
+  unidad: porcentaje de la cartera
+  licencia: Términos de uso del SIE de Banxico; reutilización citando la fuente
+  url_terminos: https://www.banxico.org.mx/SieAPIRest/service/v1/
+  verificado: false
+  nota: No incluye Infonavit ni Fovissste; su morosidad (21.1% a fines de 2025) se toma de su informe al Congreso (datos/hechos).
+  ficha:
+    cobertura: cartera hipotecaria de la banca múltiple
+    metodo: cartera en etapa 3 entre cartera total
+    sesgos: excluye organismos públicos y originadores no regulados
+
+conavi_sniiv_financiamientos:
+  nombre: Financiamientos para vivienda por organismo (SNIIV)
+  publicador: Conavi, Sistema Nacional de Información e Indicadores de Vivienda
+  pais: MX
+  tipo: url_csv
+  url: null                   # copiar la URL del CSV de datos abiertos del SNIIV
+  columnas: {fecha: null, valor: null}
+  frecuencia: mensual
+  unidad: número de financiamientos
+  licencia: Libre Uso MX (datos abiertos del Gobierno de México)
+  url_terminos: https://datos.gob.mx/libreusomx
+  verificado: false
+  nota: Filtrar por organismo (Infonavit, Fovissste, banca) y por modalidad (adquisición, mejoramiento) antes de congelar.
+
