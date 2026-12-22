@@ -38,3 +38,17 @@ def test_sitio_bilingue():
     es = (RAIZ / "sitio/index.html").read_text(encoding="utf-8")
     en = (RAIZ / "en/index.html").read_text(encoding="utf-8")
     assert 'href="en/"' in es and 'href="../"' in en and '<html lang="en">' in en
+
+
+def test_fact_sheet_bilingue():
+    es = (RAIZ / "sitio/hechos.html").read_text(encoding="utf-8")
+    en = (RAIZ / "en/hechos.html").read_text(encoding="utf-8")
+    assert 'href="en/hechos.html"' in es and 'href="../hechos.html"' in en and '<html lang="en">' in en
+    for pag in (es, en):  # mismas secciones y mismas cifras en ambos idiomas
+        for sec in ("precios", "tenencia", "credito", "asequibilidad", "deficit", "stock", "hechos", "fuentes"):
+            assert f'id="{sec}"' in pag
+    assert es.count("{s:'") == en.count("{s:'") == 20
+    for idx in ("sitio/index.html", "en/index.html"):
+        assert 'href="hechos.html"' in (RAIZ / idx).read_text(encoding="utf-8")
+    wf = (RAIZ / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    assert "sitio/hechos.html" in wf and "en/hechos.html" in wf

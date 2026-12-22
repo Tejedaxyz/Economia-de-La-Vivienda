@@ -122,6 +122,29 @@ def test_lector_bis():
     assert s.index[1] == pd.Timestamp("2025-10-01") and np.isnan(s.iloc[2])
 
 
+def test_lector_bcrp():
+    s = lectores.bcrp((MUESTRAS / "bcrp.json").read_text(encoding="utf-8"))
+    assert s.index[0] == pd.Timestamp("2025-07-01") and s.iloc[1] == 4150 and np.isnan(s.iloc[2])
+    m = lectores.bcrp({"periods": [{"name": "Ene.2026", "values": ["1"]}, {"name": "Set.2026", "values": ["2"]}]})
+    assert m.index[-1] == pd.Timestamp("2026-09-01")
+
+
+def test_hechos_empiricos():
+    h = datos.hechos()
+    assert h["id"].is_unique and h[["valor", "publicador", "anada", "unidad_curso"]].notna().all().all()
+    assert set(h["unidad_curso"]) <= {"A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5"}
+    d = datos.hechos("deficit_latam")
+    assert len(d) == 16 and d.loc[~d["consistente"], "pais"].tolist() == ["Honduras"]
+
+
+def test_tipos_del_catalogo():
+    tipos = {"banxico_sie", "inegi_bie", "bcb_sgs", "bis_sdmx", "bcrp", "url_csv", "url_xlsx", "manual"}
+    for fid, f in datos.fuentes().items():
+        assert f["tipo"] in tipos, fid
+        if f.get("verificado"):
+            assert f.get("serie") or f.get("clave") or f.get("url"), f"{fid} verificado sin identificador"
+
+
 def test_lector_tabla_trimestres():
     df = pd.DataFrame({"periodo": ["2025T3", "2025T4", "2026T1"], "v": ["1", "2", "3"]})
     s = lectores.tabla(df, "periodo", "v")
