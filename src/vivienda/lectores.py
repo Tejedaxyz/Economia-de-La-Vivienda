@@ -80,6 +80,35 @@ def bis_sdmx_csv(texto: str) -> pd.Series:
     return pd.Series(df["OBS_VALUE"].map(_num).to_numpy(), index=idx).sort_index()
 
 
+_MESES = {"Ene": 1, "Feb": 2, "Mar": 3, "Abr": 4, "May": 5, "Jun": 6, "Jul": 7, "Ago": 8,
+          "Sep": 9, "Set": 9, "Oct": 10, "Nov": 11, "Dic": 12}
+
+
+def bcrp(payload: str | dict) -> pd.Series:
+    """Respuesta de estadisticas.bcrp.gob.pe/estadisticas/series/api/{codigo}/json/{ini}/{fin}.
+
+    Formato: {"config": {...}, "periods": [{"name": "T1.13", "values": ["4324"]}]}.
+    name: "T{t}.{aa}" trimestral, "Ene.2013" mensual, "2013" anual. Faltantes: "n.d.".
+    """
+    d = json.loads(payload) if isinstance(payload, str) else payload
+    per = [p["name"] for p in d["periods"]]
+    val = [_num(None if str(p["values"][0]).strip().lower() == "n.d." else p["values"][0])
+           for p in d["periods"]]
+    idx = []
+    for n in per:
+        n = n.strip()
+        if n[0] == "T" and "." in n:                      # T3.25
+            t, a = n[1:].split(".")
+            a = int(a) + (2000 if len(a) == 2 else 0)
+            idx.append(pd.Period(f"{a}Q{int(t)}", freq="Q").to_timestamp())
+        elif "." in n:                                    # Ene.2013
+            m, a = n.split(".")
+            idx.append(pd.Timestamp(int(a), _MESES[m[:3].title()], 1))
+        else:                                             # 2013
+            idx.append(pd.Timestamp(int(n), 1, 1))
+    return pd.Series(val, index=pd.DatetimeIndex(idx)).sort_index()
+
+
 def tabla(df: pd.DataFrame, col_fecha: str, col_valor: str) -> pd.Series:
     """CSV/XLSX genérico ya leído: toma dos columnas y devuelve una Series ordenada."""
     f = df[col_fecha].astype(str).str.strip()

@@ -103,6 +103,8 @@ def descargar(fid: str, inicio: str = "2000-01-01", fin: str | None = None) -> t
                f"/datos/{inicio}/{fin}")
         s = lectores.banxico_sie(_get(url, {"Bmx-Token": _token("BANXICO_TOKEN")}).decode(), f["serie"])
     elif tipo == "inegi_bie":
+        if not f.get("serie"):
+            raise ValueError(f"{fid}: falta el identificador del indicador en fuentes.yaml")
         base = ("https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/"
                 f"{f['serie']}/es/{f.get('area', '0700')}/false/{f.get('banco', 'BIE')}/2.0/")
         s = lectores.inegi_bie(_get(base + _token("INEGI_TOKEN") + "?type=json").decode())
@@ -116,6 +118,17 @@ def descargar(fid: str, inicio: str = "2000-01-01", fin: str | None = None) -> t
     elif tipo == "bis_sdmx":
         url = f"https://stats.bis.org/api/v1/data/{f['flujo']}/{f['clave']}/all?format=csv"
         s = lectores.bis_sdmx_csv(_get(url).decode())
+    elif tipo == "bcrp":
+        a0, a1 = pd.Timestamp(inicio), pd.Timestamp(fin)
+        if f.get("frecuencia") == "trimestral":
+            p0, p1 = f"{a0.year}-{a0.quarter}", f"{a1.year}-{a1.quarter}"
+        elif f.get("frecuencia") == "mensual":
+            p0, p1 = f"{a0.year}-{a0.month}", f"{a1.year}-{a1.month}"
+        else:
+            p0, p1 = str(a0.year), str(a1.year)
+        url = (f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{f['serie']}"
+               f"/json/{p0}/{p1}")
+        s = lectores.bcrp(_get(url).decode("utf-8", errors="replace"))
     elif tipo in ("url_csv", "url_xlsx"):
         if not f.get("url"):
             raise ValueError(f"{fid}: falta la URL en fuentes.yaml")
@@ -216,3 +229,15 @@ def estado() -> pd.DataFrame:
         filas.append({"fuente": fid, "pais": f.get("pais"), "datos": "real" if real else "sintético",
                       "verificado": bool(f.get("verificado")), "licencia": f["licencia"]})
     return pd.DataFrame(filas)
+
+
+def hechos(tabla: str = "hechos_empiricos") -> pd.DataFrame:
+    """Tablas de hechos empíricos tomados de documentos (encuestas, boletines, informes).
+
+    No vienen de una API: cada fila trae su ficha de medición (publicador, añada, unidad,
+    cobertura, sesgos) y la URL del documento. Tablas: "hechos_empiricos", "deficit_latam".
+    Son el respaldo del fact sheet del curso (sitio/hechos.html).
+    """
+    ruta = raiz() / "datos" / "hechos" / f"{tabla}.csv"
+    return pd.read_csv(ruta, comment="#")
+
