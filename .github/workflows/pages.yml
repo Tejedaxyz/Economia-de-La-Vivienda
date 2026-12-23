@@ -1,21 +1,26 @@
 name: sitio
 
+
 # Publica la página del curso en GitHub Pages con cada cambio en main, en dos idiomas:
 # español en la raíz (sitio/index.html, diapositivas/, documentos/) e inglés en en/ (misma estructura).
+
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+
 permissions:
   contents: read
   pages: write
   id-token: write
 
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 
 jobs:
   construir:
@@ -37,6 +42,7 @@ jobs:
         run: |
           mkdir -p _site/diapositivas/_tema
           cp sitio/index.html sitio/hechos.html _site/
+          cp -r sitio/medios _site/medios
           mkdir -p _site/en && cp en/index.html en/hechos.html _site/en/
           for L in "" "en/"; do
             mkdir -p _site/${L}documentos/tareas
@@ -54,6 +60,7 @@ jobs:
         with:
           path: _site
 
+
   publicar:
     needs: construir
     runs-on: ubuntu-latest
@@ -62,4 +69,3 @@ jobs:
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - id: despliegue
-        uses: actions/deploy-pages@v4
