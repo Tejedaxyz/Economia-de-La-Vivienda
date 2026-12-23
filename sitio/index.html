@@ -59,6 +59,16 @@ pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",monospace;font-siz
 
 <style>
 .hero{background:var(--con);border-bottom:2px solid var(--line)}
+.top{align-items:center}
+.reel{margin:0;position:relative}
+.reel .fr{position:relative;border:2px solid var(--line);background:#fff;box-shadow:8px 8px 0 var(--ink);aspect-ratio:4/3;overflow:hidden}
+.reel video,.reel img{display:block;width:100%;height:100%;object-fit:cover}
+.reel button{position:absolute;right:10px;bottom:10px;min-height:40px;min-width:40px;padding:0 12px;border:2px solid #111;background:#ffe600;color:#111;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.reel button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.reel figcaption{font-size:13.5px;color:var(--mute);margin-top:14px}
+.reel figcaption a{font-weight:700}
+.top .intro p{margin-top:16px}
+
 .hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:800;max-width:16ch}
 .info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 24px;margin:28px 0 0;font-size:15px}
 .info div{border-top:1px solid var(--line);padding-top:6px}
@@ -76,9 +86,15 @@ pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",monospace;font-siz
 </style>
 <header class="band hero"><div class="in">
 <div class="top">
+<div class="intro">
 <h1>Economía de la Vivienda: México y América Latina</h1>
-<div><p>Un curso para explicar por qué la vivienda cuesta lo que cuesta, quién accede a ella y qué puede lograr la política pública. Cada modelo se lleva a datos mexicanos y latinoamericanos con código abierto, fuentes oficiales citadas y fichas de medición declaradas. Día, horario y salón se anuncian en Canvas.</p>
+<p>Un curso para explicar por qué la vivienda cuesta lo que cuesta, quién accede a ella y qué puede lograr la política pública. Cada modelo se lleva a datos mexicanos y latinoamericanos con código abierto, fuentes oficiales citadas y fichas de medición declaradas. Día, horario y salón se anuncian en Canvas.</p>
 <div class="dl"><a class="p" href="#programa">Programa</a><a href="#unidades">Diapositivas</a><a href="documentos/anexo-matematico.html">Anexo matemático</a><a href="hechos.html">Hechos empíricos</a><a href="https://github.com/Tejedaxyz/Economia-de-La-Vivienda">Repositorio</a><a href="#descarga">Descargar el curso</a><a href="#citar">Citar</a></div></div>
+<figure class="reel">
+<div class="fr"><video id="reel" autoplay muted loop playsinline preload="metadata" poster="medios/vinetas-portada.jpg" aria-label="Animación: siete viñetas del curso, del costo de uso a Vivienda para el Bienestar"><source src="medios/vinetas.mp4" type="video/mp4"><img src="medios/vinetas-portada.jpg" alt="Siete viñetas del curso, una por unidad"></video>
+<button type="button" id="reelb" aria-pressed="false" aria-label="Pausar la animación">❚❚</button></div>
+<figcaption>Siete ideas del curso en viñetas, de Lab 0 a B3. <a href="medios/vinetas.mp4" download>Descargar el video</a></figcaption>
+</figure>
 </div>
 <dl class="info">
 <div><dt>Profesor</dt><dd>Dr. Leonardo González Tejeda</dd></div>
@@ -91,6 +107,12 @@ pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",monospace;font-siz
 <div class="w"><dt>Tipos de recursos</dt><dd>Diapositivas · Notas de clase · Laboratorios · Tareas con soluciones · Exámenes con soluciones · Datos congelados · Notas para docentes</dd></div>
 </dl>
 </div></header>
+<script>
+{const v=document.getElementById('reel'),b=document.getElementById('reelb');
+if(v&&b){const set=p=>{b.setAttribute('aria-pressed',p);b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?'Reproducir la animación':'Pausar la animación')};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();set(true)}
+b.addEventListener('click',()=>{if(v.paused){v.play();set(false)}else{v.pause();set(true)}})}}
+</script>
 
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;border:2px solid var(--line);margin-top:clamp(24px,3vw,40px)}
