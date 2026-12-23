@@ -52,3 +52,13 @@ def test_fact_sheet_bilingue():
         assert 'href="hechos.html"' in (RAIZ / idx).read_text(encoding="utf-8")
     wf = (RAIZ / ".github/workflows/pages.yml").read_text(encoding="utf-8")
     assert "sitio/hechos.html" in wf and "en/hechos.html" in wf
+
+
+def test_animacion_del_encabezado():
+    for idx, pref in (("sitio/index.html", ""), ("en/index.html", "../")):
+        h = (RAIZ / idx).read_text(encoding="utf-8")
+        cab = h[h.index("<header"):h.index("</header>")]
+        assert f'src="{pref}medios/vinetas.mp4"' in cab and 'id="reelb"' in cab and "muted" in cab
+    for f in ("vinetas.mp4", "vinetas-portada.jpg"):
+        assert (RAIZ / "sitio/medios" / f).stat().st_size > 10_000
+    assert "cp -r sitio/medios _site/medios" in (RAIZ / ".github/workflows/pages.yml").read_text(encoding="utf-8")
