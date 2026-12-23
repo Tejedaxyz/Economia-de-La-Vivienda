@@ -36,8 +36,8 @@ jobs:
       - name: Armar el sitio (misma estructura que el repositorio; inglés en en/)
         run: |
           mkdir -p _site/diapositivas/_tema
-          cp sitio/index.html _site/index.html
-          mkdir -p _site/en && cp en/index.html _site/en/index.html
+          cp sitio/index.html sitio/hechos.html _site/
+          mkdir -p _site/en && cp en/index.html en/hechos.html _site/en/
           for L in "" "en/"; do
             mkdir -p _site/${L}documentos/tareas
             for u in A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 B5; do
