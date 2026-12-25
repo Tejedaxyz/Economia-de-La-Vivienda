@@ -1,0 +1,142 @@
+\chapter{Traslados, acceso al empleo y la ciudad}
+
+El capítulo 2 trató a la ciudad como un punto. Este capítulo la abre. Dentro de una zona metropolitana el salario es más o menos el mismo para todos los que tienen las mismas habilidades, pero el \emph{costo de llegar} al salario no lo es, y la diferencia se capitaliza en el suelo. Empezamos con la ciudad monocéntrica, a la que añadimos una decisión de oferta de trabajo. Después pasamos a muchos centros de trabajo, mostramos que la distancia da poder de mercado a los empleadores y estudiamos qué ocurre cuando los empleos formales e informales están en lugares distintos.
+
+\section{La ciudad monocéntrica con oferta de trabajo}
+
+Todos los empleos están en el centro. Quien vive a una distancia $x$ dedica al traslado un tiempo $\tau x$ y una cantidad de dinero $mx$. Tiene una unidad de tiempo, que divide entre trabajo, ocio $l$ y traslado, y gana un salario por hora $w$. Elige consumo $c$, vivienda $q$ y ocio para resolver
+\begin{equation}\label{eq:3prob}
+\max_{c,q,l}\,U(c,q,l)\quad\text{s.a.}\quad c+p(x)q+wl=w(1-\tau x)-mx .
+\end{equation}
+Trabajadores idénticos deben estar igual de bien en todo $x$ habitado. Por el teorema de la envolvente, la derivada de la utilidad indirecta respecto de $x$ es proporcional a $-p'(x)q-w\tau-m$ y, al igualarla a cero, obtenemos:
+
+\begin{proposition}[Alonso--Muth con oferta de trabajo]\label{pr:am}
+En equilibrio
+\begin{equation}\label{eq:3am}
+p'(x)=-\frac{w\tau+m}{q(x)} .
+\end{equation}
+El gradiente de rentas es convexo, pues $q(x)$ crece con $x$. Sea $t(w)\equiv w\tau+m$. Si hay dos grupos con salarios $w_1<w_2$, el grupo 1 vive más cerca del centro si y solo si, en la renta donde se cruzan sus posturas, $t(w_1)/q_1>t(w_2)/q_2$.
+\end{proposition}
+
+La ecuación \eqref{eq:3am} contiene la primera interacción entre trabajo y suelo dentro de la ciudad: \emph{el salario fija la pendiente del gradiente de rentas}, porque el principal costo de la distancia es un tiempo que podría venderse. Una ciudad que se vuelve más productiva se vuelve más empinada, y no solo más alta.
+
+La segunda parte de la proposición trata de quién vive dónde. Un salario mayor eleva el costo del traslado, lo que atrae a los ricos al centro, y eleva también la demanda de espacio, lo que los atrae a la periferia. Si la elasticidad ingreso de la demanda de vivienda es mayor que la elasticidad de los costos de traslado, los ricos viven en las afueras. La figura \ref{fig:f3_1} muestra ese caso.
+
+\fig{f3_1}{Rentas de postura de dos grupos. Con elasticidad ingreso unitaria de la demanda de vivienda y un componente monetario del traslado, el grupo de salario bajo supera la postura del de salario alto cerca de los empleos. Parámetros ilustrativos.}{4.8in}
+
+A menudo se presenta esto como la explicación de la ciudad en Estados Unidos. En la Ciudad de México, Lima o Bogotá el patrón es, en términos generales, el opuesto: los hogares de ingreso alto viven cerca de los principales centros de empleo y los de ingreso bajo en la periferia. El modelo ofrece tres explicaciones. La elasticidad ingreso de la demanda de vivienda puede ser menor que la de los costos de traslado, si se considera que los trabajadores de bajos ingresos viajan en modos lentos y su $\tau$ es mayor. Las amenidades pueden estar concentradas en el centro. O bien, y esto es propio de la región, los pobres pueden no estar pujando en el mismo mercado de suelo: el suelo de la periferia puede ocuparse de manera informal a un precio menor que $p(x)$, que se paga con inseguridad y falta de servicios. Volvemos a la tercera explicación en el capítulo 6.
+
+\subsection{Efectos sobre las horas de trabajo}
+El traslado es un costo de tiempo y un costo de ingreso. Con preferencias Cobb--Douglas y una participación del ocio $\gamma$, el ocio es $l=\gamma[w(1-\tau x)-mx]/w$, y las horas de trabajo en el mercado son
+\begin{equation}\label{eq:3hours}
+n(x)=1-\tau x-l=(1-\gamma)(1-\tau x)+\gamma\,\frac{mx}{w}.
+\end{equation}
+Quienes viven lejos trabajan menos horas porque su tiempo se agota, salvo que el costo monetario del transporte empuja en sentido contrario. El segundo efecto es inversamente proporcional al salario. Para una trabajadora de salario bajo que gasta buena parte de su paga diaria en dos camiones y un metro, la distancia puede \emph{aumentar} las horas trabajadas. (El tiempo total fuera de casa, $n+\tau x$, siempre crece con $x$. ¿Por qué importa esto para la oferta de trabajo del segundo adulto del hogar?)
+
+\section{Muchos centros de trabajo}
+
+En las ciudades reales los empleos están dispersos. Siguiendo a \citet{ahl15}, quien vive en $i$ y trabaja en $j$ recibe una utilidad
+\begin{equation}\label{eq:3u}
+u_{ij}=\frac{B_i\,w_j}{\kappa_{ij}\,r_i^{\,s}}\;\zeta_{ij},\qquad \kappa_{ij}=e^{\nu\tau_{ij}},
+\end{equation}
+donde $B_i$ es una amenidad residencial, $r_i$ la renta, $\tau_{ij}$ el tiempo de traslado y $\zeta_{ij}$ un término idiosincrásico independiente entre pares y trabajadores, con distribución de Fréchet: $\Pr(\zeta\le z)=e^{-z^{-\epsilon}}$, con $\epsilon>1$.
+
+\begin{proposition}[Gravedad]\label{pr:grav}
+Sea $\Phi_{ij}=(B_iw_j/(\kappa_{ij}r_i^{\,s}))^\epsilon$. La probabilidad de que un trabajador elija el par $(i,j)$ es $\pi_{ij}=\Phi_{ij}/\sum_{k,l}\Phi_{kl}$. Dado que vive en $i$, la probabilidad de que trabaje en $j$ es
+\begin{equation}\label{eq:3grav}
+\pi_{j\mid i}=\frac{(w_j/\kappa_{ij})^\epsilon}{\mathrm{MA}_i},\qquad \mathrm{MA}_i\equiv\sum_l (w_l/\kappa_{il})^\epsilon .
+\end{equation}
+Si la población total y la utilidad son constantes, las rentas satisfacen
+\begin{equation}\label{eq:3cap}
+s\,\ln r_i=\text{constante}+\ln B_i+\frac1\epsilon\ln \mathrm{MA}_i-\frac1\epsilon\ln\pi_i ,
+\end{equation}
+donde $\pi_i$ es la fracción de trabajadores que vive en $i$.
+\end{proposition}
+\begin{proof}
+La utilidad $u_{ij}$ es de Fréchet con escala $\Phi_{ij}$. La probabilidad de que $(i,j)$ sea el máximo es
+\[
+\int_0^\infty \epsilon\,\Phi_{ij}\,u^{-\epsilon-1}\exp\Big(-u^{-\epsilon}\sum_{k,l}\Phi_{kl}\Big)du=\frac{\Phi_{ij}}{\sum_{k,l}\Phi_{kl}} .
+\]
+Al dividir $\pi_{ij}$ entre $\pi_i=\sum_j\pi_{ij}$ se obtiene \eqref{eq:3grav}. Por último, $\pi_i=(B_i r_i^{-s})^\epsilon\mathrm{MA}_i/\sum\Phi$; despeje $r_i$.
+\end{proof}
+
+El término $\mathrm{MA}_i$ es el \emph{acceso al mercado laboral} desde $i$: la suma de los salarios que pueden alcanzarse, descontados por el traslado. Es la versión correcta de la «distancia al centro» que aparece en tantas regresiones hedónicas, y la ecuación \eqref{eq:3cap} dice cómo debe entrar. Es también la contraparte teórica del índice de accesibilidad $A_j=\sum_kE_ke^{-\beta t_{jk}}$ del Lab~B3, que sustituye salarios por empleo. (¿Con qué supuestos sobre los salarios son proporcionales?)
+
+\citet{mrr18} muestran la implicación para la economía laboral. La respuesta del empleo local a un choque de demanda local depende de cuán abierto esté el lugar a trabajadores de otras zonas. La elasticidad del empleo local, que muchos estudios tratan como un parámetro que se estima una sola vez, es un objeto de equilibrio que varía de un condado a otro.
+
+\section{La distancia como poder de mercado del empleador}
+
+Si trasladarse es costoso, los empleos cercanos no son sustitutos perfectos de los lejanos y el empleador tiene cierto poder sobre quienes viven cerca. Suponga que hay un empleador en cada centro de trabajo $j$, con producto marginal del trabajo $z_j$. De \eqref{eq:3grav}, la oferta de trabajo a $j$ de los residentes de $i$ es $N_i\pi_{j|i}$, con una elasticidad respecto de $w_j$ igual a $\epsilon(1-\pi_{j|i})$. La oferta total a $j$ tiene elasticidad
+\begin{equation}
+\eta_j=\epsilon\Big(1-\sum_i\omega_{ij}\,\pi_{j|i}\Big),\qquad \omega_{ij}=\frac{N_i\pi_{j|i}}{\sum_kN_k\pi_{j|k}},
+\end{equation}
+y la maximización de beneficios da la condición habitual del monopsonio:
+\begin{equation}\label{eq:3mono}
+w_j=z_j\,\frac{\eta_j}{1+\eta_j}.
+\end{equation}
+
+\begin{proposition}\label{pr:mono}
+El margen $z_j/w_j$ es mayor donde el trabajador medio de $j$ tiene menos alternativas, es decir, donde $\sum_i\omega_{ij}\pi_{j|i}$ es alto. Las mejoras de transporte que elevan $\mathrm{MA}_i$ mediante otros centros de trabajo reducen el margen en $j$ y elevan ahí los salarios, aunque nadie cambie de empleo.
+\end{proposition}
+
+Este resultado añade a los proyectos de transporte un beneficio que no cuenta un análisis costo--beneficio estándar, basado en ahorros de tiempo. Tiene también un lado de vivienda, que \citet{kahntracy} destacan: en el marco de Rosen y Roback, si los empleadores de un lugar tienen poder de mercado y pagan menos, las rentas ahí deben ser menores para retener a los trabajadores, de modo que \emph{los dueños del suelo comparten el costo del monopsonio}. \citet{datta24} estima, para un mercado laboral de salarios bajos del Reino Unido, que el rechazo al traslado explica alrededor de un tercio del margen salarial total.
+
+\section{Empleos formales e informales en el espacio}\label{sec:3inf}
+
+En las ciudades latinoamericanas hay una razón más por la que importa el acceso. Los empleos formales están concentrados en unos cuantos lugares; los informales están en todas partes, incluida la propia calle. Suponga que cada residente de $i$ elige entre un empleo formal, con acceso $\mathrm{MA}_i^F$, y uno informal, con $\mathrm{MA}_i^I$. La probabilidad de trabajar en la formalidad es
+\begin{equation}\label{eq:3form}
+\pi_i^F=\frac{\mathrm{MA}_i^F}{\mathrm{MA}_i^F+\mathrm{MA}_i^I}.
+\end{equation}
+
+Las empresas formales pagan impuestos y contribuciones, así que en el margen un trabajador formal produce más de lo que recibe. Sea $\tau_F$ la cuña: el producto marginal es $(1+\tau_F)w^F$ en el sector formal y $w^I$ en el informal. Considere una mejora del transporte que acerca los empleos formales.
+
+\begin{proposition}\label{pr:zar}
+A primer orden, el efecto de una mejora del transporte sobre el bienestar es
+\begin{equation}\label{eq:3welf}
+dW=\underbrace{-\sum_{i,j}L_{ij}\,w_j\,d\ln\kappa_{ij}}_{\text{ahorro de los usuarios actuales}}+\underbrace{\tau_F\,w^F\,dL_F}_{\text{reasignación a la formalidad}} .
+\end{equation}
+En una economía sin distorsiones ($\tau_F=0$) solo queda el primer término.
+\end{proposition}
+\begin{proof}
+En el óptimo privado los trabajadores son indiferentes en el margen entre sectores, por lo que su reasignación no tiene efecto de primer orden en su propia utilidad. Lo tiene sobre la recaudación de la cuña, que es $\tau_Fw^F$ por cada trabajador que pasa a la formalidad. Los ahorros de los usuarios actuales se siguen del teorema de la envolvente.
+\end{proof}
+
+\citet{zarate22} estudia este mecanismo con la apertura de nuevas líneas del metro en la Ciudad de México. Encuentra que la informalidad cayó alrededor de 7 por ciento cerca de las estaciones nuevas y que la reasignación de trabajadores hacia el sector formal añade entre 20 y 25 por ciento a las ganancias. En nuestra notación, el segundo término de \eqref{eq:3welf} es entre un quinto y un cuarto del primero. La lección para la evaluación es general: \emph{en una economía con un sector informal grande, el acceso es también política laboral}.
+
+\section{Desajuste espacial}
+
+\citet{kain68} sostuvo que la segregación residencial, combinada con el desplazamiento de los empleos a los suburbios, redujo el empleo de los trabajadores negros en Detroit y Chicago. Es la hipótesis del \emph{desajuste espacial}: estar lejos de los empleos causa desempleo y no solo traslados largos. Los mecanismos, revisados por \citet{gobillon07} y \citet{zenou09}, son varios. Los trabajadores pueden rechazar empleos lejanos; pueden buscar menos o con menos información; los empleadores pueden discriminar por domicilio o preocuparse por la puntualidad.
+
+El problema de identificación es grave. Quienes tienen peor posición en el mercado laboral viven donde la vivienda es barata, y la vivienda es barata donde el acceso es malo. Cabe esperar, por tanto, una correlación entre distancia y desempleo aunque la distancia no tenga efecto alguno. Tres diseños han avanzado:
+
+\begin{enumerate}
+\item \emph{Trabajadores desplazados.} \citet{andersson18} siguen a trabajadores de bajos ingresos que perdieron su empleo en despidos masivos y que, por tanto, empezaron a buscar por razones ajenas a su domicilio. Una mejor accesibilidad a los empleos acorta de manera significativa el tiempo sin trabajo.
+\item \emph{Experimentos.} \citet{franklin18} asigna al azar subsidios de transporte a jóvenes desempleados en la Etiopía urbana. Quienes los reciben buscan con mayor intensidad y es más probable que encuentren empleos buenos y permanentes. Es evidencia de una restricción de efectivo sobre la búsqueda, cercana al modelo de la sección 4 del capítulo 1.
+\item \emph{Solicitudes.} \citet{marinescu} usan datos de una bolsa de trabajo en línea y encuentran que es 35 por ciento menos probable solicitar un empleo a 10 millas de casa. Concluyen, no obstante, que el desajuste geográfico es una causa menor del desempleo agregado en Estados Unidos: reubicar de manera óptima a quienes buscan lo reduciría alrededor de 5 por ciento, porque la mayoría ya vive razonablemente cerca de las vacantes.
+\end{enumerate}
+
+\citet{manning17} llegan a una conclusión relacionada para Gran Bretaña. Los mercados laborales son bastante locales, pero se traslapan, de modo que el efecto de un estímulo local se diluye en una cadena de mercados vecinos. (¿Esperaría que la conclusión de que el desajuste es menor se extendiera a una zona metropolitana donde se construyó vivienda social a 40 kilómetros de los principales centros de empleo? ¿Qué datos necesitaría?)
+
+No todos valoran igual el traslado. \citet{lebarb} muestran, con datos administrativos franceses de personas que buscan empleo, que las mujeres valoran un traslado más corto alrededor de 20 por ciento más que los hombres, y que esta diferencia explica 14 por ciento de la brecha salarial residual de género. Una política de vivienda que coloca a las familias lejos de los empleos no es, entonces, neutral entre hombres y mujeres.
+
+\section{Evidencia sobre transporte y ciudades}
+
+\citet{ahl15} usan la división y la reunificación de Berlín para estimar los parámetros del modelo de la sección 2, en particular la elasticidad de la productividad y de las amenidades respecto de la densidad. Para América Latina, \citet{tsiv} estudia TransMilenio en Bogotá. El método habitual de valorar los ahorros de tiempo captura solo 52 por ciento de las ganancias de bienestar, y los efectos distributivos son modestos una vez que los trabajadores se reubican y se ajustan salarios y rentas. Que los beneficiarios directos sean usuarios de autobús, que son más pobres, no significa que la incidencia final sea progresiva: las rentas suben donde mejora el acceso, como en \eqref{eq:3cap}.
+
+No todos los proyectos aprueban el examen. \citet{severen} encuentra que el metro de Los Ángeles aumentó 16 por ciento los traslados entre lugares conectados, pero con beneficios anuales de solo 12 a 25 por ciento de los costos anualizados en 2000.
+
+En México hay variación natural que aprovechar: nuevas líneas de Metrobús y Cablebús, el tren interurbano a Toluca y la reubicación del aeropuerto. La dificultad común es que las líneas no se ubican al azar. Comparar lugares cercanos a estaciones que se abrieron con lugares cercanos a estaciones que se planearon y no se construyeron, o que se abrieron después, es más creíble que comparar cerca y lejos.
+
+\exercises
+\begin{exercise}\label{ex:3hours}
+Deduzca \eqref{eq:3hours}. Encuentre el salario por debajo del cual las horas de trabajo crecen con la distancia y dé un ejemplo numérico con un traslado de dos horas al día y un gasto diario en pasajes de 40 pesos.
+\end{exercise}
+\begin{exercise}
+En la proposición \ref{pr:am}, suponga que los trabajadores de salario bajo usan un modo con costo de tiempo $\tau_1>\tau_2$. Encuentre la razón $\tau_1/\tau_2$ por encima de la cual el grupo de salario bajo vive en el centro en el ejemplo de la figura \ref{fig:f3_1}, y explique por qué el patrón real en la Ciudad de México sigue siendo el opuesto.
+\end{exercise}
+\begin{exercise}
+Muestre que el efecto de una nueva línea entre $i$ y $j$ sobre la renta en $i$ es $d\ln r_i=-(\nu/s)\,\pi_{j|i}\,d\tau_{ij}$ cuando los salarios, las fracciones de población y la utilidad están dados. ¿Cómo usaría los flujos de traslado del Censo 2020 para predecir en qué colonias subirán las rentas?
+\end{exercise}
+\begin{exercise}\label{ex:3mono}
+Dos centros de trabajo con $\epsilon=4$. En el primero, $\sum_i\omega_{ij}\pi_{j|i}=0.05$; en el segundo, 0.6. Calcule en cada uno la razón entre salario y producto marginal.
+\end{exercise}

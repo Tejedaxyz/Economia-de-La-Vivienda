@@ -1,0 +1,112 @@
+\chapter{Oferta de trabajo y vivienda}
+
+En la parte 1 los hogares ofrecían una unidad de trabajo y rentaban su vivienda. En esta parte miramos dentro del hogar. Este capítulo estudia cómo la propiedad de una vivienda, un aumento de su precio, un pago hipotecario o un subsidio cambian la decisión de cuánto trabajar.
+
+\section{Precios de la vivienda y horas: propietarios e inquilinos}
+
+Una pregunta frecuente es qué ocurre con la oferta de trabajo cuando suben los precios de la vivienda. La respuesta «aumenta la riqueza y, por tanto, la gente trabaja menos» es incompleta, pues quien es dueño de una vivienda también tiene que vivir en algún lugar. Para ver qué está en juego, considere un hogar con $T$ unidades de tiempo, una dotación de $H$ unidades de vivienda (que puede ser cero) y otros ingresos $y$. El precio de alquiler de la vivienda es $R$, igual al costo de uso. Las preferencias son
+\begin{equation}
+U=\alpha\ln(h-h_0)+\beta\ln c+\gamma\ln l,\qquad \alpha+\beta+\gamma=1,
+\end{equation}
+donde $h_0\ge0$ es un mínimo de vivienda por debajo del cual la familia no puede vivir. La restricción presupuestaria es $c+Rh+wl=wT+y+RH$. La demanda de ocio es $wl=\gamma(wT+y+R(H-h_0))$, por lo que las horas de trabajo son
+\begin{equation}\label{eq:4n}
+n=T-l=(1-\gamma)T-\frac{\gamma}{w}\big[y+R(H-h_0)\big].
+\end{equation}
+
+\begin{proposition}\label{pr:4own}
+Un aumento del precio de alquiler de la vivienda cambia las horas de trabajo en
+\begin{equation}\label{eq:4dn}
+\frac{\partial n}{\partial R}=-\frac{\gamma}{w}\,(H-h_0).
+\end{equation}
+Los inquilinos ($H=0$) trabajan más. Los propietarios trabajan menos si su vivienda es mayor que el mínimo que necesitan, $H>h_0$.
+\end{proposition}
+
+Lo que importa no es si la familia es propietaria, sino si es vendedora o compradora neta de vivienda respecto de sus necesidades. Una pareja joven, dueña de un departamento pequeño, que espera tener hijos está «corta» en vivienda: un aumento de precios la empobrece. Una pareja mayor en una casa grande está «larga». Para la familia típica, cuya vivienda es más o menos la que necesita, el efecto debería ser pequeño. Es el razonamiento de \citet{sinai05}, quienes ven la propiedad sobre todo como una cobertura contra el riesgo de las rentas.
+
+La evidencia concuerda con los signos. \citet{disney18}, con datos del Reino Unido, encuentran que las respuestas de la oferta de trabajo a los precios de la vivienda se concentran en mujeres jóvenes casadas propietarias y en propietarios de mayor edad. Responden quienes tienen una elección en el margen de participación.
+
+Para México, \citet{adamuz} estiman la demanda de vivienda de los hogares usando el costo de uso del capital residencial. Elasticidades de demanda de este tipo son las que hacen falta para calibrar \eqref{eq:4n}, pero no se han estimado junto con la oferta de trabajo.
+
+Hay en \eqref{eq:4dn} un canal adicional, que es el que importa en casi toda América Latina. Los propietarios que no pueden vender su vivienda ni endeudarse contra ella no pueden consumir $R(H-h_0)$ antes de mudarse. Para ellos, un aumento de precios no tiene efecto en los recursos corrientes. El efecto riqueza de la vivienda sobre la oferta de trabajo requiere un mercado hipotecario o de reventa, y no debemos esperar que sirvan estimaciones importadas de países que tienen los dos.
+
+\section{Compromisos de consumo}\label{sec:4commit}
+
+La vivienda es una forma peculiar de consumo porque no puede ajustarse un poco. Quien pierde 10 por ciento de su ingreso no puede vivir el mes siguiente en una casa 10 por ciento más chica. \citet{chetszeidl07} llaman a esto \emph{compromisos de consumo} y estudian su efecto sobre la actitud ante el riesgo.
+
+Suponga que un pago $m$ (hipoteca o renta) está comprometido y que la utilidad del resto es $u(c)=c^{1-\sigma}/(1-\sigma)$. Mientras la familia no se mude, el valor de un ingreso $y$ es $v(y)=u(y-m)$, y su aversión relativa al riesgo es
+\begin{equation}\label{eq:4rra}
+-\frac{y\,v''(y)}{v'(y)}=\sigma\,\frac{y}{y-m}=\frac{\sigma}{1-\mu},\qquad \mu\equiv\frac my .
+\end{equation}
+Una familia que compromete 30 por ciento de su ingreso se comporta, ante riesgos moderados, como si su aversión al riesgo fuera 43 por ciento mayor. Ante pérdidas grandes se muda o deja de pagar, y el compromiso desaparece, de modo que $v$ es la envolvente superior de «quedarse» y «mudarse», con un quiebre convexo. La misma familia puede comprar un seguro contra pérdidas moderadas y estar dispuesta a apostar en grande.
+
+Para la economía laboral hay tres implicaciones. Primera, el desempleo es más doloroso para quien tiene una hipoteca que para quien tiene el mismo ingreso y ningún compromiso, por lo que el valor del seguro de desempleo es mayor. Segunda, quienes tienen compromisos aceptarán salarios menores a cambio de estabilidad. En economías sin seguro de desempleo, esto podría ser parte del valor que se atribuye al empleo público. Tercera, los compromisos aumentan la oferta de trabajo, como mostramos ahora.
+
+\section{Trabajar para pagar la hipoteca}
+
+Sea la utilidad $\ln c-n^{1+1/\psi}/(1+1/\psi)$, donde $\psi$ es la elasticidad de Frisch de la oferta de trabajo. Sin otros ingresos ni compromisos, los efectos ingreso y sustitución se cancelan y $n=1$ para cualquier salario. Añada ahora un pago comprometido $m$, de modo que $c=wn-m$. La condición de primer orden es
+\begin{equation}\label{eq:4foc}
+\frac{w}{wn-m}=n^{1/\psi}.
+\end{equation}
+
+\begin{proposition}\label{pr:4mort}
+Sea $\mu=m/(wn)$ el pago como fracción del ingreso laboral. Entonces
+\begin{equation}\label{eq:4mu}
+n=(1-\mu)^{-\frac{\psi}{1+\psi}} .
+\end{equation}
+Las horas de trabajo crecen con el compromiso, y crecen más cuanto más elástica es la oferta de trabajo. Además, la respuesta no compensada de las horas al salario se vuelve negativa: para un $m$ dado, un recorte salarial eleva las horas.
+\end{proposition}
+\begin{proof}
+Divida entre $wn$ el numerador y el denominador del lado izquierdo de \eqref{eq:4foc} para obtener $1/[n(1-\mu)]=n^{1/\psi}$ y resuelva. Para la última afirmación, escriba \eqref{eq:4foc} como $n^{1/\psi}(n-m/w)=1$; el lado izquierdo crece con $n$ y con $w$, así que $n$ decrece con $w$.
+\end{proof}
+
+\fig{f4_1}{Compromisos de vivienda, horas y actitud ante el riesgo, en relación con un hogar sin compromisos.}{4.9in}
+
+Con $\psi=0.5$ y un pago de 30 por ciento del ingreso laboral, las horas son 13 por ciento mayores que sin hipoteca. La última parte de la proposición merece atención. Las estimaciones de oferta de trabajo que agrupan a familias con y sin compromisos mezclan elasticidades de signo opuesto, y un país en el que más familias adquieren hipotecas puede parecer tener una oferta de trabajo cada vez menos elástica, o incluso con pendiente negativa, sin ningún cambio en las preferencias.
+
+\subsection{El segundo trabajador y la regla de crédito}
+Los acreedores limitan el pago a una fracción $\lambda$ del ingreso laboral comprobable:
+\begin{equation}\label{eq:4lti}
+m\le\lambda\,(w_1n_1+w_2n_2).
+\end{equation}
+Cuando esta restricción es activa, una hora adicional de trabajo de cualquiera de los adultos tiene dos rendimientos: el salario y el acceso a una vivienda más grande o mejor. Si $\zeta$ es el multiplicador de \eqref{eq:4lti}, la condición de primer orden del segundo adulto es
+\begin{equation}\label{eq:4sec}
+w_2\,\big[u'(c)+\lambda\zeta\big]=\phi_2'(n_2).
+\end{equation}
+\citet{fortin95} estima un modelo de este tipo para Canadá y encuentra que la oferta de trabajo de una proporción no trivial de mujeres casadas está restringida por compromisos hipotecarios, y que el efecto positivo de una alta carga de la deuda es mayor que el negativo de tener hijos pequeños.
+
+Observe lo que dice \eqref{eq:4sec} en un mercado laboral dual. La palabra \emph{comprobable} en \eqref{eq:4lti} es esencial: solo el ingreso formal relaja la restricción. El rendimiento $\lambda\zeta$ es, por tanto, una prima al trabajo \emph{formal}, concentrada en los años cercanos a la compra de la vivienda. El INFONAVIT permite que las parejas unan sus créditos, así que la predicción es que las mujeres de familias a punto de comprar pasen del empleo informal al formal antes de la compra y puedan regresar después. Es comprobable con historias administrativas de cotización. (¿Qué usaría como fuente de variación exógena de $\lambda$?)
+
+\section{Apoyos a la vivienda e incentivos a trabajar}
+
+Muchos programas hacen que la renta, o el pago, sea una fracción $\varrho$ del ingreso. Es un impuesto implícito al trabajo. Compare dos programas con el mismo costo para un trabajador con salario $w$: (A) una transferencia fija $G$ para la renta, y (B) una vivienda por la que la familia paga $\varrho wn$ en lugar de la renta de mercado $R$. En (A), el rendimiento marginal de una hora es $w$; en (B), $(1-\varrho)w$. Ambos tienen un efecto ingreso que reduce la oferta de trabajo, y solo (B) tiene un efecto sustitución en la misma dirección.
+
+\begin{proposition}\label{pr:4sub}
+Con las preferencias de la sección anterior y sin compromisos, una transferencia $G$ reduce las horas hasta la solución de $n^{1/\psi}(n+G/w)=1$. Un pago proporcional al ingreso deja las horas en $n=1$. Si el programa exige además un ingreso menor que $\bar y$ para conservar la vivienda, los trabajadores con $w$ ligeramente mayor que $\bar y$ reducen sus horas a $\bar y/w$.
+\end{proposition}
+\begin{proof}
+Con $c=(1-\varrho)wn$, la ecuación \eqref{eq:4foc} se convierte en $1/n=n^{1/\psi}$, de modo que $n=1$. El resto es inmediato.
+\end{proof}
+
+La segunda afirmación es sorprendente y es propia de la utilidad logarítmica, donde se cancelan los efectos ingreso y sustitución de un pago proporcional. Sirve de advertencia: no se puede predecir el signo del efecto de las rentas proporcionales mirando solo el impuesto implícito. La tercera es robusta. Los umbrales de elegibilidad crean \emph{muescas} en la restricción presupuestaria y, en economías con sector informal, la manera más barata de quedar por debajo de $\bar y$ no es trabajar menos, sino trabajar sin registro.
+
+\citet{jacobludwig12} aportan la evidencia más limpia, con un sorteo de vales de vivienda en Chicago. Usar un vale reduce la participación laboral alrededor de 4 puntos porcentuales y el ingreso laboral trimestral alrededor de 10 por ciento. El efecto es negativo, como sugiere la teoría de los efectos ingreso, pero moderado. Los estudios de mudanzas a mejores vecindarios llegan a una conclusión similar para los adultos: el experimento \emph{Moving to Opportunity} no tuvo efectos significativos en su autosuficiencia económica \citep{kling07}, aunque los niños que se mudaron a edad temprana ganaron más de adultos \citep{chk16}. La vivienda parece cambiar los resultados laborales menos por los incentivos de los adultos que por el lugar donde crecen los niños.
+
+\section{Discusión}
+
+Las ideas de este capítulo se resumen en una frase: \emph{una vivienda cambia la oferta de trabajo por lo que obliga a pagar, no por lo que vale.} Los pagos elevan las horas y hacen a las familias más temerosas de perder el empleo. La riqueza en papel solo tiene efecto en quienes pueden vender o endeudarse. Los subsidios reducen las horas de manera moderada, y su diseño importa donde la informalidad es una opción.
+
+Para México, esto sugiere mirar una variable que rara vez se publica, la razón entre pago e ingreso según la situación laboral de ambos adultos, antes de preguntar por el efecto de los precios de la vivienda.
+
+\exercises
+\begin{exercise}
+En \eqref{eq:4dn}, suponga que $h_0$ crece con el tamaño de la familia. Prediga el signo de la respuesta de las horas a un aumento de las rentas para (a) una pareja que renta y tiene tres hijos, (b) una pareja jubilada dueña de una casa grande, (c) una familia que vive en una casa que pertenece a sus padres.
+\end{exercise}
+\begin{exercise}\label{ex:4elas}
+Use \eqref{eq:4mu} para calcular el aumento de las horas con $\mu=0.4$ y $\psi=0.25,\,0.5,\,1$. Si una reforma reduce los pagos de 40 a 25 por ciento del ingreso laboral, ¿cuánto cae la oferta de trabajo?
+\end{exercise}
+\begin{exercise}
+Añada riesgo de desempleo a la sección \ref{sec:4commit}: con probabilidad $p$, el ingreso cae a $b$. Muestre que la prima que la familia pagaría por eliminar el riesgo es creciente en $\mu$ mientras no se mude, y encuentre el tamaño de la pérdida a partir del cual prefiere mudarse con un costo $\kappa$.
+\end{exercise}
+\begin{exercise}
+Escriba el problema de una pareja en la que el segundo adulto puede trabajar formalmente por $w_2$ o informalmente por $w_2^I>w_2(1-\text{contribuciones})$. ¿Con qué condición sobre $\lambda\zeta$ elige el empleo formal? ¿Qué ocurre el mes siguiente al otorgamiento del crédito?
+\end{exercise}

@@ -1,0 +1,96 @@
+\chapter{Derechos de propiedad, títulos y trabajo}
+
+En los capítulos anteriores nadie dudaba de quién era el dueño de la vivienda. En buena parte de América Latina no es así. Según la CONAVI, 26 por ciento de las viviendas propias de México no tiene escritura a nombre del ocupante, y el Banco Interamericano de Desarrollo calcula que alrededor de un quinto de la población urbana de la región vive en asentamientos informales. Este capítulo estudia cómo afecta la propiedad insegura al mercado laboral. Los tres modelos tratan del tiempo, la inversión y la migración. Una cuarta sección explica por qué los títulos no parecen abrir la puerta al crédito.
+
+\section{Trabajo de vigilancia}
+
+Si el Estado no protege una vivienda, tienen que hacerlo sus ocupantes, y una buena manera de proteger una vivienda es estar en ella. \citet{field07} propuso que esto reduce el trabajo que las familias pueden ofrecer fuera. Suponga que un hogar tiene $\bar T$ unidades de tiempo, que divide entre trabajo en el mercado con salario $w$ y presencia en casa $g$. La vivienda tiene un valor $H$ y se conserva con probabilidad
+\begin{equation}\label{eq:6sigma}
+\sigma(g;\vartheta)=1-(1-\vartheta)e^{-g},
+\end{equation}
+donde $\vartheta\in[0,1]$ es la seguridad que da un título. Con un título perfecto, $\vartheta=1$ y la vivienda está segura aunque esté vacía. El hogar maximiza $w(\bar T-g)+H\sigma(g;\vartheta)$.
+
+\begin{proposition}\label{pr:6guard}
+El tiempo dedicado a cuidar la vivienda es
+\begin{equation}\label{eq:6g}
+g^*=\min\Big\{\bar T,\;\max\Big\{0,\;\ln\frac{H(1-\vartheta)}{w}\Big\}\Big\} .
+\end{equation}
+Mejores títulos aumentan la oferta de trabajo en el mercado, a razón de $1/(1-\vartheta)$ en la región interior, y lo hacen más en los hogares con salario bajo respecto del valor de la vivienda. A partir de $\bar\vartheta=1-w/H$ más seguridad no tiene efecto.
+\end{proposition}
+\begin{proof}
+La condición de primer orden es $w=H(1-\vartheta)e^{-g}$. Despeje $g$ e imponga los límites.
+\end{proof}
+
+\fig{f6_1}{Trabajo en el mercado y seguridad de la propiedad. Titular una vivienda que ya era bastante segura no tiene efecto; titular una muy insegura puede no tenerlo tampoco si la mejora es pequeña.}{4.7in}
+
+La figura \ref{fig:f6_1} muestra que el efecto no es uniforme. En viviendas muy inseguras, una mejora pequeña puede no bastar para que alguien salga. En viviendas que en la práctica ya eran seguras, porque la colonia es vieja y no ha habido desalojos en décadas, un título no cambia nada. El efecto se concentra en medio. Es una de las razones por las que los estudios de programas distintos llegan a resultados distintos.
+
+El modelo tiene una segunda implicación cuando hay varias personas en el hogar. Quien se queda a cuidar es quien tiene el menor salario de mercado, a menudo una mujer, un abuelo o un niño. Un título libera precisamente su tiempo. \citet{field07} estudia la titulación de más de 1.2 millones de hogares urbanos en Perú, usando las diferencias en el calendario del programa entre regiones y en los derechos de propiedad previos de los hogares. Encuentra un aumento sustancial de las horas totales de trabajo, un paso del trabajo en casa al trabajo fuera y una sustitución de trabajo infantil por trabajo adulto.
+
+\section{Autoconstrucción y subinversión}
+
+En México, más de la mitad de las viviendas propias fue construida por sus dueños. El proceso típico es progresivo: un cuarto, después una losa, después un segundo piso, según lo permitan el ahorro y el tiempo. Es inversión sin crédito, en un activo \emph{hundido}, a veces sobre un terreno de propiedad incierta. Es la misma situación de una empresa que invierte antes de negociar el salario \citep{grout84}: la otra parte puede apropiarse de lo invertido.
+
+Una familia invierte $k$ con un costo unitario $\varrho$ (materiales y su propio trabajo) en una vivienda de valor $f(k)$, con $f'>0$ y $f''<0$. Hecha la inversión, quien tenga un reclamo sobre el terreno, un dueño, un ejido, un municipio o un líder, puede exigir una fracción $\phi$ del valor. La familia resuelve $\max_k(1-\phi)f(k)-\varrho k$, de modo que
+\begin{equation}\label{eq:6hold}
+(1-\phi)f'(k^*)=\varrho .
+\end{equation}
+
+\begin{proposition}\label{pr:6hold}
+La inversión en la vivienda es menor que el nivel eficiente $f'(k)=\varrho$ siempre que $\phi>0$. Si parte de la construcción es trabajo propio de la familia $n_h$, cuyo costo de oportunidad es el salario de mercado $w$, una caída de $\phi$ eleva $n_h$, de modo que la titulación puede \emph{reducir} la oferta de trabajo en el mercado mientras dura la construcción.
+\end{proposition}
+
+La segunda parte va en dirección opuesta a la sección anterior. Una teoría completa de la titulación tiene dos efectos sobre el trabajo en el mercado: libera trabajo de vigilancia y hace que valga la pena dedicar los fines de semana a construir. El segundo es temporal. Una evaluación hecha dos años después del título puede encontrar un signo distinto del de una hecha diez años después.
+
+La evidencia sobre la inversión es sólida. \citet{besley95} inició la literatura con tierras de Ghana. \citet{field05} encuentra que los títulos en Perú aumentaron las mejoras a la vivienda. \citet{gs10} usan un experimento natural en Buenos Aires, en el que unos ocupantes obtuvieron títulos y otros, en terrenos similares, no, porque los antiguos dueños impugnaron la expropiación en los tribunales. Las familias con título invirtieron más en su vivienda, tuvieron hogares más pequeños y educaron más a sus hijos. No obtuvieron mucho más acceso al crédito, ni sus ingresos laborales crecieron de manera apreciable.
+
+Una inversión pública complementaria es la calle. \citet{gnq16} asignaron al azar la primera pavimentación de calles residenciales en colonias periféricas de Acayucan, Veracruz. El valor de las propiedades aumentó aproximadamente lo mismo que el costo de las obras, y las familias usaron la nueva riqueza, en parte mediante crédito, para comprar vehículos y electrodomésticos y para mejorar su vivienda. (¿Pudo la pavimentación cambiar también la oferta de trabajo? ¿Por cuál de los canales de los capítulos 3 y 4?)
+
+\section{Derechos que dependen de quedarse: ejidos y migración}
+
+En algunos sistemas un derecho no se pierde porque alguien lo quite, sino porque su titular se va. Durante décadas, el uso de una parcela ejidal en México estuvo condicionado a trabajarla. El ejidatario que migraba se arriesgaba a perderla. Sean $V$ el valor del derecho, $\lambda$ la probabilidad de perderlo al irse, $w_c-R$ el ingreso neto en la ciudad, $\kappa$ el costo de mudarse e $y$ el ingreso en el pueblo, todo en valor presente. La persona migra si
+\begin{equation}\label{eq:6mig}
+w_c-R-\kappa\ge y+\lambda V .
+\end{equation}
+
+\begin{proposition}\label{pr:6mig}
+La certificación incondicional ($\lambda=0$) aumenta la migración, y más donde la brecha $w_c-R-y$ es grande pero era menor que $\kappa+\lambda V$. Quienes son inducidos a mudarse tienen una ganancia bruta menor que quienes se habrían mudado de todos modos.
+\end{proposition}
+
+Es una violación directa del teorema de separación: los activos de la familia determinan dónde trabaja. \citet{dj15} estudian el programa mexicano de certificación, PROCEDE, que emitió certificados entre 1993 y 2006. Los hogares que los obtuvieron tuvieron 28 por ciento más probabilidad de contar con un migrante. La superficie cultivada apenas cambió, porque las parcelas se consolidaron. El programa fue una política de tierras y resultó ser una de las políticas laborales más importantes del periodo.
+
+Hay una lección urbana menos estudiada. La misma reforma facilitó la venta de tierra ejidal en el borde de las ciudades. Movió, por tanto, la oferta de trabajo y la oferta de suelo al mismo tiempo: \eqref{eq:6mig} envió trabajadores a las ciudades mientras la conversión de ejidos reducía $k_b$ en la proposición \ref{pr:inc}. Cuánto del crecimiento de las ciudades mexicanas en esos años se debe a cada cosa es una pregunta abierta.
+
+\section{Por qué los títulos no traen crédito}
+
+Una idea popular es que un título convierte «capital muerto» en garantía. La evidencia es decepcionante: en la mayoría de los estudios el acceso al crédito formal aumenta poco o nada después de la titulación. Un modelo sencillo muestra por qué no debería sorprender. Un acreedor otorga
+\begin{equation}\label{eq:6cred}
+B=\min\{\lambda\,y_F,\;\omega\,\vartheta P\},
+\end{equation}
+donde $y_F$ es el ingreso laboral comprobable, $P$ el valor de la vivienda y $\omega$ la fracción que puede recuperarse en una ejecución hipotecaria.
+
+\begin{proposition}\label{pr:6cred}
+Un título aumenta el crédito solo para los hogares con $\omega\vartheta P<\lambda y_F$. Para un hogar sin ingreso formal, $B=0$ con o sin título.
+\end{proposition}
+
+La garantía y el empleo formal son \emph{complementos} en el crédito. Un programa que entrega títulos en una colonia donde nadie tiene empleo formal relaja la restricción que no es activa. La que sí lo es está en el mercado laboral. Además, $\omega$ es baja si los tribunales son lentos o si desalojar es políticamente imposible, y entonces un título vale más como protección frente a terceros que como garantía para el banco. Son las mismas razones que lo hacen valioso para la familia. (Un título que el banco pudiera ejecutar con facilidad aumentaría el crédito y reduciría $\sigma$. ¿Hay un grado óptimo de ejecutabilidad?)
+
+\section{Asentamientos informales y movilidad social}
+
+Los asentamientos informales existen porque ofrecen algo: un domicilio barato cerca del trabajo. En el lenguaje del capítulo 3, son la forma en que los trabajadores de salario bajo superan la postura de otros por suelo central, usando menos espacio y aceptando menos servicios. \citet{marx13} revisan la evidencia y dudan de que sean siempre una etapa pasajera en el camino a la prosperidad; en muchas ciudades son persistentes. \citet{hrv21} muestran, para Nairobi, que es eficiente que los asentamientos se conviertan a usos formales conforme crece la ciudad, y que las fricciones institucionales sobre el suelo retrasan esta conversión con costos altos.
+
+El modelo cuantitativo más completo para nuestra región es el de \citet{ofcities}, para Brasil. Las familias eligen entre el campo, la favela y la ciudad formal, considerando los costos de vivienda, los salarios y la educación de sus hijos. Para los menos calificados, la favela es una puerta de entrada al mercado laboral urbano. Para quienes podrían haber llegado a la ciudad formal, puede ser una trampa que reduce la educación de sus hijos. Las políticas que hacen desaparecer los asentamientos y las que mejoran sus escuelas tienen, por tanto, efectos muy distintos entre generaciones.
+
+\exercises
+\begin{exercise}
+En la proposición \ref{pr:6guard}, suponga que hay dos adultos con salarios $w_1>w_2$ y que solo importa la presencia total $g_1+g_2$. Muestre que el adulto 2 cuida primero. ¿Cuál es el efecto de un título en la composición por sexo del empleo?
+\end{exercise}
+\begin{exercise}\label{ex:6two}
+Combine los modelos de vigilancia y de autoconstrucción. Escriba el efecto de un aumento de $\vartheta$ sobre las horas en el mercado en el corto y en el largo plazo, suponiendo que $\phi=1-\vartheta$.
+\end{exercise}
+\begin{exercise}
+Un municipio puede dar títulos plenos a 1,000 familias o pavimentar las calles de 3,000 con el mismo costo. Use las proposiciones de los capítulos 3, 4 y 6 para enumerar los efectos laborales de cada opción. ¿Qué datos adicionales decidirían?
+\end{exercise}
+\begin{exercise}
+Use \eqref{eq:6cred} para diseñar un programa de crédito para hogares con título y sin ingreso formal. ¿Qué ocuparía el lugar de $y_F$? ¿Qué incentivos crea en términos de la sección \ref{sec:5contract} del capítulo 5?
+\end{exercise}
