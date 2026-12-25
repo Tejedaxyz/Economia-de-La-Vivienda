@@ -5,7 +5,7 @@ subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027
 
 | Se publica | Se entrega | Peso | Laboratorio base |
 |---|---|---|---|
-| Semana 14 | Semana 15 | 6% de la calificación (30% del curso entre 5 tareas) | `labs/labB3_localizacion.ipynb` |
+| Semana 14 | Semana 16 | 6% de la calificación (30% del curso entre 5 tareas) | `labs/labB3_localizacion.ipynb` |
 
 # Objetivo
 
