@@ -1,0 +1,182 @@
+\chapter{Why Housing and Labor Belong Together}
+
+\section{General Issues}
+
+One of the most useful ideas in urban economics is that a home is three goods sold under one price. It is a \emph{service}: space and shelter, consumed every month. It is an \emph{asset}: for most families the only large one, and the collateral behind most of their debt. And it is an \emph{address}: a position from which some jobs, schools and people are close and others are far. Labor economics is interested in all three. The service competes with other consumption for the wage. The asset changes how a worker searches, how much risk she takes and whether she can afford to lose the job. The address determines which labor market she is in.
+
+The dependence runs in both directions. Wages are the source of housing demand, so a local boom in employment becomes, sooner or later, a boom in rents. How much of the boom reaches workers and how much reaches landowners depends on how easily houses can be built. A job loss becomes a missed mortgage payment. In Mexico the link is written into the law: a formal private-sector worker accumulates a housing sub-account in INFONAVIT and repays the mortgage through payroll, so losing a formal job interrupts, with the same event, both the income and the machinery of repayment.
+
+It is tempting to conclude that the case for studying the two markets together is that they are \emph{correlated}. This is not quite right, and it is worth being careful from the start. Two markets can be strongly correlated and yet be well understood separately (umbrellas and wet streets), and they can be weakly correlated and yet be impossible to understand separately. The claim of these notes is the second kind. Wages, rents, employment and prices are \emph{jointly determined}: the same shocks move all of them, and each appears in the equation of the others. Section \ref{sec:ident} shows that joint determination may produce any correlation between wages and house prices, including zero, and the data of the next section show that this is not a theoretical curiosity.
+
+It is useful to list the channels that will occupy us:
+
+\begin{enumerate}
+\item The \emph{spatial} channel: workers compare wages net of rents across places, so local labor demand is partly capitalized into land (Chapters 2 and 3).
+\item The \emph{balance sheet} channel: mortgages, commitments and housing wealth change labor supply and default (Chapters 4 and 5).
+\item The \emph{property rights} channel: insecure tenure uses time and effort that could be sold in the market (Chapter 6).
+\item The \emph{mobility} channel: homes are slow and costly to trade, so owners search for jobs differently (Chapters 7 to 9).
+\item The \emph{formality} channel: access to formal housing and formal credit depends on having a formal job (Chapters 5 and 10).
+\item The \emph{demand} channel: housing wealth and construction move local employment over the cycle (Chapter 11).
+\end{enumerate}
+
+In interpreting any fact about housing and labor, it is important to ask which of these channels is at work. They have different policy implications, and often opposite ones.
+
+\section{Some Facts}
+
+Table \ref{tab:facts} collects a few magnitudes for Mexico. Three of them set the agenda. More than half of employed workers are informal, and are therefore outside the payroll system through which most mortgages are granted and repaid. More than half of owner-occupied homes were built by their owners, so for the typical family investment in housing is made with labor and savings, in stages, and not with a mortgage. And renting is a minority tenure, which matters because the renter is the mobile worker of every model below.
+
+\begin{table}[htbp]
+\caption{Housing and labor in Mexico: selected magnitudes}\label{tab:facts}
+\centering\small\singlespacing
+\begin{tabular}{@{}L{3.55in}rl@{}}
+\toprule
+Fact & Value & Period \\
+\midrule
+Employed workers in informal employment (percent) & 55.7 & Oct.\ 2026 \\
+Formal private-sector jobs registered in IMSS (millions) & 22.8 & June 2026 \\
+Owned homes built by their owners (percent) & 52.3 & 2025 \\
+Owned homes financed with INFONAVIT credit (percent) & 20.5 & 2025 \\
+Owned homes financed with bank credit (percent) & 8.7 & 2025 \\
+Homes that are rented (percent) & 16.8 & 2025 \\
+Rented homes with a valid contract (percent) & 59.2 & 2025 \\
+Median house price over annual formal wage, median state & 5.7 & June 2026 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{5.6in}\footnotesize Sources: INEGI (ENOE; ENVI with INFONAVIT), IMSS, SHF. Measurement sheets in Appendix~B.\end{minipage}
+\end{table}
+
+Figure \ref{fig:f1_1} looks at the relationship between the two markets across the 32 states. The horizontal axis is the mean daily wage of formal jobs registered in IMSS; the vertical axis is the median price of homes bought with a mortgage. The correlation of the logarithms is 0.38. This is positive, as we would expect, but imprecise: a bootstrap confidence interval goes from $-0.19$ to $0.69$. Without Mexico City the correlation is 0.15. Tamaulipas pays formal wages 30 percent above those of Nayarit, and its median house costs 45 percent less. If we look at growth rates and not levels, the correlation between the annual growth of house prices and of formal jobs is $-0.29$, that is, of the ``wrong'' sign.
+
+\fig{f1_1}{House prices and formal wages in the 32 states of Mexico, 2026. The solid line is the least squares fit (slope 0.90, robust standard error 0.70); the dashed line excludes Mexico City (slope 0.28, standard error 0.43).}{5.4in}
+
+What should we make of this? One reading is that housing and labor have little to do with each other in Mexico. Another is that wages and prices are the two equilibrium outcomes of a system with several shocks, and that a scatter plot of two endogenous variables identifies nothing. (Which other reasons can you think of? Look at who is included in each axis before answering.) The theory below will help to choose between these readings.
+
+\section{The Separation Theorem for Housing and Work}\label{sec:sep}
+
+Let us start with a benchmark in which housing does \emph{not} matter for work, and establish it as a theorem. We set up the model in continuous time. An individual has instantaneous utility $u(c)$, strictly increasing, discounts the future at the rate $\rho>0$ and lives for $T$ periods, so her objective is
+\begin{equation}\label{eq:1obj}
+\max \int_0^T e^{-\rho t}\, u(c(t))\dd t .
+\end{equation}
+There is a finite set of locations $\mathcal J$. At time $t$, location $j$ offers labor earnings $w_j(t)$ and a standard dwelling that can be rented for $R_j(t)$ or bought for $P_j(t)$. Each person needs exactly one dwelling. Let $\ell(t)\in\mathcal J$ be the location chosen at $t$, a piecewise constant path with switching dates $t_1<t_2<\dots$, and let $\kappa\ge 0$ be the resource cost of each move. Finally, let $o(t)\in\{0,1\}$ indicate whether she owns the home she occupies.
+
+We make four assumptions about markets:
+\begin{enumerate}
+\item[(A1)] Perfect capital markets: anyone can borrow and lend at the rate $r$ against lifetime resources.
+\item[(A2)] Perfect housing markets: homes are bought and sold instantly and without transaction costs, and the net holding cost of an owned home is $(r+\tau+\delta)P_j-\dot P_j$, with $\tau$ the property tax and $\delta$ depreciation and maintenance.
+\item[(A3)] No-arbitrage between tenures: $R_j(t)=(r+\tau+\delta)P_j(t)-\dot P_j(t)$ for all $j$ and $t$.
+\item[(A4)] Location matters only through $w_j$ and $R_j$: there are no amenities, commuting costs or access to credit or jobs that depend on tenure.
+\end{enumerate}
+Assumption (A3) is the user cost equation of \citet{poterba84}, which \citet{hms05} use to judge whether prices are high. In discrete time and with a risk premium it is the equation $R=P\,(i+\tau+\delta+\gamma-g)$ of Lab~0. Under these assumptions the lifetime budget constraint is
+\begin{equation}\label{eq:1bc}
+\int_0^T e^{-rt}c(t)\dd t \;\le\; a_0+\int_0^T e^{-rt}\big[w_{\ell(t)}(t)-R_{\ell(t)}(t)\big]\dd t-\sum_{k}e^{-rt_k}\kappa ,
+\end{equation}
+where $a_0$ is initial wealth, including the value of any home owned at $t=0$.
+
+\begin{theorem}[Separation]\label{th:sep}
+Suppose that (A1)--(A4) hold and that $u$ is strictly increasing. Then $\{\hat c,\hat\ell,\hat o\}$ solves the problem of maximizing \eqref{eq:1obj} subject to \eqref{eq:1bc} if and only if (i) $\hat\ell$ maximizes
+\begin{equation}\label{eq:1pdv}
+Y(\ell)\equiv\int_0^T e^{-rt}\big[w_{\ell(t)}(t)-R_{\ell(t)}(t)\big]\dd t-\sum_k e^{-rt_k}\kappa ,
+\end{equation}
+and (ii) $\hat c$ maximizes \eqref{eq:1obj} subject to \eqref{eq:1bc} given $\hat\ell$. Any tenure path $\hat o$ is optimal.
+\end{theorem}
+
+\begin{proof}
+By (A3), at every instant an owner who holds a home worth $P_j$ gives up exactly $R_j$, so $o$ does not appear in \eqref{eq:1bc} and any tenure path is consistent with a given $(c,\ell)$. For the ``only if'' part, suppose that $\hat\ell$ does not maximize \eqref{eq:1pdv}. Then there is $\ell'$ with $Y(\ell')-Y(\hat\ell)=\varepsilon>0$. Follow $\ell'$ and consume $\hat c(t)+\eta$, with $\eta=\varepsilon r/(1-e^{-rT})$. The present value of the additional consumption is $\varepsilon$, so the plan satisfies \eqref{eq:1bc}, and it is strictly preferred because $u$ is strictly increasing. This contradicts the optimality of $\hat\ell$. Condition (ii) is then immediate. For the ``if'' part, let $\hat\ell$ maximize $Y$ and let $\hat c$ be optimal given $\hat\ell$. Any plan $(c',\ell')$ that is strictly preferred must violate \eqref{eq:1bc} when evaluated at $\hat\ell$, so the present value of $c'$ exceeds $a_0+Y(\hat\ell)\ge a_0+Y(\ell')$ and the plan is not feasible.
+\end{proof}
+
+The intuition is simple. With perfect markets, a home in a city is just a price that must be paid to work there. The worker goes wherever the wage net of that price is highest in present value, and then decides how to spread consumption over time and whether to be called an owner or a renter. An immediate implication is worth stating separately.
+
+\begin{corollary}\label{cor:irrel}
+Under the conditions of Theorem \ref{th:sep}, two workers with the same earnings opportunities choose the same locations and jobs, regardless of their wealth $a_0$, their preferences $u$ and $\rho$, whether they own or rent, and how much they owe.
+\end{corollary}
+
+Few statements in these notes are more clearly false as a description of Mexico. That is precisely why the theorem is useful: each failure points to an assumption. Amenities and scarce land break (A4) and lead to Chapter 2. Distance breaks it again in Chapter 3. Commitments and debt break (A1) in Chapters 4 and 5. Insecure titles mean that (A2) does not hold, since the home cannot be sold and may be lost when its occupant is away (Chapter 6). Search in housing and labor markets breaks (A2) in Chapters 7 to 9. Credit that depends on formality breaks (A1) and (A4) at the same time in Chapter 10. (The theorem also assumed one dwelling per person of a fixed size. What changes if utility is $u(c,h)$ and $h$ can be chosen? See Exercise \ref{ex:1h}.)
+
+\section{A Two-Period Model of Moving with Credit Constraints}
+
+Let us now step back to a two-period model that shows what happens when (A1) fails. In period 1 a worker has resources $y$. She may stay, or pay $\kappa$ to move. The cost $\kappa$ includes transport, the weeks of search and, usually the largest part, the deposit and advance rent. In period 2 she receives a wage net of rent of $n_0=w_0-R_0$ if she stayed and $n_1=w_1-R_1$ if she moved, with $\Delta\equiv n_1-n_0>0$. Utility is $\ln c_1+\ln c_2$.
+
+With perfect credit, moving is an investment, and by the logic of Theorem \ref{th:sep} it is made if and only if it raises the present value of resources:
+\begin{equation}\label{eq:1perfect}
+\kappa\le\frac{\Delta}{1+r}.
+\end{equation}
+Resources $y$ do not appear in this condition.
+
+Now suppose that she can save but not borrow, and focus on workers who would not want to save, that is, those with $(1+r)y\le n_0$. The utilities of moving and staying are $\ln(y-\kappa)+\ln n_1$ and $\ln y+\ln n_0$. Comparing them, she moves if and only if
+\begin{equation}\label{eq:1constr}
+\kappa\le y\,\frac{\Delta}{n_1}.
+\end{equation}
+
+\begin{proposition}\label{pr:move}
+For all workers with $(1+r)y\le n_0$, condition \eqref{eq:1constr} is strictly more demanding than \eqref{eq:1perfect}. Among them, the probability of moving is increasing in $y$ although the gain from moving is not.
+\end{proposition}
+\begin{proof}
+Since $y\le n_0/(1+r)<n_1/(1+r)$, we have $y\Delta/n_1<\Delta/(1+r)$. The second statement follows because the right-hand side of \eqref{eq:1constr} is increasing in $y$ and the right-hand side of \eqref{eq:1perfect} does not depend on it.
+\end{proof}
+
+\fig{f1_2}{Moving with and without credit. In the shaded region moving raises lifetime income but the worker cannot afford it. Illustrative parameters: $n_0=1$, $n_1=1.4$, $r=0.05$.}{4.7in}
+
+Figure \ref{fig:f1_2} draws the two thresholds. The shaded region contains the moves that are efficient but do not happen. Notice that housing enters twice: a high rent $R_1$ at destination reduces the gain $\Delta$, which is efficient, and a large deposit raises $\kappa$, which is not. A policy that lowers deposits, for instance a public rental guarantee, works on the second margin even if it does not change rents at all.
+
+There is one more implication. If the wage in the origin falls, $\Delta$ rises, and with perfect credit migration increases. With the constraint, if the same shock also lowers $y$, migration may fall. (Can you find the condition?) Poverty can hold people in place exactly when they most need to leave.
+
+\section{Evidence on Mobility and Constraints}
+
+Is there evidence that condition \eqref{eq:1constr}, and not \eqref{eq:1perfect}, describes the decision? A regression of migration on income is of little help, for the same reason that a regression of schooling on parental income does not identify credit constraints: families with more resources differ in many other ways, including their returns to moving. Experiments are more informative. \citet{bcm14} offered small incentives to rural households in Bangladesh, conditional on seasonal migration to the city, and found that a modest amount was enough to induce many to go; a good part of them returned in later years without the incentive. This is hard to reconcile with \eqref{eq:1perfect}, unless people did not know their return.
+
+A second strand puts the pieces together in a structural model. \citet{bm19} separate, for Indonesia, two reasons why wages differ across places: movement costs, and amenity differences that must be compensated. They estimate that removing all barriers would raise labor productivity by 22 percent, and that reducing migration costs to the level of the United States would raise it by 7 percent. The distinction matters for us. A wage gap due to amenities is an equilibrium price, and there is nothing to correct; a wage gap due to moving costs is a distortion. Housing contributes to both. \citet{imbert} document, for rural India, that the nonmonetary costs of living in the city, of which housing is a natural component, are an important part of why people do not go despite large wage gains.
+
+\section{The Identification Problem}\label{sec:ident}
+
+We can now return to Figure \ref{fig:f1_1}. Consider the simplest version of the spatial equilibrium that Chapter 2 develops in full. Cities differ in productivity $A_j$ and amenities $a_j$. Firms produce with constant returns using only labor, so competition implies $\ln w_j=A_j$. Workers are mobile, spend a share $s$ of income on housing, and must be equally well off everywhere: $\ln w_j-s\ln r_j+a_j=\bar v$. Therefore
+\begin{equation}\label{eq:1sys}
+\ln w_j=A_j,\qquad \ln r_j=\frac{A_j+a_j-\bar v}{s}.
+\end{equation}
+
+\begin{proposition}\label{pr:corr}
+Suppose that $A_j$ and $a_j$ have variances $\sigma_A^2$ and $\sigma_a^2$ and covariance $\sigma_{Aa}$. Then the slope of a regression of $\ln r$ on $\ln w$ is
+\begin{equation}\label{eq:1slope}
+b=\frac1s\left(1+\frac{\sigma_{Aa}}{\sigma_A^2}\right),
+\end{equation}
+and if $\sigma_{Aa}=0$ the correlation between $\ln w$ and $\ln r$ is
+\begin{equation}\label{eq:1corr}
+\operatorname{corr}(\ln w,\ln r)=\frac{\sigma_A}{\sqrt{\sigma_A^2+\sigma_a^2}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+From \eqref{eq:1sys}, $\operatorname{cov}(\ln w,\ln r)=(\sigma_A^2+\sigma_{Aa})/s$ and $\operatorname{var}(\ln r)=(\sigma_A^2+\sigma_a^2+2\sigma_{Aa})/s^2$. Dividing gives both expressions.
+\end{proof}
+
+In this economy housing and labor could not be more closely linked: every peso of local productivity goes, in full, into rents. And still the correlation can take any value between zero and one, depending only on how much amenities vary relative to productivity. The correlation is a statement about the \emph{mix of shocks}, not about the strength of the link.
+
+We can push the exercise a little further with the Mexican numbers. With a housing share of $s=0.3$, equation \eqref{eq:1slope} predicts a slope of 3.3 when productivity and amenities are unrelated. The estimated slope is 0.90, with a large standard error. Taken literally, the model needs $\sigma_{Aa}/\sigma_A^2=0.3\times0.90-1=-0.73$: productive states would have to be unattractive ones. This is not absurd, since the northern industrial states pay well and are not where people go on holiday, while Nayarit, Yucatán and Baja California Sur are. But there are at least three other explanations, and an honest reading keeps them all:
+\begin{enumerate}
+\item \emph{Measurement.} The wage is that of formal private jobs, and the price is that of homes bought with a mortgage. Informal workers and self-built homes, the majority in several states, appear on neither axis.
+\item \emph{Composition.} The model compares the \emph{same} worker in two places. The data compare averages of different workers, in different industries.
+\item \emph{Supply.} In \eqref{eq:1sys} land is fixed and homes are identical. Where land is abundant, as in much of the north, a rise in demand becomes more houses, not higher prices.
+\end{enumerate}
+Chapter 2 introduces the third in detail. The first two will accompany us throughout the notes, because they are not nuisances of the data: they are the dual structure of Latin American labor and housing markets.
+
+The general lesson is that regressions of prices on wages, or of employment on prices, do not have a causal interpretation unless we can say which shock is moving both. Most of the evidence reviewed in these notes is of one of three kinds: a shock to labor demand that is plausibly unrelated to local amenities, combined with differences in housing supply; a lottery or a rule that changes housing for some workers and not for others; or a structural model that uses the equilibrium conditions themselves.
+
+\section{Plan of the Notes}
+
+Part 1 studies the joint equilibrium in space, with few frictions. Part 2 turns to the household: labor supply, debt and property rights. Part 3 introduces search in both markets and asks whether homeownership raises unemployment, and what informality does to these conclusions. Part 4 takes up the business cycle, policy and the frontier. We neglect many important topics. The most obvious are household formation, housing and fertility, segregation and schooling, and the political economy of land use, which deserve their own notes.
+
+\exercises
+\begin{exercise}\label{ex:1h}
+Let utility be $u(c,h)$, with $h$ chosen at a rent $R_j$ per unit. Show that the location that maximizes earnings net of a fixed bundle $\bar h$ need not be optimal, and that Corollary \ref{cor:irrel} fails with respect to preferences even if (A1)--(A4) hold. Under which preferences does it survive with respect to wealth?
+\end{exercise}
+\begin{exercise}
+In the model with constraint \eqref{eq:1constr}, let the origin wage fall by $\epsilon$ and first-period resources by $\phi\epsilon$. Find the condition on $\phi$ under which migration falls.
+\end{exercise}
+\begin{exercise}
+A government can (a) subsidize rents at destination by $\sigma$ per period or (b) guarantee deposits, reducing $\kappa$ by $\sigma/(1+r)$. Both cost the same per mover. Compare the number of additional movers under each policy as a function of $y$.
+\end{exercise}
+\begin{exercise}\label{ex:1corr}
+Using \eqref{eq:1corr}, find the ratio $\sigma_a^2/\sigma_A^2$ implied by a correlation of 0.38 and by one of 0.15. Then show that classical measurement error in $\ln w$ lowers both the slope and the correlation, and explain why it cannot be told apart from amenities with these data.
+\end{exercise}
+\begin{exercise}
+(Data.) Reproduce Figure \ref{fig:f1_1} with \texttt{code/mx\_states\_2026q2.csv}. Replace the mean wage by the ENOE hourly earnings of all workers with secondary education. Which of the three explanations in Section \ref{sec:ident} does the comparison inform?
+\end{exercise}

@@ -1,0 +1,120 @@
+\chapter{Mortgages, Payroll Lending and Incentives}
+
+A mortgage is a promise to pay out of future labor income. As with any contract that depends on what a worker does later, it raises questions of moral hazard, limited liability and insurance. This chapter uses the principal--agent framework of labor economics, with the lender as principal and the worker as agent. The application we have in mind throughout is the payroll-deducted mortgage of a housing fund such as INFONAVIT, where the borrower's employer collects the payment.
+
+\section{Debt Overhang and the Reservation Wage}
+
+Start with a borrower who has lost her job. She owes a flow payment $m$, can consume $b$ while unemployed, and if she works at a wage $w$ she suffers a disutility $e$. Suppose that liability is limited: while she is unemployed she does not pay, and the lender can only wait. If she works, she pays.
+
+Without debt, she accepts any job with $w-e\ge b$. With the debt, she accepts if $w-m-e\ge b$. Her reservation wage is
+\begin{equation}\label{eq:5res}
+w^R=b+e+m .
+\end{equation}
+The debt works as a tax on finding a job: part of the benefit of working goes to the lender. If she had to pay $m$ in both states (unlimited liability), $m$ would cancel on both sides and debt would not affect the decision at all. The combination of debt and \emph{limited liability} is what matters.
+
+\citet{dpt19} put this mechanism in an equilibrium search model. Households protected by limited liability demand higher wages; firms respond with fewer vacancies; high household debt leads to high unemployment. The privately optimal level of debt is too high, because no borrower takes into account that her debt reduces the vacancies available for others.
+
+But this is not the only effect of debt. In Chapter 4, commitments that \emph{must} be paid increased labor supply. Which one dominates? It depends on whether the family intends to pay. While the home is worth more than the debt, default is costly and the payment is a commitment, as in \eqref{eq:4mu}. When the home is worth less than the debt, or the family has stopped paying, it is an overhang, as in \eqref{eq:5res}. The relationship between debt and labor supply changes sign near zero equity. \citet{bernstein21} studies precisely that region in the United States and finds that negative equity reduces household labor supply by 2 to 6 percent.
+
+\section{Payroll Deduction and the Choice of Sector}\label{sec:5payroll}
+
+Consider now a borrower whose payment is a fraction $\pi$ of her formal wage and is deducted by the employer. If she works formally she earns $w_F$, takes home $(1-\pi)w_F$, and her debt falls. If she works informally she earns $w_I$, pays nothing in practice, and her debt grows.
+
+Let $\chi\in[0,1]$ be the value to the borrower, in current pesos, of reducing her debt by one peso. If she is sure to keep the home and pay in the end, $\chi=1$. If she expects to abandon it, or expects the debt to be restructured or forgiven, $\chi$ is close to zero. Let $\xi$ be the value of the other benefits of formality, such as health insurance and pensions, net of worker contributions. She chooses the formal sector if and only if
+\begin{equation}\label{eq:5sector}
+w_F\,[1-\pi(1-\chi)]+\xi\ge w_I .
+\end{equation}
+
+\begin{proposition}\label{pr:5tax}
+A payroll-deducted mortgage acts as a tax on formal employment at the rate $\pi(1-\chi)$. The tax is zero for a borrower with secure equity and rises to the full payment for one who does not expect to keep the home. Policies that lower $\chi$ (a location that makes the home worth less than the debt, expectations of forgiveness) reduce formal employment even if they do not change payments.
+\end{proposition}
+
+This proposition connects three topics that are usually discussed in different offices: the location of housing developments, the default rate and labor informality. A home far from jobs loses value, $\chi$ falls, the deduction becomes a tax, some workers leave formality, and the loan stops being paid. An observer who sees only the last step will conclude that informality causes default. In the model the causality runs both ways.
+
+It also has an implication for restructuring programs. Reducing the balance of loans that will not be paid anyway \emph{raises} $\chi$ for the borrower who remains, because the next peso she pays again buys something. Announcing that balances may be reduced in the future \emph{lowers} $\chi$ for everybody else. (Think about how the timing and conditions of a program can obtain the first effect without the second.)
+
+\section{How Much Should Payments Depend on Income?}\label{sec:5contract}
+
+Most bank mortgages have a fixed payment. Housing fund loans are, in practice, partly contingent: the deduction is a percentage of the wage, and payments may be suspended after losing the job. Which is better? The question is the incentive--insurance trade-off of labor economics seen from the other side.
+
+The borrower chooses effort $e$ to obtain and keep income, at a cost $ce^2/2$. Income is $y=e+\varepsilon$, with $\varepsilon\sim N(0,\sigma^2)$. The payment is linear: $M=\alpha+\beta y$. The borrower has constant absolute risk aversion $a$ and the lender is risk neutral. The borrower keeps $(1-\beta)y-\alpha$, and with normal risk her certainty equivalent is
+\begin{equation}
+(1-\beta)e-\alpha-\frac c2e^2-\frac a2(1-\beta)^2\sigma^2 .
+\end{equation}
+She chooses $e=(1-\beta)/c$. The parameter $\alpha$ only divides the surplus, so the optimal $\beta$ maximizes total surplus,
+\begin{equation}
+S(\beta)=\frac{1-\beta}{c}-\frac{(1-\beta)^2}{2c}-\frac a2(1-\beta)^2\sigma^2 .
+\end{equation}
+
+\begin{proposition}\label{pr:5beta}
+The optimal share of income that is deducted is
+\begin{equation}\label{eq:5beta}
+\beta^*=\frac{ac\sigma^2}{1+ac\sigma^2} .
+\end{equation}
+It increases with income risk and risk aversion and decreases with the elasticity of income to effort, $1/c$.
+\end{proposition}
+\begin{proof}
+Let $s=1-\beta$. The first-order condition is $1/c-s/c-as\sigma^2=0$, so $s=1/(1+ac\sigma^2)$. The second-order condition holds.
+\end{proof}
+
+A fixed-payment mortgage, $\beta=0$, is optimal only without risk or with risk-neutral borrowers. In a country where labor income is volatile and there is no unemployment insurance, the share of the payment that depends on income should be large. This is a serious argument in favor of the design of housing funds.
+
+There is, however, an important qualification. The lender observes only \emph{formal} income. Suppose that effort can be directed to formal income, with productivity one, or to informal income, with productivity $\vartheta<1$, which is not deducted. The two are perfect substitutes in the cost of effort, $c(e_F+e_I)^2/2$. The return to formal effort is $1-\beta$ and to informal effort $\vartheta$. If $1-\beta<\vartheta$, all effort goes to the informal activity, the lender collects nothing and output falls.
+
+\begin{proposition}[Informality caps insurance]\label{pr:5cap}
+When income from informal activities is not observed, the optimal contract that keeps the borrower in formality is
+\begin{equation}\label{eq:5cap}
+\beta^{**}=\min\{\beta^*,\,1-\vartheta\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$S(\beta)$ is concave with a maximum at $\beta^*$. The constraint $1-\beta\ge\vartheta$ is an upper bound on $\beta$. If it does not bind, the solution is $\beta^*$; if it does, it is the bound. For $\beta>1-\vartheta$ effort goes to $e_I$, and the contract provides no insurance since nothing is deducted.
+\end{proof}
+
+\fig{f5_1}{The deduction that insures against risk, and the limit that informality sets. The solid lines show the optimal contract when an informal activity with productivity $\vartheta$ is available.}{4.8in}
+
+Figure \ref{fig:f5_1} shows the result. Workers with the most volatile incomes, who would benefit most from contingent payments, are often those with the closest informal alternative, a high $\vartheta$, and they are the ones who can get the least insurance. This is the general problem of social insurance in dual labor markets, and here it appears inside a mortgage contract.
+
+\section{Who Pays the Housing Contribution?}
+
+Employers in Mexico contribute 5 percent of the base wage to the worker's housing sub-account. Who pays for it? The law says the employer. Economic theory says that it depends on elasticities and on how workers value the account \citep{summers89}.
+
+Let labor demand depend on the cost $w(1+\tau)$ with elasticity $\eta_D$, and labor supply on perceived compensation $w(1+q\tau)$ with elasticity $\eta_S$, where $q$ is the worker's valuation of one peso in the sub-account. For small $\tau$, equilibrium requires $-\eta_D(\hat w+\tau)=\eta_S(\hat w+q\tau)$.
+
+\begin{proposition}\label{pr:5inc}
+A contribution at the rate $\tau$ changes the wage and formal employment by
+\begin{equation}\label{eq:5inc}
+\hat w=-\frac{\eta_D+q\eta_S}{\eta_D+\eta_S}\,\tau,\qquad
+\hat L=-\frac{\eta_D\,\eta_S\,(1-q)}{\eta_D+\eta_S}\,\tau .
+\end{equation}
+If workers value the account fully ($q=1$), wages fall by the full contribution and employment does not change.
+\end{proposition}
+
+The parameter $q$ is where housing enters. A worker who expects to use the sub-account soon for a down payment has $q$ close to one. For a worker who will never qualify for a loan, or who already owns a home, the account is a low-return pension and $q$ is lower. For someone who does not know that it exists, $q=0$, and the contribution is a pure tax on formality. The policy instrument that lowers the employment cost of the contribution is therefore not only its rate, but the \emph{return and liquidity} of the account.
+
+What does the evidence say? \citet{gruber97} studies the Chilean reform that privatized social security and reduced payroll taxes sharply. He finds that the incidence was fully on wages, with no effect on employment. \citet{kugler09} study increases in payroll taxes in Colombia: a 10 percent increase reduced wages by between 1.4 and 2.3 percent and formal employment by between 4 and 5 percent. They attribute the difference to weak links between contributions and benefits and to downward wage rigidity. In terms of \eqref{eq:5inc}, Chile after the reform had a high $q$, and Colombia a low one. We do not know of an estimate of $q$ for the housing contribution in Mexico.
+
+\section{Evidence on Default}
+
+Three theories of default compete. In the \emph{strategic} theory, the borrower defaults when the debt exceeds the value of the home. In the \emph{cash flow} theory, she defaults when she loses her income. In the \emph{double trigger} theory both are necessary. \citet{campcocco15} build a model that contains them and in which the loan-to-value and payment-to-income ratios interact.
+
+Telling them apart is difficult because income losses are measured badly, so defaults with no observed shock tend to be classified as strategic. \citet{ganongnoel23} solve the problem by comparing with borrowers who have positive equity and no strategic motive. They conclude that in the United States only 6 percent of defaults by borrowers with negative equity are caused exclusively by it, 70 percent are due solely to adverse life events, and 24 percent to the interaction. \citet{gerardi18} find larger strategic motives, since more than 38 percent of the households in default could have paid without reducing consumption, but also that the loss of a job has the same effect on default as a 35 percent fall in equity. In a related paper, \citet{ganongnoel20} show that what helps borrowers in trouble is lower payments now, not a lower balance in the future.
+
+The conclusion for our purposes is that \emph{default is, in large part, a labor market event}. For payroll lenders it should be even more so, because the relevant event is not unemployment but the exit from \emph{formal} employment, which is much more frequent. The available figures for Mexico point in that direction. The press reports, from INFONAVIT's own report to Congress, a delinquency rate of 21.1 percent at the end of 2025, against around 3 percent for bank mortgages. The two are not comparable without adjustment, since the populations, the definitions and the age of the loans differ, but a gap of that size is what one would expect if the frequency of exits from formality were the main driver. Section \ref{sec:10mort} of Chapter 10 computes what it implies for the term of the loan.
+
+\exercises
+\begin{exercise}
+A borrower owes a flow $m$ under limited liability, but if she does not pay she loses the home with probability $\lambda$ per period, with a loss $E$ (her equity plus moving costs). Find the reservation wage and the level of equity at which debt stops being an overhang and becomes a commitment.
+\end{exercise}
+\begin{exercise}\label{ex:5chi}
+In \eqref{eq:5sector}, let $\pi=0.25$, $w_F=1$, $w_I=0.9$ and $\xi=0.05$. Find the lowest $\chi$ for which the borrower stays in formality. What does a fall of house prices do?
+\end{exercise}
+\begin{exercise}
+Derive the optimal contract when the lender can audit informal income at a cost $k$ per borrower. For which borrowers is it worth auditing? Relate your answer to the use of alternative data in credit scoring in Chapter 13.
+\end{exercise}
+\begin{exercise}\label{ex:5q}
+Using \eqref{eq:5inc} with $\eta_D=0.5$, $\eta_S=0.3$ and $\tau=0.05$, compute the changes in wages and formal employment for $q=0$, $0.5$ and $1$. How many formal jobs does the case $q=0$ represent if formal employment is 22.8 million?
+\end{exercise}
+\begin{exercise}
+(Discussion.) Suppose that the housing fund starts to build homes and rent them to its members with an option to buy. Which of the propositions of this chapter change, and which moral hazard problem is new?
+\end{exercise}

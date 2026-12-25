@@ -1,0 +1,96 @@
+\chapter{Property Rights, Titles and Work}
+
+In the previous chapters nobody doubted who owned the home. In much of Latin America this is not the case. According to CONAVI, 26 percent of owned homes in Mexico do not have a deed in the name of the occupant, and the Inter-American Development Bank estimates that about one fifth of the urban population of the region lives in informal settlements. This chapter studies how insecure property affects the labor market. The three models are about time, investment and migration. A fourth section explains why titles do not seem to open the door to credit.
+
+\section{Guard Labor}
+
+If the State does not protect a home, its occupants have to do it, and a good way of protecting a home is to be in it. \citet{field07} proposed that this reduces the labor that families can supply outside. Let a household have $\bar T$ units of time, divided between market work at the wage $w$ and presence at home $g$. The home has a value $H$ and is kept with probability
+\begin{equation}\label{eq:6sigma}
+\sigma(g;\vartheta)=1-(1-\vartheta)e^{-g},
+\end{equation}
+where $\vartheta\in[0,1]$ is the security provided by a title. With a perfect title, $\vartheta=1$ and the home is safe even if it is empty. The household maximizes $w(\bar T-g)+H\sigma(g;\vartheta)$.
+
+\begin{proposition}\label{pr:6guard}
+The time spent guarding the home is
+\begin{equation}\label{eq:6g}
+g^*=\min\Big\{\bar T,\;\max\Big\{0,\;\ln\frac{H(1-\vartheta)}{w}\Big\}\Big\} .
+\end{equation}
+Better titles increase market labor supply, at the rate $1/(1-\vartheta)$ in the interior region, and do so more in households with a low wage relative to the value of the home. Beyond $\bar\vartheta=1-w/H$ more security has no effect.
+\end{proposition}
+\begin{proof}
+The first-order condition is $w=H(1-\vartheta)e^{-g}$. Solve for $g$ and impose the limits.
+\end{proof}
+
+\fig{f6_1}{Market labor and the security of property. Titling a home that was already fairly secure has no effect; titling a very insecure one may also have none if the improvement is small.}{4.7in}
+
+Figure \ref{fig:f6_1} shows that the effect is not uniform. For very insecure homes a small improvement may not be enough to let anybody leave. For homes that were already secure in practice, because the neighborhood is old and nobody has been evicted in decades, a title changes nothing. The effect is concentrated in the middle. This is one reason why studies of different programs reach different results.
+
+The model has a second implication when there are several people in the household. The one who stays to guard is the one with the lowest market wage, often a woman, a grandparent or a child. A title releases precisely their time. \citet{field07} studies the titling of over 1.2 million urban households in Peru, using differences in the timing of the program across regions and in previous ownership rights across households. She finds a substantial increase in total labor hours, a shift from work at home to work outside, and a substitution of adult labor for child labor.
+
+\section{Self-Construction and Underinvestment}
+
+In Mexico more than half of owned homes were built by their owners. The typical process is incremental: a room, then a roof, then a second floor, as savings and time allow. This is investment without credit, in a \emph{sunk} asset, sometimes on land whose ownership is uncertain. It is the same situation as that of a firm that invests before negotiating the wage \citep{grout84}: what has been invested can be appropriated by the other party.
+
+A family invests $k$ at a unit cost of $\varrho$ (materials and its own labor) in a home of value $f(k)$, with $f'>0$, $f''<0$. After the investment is made, whoever has a claim on the land, an owner, an ejido, a municipality or a leader, can demand a share $\phi$ of the value. The family solves $\max_k(1-\phi)f(k)-\varrho k$, so that
+\begin{equation}\label{eq:6hold}
+(1-\phi)f'(k^*)=\varrho .
+\end{equation}
+
+\begin{proposition}\label{pr:6hold}
+Investment in the home is lower than the efficient level $f'(k)=\varrho$ whenever $\phi>0$. If part of the construction is the family's own labor $n_h$, with market wage $w$ as opportunity cost, a fall of $\phi$ raises $n_h$, so titling may \emph{reduce} market labor supply while construction lasts.
+\end{proposition}
+
+The second part goes in the opposite direction to the previous section. A complete theory of titling has two effects on market work: it frees guard labor and it makes it worthwhile to spend weekends building. The second is temporary. An evaluation carried out two years after the title may find a different sign from one carried out ten years later.
+
+The evidence on investment is strong. \citet{besley95} started the literature with land in Ghana. \citet{field05} finds that titles in Peru increased the renovation of homes. \citet{gs10} use a natural experiment in Buenos Aires in which some squatters obtained titles and others, on land that was similar, did not, because their former owners challenged the expropriation in court. Titled families invested more in their homes, had smaller households and educated their children more. They did not gain more access to credit, nor did their labor income rise appreciably.
+
+A complementary public investment is the street. \citet{gnq16} randomized the first paving of residential streets in peripheral neighborhoods of Acayucan, Veracruz. Property values rose by about as much as the cost of the works, and families used the new wealth, in part through credit, to buy vehicles and appliances and to improve their homes. (Could the paving also have changed labor supply? Through which of the channels in Chapters 3 and 4?)
+
+\section{Rights that Depend on Staying: Ejidos and Migration}
+
+In some systems a right is not lost because someone takes it, but because its holder leaves. For decades the use of an ejido parcel in Mexico was conditional on working it. A member who migrated risked losing it. Let $V$ be the value of the right, $\lambda$ the probability of losing it upon leaving, $w_c-R$ the net income in the city, $\kappa$ the cost of moving and $y$ the income in the village, all in present value. The person migrates if
+\begin{equation}\label{eq:6mig}
+w_c-R-\kappa\ge y+\lambda V .
+\end{equation}
+
+\begin{proposition}\label{pr:6mig}
+Unconditional certification ($\lambda=0$) increases migration, by more where the gap $w_c-R-y$ is large but was smaller than $\kappa+\lambda V$. Those who are induced to move have a lower gross gain than those who would have moved anyway.
+\end{proposition}
+
+This is a direct violation of the separation theorem: the assets of the family determine where it works. \citet{dj15} study the Mexican certification program, PROCEDE, which issued certificates between 1993 and 2006. Households that obtained them were 28 percent more likely to have a migrant member. Cultivated area hardly changed, because the farms were consolidated. The program was a land policy and turned out to be one of the most important labor market policies of the period.
+
+There is an urban lesson that has been less studied. The same reform made it easier to sell ejido land at the edge of cities. It therefore moved the supply of labor and the supply of land at the same time: \eqref{eq:6mig} sent workers to the cities while the conversion of ejidos lowered $k_b$ in Proposition \ref{pr:inc}. How much of the growth of Mexican cities in those years is due to each is an open question.
+
+\section{Why Titles Do Not Bring Credit}
+
+A popular idea is that a title turns ``dead capital'' into collateral. The evidence is disappointing: access to formal credit increases little or nothing after titling in most studies. A simple model shows why this should not be a surprise. A lender grants
+\begin{equation}\label{eq:6cred}
+B=\min\{\lambda\,y_F,\;\omega\,\vartheta P\},
+\end{equation}
+where $y_F$ is verifiable labor income, $P$ the value of the home and $\omega$ the fraction that can be recovered in a foreclosure.
+
+\begin{proposition}\label{pr:6cred}
+A title increases credit only for households with $\omega\vartheta P<\lambda y_F$. For a household without formal income, $B=0$ with or without a title.
+\end{proposition}
+
+Collateral and formal employment are \emph{complements} in lending. A program that delivers titles in a neighborhood where nobody has a formal job relaxes the constraint that is not binding. The binding one is in the labor market. Moreover, $\omega$ is low if courts are slow, or if it is politically impossible to evict, and then a title is worth more as protection against others than as a guarantee for the bank. These are the same reasons that make it valuable for the family. (A title that the bank could easily execute would increase credit and reduce $\sigma$. Is there an optimal degree of enforceability?)
+
+\section{Slums and Upward Mobility}
+
+Informal settlements exist because they offer something: a cheap address close to work. In the language of Chapter 3, they are how low-wage workers outbid others for central land, using less space and accepting fewer services. \citet{marx13} review the evidence and doubt that they are always a temporary stage on the way to prosperity; in many cities they are persistent. \citet{hrv21} show, for Nairobi, that it is efficient for slums to be converted to formal use as the city grows, and that institutional frictions over land delay this conversion with large costs.
+
+The most complete quantitative model for our region is \citet{ofcities}, for Brazil. Families choose between the rural area, the slum and the formal city, considering housing costs, wages and the education of their children. For the least skilled, the slum is an entry point to the urban labor market. For those who could have reached the formal city, it may be a trap that lowers the education of their children. Policies that make slums disappear and policies that improve their schools have, therefore, very different effects over generations.
+
+\exercises
+\begin{exercise}
+In Proposition \ref{pr:6guard}, suppose that there are two adults with wages $w_1>w_2$ and that only total presence $g_1+g_2$ matters. Show that adult 2 guards first. What is the effect of a title on the gender composition of employment?
+\end{exercise}
+\begin{exercise}\label{ex:6two}
+Combine the models of guard labor and self-construction. Write the effect of a rise in $\vartheta$ on market hours in the short and the long run, assuming that $\phi=1-\vartheta$.
+\end{exercise}
+\begin{exercise}
+A municipality can give full titles to 1,000 families or pave the streets of 3,000 for the same cost. Use the propositions of Chapters 3, 4 and 6 to list the labor market effects of each. Which additional data would decide?
+\end{exercise}
+\begin{exercise}
+Use \eqref{eq:6cred} to design a lending program for titled households without formal income. What would take the place of $y_F$? What incentives does it create in terms of Section \ref{sec:5contract} of Chapter 5?
+\end{exercise}

@@ -1,0 +1,110 @@
+\chapter{Informality, Segmented Housing and Access to Jobs}
+
+The models of Chapters 7 to 9 have two states, employment and unemployment. In Latin America there are at least four: formal employment ($F$), informal employment ($I$), unemployment ($U$) and out of the labor force ($N$). Unemployment is the smallest. This chapter adapts the theory to that structure, in three steps: migration to a city where formal jobs are rationed, the dynamics of a mortgage tied to payroll, and the segmentation of the housing market itself.
+
+\section{Harris--Todaro with a Housing Market}
+
+\citet{harris70} explained why people keep migrating to cities with high unemployment. They compare \emph{expected} incomes. Consider a city with $L_F$ formal jobs, rationed at a wage $w_F$ fixed by law, by unions or by efficiency considerations \citep{ss84}. Those who do not obtain one work informally at $w_I<w_F$. There are $N$ workers in the city, and formal jobs are assigned at random, so the probability of holding one is $p=L_F/N$. Rural income is $w_r$. Add the element that is missing from the original model: urban housing costs
+\begin{equation}
+R(N)=R_0+kN,
+\end{equation}
+where $k$ is again the slope of the inverse housing supply. Migration equalizes expected income net of housing:
+\begin{equation}\label{eq:10ht}
+w_I+(w_F-w_I)\frac{L_F}{N}-R_0-kN=w_r .
+\end{equation}
+
+\begin{proposition}\label{pr:10ht}
+The number of workers who arrive for each formal job created is
+\begin{equation}\label{eq:10dn}
+\frac{dN}{dL_F}=\frac{(w_F-w_I)/N}{(w_F-w_I)L_F/N^2+k}.
+\end{equation}
+If housing supply is perfectly elastic ($k=0$), it equals $N/L_F>1$: creating formal employment increases the number of informal workers. There is a threshold
+\begin{equation}\label{eq:10k}
+\bar k=\frac{(w_F-w_I)(1-p)}{N},
+\end{equation}
+above which formal job creation reduces informality.
+\end{proposition}
+\begin{proof}
+Differentiate \eqref{eq:10ht}. Informal employment is $N-L_F$, so it falls if and only if $dN/dL_F<1$, that is, $(w_F-w_I)/N<(w_F-w_I)L_F/N^2+k$.
+\end{proof}
+
+\fig{f10_1}{The Todaro paradox and the housing market: migrants per formal job created. Illustrative parameters: $w_F=2$, $w_I=0.75$, $w_r=0.8$, $R_0=0.05$, $L_F=0.3$.}{4.7in}
+
+The housing market is thus a brake on the Todaro paradox, as Figure \ref{fig:f10_1} shows, but it is a brake with a cost. When $k$ is high, fewer people come because the city is expensive, and the benefits of new formal jobs go to landowners, as in Chapter 2. A policy that makes housing more elastic without creating formal jobs increases urban informality; it also increases the income of those who move. Whether that is good or bad depends on whether we count informal workers or their welfare. (Which would you use as a policy objective?)
+
+There is recent evidence on whether the model is useful. \citet{busso21} test it with 449 cities in Brazil. The basic version finds little support in the data. The extensions that incorporate \emph{informality and housing markets} do much better.
+
+Informal housing changes the analysis further. If migrants can settle on land outside the formal market at a cost that does not depend on $N$, the relevant $k$ is that of the informal segment, which is low. Land regulation that makes formal housing expensive does not stop migration; it changes where migrants live.
+
+\section{The Four States and the Payroll Mortgage}\label{sec:10mort}
+
+Let the monthly or quarterly movements of a worker between the four states follow a Markov chain with transition matrix $P$, as in \citet{bosch10}. With a panel such as ENOE, $P$ can be estimated for each group of workers. The long-run distribution is the vector $\pi$ with $\pi=\pi P$. For our purposes the important element is $\pi_F$, the fraction of time in formal employment, or more precisely the \emph{density of formality} over the life of the loan,
+\begin{equation}
+s=\frac1T\sum_{t=1}^{T}\Pr(F_t\mid F_0).
+\end{equation}
+
+Consider a loan of size $B_0$ at the rate $i$, with the annual payment $m$ that would repay it in $T_0$ years. The payment is made only when the worker is formal. On average the balance evolves according to
+\begin{equation}\label{eq:10bal}
+B_{t+1}=(1+i)B_t-sm .
+\end{equation}
+
+\begin{proposition}\label{pr:10mort}
+The loan is repaid in expected terms after
+\begin{equation}\label{eq:10T}
+T(s)=-\frac{\ln\big(1-iB_0/(sm)\big)}{\ln(1+i)}
+\end{equation}
+years if $s>s^*\equiv iB_0/m=1-(1+i)^{-T_0}$. If $s\le s^*$ the balance never falls to zero. The threshold $s^*$ increases with the interest rate and with the term $T_0$.
+\end{proposition}
+\begin{proof}
+Solve the difference equation \eqref{eq:10bal}: $B_t=(1+i)^tB_0-sm[(1+i)^t-1]/i$, and set $B_T=0$. The solution is finite only if $sm>iB_0$. For the annuity, $m=iB_0/[1-(1+i)^{-T_0}]$.
+\end{proof}
+
+\fig{f10_2}{Years needed to repay a 20-year loan by the share of time in formal employment. Below the threshold $s^*$ the balance grows without limit.}{4.8in}
+
+Figure \ref{fig:f10_2} contains one of the most important practical messages of the course. A worker who is formal 80 percent of the time will repay a 20-year loan at 4 percent in 29 years; at 8 percent, in 52 years; at 11 percent, never. And 80 percent is a high density. Take a quarterly transition matrix that is merely illustrative,
+\[
+P=\begin{pmatrix}0.90&0.05&0.02&0.03\\0.06&0.82&0.03&0.09\\0.22&0.33&0.25&0.20\\0.04&0.13&0.04&0.79\end{pmatrix}\quad\text{(order $F,I,U,N$)},
+\]
+in which a formal worker remains formal from one quarter to the next with probability 0.90. The density over 20 years, starting from a formal job, is 43 percent, below the threshold at any of the three rates. The balance would grow without the borrower doing anything irresponsible.
+
+Two consequences follow. A \emph{longer} term is not a relief for these borrowers: it raises $s^*$. (Why?) And the correct variable to grant a loan is not the current wage, nor even the score of past payments, but the expected density of future formality. Estimating it is a prediction problem to which we return in Chapter 13.
+
+The exact calculation should consider that missed payments are concentrated: a borrower who has been out of formality for a year and a half is not the ``average'' of anything. The expected balance in \eqref{eq:10bal} hides a distribution with many who finish on time and a tail whose debt grows. (Simulate it. Is the average balance a good guide to the default rate?)
+
+\section{Housing as a Formal Job Amenity}
+
+Turn the argument around. If only formal workers have access to subsidized or lower-cost housing credit, a formal job carries an option on a home. Suppose that this option has a flow value $\psi$. With free mobility between sectors for a marginal worker, the wages must satisfy
+\begin{equation}\label{eq:10comp}
+w_F(1-\tau_w)+\xi+\psi=w_I ,
+\end{equation}
+with $\tau_w$ the worker's contributions and $\xi$ the value of other benefits. The better the housing program, the lower the formal wage that is needed to attract the marginal worker, and the larger formal employment. This is the compensating differential of labor economics, and is consistent with the finding of \citet{meghir15} that, in Brazil, formal and informal wages for comparable workers contain compensating differentials.
+
+\begin{proposition}\label{pr:10psi}
+Let formal labor demand have elasticity $\eta_D$. A rise in the value of the housing option by $d\psi$ increases formal employment by $\eta_D\,L_F\,d\psi/[w_F(1-\tau_w)]$ when the supply of marginal workers is perfectly elastic at \eqref{eq:10comp}. Giving informal workers access to the same credit eliminates this effect.
+\end{proposition}
+
+There is thus a dilemma. Tying housing credit to formality gives an incentive to be formal, and excludes the majority, who need it most. Extending it to informal workers includes them and removes the incentive. The size of the elasticity decides, and it is an empirical question. \citet{ulyssea18} estimates a model for Brazil in which informality has several margins: some firms are unregistered, and some registered firms hire workers off the books. Policies that reduce one margin may increase the other. The survey of \citet{ulyssea20} concludes that lowering the cost of formality has generally modest effects, and enforcement larger ones. If this applies to housing, the incentive effect of $\psi$ would be modest and the case for including informal workers stronger. \citet{albrecht09} and \citet{meghir15} are the natural equilibrium models in which to carry out this analysis, adding the housing option to the formal value function.
+
+\section{Evidence: Moving People to Formal Homes}
+
+What happens to employment when low-income families receive a formal home? Theory gives four effects of different signs: a transfer (work less, Chapter 4), more security (work more, Chapter 6), less housework in a home with water and electricity (work more), and a different distance from jobs (Chapter 3).
+
+\citet{belchior} use the lotteries of the program Minha Casa Minha Vida in Rio de Janeiro, linked to records of formal employment. On average, winning has a negative effect on the probability of being formally employed and no effect on job quality; the poorest beneficiaries do better. An earlier version of the paper decomposes neighborhood effects and attributes to distance from job opportunities between 82 and 93 percent of the negative impact. Other work on lotteries of the same program obtains positive effects on formal employment. The sign is not settled, and location is the most plausible reason for the differences.
+
+\citet{franklin20} studies government housing in South Africa, often built close to the original settlement. Household earnings increased, and the effect is associated with women's employment, in line with the reduction of time in housework. For India, \citet{kumar} studies the winners of lotteries for subsidized homes in Mumbai that they could sell or rent out, and reports gains in income and in human capital. Compare with \citet{barnhardt17}, where the homes were in the periphery and could not be used as freely, and no gains appear.
+
+The pattern is suggestive: \emph{formal housing helps in the labor market when it does not take away the location}. Chapter 12 turns it into a formal rule for the selection of sites.
+
+\exercises
+\begin{exercise}
+In \eqref{eq:10ht}, let the informal wage depend on the number of informal workers, $w_I=\bar w_I(N-L_F)^{-\epsilon}$. How does \eqref{eq:10k} change?
+\end{exercise}
+\begin{exercise}\label{ex:10mort}
+Using \eqref{eq:10T}, find $s^*$ for a 30-year loan at 4, 8 and 11 percent. Which policy is more effective for a worker with $s=0.6$: a rate of 4 instead of 8 percent, or a term of 30 instead of 20 years?
+\end{exercise}
+\begin{exercise}
+Estimate $P$ with two consecutive quarters of ENOE for workers aged 25 to 45, by education. Compute $s$ over 20 years. Which biases does attrition cause, given that ENOE follows dwellings and not people?
+\end{exercise}
+\begin{exercise}
+Using \eqref{eq:10comp} discuss the fiscal effect of extending housing credit to informal workers if $\eta_D=0.5$ and $\psi$ is worth 5 percent of the formal wage.
+\end{exercise}

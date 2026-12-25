@@ -1,0 +1,138 @@
+\chapter{Search with a Home: The Partial Equilibrium Model}
+
+The frictionless housing market of Chapter 1 is a poor description of reality. Homes take months to sell, buyers visit many of them, and moving is expensive. Labor economics has a natural language for this, the theory of search \citep{mccall70}. In this chapter prices and wages are distributions from which people sample, and we study two decisions: when to accept an offer for a home, and when to accept a job if one has a home.
+
+\section{The Seller's Problem}
+
+Start with an owner who wants to sell. Time is discrete and the discount factor is $\beta$. Each period she receives one offer $p$, drawn from a distribution $F$ with bounded support $[0,\bar p]$. If she accepts, she receives $p$ and leaves the market. If she rejects, she pays the cost $c$ of keeping an empty home (taxes, maintenance, foregone rent) and draws again. Offers cannot be recalled. The value of having an offer $p$ in hand is
+\begin{equation}\label{eq:7bell}
+v(p)=\max\Big\{p,\;-c+\beta\int_0^{\bar p}v(s)\dd F(s)\Big\}.
+\end{equation}
+The second term does not depend on $p$, so $v$ is flat and then increasing, and the optimal rule is a reservation price $p^*$.
+
+\begin{proposition}\label{pr:7res}
+If $\beta\E[p]>c$, there is a unique reservation price $p^*>0$, given by
+\begin{equation}\label{eq:7res}
+(1-\beta)\,p^*+c=\beta\int_{p^*}^{\bar p}(p-p^*)\dd F(p).
+\end{equation}
+It decreases with the holding cost $c$ and increases with patience $\beta$. A mean-preserving spread of $F$ raises $p^*$.
+\end{proposition}
+\begin{proof}
+At $p^*$ both terms of \eqref{eq:7bell} are equal, so $p^*=-c+\beta[p^*+\int_{p^*}(p-p^*)dF]$; rearrange. The left side of \eqref{eq:7res} increases with $p^*$ and the right side decreases, from $\beta\E[p]$ to zero, so the solution is unique and the comparative statics in $c$ and $\beta$ follow. Since $\max\{p-p^*,0\}$ is convex, a mean-preserving spread raises the right side.
+\end{proof}
+
+The left side of \eqref{eq:7res} is the cost of waiting one more period and the right side is the expected gain. The equation is the same as that of the reservation wage of an unemployed worker, with an important difference in sign. Unemployed workers are \emph{paid} while they search ($b>0$); owners of empty homes \emph{pay} ($c>0$). An unemployed worker with an empty home does both, and this is the reason why the two problems interact.
+
+Consider an unemployed owner without savings who must sell to move. Her holding cost, measured in utility, is higher, because the money is worth more to her. By Proposition \ref{pr:7res} she sells sooner and at a lower price. Forced sales after job losses lower prices, and part of what we call a housing slump is a \emph{selection of sellers} by the labor market. \citet{krainer01} develops the general point: in cold markets it is optimal to wait, so liquidity and prices move together.
+
+The model also explains a feature of housing markets that is strange for a financial economist: when demand falls, the volume of sales falls before prices do. If sellers believe that $F$ has not changed, or that it will recover, $p^*$ remains high and the adjustment is in the time to sell.
+
+\section{Accepting a Job When One Has an Address}
+
+Now turn to the worker. Time is continuous. An unemployed worker obtains $b$ and receives job offers at the rate $\lambda$. An offer is a pair $(w,x)$: a wage and a distance from her current home, drawn from a joint distribution. If she accepts, she pays a flow commuting cost $tx$. Jobs end at the rate $\delta$. The values of the job and of unemployment satisfy
+\begin{align}
+rW(w,x)&=w-tx+\delta\,[U-W(w,x)],\\
+rU&=b+\lambda\,\E\max\{W(w,x)-U,\,0\}.
+\end{align}
+
+\begin{proposition}\label{pr:7line}
+The worker accepts if and only if $w-tx\ge\omega^*$, where $\omega^*=rU$ is the unique solution of
+\begin{equation}\label{eq:7om}
+\omega^*=b+\frac{\lambda}{r+\delta}\,\E\max\{w-tx-\omega^*,\,0\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+From the first equation, $W-U=(w-tx-rU)/(r+\delta)$. Substitute in the second. The right side of \eqref{eq:7om} is continuous and nonincreasing in $\omega^*$, and the left side is strictly increasing.
+\end{proof}
+
+The reservation wage is a line in the space of distance and wage, $w^R(x)=\omega^*+tx$, whose slope is the willingness to pay for a shorter commute. This is what \citet{lebarb} use to measure how men and women value commuting. It is also a warning: in data on accepted jobs, wages and commutes will be positively correlated even if employers do not compensate for distance at all, only because workers reject distant jobs with low wages.
+
+\section{Owners and Renters}\label{sec:7own}
+
+We now add the option that makes tenure relevant. After accepting a job at distance $x$ the worker may commute, or may pay a cost $K$ once and move next to the job. For a renter $K$ is the deposit and the truck. For an owner it includes the cost of selling: taxes, notary, agents, and the wait studied in the first section. So $K_o>K_r$. Paying $K$ at the start of a job of expected duration $1/\delta$ is equivalent to a flow cost of $(r+\delta)K$. The worker chooses the cheaper of the two, so the effective cost of distance is $\min\{tx,(r+\delta)K\}$ and \eqref{eq:7om} becomes
+\begin{equation}\label{eq:7omK}
+\omega^*(K)=b+\frac{\lambda}{r+\delta}\,\E\max\big\{w-\min\{tx,(r+\delta)K\}-\omega^*(K),\,0\big\}.
+\end{equation}
+Workers move for jobs farther than $\hat x=(r+\delta)K/t$ and commute to the others.
+
+\begin{proposition}[Tenure and job acceptance]\label{pr:7ten}
+Let $K_o>K_r$, and suppose that offers beyond $\hat x_r$ are accepted with positive probability. Then:
+\begin{enumerate}
+\item[(i)] $\omega^*(K_o)<\omega^*(K_r)$: owners are worse off while unemployed.
+\item[(ii)] For nearby jobs, $x\le\hat x_r$, owners accept lower wages than renters.
+\item[(iii)] For distant jobs, $x\ge\hat x_o$, owners require higher wages than renters.
+\end{enumerate}
+The effect of ownership on the probability of leaving unemployment is therefore ambiguous.
+\end{proposition}
+\begin{proof}
+A higher $K$ lowers the right side of \eqref{eq:7omK} for each $\omega$, which gives (i). For $x\le\hat x_r$ both types commute and the reservation wage is $\omega^*(K)+tx$, lower for owners by (i). For $x\ge\hat x_o$ both types would move and the reservation wage is $\omega^*(K)+(r+\delta)K$. Let $k=(r+\delta)K$, $\Pi$ be the probability of accepting and $\Pi_m$ that of accepting and moving. Differentiating \eqref{eq:7omK},
+\[
+\frac{d\omega^*}{dk}=-\frac{\lambda\Pi_m}{r+\delta+\lambda\Pi}\in(-1,0],
+\]
+so $\omega^*(K)+(r+\delta)K$ is increasing in $K$, which gives (iii).
+\end{proof}
+
+\fig{f7_1}{Lowest acceptable wage by distance. Near home the owner accepts jobs that the renter rejects (dark area); far from home she rejects jobs that the renter accepts (light area). Illustrative parameters given in Table \ref{tab:7}.}{4.9in}
+
+\begin{table}[htbp]
+\caption{Job acceptance and unemployment by moving cost (illustrative)}\label{tab:7}
+\centering\small\singlespacing
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Renter & Owner & Locked-in owner \\
+ & $K=5$ & $K=30$ & $K=60$ \\
+\midrule
+Reservation net wage $\omega^*$ & 1.44 & 1.19 & 1.18 \\
+Accepts nearby offers, $x<0.25$ (percent) & 23 & 33 & 33 \\
+Accepts distant offers, $x>0.75$ (percent) & 22 & 5 & 0 \\
+Monthly exit rate from unemployment & 0.112 & 0.077 & 0.069 \\
+Unemployment rate (percent) & 15.2 & 20.7 & 22.4 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{5.4in}\footnotesize $w\sim U[0,2]$, $x\sim U[0,1]$, independent; $b=0.4$, $\lambda=0.5$, $r=0.004$, $\delta=0.02$, $t=1.2$, monthly. $K$ in units of the mean monthly wage. The parameters are chosen for the clarity of the example and not to match a country.\end{minipage}
+\end{table}
+
+Table \ref{tab:7} gives a numerical example. In this case ownership raises unemployment, because distant offers are as frequent as nearby ones. If most offers were local, or if owners searched more intensively at home, the result could be the opposite. The theory only tells us that there are two forces, and that data on \emph{total} exits from unemployment cannot separate them.
+
+\section{What Is in the Cost of Moving?}\label{sec:7K}
+
+It is worth being explicit about the components of $K_o$:
+\begin{enumerate}
+\item \emph{Transaction costs.} Taxes on the acquisition of property, notary fees, registration and agents. They are proportional to the price, and are paid twice if one sells and buys. \citet{hilber} find that a transfer tax in the United Kingdom reduces mobility strongly for short-distance and housing-related moves, but not for job-induced or long-distance ones.
+\item \emph{Time to sell.} The expected cost of keeping the home for sale. It is endogenous and depends on the state of the local market (Chapter 8).
+\item \emph{Equity.} If the debt exceeds the price, the owner must pay the difference to sell.
+\item \emph{Interest rate lock-in.} If the current mortgage has a fixed rate $i_0$ and a new one costs $i_1>i_0$, moving means giving up a cheap loan.
+\end{enumerate}
+
+The last one can be computed. With an outstanding balance $B$ and $T$ years remaining, and $A(i)=i/[1-(1+i)^{-T}]$ the payment per peso of debt, the present value lost, at the new rate, is
+\begin{equation}\label{eq:7lock}
+\Delta K=B\left[1-\frac{A(i_0)}{A(i_1)}\right].
+\end{equation}
+With $i_0=4$ percent, $i_1=7$ percent and 25 years remaining, $\Delta K$ is 25 percent of the balance. This was the situation of many borrowers in the United States after 2022. With $i_0=9$, $i_1=11.6$ and 20 years, it is 16 percent.
+
+The evidence is recent. \citet{fonseca24} use credit records and the date at which each loan was taken. One percentage point less in the difference between the locked rate and the current rate reduces moving by 9 percent in general, and by 16 percent between 2022 and 2024. Lock-in also weakens the response to job opportunities within 50 to 150 miles, that is, those that require moving. In terms of Proposition \ref{pr:7ten}, monetary policy raised $K_o$. \citet{flm26} study the equilibrium effects on housing: households that do not sell also do not buy, and on balance lock-in raised net demand and cushioned the fall of prices.
+
+On negative equity there is a disagreement that every student should know, because it is about data processing and not about theory. \citet{fgt10} found that negative equity reduces mobility. \citet{sw12} argued, with the same survey, that the result came from excluding some moves of owners with negative equity, and that when they are included these owners are, if anything, slightly \emph{more} mobile. Default is also a way of moving. \citet{brown20} look directly at job applications and find that job seekers in areas with depressed housing markets apply for fewer jobs that require relocation.
+
+In Mexico fixed rates are the norm and mortgages are not portable, so lock-in should operate when rates rise. But the main component of $K_o$ is probably another: more than half of owned homes were built by their owners, many without a deed, and homes of that kind cannot be sold to someone who needs a mortgage. The pool of buyers is small, and the time to sell is long. This is a hypothesis; we know of no direct measurement.
+
+\section{Evidence on Owners and Unemployment}
+
+\citet{munch06} test the two parts of Proposition \ref{pr:7ten} with Danish data, distinguishing exits to local jobs from exits to jobs that require moving. They find both effects: ownership reduces the probability of moving for a job and increases that of finding one locally. The second dominates, so owners have \emph{shorter} unemployment. In a companion paper \citep{munch08} they study wages and job duration, and find that owners have longer jobs and higher wages, which is consistent with investments specific to a place.
+
+These are partial equilibrium results, in the same sense as the model. They compare an owner and a renter who face the same distribution of offers. They do not tell us what would happen to the distribution if everyone became an owner. That is the question of Chapter 9.
+
+\exercises
+\begin{exercise}
+Solve \eqref{eq:7res} when $F$ is uniform on $[0,1]$. Compute $p^*$ and the expected time to sell for $\beta=0.99$ and $c=0.005$ and $0.02$.
+\end{exercise}
+\begin{exercise}\label{ex:7reg}
+Suppose that offers have $w$ and $x$ independent. Show that among \emph{accepted} jobs the regression of $w$ on $x$ has a positive slope for $x<\hat x$ and zero beyond. What does a researcher who interprets it as a compensating differential conclude?
+\end{exercise}
+\begin{exercise}
+Let nearby offers ($x\le\hat x_r$) arrive with probability $q$ and distant ones ($x\ge\hat x_o$) with probability $1-q$. Show that there is a value of $q$ above which owners leave unemployment faster than renters.
+\end{exercise}
+\begin{exercise}\label{ex:7lock}
+Verify the two numbers given after \eqref{eq:7lock}. Then compute the wage increase that would compensate a worker with a balance of 36 monthly wages for giving up her loan in the second case, if the job is expected to last five years.
+\end{exercise}

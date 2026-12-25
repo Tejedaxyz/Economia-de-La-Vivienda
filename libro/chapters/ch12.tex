@@ -1,0 +1,112 @@
+\chapter{Policy: Who Benefits, and Where?}
+
+Labor policies change land prices and housing policies change employment. This chapter studies four examples: subsidies to places, the minimum wage, the location of social housing, and rent control. The question is always the same as in Chapter 2: who ends up with the money?
+
+\section{Subsidies to Places}
+
+A government gives a subsidy $\sigma$ per worker to employers in city $b$: tax breaks for an industrial park, for example. In the two-city model of Chapter 2 (Section \ref{sec:2inc}) this is equivalent to a shock $\Delta=\sigma$ to labor demand. Proposition \ref{pr:inc} gives the incidence immediately: the share $k_b/D$ goes to landowners.
+
+Is it efficient? \citet{kline14} give a clear answer. Without externalities, workers are already in the right place and moving them has a cost. The subsidy costs $\sigma N_b$, first-order benefits are $\sigma N_b^0$ and the deadweight loss is approximately
+\begin{equation}\label{eq:12dwl}
+\mathrm{DWL}\simeq\frac12\,\sigma\,n=\frac{\sigma^2}{2D}.
+\end{equation}
+
+\begin{proposition}\label{pr:12pb}
+The deadweight loss of a place-based subsidy is small precisely when workers and housing do not respond ($D$ large), and then the subsidy is a transfer to workers already there (if $m$ is large) or to landowners (if $k_b$ is large). If productivity depends on local employment with the same constant elasticity everywhere, the gain in $b$ is offset by the loss in $a$, and there is no aggregate reason for the subsidy.
+\end{proposition}
+
+The second part is the most ignored in political discussion. That agglomeration economies exist is not enough to justify a regional policy. They must be \emph{stronger} in the place that receives workers than in the place that loses them.
+
+\citet{bgk13} evaluate the first round of Empowerment Zones in the United States, using as controls areas that applied and were rejected or admitted later. Employment increased and so did the wages of local workers, without an equivalent increase in population or in the local cost of living. In terms of the model this corresponds to a large $m$ and little capitalization, the favorable case. We would not expect it in a poor neighborhood close to the center of a city with a scarcity of land.
+
+The special economic zones and the ``development poles'' that several Mexican administrations have announced should be evaluated with these two numbers, $k_b$ and $m$. Where the land around the project belongs to a few owners, the first question of an evaluation is who bought it, and when.
+
+\section{The Minimum Wage and Rents}
+
+An increase in the minimum wage raises the income of low-wage workers, who are mostly renters or live in areas with rented housing. Do their landlords benefit? Let $Y$ be the income of the affected residents, $s$ the share they spend on housing, $\varepsilon_y$ the income elasticity of housing demand, $\varepsilon_D$ the absolute value of its price elasticity and $\varepsilon_S$ the elasticity of the supply of rental housing.
+
+\begin{proposition}\label{pr:12mw}
+Rents rise by $\hat R=\varepsilon_y\hat Y/(\varepsilon_D+\varepsilon_S)$, and the fraction of the additional income that is absorbed by higher rents on existing homes is
+\begin{equation}\label{eq:12land}
+\varrho_L=\frac{s\,\varepsilon_y}{\varepsilon_D+\varepsilon_S}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equilibrium requires $\varepsilon_y\hat Y-\varepsilon_D\hat R=\varepsilon_S\hat R$. The additional rent paid on existing homes is $sY\hat R$; divide by $dY=Y\hat Y$.
+\end{proof}
+
+With $s=0.3$, $\varepsilon_y=0.7$ and $\varepsilon_D=0.6$, landlords receive 19 cents of each additional peso if $\varepsilon_S=0.5$, and 10 cents if $\varepsilon_S=1.5$. The housing supply elasticity is thus part of the evaluation of labor policy.
+
+There is a subtlety: the minimum wage that matters for the income of a neighborhood is that of the place where its residents \emph{work}, while the minimum wage where they live also affects the prices of local services. \citet{borg22} exploit this distinction in the United States. A 10 percent increase in the workplace minimum wage raises rents by 0.69 percent, while an increase in the residence minimum wage reduces them. Their simulations suggest that landlords pocket approximately 10 cents of each dollar. \citet{yam21} finds increases in rents in urban areas of the United States and Japan. In contrast, \citet{bowdle25} finds only a small and temporary effect. The disagreement is about magnitudes and duration, and all of these estimates are from countries with formal rental markets.
+
+Mexico offers an exceptional opportunity. According to \citet{lehr26}, the national minimum wage rose by more than 145 percent in real terms between 2016 and 2025; they exploit differences in exposure across states and find no discernible effect on employment or hours, only marginal effects on formalization, and wage gains at the bottom of the formal distribution. They do not study housing. Equation \eqref{eq:12land} says that part of the gain could have gone to rents in the localities with more exposed workers, and the northern border zone, where the minimum wage was doubled in 2019, is the natural place to look. The obstacle is data: there is no public index of rents by municipality, and a good part of contracts are verbal.
+
+\section{Where Should Social Housing Be Built?}\label{sec:12site}
+
+A government builds homes for low-income workers. Each home uses $q_s$ units of land, and its occupants bear a commuting cost $t_s$ per unit of distance. Land costs $p(x)$, with the gradient of Proposition \ref{pr:am}, $p'(x)=-t/q(x)$, where $t$ and $q(x)$ are the commuting cost and the land consumption of the \emph{market} residents at $x$. The social cost of a home at $x$ is
+\begin{equation}
+C(x)=\text{construction}+q_s\,p(x)+t_sx .
+\end{equation}
+
+\begin{proposition}[Cheap land is not cheap]\label{pr:12site}
+Moving the project away from jobs increases its social cost whenever
+\begin{equation}\label{eq:12site}
+\frac{q_s}{q(x)}<\frac{t_s}{t} .
+\end{equation}
+In particular, if social homes use less land than the market homes around them, and their occupants do not have lower commuting costs, the social cost is increasing in distance everywhere, even though the budgetary cost is decreasing.
+\end{proposition}
+\begin{proof}
+$C'(x)=t_s-q_st/q(x)$.
+\end{proof}
+
+\fig{f12_1}{The cost of a social home by distance to jobs. The budget records the dashed line; families and society pay the solid one. Illustrative parameters: commuting cost 20 percent of income at the edge, land per social home half of that of the market home at the center.}{4.8in}
+
+The proposition uses only the equilibrium of the land market. If land at the periphery is cheap, it is because those who live there pay the difference in commuting. For a family that uses the average amount of land, the saving in land and the additional commuting cancel out. For one that uses less land, which is the case of social housing, the saving is smaller than the additional commuting. \emph{Developers and housing agencies choose the periphery because they compare the dashed line, not because it is efficient.} \citet{libertun} documents the reasoning of developers in Latin America, for whom the price and size of plots at the periphery dominate the decision.
+
+There are at least two caveats. The market gradient may not reflect the true cost of commuting, for example, if fares are subsidized; and the center may have costs of congestion. Both can be incorporated into $t$. A third is that condition \eqref{eq:12site} takes the location of jobs as given, and a very large project may attract its own.
+
+\subsection{Abandonment}
+Families can leave. Let $z_s$ be the value of the services of the home and $\bar u$ that of the best alternative, for example, living with relatives near work. A family with an idiosyncratic value $\iota\sim G$ occupies the home if $z_s-t_sx+\iota\ge\bar u$. The occupancy rate is $1-G(\bar u-z_s+t_sx)$, decreasing in $x$, and the cost per \emph{occupied} home is
+\begin{equation}
+\frac{\text{construction}+q_sp(x)}{1-G(\bar u-z_s+t_sx)} .
+\end{equation}
+Even a government that looks only at its budget should choose a less remote site than the one with the cheapest land, if it evaluates the program by homes that are lived in and not by homes delivered.
+
+The Mexican experience of the 2000s is well known \citep{reyes,monk11}: a large expansion of credit for formal workers financed large developments far from the cities, many of which ended up partly abandoned. The evidence in Chapter 10 on Rio de Janeiro and India completes the picture. The current program, Vivienda para el Bienestar, has an announced goal of 1.8 million homes in six years. Its success as a labor market policy will depend on \eqref{eq:12site}. Assignment 5 of the course is an ex ante evaluation of this point, and we suggest computing for each site commuter market access \eqref{eq:3grav} separately for formal and informal jobs, as in Section \ref{sec:3inf} of Chapter 3.
+
+\section{Rent Control and Mobility}
+
+Rent control protects current tenants against increases. Suppose that a tenant pays $\bar R<R$ and would lose the difference if she moved. Her cost of moving, in the notation of Chapter 7, rises to
+\begin{equation}\label{eq:12rc}
+K_r=K_0+\frac{R-\bar R}{r+\mu},
+\end{equation}
+where $\mu$ is the rate at which she would move for other reasons. By Proposition \ref{pr:7ten}, she becomes, for labor market purposes, an owner: less mobile, more willing to accept nearby jobs and less willing to accept distant ones. The renter was the mobile worker of the previous chapters; rent control makes her immobile, without giving her an asset.
+
+\citet{dmq19} study the 1994 expansion of rent control in San Francisco. Tenants who were covered were substantially more likely to remain at their address. Affected landlords reduced the supply of rental housing by 15 percent, converting and redeveloping, which raised rents in the rest of the city by about 5 percent. The gains of those protected were paid, in good part, by future tenants. In Mexico City, a reform in 2024 limited annual increases to the inflation of the previous year. The theory suggests looking at three margins: the initial rent of new contracts, the conversion to other uses, and the mobility of tenants between jobs. The last one has hardly been studied anywhere.
+
+\section{Comparing Policies}
+
+How should we compare a kilometer of metro, a titling program and a housing subsidy? A convenient summary is the marginal value of public funds: the beneficiaries' willingness to pay per peso of net cost to the government. If a program costs $G$ and changes formal employment by $dL_F$, with a fiscal wedge $\tau_Fw_F$ per formal job,
+\begin{equation}\label{eq:12mvpf}
+\mathrm{MVPF}=\frac{\text{willingness to pay}}{G-\tau_F\,w_F\,dL_F}.
+\end{equation}
+
+\begin{proposition}\label{pr:12mvpf}
+Consider two housing programs with the same cost and the same direct value for beneficiaries. The one with the greater effect on formal employment has the higher MVPF. If land prices capitalize the program, beneficiaries' willingness to pay must be reduced by the increase in rents they face, and that of landowners added with whatever weight the government gives them.
+\end{proposition}
+
+This is where the two halves of these notes meet. Most evaluations of housing policy report homes delivered; some report the welfare of occupants; very few report the change in formal employment, which appears in the \emph{denominator} of \eqref{eq:12mvpf} and which, according to the evidence on location, can have either sign.
+
+\exercises
+\begin{exercise}
+A state gives 20 thousand pesos per job to an assembly plant. Use Proposition \ref{pr:inc} with $\varphi=0.3$, $k_a=0.5$, $2m/N=1$ and $k_b\in\{0.5,\,3\}$ to divide the subsidy among workers in $b$, workers in $a$ and landowners.
+\end{exercise}
+\begin{exercise}\label{ex:12mw}
+Suppose that half of the renters in a municipality earn the minimum wage and spend 35 percent of their income on rent. With the elasticities given in the text and $\varepsilon_S=0.2$, find the effect of a 12 percent increase of the minimum wage on rents, and on the real income of renters who do \emph{not} earn it.
+\end{exercise}
+\begin{exercise}
+Show that if fares are subsidized at a rate $f$, so that private commuting costs are $(1-f)t$, condition \eqref{eq:12site} for \emph{social} costs becomes $q_s/q(x)<t_s/[(1-f)t]$. Interpret.
+\end{exercise}
+\begin{exercise}\label{ex:12rc}
+In \eqref{eq:12rc}, compute the increase in $K_r$, in months of rent, after five years in which market rents grew 9 percent a year and controlled rents 4 percent, with $r+\mu=0.15$ per year.
+\end{exercise}

@@ -1,0 +1,112 @@
+\chapter{Labor Supply with Housing}
+
+In Part 1 households supplied one unit of labor and rented their home. In this part we look inside the household. This chapter studies how the ownership of a home, a rise in its price, a mortgage payment or a housing subsidy change the decision of how much to work.
+
+\section{Housing Prices and Hours: Owners and Renters}
+
+A common question is what happens to labor supply when house prices rise. The answer ``wealth goes up, so people work less'' is incomplete, since those who own a home also have to live somewhere. To see what is involved, consider a household that has $T$ units of time, an endowment of $H$ units of housing (which may be zero) and other income $y$. The rental price of housing is $R$, equal to the user cost. Preferences are
+\begin{equation}
+U=\alpha\ln(h-h_0)+\beta\ln c+\gamma\ln l,\qquad \alpha+\beta+\gamma=1,
+\end{equation}
+where $h_0\ge0$ is a minimum of housing below which the family cannot live. The budget constraint is $c+Rh+wl=wT+y+RH$. Demand for leisure is $wl=\gamma(wT+y+R(H-h_0))$, so hours of work are
+\begin{equation}\label{eq:4n}
+n=T-l=(1-\gamma)T-\frac{\gamma}{w}\big[y+R(H-h_0)\big].
+\end{equation}
+
+\begin{proposition}\label{pr:4own}
+An increase in the rental price of housing changes hours of work by
+\begin{equation}\label{eq:4dn}
+\frac{\partial n}{\partial R}=-\frac{\gamma}{w}\,(H-h_0).
+\end{equation}
+Renters ($H=0$) work more. Owners work less if their home is larger than the minimum they need, $H>h_0$.
+\end{proposition}
+
+What matters is not whether the family owns, but whether it is a net seller or a net buyer of housing relative to its needs. A young couple who own a small apartment and expect to have children is ``short'' in housing: a rise in prices makes them poorer. An older couple in a large house is ``long''. For the typical family, whose home is roughly the one it needs, the effect should be small. This is the reasoning of \citet{sinai05}, who see ownership mostly as a hedge against rent risk.
+
+The evidence agrees with the signs. \citet{disney18}, using data for the United Kingdom, find that labor supply responses to house prices are concentrated among young married women who own and among older owners. Those who respond are the ones with a choice at the margin of participation.
+
+For Mexico, \citet{adamuz} estimate household demand for housing using the user cost of residential capital. Demand elasticities of this kind are what is needed to calibrate \eqref{eq:4n}, but they have not been estimated jointly with labor supply.
+
+There is one additional channel in \eqref{eq:4dn}, which is the one that matters in most of Latin America. Owners who cannot sell or borrow against their home cannot consume $R(H-h_0)$ before they move. For them a rise in prices has no effect on current resources. The wealth effect of housing on labor supply requires a mortgage or a resale market, and we should not expect to import estimates from countries that have both.
+
+\section{Consumption Commitments}\label{sec:4commit}
+
+Housing is a peculiar form of consumption because it cannot be adjusted a little. Someone who loses 10 percent of her income cannot live in a home 10 percent smaller next month. \citet{chetszeidl07} call these \emph{consumption commitments} and study their effect on attitudes toward risk.
+
+Suppose that a payment $m$ (mortgage or rent) is committed, and that utility over the rest is $u(c)=c^{1-\sigma}/(1-\sigma)$. As long as the family does not move, the value of an income $y$ is $v(y)=u(y-m)$, and its relative risk aversion is
+\begin{equation}\label{eq:4rra}
+-\frac{y\,v''(y)}{v'(y)}=\sigma\,\frac{y}{y-m}=\frac{\sigma}{1-\mu},\qquad \mu\equiv\frac my .
+\end{equation}
+A family that commits 30 percent of its income behaves, with respect to moderate risks, as if its risk aversion were 43 percent higher. For large losses it moves or defaults, and the commitment disappears, so $v$ is the upper envelope of ``stay'' and ``move'', with a kink that is convex. The same family can buy insurance against moderate losses and be willing to bet on large ones.
+
+For labor economics there are three implications. First, unemployment is more painful for a worker with a mortgage than for one with the same income and no commitments, so the value of unemployment insurance is higher. Second, workers with commitments will accept lower wages in exchange for stability. In economies without unemployment insurance, this could be part of the value attached to public employment. Third, commitments increase labor supply, as we now show.
+
+\section{Working to Pay the Mortgage}
+
+Let utility be $\ln c-n^{1+1/\psi}/(1+1/\psi)$, where $\psi$ is the Frisch elasticity of labor supply. With no other income and no commitments, income and substitution effects cancel and $n=1$ for every wage. Now add a committed payment $m$, so that $c=wn-m$. The first-order condition is
+\begin{equation}\label{eq:4foc}
+\frac{w}{wn-m}=n^{1/\psi}.
+\end{equation}
+
+\begin{proposition}\label{pr:4mort}
+Let $\mu=m/(wn)$ be the payment as a share of earnings. Then
+\begin{equation}\label{eq:4mu}
+n=(1-\mu)^{-\frac{\psi}{1+\psi}} .
+\end{equation}
+Hours of work increase with the commitment, and increase more the more elastic labor supply is. Moreover, the uncompensated response of hours to the wage becomes negative: for given $m$, a wage cut raises hours.
+\end{proposition}
+\begin{proof}
+Divide numerator and denominator of the left-hand side of \eqref{eq:4foc} by $wn$ to get $1/[n(1-\mu)]=n^{1/\psi}$ and solve. For the last statement, write \eqref{eq:4foc} as $n^{1/\psi}(n-m/w)=1$; the left side increases with $n$ and with $w$, so $n$ decreases with $w$.
+\end{proof}
+
+\fig{f4_1}{Housing commitments, hours and attitudes toward risk, relative to a household with no commitment.}{4.9in}
+
+With $\psi=0.5$ and a payment of 30 percent of earnings, hours are 13 percent higher than without the mortgage. The last part of the proposition deserves attention. Estimates of labor supply that pool families with and without commitments mix elasticities of opposite sign, and a country in which more families acquire mortgages may appear to have a labor supply that becomes less elastic, or even backward-bending, without any change in preferences.
+
+\subsection{The added worker and the lending rule}
+Lenders limit the payment to a fraction $\lambda$ of verifiable earnings:
+\begin{equation}\label{eq:4lti}
+m\le\lambda\,(w_1n_1+w_2n_2).
+\end{equation}
+When this constraint binds, an additional hour of work of either adult has two returns, the wage and access to a larger or better home. If $\zeta$ is the multiplier of \eqref{eq:4lti}, the first-order condition for the second adult is
+\begin{equation}\label{eq:4sec}
+w_2\,\big[u'(c)+\lambda\zeta\big]=\phi_2'(n_2).
+\end{equation}
+\citet{fortin95} estimates a model of this kind for Canada and finds that the labor supply of a nontrivial share of married women is constrained by mortgage commitments, and that the positive effect of a high debt service ratio is larger than the negative effect of having young children.
+
+Notice what \eqref{eq:4sec} says in a dual labor market. The word \emph{verifiable} in \eqref{eq:4lti} is essential: only formal earnings relax the constraint. The return $\lambda\zeta$ is therefore a premium for \emph{formal} work, concentrated in the years around the purchase of the home. INFONAVIT allows couples to combine their credits, so the prediction is that women in families about to buy should move from informal to formal jobs before the purchase, and could move back afterwards. This is testable with administrative contribution histories. (What would you use as a source of exogenous variation in $\lambda$?)
+
+\section{Housing Assistance and the Incentive to Work}
+
+Many programs make the rent, or the payment, a fraction $\varrho$ of income. This is an implicit tax on earnings. Compare two programs with the same cost for a worker with wage $w$: (A) a fixed transfer $G$ toward the rent, and (B) a home for which the family pays $\varrho wn$ instead of the market rent $R$. In (A), the marginal return to an hour is $w$; in (B), it is $(1-\varrho)w$. Both have an income effect that reduces labor supply, and only (B) has a substitution effect in the same direction.
+
+\begin{proposition}\label{pr:4sub}
+With the preferences of the previous section and no commitments, a transfer $G$ reduces hours to the solution of $n^{1/\psi}(n+G/w)=1$. A payment proportional to income leaves hours at $n=1$. If the program also requires income below $\bar y$ to keep the home, workers with $w$ slightly above $\bar y$ reduce hours to $\bar y/w$.
+\end{proposition}
+\begin{proof}
+With $c=(1-\varrho)wn$, equation \eqref{eq:4foc} becomes $1/n=n^{1/\psi}$, so $n=1$. The rest is immediate.
+\end{proof}
+
+The second statement is surprising and is special to logarithmic utility, where the income and substitution effects of a proportional payment cancel out. It serves as a warning: one cannot predict the sign of the effect of proportional rents by looking only at the implicit tax. The third is robust. Eligibility thresholds create \emph{notches}, and in economies with an informal sector the cheapest way to stay below $\bar y$ is not to work less, but to work without being registered.
+
+\citet{jacobludwig12} provide the cleanest evidence, with a lottery for housing vouchers in Chicago. Using a voucher reduces labor force participation by about 4 percentage points and quarterly earnings by about 10 percent. The effect is negative, as the theory of income effects suggests, but moderate. Studies of moves to better neighborhoods reach a similar conclusion for adults: the Moving to Opportunity experiment had no significant effect on their economic self-sufficiency \citep{kling07}, although children who moved when they were young earned more as adults \citep{chk16}. Housing seems to change labor market outcomes less by changing the incentives of adults than by changing where children grow up.
+
+\section{Discussion}
+
+The ideas of this chapter can be summarized in one sentence: \emph{a home changes labor supply through what it obliges the family to pay, not through what it is worth.} Payments raise hours and make families more averse to losing the job. Paper wealth has effects only on those who can sell or borrow. Subsidies reduce hours moderately, and their design matters where informality is an option.
+
+For Mexico, this suggests looking at a variable that is rarely published, the payment-to-income ratio by occupational status of both adults, before asking about the effect of house prices.
+
+\exercises
+\begin{exercise}
+In \eqref{eq:4dn}, let $h_0$ grow with family size. Predict the sign of the response of hours to a rise in rents for (a) a renting couple with three children, (b) a retired couple who own a large house, (c) a family living in a home that belongs to their parents.
+\end{exercise}
+\begin{exercise}\label{ex:4elas}
+Use \eqref{eq:4mu} to compute the increase in hours for $\mu=0.4$ and $\psi=0.25,\,0.5,\,1$. If a reform reduces payments from 40 to 25 percent of earnings, by how much does labor supply fall?
+\end{exercise}
+\begin{exercise}
+Add unemployment risk to Section \ref{sec:4commit}: with probability $p$, income falls to $b$. Show that the premium the family would pay to eliminate the risk is increasing in $\mu$ as long as it does not move, and find the size of the loss for which it prefers to move at a cost $\kappa$.
+\end{exercise}
+\begin{exercise}
+Write the problem of a couple in which the second adult can work formally at $w_2$ or informally at $w_2^I>w_2(1-\text{contributions})$. Under which condition on $\lambda\zeta$ does she choose the formal job? What happens the month after the loan is granted?
+\end{exercise}

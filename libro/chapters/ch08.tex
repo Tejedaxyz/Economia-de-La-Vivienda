@@ -1,0 +1,121 @@
+\chapter{Equilibrium Search in the Housing Market}
+
+In Chapter 7 the distribution of offers was given. We now close the model for housing, using the matching function that has become standard in the study of unemployment \citep{pissarides00}. Empty homes play the role of vacancies and families without a suitable home that of unemployed workers. The first model of this kind is \citet{wheaton90}.
+
+\section{The Basic Model}
+
+There is a unit measure of households. At any moment some are \emph{matched}, living in a home that suits them, and the rest are \emph{buyers}, in number $B$. There are $v$ empty homes for sale. Contacts occur at the rate $x(B,v)$, with constant returns to scale. Define tightness as the number of buyers per home for sale, $\theta\equiv B/v$, and
+\begin{equation}
+q(\theta)\equiv\frac{x(B,v)}{v}=x(\theta,1),\qquad f(\theta)\equiv\frac{x(B,v)}{B}=\frac{q(\theta)}{\theta}.
+\end{equation}
+A home sells at the rate $q$, increasing in $\theta$, and a buyer finds one at the rate $f$, decreasing in $\theta$. The expected time on the market is $1/q$.
+
+A matched household enjoys a flow $z$ from its home. At the rate $\mu$ the match is destroyed: a child is born, a couple separates, \emph{or someone finds a job in another part of the city}. The home then becomes vacant and the household becomes a buyer. Vacant homes cost $c$ per unit of time. New homes can be built at a cost $k$ (land included) by any builder. Let $J$, $V$ and $U_h$ be the values of being matched, of a vacant home and of being a buyer. In steady state,
+\begin{align}
+rJ&=z+\mu\,(V+U_h-J),\label{eq:8J}\\
+rV&=-c+q(\theta)\,(p-V),\label{eq:8V}\\
+rU_h&=f(\theta)\,(J-p-U_h).\label{eq:8U}
+\end{align}
+The price is determined by Nash bargaining. The surplus is $S=J-V-U_h$, and the seller obtains a share $\beta$: $p-V=\beta S$. Finally, free entry of builders implies
+\begin{equation}\label{eq:8free}
+V=k .
+\end{equation}
+
+\begin{proposition}\label{pr:8eq}
+Tightness in steady state is the unique solution of
+\begin{equation}\label{eq:8theta}
+rk+c=\frac{\beta\,q(\theta)\,(z+c)}{r+\mu+(1-\beta)f(\theta)+\beta q(\theta)},
+\end{equation}
+which exists if $z>rk$, $q(0)=0$ and $q(\infty)=\infty$. The price is
+\begin{equation}\label{eq:8price}
+p=k+\frac{rk+c}{q(\theta)} .
+\end{equation}
+The numbers of buyers and vacant homes are $B=\mu/(\mu+f(\theta))$ and $v=B/\theta$.
+\end{proposition}
+\begin{proof}
+Subtract \eqref{eq:8V} and \eqref{eq:8U} from \eqref{eq:8J}: $rS=z-\mu S+c-\beta qS-(1-\beta)fS$, so $S=(z+c)/[r+\mu+(1-\beta)f+\beta q]$. By \eqref{eq:8V} and \eqref{eq:8free}, $rk+c=q\beta S$, which is \eqref{eq:8theta}. As $\theta$ rises, $q$ rises and $f$ falls, so the right side is increasing and the solution is unique. The price follows from $p=V+\beta S$. Finally, in steady state $fB=\mu(1-B)$.
+\end{proof}
+
+The existence condition can be read directly. As $\theta\to\infty$ the right side of \eqref{eq:8theta} tends to $z+c$, so what is needed is $z>rk$: a flow of housing services greater than the user cost of building the home.
+
+Equation \eqref{eq:8price} is the most useful of the chapter. \emph{The price of a home equals its replacement cost plus the expected cost of selling it.} In a frictionless market $q\to\infty$ and $p=k$, the long-run condition of the four-quadrant model of DiPasquale and Wheaton. With frictions, there is a wedge that depends on tightness and that is larger in cold markets.
+
+\fig{f8_1}{Equilibrium in the housing market. The increasing curve is the expected return to a vacant home and the horizontal line its cost. When housing services become more valuable, builders enter until there are fewer buyers per home.}{4.8in}
+
+\begin{table}[htbp]
+\caption{Comparative statics of the housing search model}\label{tab:8}
+\centering\small\singlespacing
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Increase in & Buyers per home $\theta$ & Time to sell & Price $p$ & Vacancy rate \\
+\midrule
+Housing services $z$ & $-$ & $+$ & $+$ & $+$ \\
+Construction cost $k$ & $+$ & $-$ & $+$ & $-$ \\
+Holding cost $c$ & $+$ & $-$ & $+$ & $-$ \\
+Turnover $\mu$ & $+$ & $-$ & $-$ & $+$ \\
+Seller's share $\beta$ & $-$ & $+$ & $+$ & $+$ \\
+Interest rate $r$ & $+$ & $-$ & $-$ & $-$ \\
+Matching efficiency & $-$ & $-$ & $-$ & $-$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{5.5in}\footnotesize Signs computed around $z=1$, $c=0.2$, $k=10$, $r=0.05$, $\mu=0.08$, $\beta=0.5$, $x=2B^{1/2}v^{1/2}$, annual (time to sell 4.7 months, vacancy rate 3.0 percent). Long run, with free entry of builders.\end{minipage}
+\end{table}
+
+Table \ref{tab:8} shows the long-run comparative statics. Some are intuitive and others less so. When housing services are worth more, homes take \emph{longer} to sell in the long run. (Why? What would happen in the short run, before new homes are built?) The labor market enters through $\mu$. A city with more job turnover has more moves, more buyers and sellers, a larger stock of empty homes and a faster market. This is the first half of the relationship with the labor market. The second half, the effect of $\theta$ on job acceptance, comes in Chapter 9.
+
+\section{The Meaning of Vacancy}
+
+The model gives empty homes a function, as the search model does with unemployment: they make moves possible. A vacancy rate of zero would not be desirable, since nobody could move. This raises an uncomfortable question for Mexico, where the 2020 Census counted 6.1 million uninhabited homes, 14 percent of the stock.
+
+The answer is that not all empty homes are vacancies in the sense of the model. In \eqref{eq:8V} a vacant home is for sale, and it finds a buyer at the rate $q$. A home that was built 40 kilometers from the jobs and then abandoned has $z<rk$: the flow of services does not cover the user cost, and no level of tightness makes it worthwhile. It should not have been built at $k$, and it is not waiting for a buyer. A study of vacancy must therefore separate \emph{frictional} vacancy, which is useful, from \emph{structural} vacancy, which is a mistake of location. The Census does not make this distinction. One way of making it is to combine it with commuter market access, \eqref{eq:3grav}: vacancy that falls with access is structural.
+
+\section{Efficiency}
+
+Is the number of empty homes efficient? As in the labor market there are two externalities. One more home for sale helps buyers find one (thick market) and makes it more difficult for other sellers to find a buyer (congestion). Consider a planner who is subject to the same frictions. To simplify let $r\to0$, so that the planner maximizes the flow of welfare:
+\begin{equation}
+\max_{B,v}\;z(1-B)-cv\quad\text{s.t.}\quad x(B,v)=\mu(1-B).
+\end{equation}
+
+\begin{proposition}[Hosios condition for housing]\label{pr:8hosios}
+Let $\eta$ be the elasticity of $x$ with respect to $v$. Equilibrium is efficient if and only if
+\begin{equation}
+\beta=\eta .
+\end{equation}
+If sellers have more bargaining power, $\beta>\eta$, too many homes are built and vacancy is too high.
+\end{proposition}
+\begin{proof}
+Let $\lambda$ be the multiplier. The first-order conditions are $z=\lambda(x_B+\mu)$ and $c=\lambda x_v$, so $c(x_B+\mu)=zx_v$. With $x_v=\eta q$ and $x_B=(1-\eta)f$,
+\[
+c\,[\mu+(1-\eta)f]=z\,\eta\,q .
+\]
+From \eqref{eq:8theta} with $r=0$, equilibrium satisfies $c[\mu+(1-\beta)f]=z\beta q$. The two coincide if and only if $\beta=\eta$. Since the equilibrium $\theta$ decreases with $\beta$, $\beta>\eta$ implies too many vacant homes per buyer.
+\end{proof}
+
+This is the result of \citet{hosios90} with other names. There is no reason for the condition to hold with bargaining. \citet{moen97} showed, for the labor market, that if one side \emph{posts} prices and the other directs its search to the most attractive combination of price and waiting time, the market chooses the right combination. Online listings with public prices bring the housing market closer to that model. Whether portals make it more efficient depends on whether posted prices are commitments or only the beginning of a negotiation. (Which of the two describes your city? How would you measure it with listing and deed prices?)
+
+\section{Hot and Cold Markets}
+
+Housing markets alternate between periods in which homes sell in days and periods in which they do not sell at all. Movements in fundamentals seem too small to explain it. The literature has proposed amplification mechanisms based on search.
+
+In \citet{novymarx09}, a positive demand shock raises the ratio of buyers to sellers; since sellers leave the market faster, the ratio rises further, and prices, volume and time on the market all respond much more than the initial shock. In \citet{nt14}, the quality of matches improves when there are more homes to choose from, so moves are concentrated in one season and prices rise with volume. In \citet{hls14}, the entry of people into a city increases the liquidity of housing gradually, since construction takes time, and this generates serially correlated price growth after a shock to local income. The last model is the natural bridge with labor economics: the shock is a rise in local wages, and the protracted dynamics of house prices are the consequence of search and construction, not of irrational expectations.
+
+\citet{genesove12} test the implications with survey data from the United States. Demand shocks reduce the time that buyers and sellers spend in the market and the number of homes that buyers visit, with sellers' time more sensitive than that of buyers. The survey of \citet{hanstrange15} reviews the microstructure of housing markets, including brokers.
+
+\section{Discussion}
+
+Two messages should be retained. First, search frictions put a wedge between the price of a home and its cost, and the wedge depends on the state of the market. Second, the moving cost $K_o$ that Chapter 7 took as given is in part the \emph{same} wedge. An owner who has to leave the city must sell, and the expected cost of doing so is exactly the second term of \eqref{eq:8price}. We are ready to put both markets together.
+
+\exercises
+\begin{exercise}
+Show that as $\theta\to\infty$ the right side of \eqref{eq:8theta} tends to $z+c$ when $q\to\infty$ and $f\to0$, and conclude that an equilibrium exists if and only if $z>rk$.
+\end{exercise}
+\begin{exercise}\label{ex:8short}
+In the short run the stock of homes $1-B+v$ is given and $V$ is not equal to $k$. Find the effect of a rise in $z$ on the price and on the time to sell. Compare with Table \ref{tab:8}.
+\end{exercise}
+\begin{exercise}
+A tax on empty homes raises $c$. Use Table \ref{tab:8} and Proposition \ref{pr:8hosios} to discuss when it improves welfare. What does the tax do to structurally vacant homes?
+\end{exercise}
+\begin{exercise}
+Suppose that $\mu=\mu_0+\mu_1\delta$, where $\delta$ is the rate at which jobs end. Find the effect of a more volatile labor market on the price of housing.
+\end{exercise}
