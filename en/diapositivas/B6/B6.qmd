@@ -1,0 +1,224 @@
+---
+title: "B6 · Search, mobility and unemployment"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 14, sessions 27–28"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo("en")
+(RAIZ / "figuras" / "en").mkdir(parents=True, exist_ok=True)
+for n in ['B6_aceptacion.png', 'B6_tenencia.png', 'B6_micro_macro.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / "en" / n)
+```
+
+## Unit question
+
+::: {.pregunta}
+Does owning a home make it harder to find a job?
+:::
+
+1. Solve the **job search** problem of someone who already has an address.
+2. Explain why the **price of a home** includes the cost of selling it.
+3. Tell the **micro** effect of ownership from its **macro** effect.
+4. Decide which design identifies each one, and what is missing to measure it in Mexico.
+
+Session 27: *Lectures*, chapter 7 and chapter 8 (sections 1 and 2). Session 28: chapter 9.
+
+## Selling and job search are the same problem
+
+The owner receives offers $p\sim F$, and keeping the home empty costs $c$ per period:
+
+$$
+(1-\beta)\,p^* + c = \beta\int_{p^*}^{\bar p}(p-p^*)\,dF(p)
+$$
+
+- Left: the cost of waiting one more period. Right: the expected gain from waiting.
+- An unemployed worker **is paid** while searching; the owner of an empty home **pays**.
+- Someone who loses a job and has no savings sells sooner and for less: the labor market **selects the sellers**.
+
+## Accepting a job when you have a home
+
+An offer is a wage and a distance, $(w,x)$. You can commute, $tx$, or pay $K$ once and move:
+
+$$
+\omega^*(K) = b + \frac{\lambda}{r+\delta}\;E\max\big\{\,w-\min\{tx,\,(r+\delta)K\}-\omega^*(K),\;0\,\big\}
+$$
+
+- Accept if the wage net of the cost of distance exceeds $\omega^*$.
+- Move if the accepted job is farther than $\hat x=(r+\delta)K/t$.
+- Owners have a larger $K$: to move, they must **sell**.
+
+## Two opposing forces
+
+![](../../../figuras/en/B6_aceptacion.png){height="670px"}
+
+## Which one dominates? A numerical example
+
+| | Renter, K = 5 | Owner, K = 30 | Locked-in owner, K = 60 |
+|---|---:|---:|---:|
+| Accepts nearby offers, $x<0.25$ | 23% | 33% | 33% |
+| Accepts distant offers, $x>0.75$ | 22% | 5% | 0% |
+| Monthly exit from unemployment | 0.112 | 0.077 | 0.069 |
+| Unemployment rate | 15.2% | 20.7% | 22.4% |
+
+[K in average monthly wages; illustrative parameters, not calibrated to any country. The lab reproduces this table.]{.nota}
+
+::: {.fragment .caja}
+Here ownership raises unemployment because distant offers are as frequent as nearby ones. If almost all offers were local, the sign would flip: **theory alone does not settle it**.
+:::
+
+## What is in the cost of moving?
+
+1. **Transaction costs**: taxes, notary, registration, agents.
+2. **Time to sell**: depends on the state of the local market.
+3. **Home equity**: if debt exceeds the price, the difference must be paid.
+4. **Rate lock-in**: moving means giving up a cheap loan.
+
+$$
+\Delta K = B\left[1-\frac{A(i_0)}{A(i_1)}\right],\qquad A(i)=\frac{i}{1-(1+i)^{-T}}
+$$
+
+From 4% to 7% with 25 years left, the loss is **25% of the balance**; from 9% to 11.6% with 20 years, **16%**.
+
+## Search in the housing market
+
+Buyers and homes for sale meet with frictions; $\theta$ is the number of buyers per home, and builders enter until $V=k$:
+
+$$
+p = k + \frac{rk+c}{q(\theta)}
+$$
+
+::: {.plano}
+**Price = replacement cost + expected cost of selling.** Without frictions, $p=k$: the long run of the four quadrants (unit A1).
+:::
+
+- The second term is also part of $K$: in a cold market it costs more to leave, just when leaving pays most.
+- **Frictional** vacancy (it makes moves possible) is not the same as **structural** vacancy (badly located homes).
+
+## Evidence on people
+
+- **Denmark, Munch, Rosholm and Svarer (2006)**: owners move less for work, but find local jobs sooner. The second effect dominates.
+- **United States, Fonseca and Liu (2024)**: mortgage rate lock-in reduces moves and weakens the response to job opportunities elsewhere.
+- **Negative equity**: Ferreira, Gyourko and Tracy (2010) find less mobility; Schulhofer-Wohl (2012), with the same survey and a different treatment of moves, does not.
+
+::: {.fragment .caja}
+The disagreement over negative equity is about **measurement**, not theory.
+:::
+
+## The Oswald conjecture
+
+- Owners are unemployed **less** often than renters.
+- Regions and countries with more owners had **more** unemployment (Oswald, 1996).
+
+Can both be true?
+
+::: {.fragment .plano}
+**Micro**: what happens to a person because they own? Answered by comparing people in the same place.
+
+**Macro**: what happens to *everyone* when there are more owners? Comparing people in the same place removes that effect by construction.
+:::
+
+## A model with nearby and distant jobs
+
+A share $\varphi$ of meetings is distant and owners reject them; in exchange they search $\xi$ times as hard near home:
+
+$$
+h_r=f(\theta),\qquad h_o=\xi(1-\varphi)f(\theta)
+$$
+
+Vacancies enter until their cost equals the benefit, which each rejection reduces:
+
+$$
+\frac{\gamma_0}{q(\theta)}=(1-\varphi o)\,\frac{(1-\beta)(y-z)-\beta\gamma_0\theta}{r+\delta}
+$$
+
+$$
+\frac{d\bar u}{do}=\underbrace{(u_o-u_r)}_{\text{composition}}+\underbrace{o\,\frac{du_o}{do}+(1-o)\,\frac{du_r}{do}}_{\text{externality}\,>\,0}
+$$
+
+## The vacancy externality is small
+
+![](../../../figuras/en/B6_tenencia.png){height="430px"}
+
+When ownership goes from 20 to 70%, renters' unemployment rises only from 3.78 to 3.82%. If aggregate data show a large effect, this mechanism is **not enough**: look for another one, or doubt the identification.
+
+## What does each design identify?
+
+| Design | What it measures | Main threat |
+|---|---|---|
+| People, with place fixed effects | Micro effect | Who becomes an owner |
+| Cross-section of regions | Macro + confounding | Declining regions lose young renters |
+| Panel of states with lags (Blanchflower and Oswald, 2013) | Dynamic association | A third factor with different lags |
+| Rental reform (Laamanen, 2017) | Macro and micro separately | The reform affecting jobs some other way |
+
+## Negative micro, positive macro
+
+![](../../../figuras/en/B6_micro_macro.png){height="480px"}
+
+In this simulated world owners have **less** unemployment than the renters next door, and yet a region with more owners has **more**. Vacancies are costly on purpose, to make the externality visible.
+
+## What about Mexico?
+
+- **Tenure (ENVI 2026)**: 66.7% of homes are owned and 16.8% rented; 59.2% of rented homes have a current contract.
+- **The response to a bad shock is informality**, not open unemployment: look at entry into formal jobs (F/I/U/N).
+- **Here $K$ probably does not come from the interest rate**: 52.3% of owned homes were built by their owners, and without a deed no buyer can use a mortgage (unit B4).
+
+::: {.fragment .caja}
+**A hypothesis to test**: informal ownership keeps people away from formal jobs, and a small rental market extends the effect to those who do not own. ENOE follows dwellings, not people: it loses those who move.
+:::
+
+## Lab B6
+
+:::: {.columns}
+::: {.column width="55%"}
+**`en/labs/labB6_busqueda.ipynb`**
+
+Reproduces the numerical table and the tenure figure, recovers exit rates from censored durations, and separates the micro from the macro effect with an instrument.
+
+[Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
+:::
+::: {.column width="45%"}
+Lab exercise · input to the final project
+
+```bash
+jupyter lab en/labs/labB6_busqueda.ipynb
+```
+
+Derivations: **mathematical appendix**, section 16.
+:::
+::::
+
+## B6 readings {.smaller}
+
+**Required**
+
+- González Tejeda, L. (2026). *Lectures in Housing and Labor Economics*, chapters 7 to 9 (draft 0.2).
+- Munch, J. R., M. Rosholm and M. Svarer (2006). Are Homeowners Really More Unemployed? *Economic Journal* 116(514).
+- Head, A., and H. Lloyd-Ellis (2012). Housing Liquidity, Mobility, and the Labour Market. *Review of Economic Studies* 79(4).
+
+**Supplementary**
+
+- Blanchflower, D., and A. Oswald (2013). Does High Home-Ownership Impair the Labor Market? NBER WP 19079.
+- Fonseca, J., and L. Liu (2024). Mortgage Lock-In, Mobility, and Labor Reallocation. *Journal of Finance* 79(6).
+- Laamanen, J.-P. (2017). Home-ownership and the Labour Market: Evidence from Rental Housing Market Deregulation. *Labour Economics* 48.
+- Wheaton, W. (1990). Vacancy, Search, and Prices in a Housing Market Matching Model. *Journal of Political Economy* 98(6).
+
+::: {.nota}
+Use the institutional library's copies. Check volume and pages before citing.
+:::
+
+## Credits and license
+
+- Slides: **CC BY 4.0** · Code that generates the figures: **MIT** · Data: each publisher's license (`FUENTES.md`).
+- Figures marked **[SYNTHETIC]** come from the lab's simulated worlds; the rest are diagrams of the models in the appendix.
+
+::: {.nota}
+Cite: González Tejeda, L. *Housing Economics: Mexico and Latin America*, spring 2027, unit B6. CC BY 4.0.
+:::
