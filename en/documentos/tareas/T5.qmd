@@ -5,7 +5,7 @@ subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Unit B3
 
 | Released | Due | Weight | Base lab |
 |---|---|---|---|
-| Week 14 | Week 15 | 6% of the grade (30% of the course across 5 assignments) | `en/labs/labB3_localizacion.ipynb` |
+| Week 14 | Week 16 | 6% of the grade (30% of the course across 5 assignments) | `en/labs/labB3_localizacion.ipynb` |
 
 # Objective
 
