@@ -1,0 +1,90 @@
+% Lectures in Housing and Labor Economics
+% Compile: pdflatex main (three times). Figures: python code/figuras_hle.py
+\documentclass[12pt,letterpaper,oneside]{amsbook}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.44in,textwidth=5.9in,top=1.55in,textheight=7.95in,headsep=0.2in,footskip=0.35in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={Lectures in Housing and Labor Economics},pdfauthor={Leonardo González Tejeda}]{hyperref}
+\graphicspath{{figures/}}
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\newtheoremstyle{lect}{8pt}{8pt}{\itshape}{\parindent}{\scshape}{.}{.5em}{}
+\theoremstyle{lect}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheoremstyle{exer}{6pt}{6pt}{\normalfont}{0pt}{\scshape}{.}{.5em}{}
+\theoremstyle{exer}
+\newtheorem{exercise}{Exercise}[chapter]
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\belowcaptionskip}{2pt}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\,d}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#3]{#1}\caption{#2}\label{fig:#1}\end{figure}}
+\newcommand{\exercises}{\section{Exercises}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\textsc{Lectures in Housing and Labor Economics}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\setlength{\headheight}{15pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=2em
+\setlength{\LTcapwidth}{5.6in}
+\raggedbottom
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.7in}
+{\LARGE\bfseries Lectures in Housing and Labor Economics\par}
+\vspace{0.4in}
+{\Large\bfseries Leonardo González Tejeda\par}
+\vspace{0.35in}
+{\large Notes for the course\par}
+\vspace{0.05in}
+{\large\itshape Housing Economics: Mexico and Latin America\par}
+\vspace{0.1in}
+{\large Spring 2027\par}
+\vfill
+{\normalsize Working draft 0.2, December 2026\par}
+\end{titlepage}
+\setcounter{page}{3}
+\tableofcontents
+\onehalfspacing
+\include{chapters/preface}
+\mainmatter
+\part{The Joint Equilibrium of Housing and Labor Markets}
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\part{Housing, Credit and Labor Supply}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+\part{Search, Mobility and Unemployment}
+\include{chapters/ch07}
+\include{chapters/ch08}
+\include{chapters/ch09}
+\include{chapters/ch10}
+\part{The Cycle, Policy and the Frontier}
+\include{chapters/ch11}
+\include{chapters/ch12}
+\include{chapters/ch13}
+\appendix
+\include{chapters/appA}
+\include{chapters/appB}
+\include{chapters/appC}
+\backmatter
+\singlespacing
+\include{chapters/refs}
+\end{document}

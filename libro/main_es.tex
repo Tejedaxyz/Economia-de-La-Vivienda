@@ -1,0 +1,95 @@
+% Lecciones de Economía de la Vivienda y del Trabajo (edición en español)
+% Compilar: pdflatex main_es (tres veces). Figuras: python code/figuras_hle.py es
+\documentclass[12pt,letterpaper,oneside]{amsbook}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands,es-noindentfirst,es-nolists]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Cuadro}\renewcommand{\contentsname}{Contenido}\renewcommand{\bibname}{Bibliografía}}
+\usepackage[letterpaper,left=1.44in,textwidth=5.9in,top=1.55in,textheight=7.95in,headsep=0.2in,footskip=0.35in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={Lecciones de Economía de la Vivienda y del Trabajo},pdfauthor={Leonardo González Tejeda}]{hyperref}
+\graphicspath{{figures/es/}}
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\newtheoremstyle{lect}{8pt}{8pt}{\itshape}{\parindent}{\scshape}{.}{.5em}{}
+\theoremstyle{lect}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{proposition}[theorem]{Proposición}
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{definition}[theorem]{Definición}
+\newtheoremstyle{exer}{6pt}{6pt}{\normalfont}{0pt}{\scshape}{.}{.5em}{}
+\theoremstyle{exer}
+\newtheorem{exercise}{Ejercicio}[chapter]
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\belowcaptionskip}{2pt}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\,d}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=#3]{#1}\caption{#2}\label{fig:#1}\end{figure}}
+\newcommand{\exercises}{\section{Ejercicios}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\textsc{Lecciones de Economía de la Vivienda y del Trabajo}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\setlength{\headheight}{15pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\hyphenation{ENVI ENOE IMSS INEGI DENUE CONAVI INFONAVIT ENIGH PROCEDE FOVISSSTE CASEN GEIH}
+\emergencystretch=2em
+\setlength{\LTcapwidth}{5.6in}
+\raggedbottom
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{0.7in}
+{\LARGE\bfseries Lecciones de Economía de la Vivienda\\[4pt] y del Trabajo\par}
+\vspace{0.15in}
+{\large\itshape Lectures in Housing and Labor Economics\par}
+\vspace{0.4in}
+{\Large\bfseries Leonardo González Tejeda\par}
+\vspace{0.35in}
+{\large Notas para el curso\par}
+\vspace{0.05in}
+{\large\itshape Economía de la Vivienda: México y América Latina\par}
+\vspace{0.1in}
+{\large Primavera de 2027\par}
+\vfill
+{\normalsize Borrador de trabajo 0.2, diciembre de 2026\par}
+\end{titlepage}
+\setcounter{page}{3}
+\tableofcontents
+\onehalfspacing
+\include{chapters_es/preface}
+\mainmatter
+\part{El equilibrio conjunto de los mercados de vivienda y de trabajo}
+\include{chapters_es/ch01}
+\include{chapters_es/ch02}
+\include{chapters_es/ch03}
+\part{Vivienda, crédito y oferta de trabajo}
+\include{chapters_es/ch04}
+\include{chapters_es/ch05}
+\include{chapters_es/ch06}
+\part{Búsqueda, movilidad y desempleo}
+\include{chapters_es/ch07}
+\include{chapters_es/ch08}
+\include{chapters_es/ch09}
+\include{chapters_es/ch10}
+\part{El ciclo, la política y la frontera}
+\include{chapters_es/ch11}
+\include{chapters_es/ch12}
+\include{chapters_es/ch13}
+\appendix
+\include{chapters_es/appA}
+\include{chapters_es/appB}
+\include{chapters_es/appC}
+\backmatter
+\singlespacing
+\include{chapters_es/refs}
+\end{document}
