@@ -33,6 +33,10 @@ jobs:
       - run: quarto render documentos
       - run: quarto render en/diapositivas
       - run: quarto render en/documentos
+      - name: Compilar el libro (español e inglés)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-spanish lmodern
+          bash libro/compilar.sh
       - name: Armar el sitio (misma estructura que el repositorio; inglés en en/)
         run: |
           mkdir -p _site/diapositivas/_tema
@@ -41,7 +45,7 @@ jobs:
           mkdir -p _site/en && cp en/index.html en/hechos.html _site/en/
           for L in "" "en/"; do
             mkdir -p _site/${L}documentos/tareas
-            for u in A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 B5; do
+            for u in A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 B5 B6; do
               mkdir -p _site/${L}diapositivas/$u && cp ${L}diapositivas/$u/$u.html _site/${L}diapositivas/$u/
             done
             cp ${L}documentos/anexo-matematico.html _site/${L}documentos/
@@ -49,6 +53,7 @@ jobs:
           done
           # MathJax local (Apache-2.0, con su licencia): ambos idiomas lo cargan por ruta relativa desde aquí
           cp -r diapositivas/_tema/mathjax _site/diapositivas/_tema/mathjax
+          mkdir -p _site/libro && cp libro/*.pdf _site/libro/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

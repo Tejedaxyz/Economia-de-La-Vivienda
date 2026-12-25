@@ -1,0 +1,117 @@
+\chapter{Frontera: trabajo remoto, automatización y predicción}
+
+Este último capítulo examina tres cambios tecnológicos que alteran el vínculo entre el empleo y la vivienda. El trabajo remoto debilita la distancia. La automatización cambia qué ciudades tienen empleos. La inteligencia artificial abarata la predicción y, en los dos mercados, buena parte de lo que hacen los intermediarios es predecir. La evidencia es reciente y proviene sobre todo de países ricos, así que damos más peso a lo que la teoría de los capítulos anteriores permite decir.
+
+\section{Trabajo remoto}
+
+En la ciudad monocéntrica del capítulo 3, suponga que una fracción $\rho$ de los días laborables se trabaja en casa. Los costos de traslado pasan a ser $(1-\rho)t(w)$ y el gradiente es
+\begin{equation}\label{eq:13rem}
+p'(x)=-\frac{(1-\rho)\,t(w)}{q(x)} .
+\end{equation}
+
+\begin{proposition}\label{pr:13rem}
+En una ciudad cerrada, un aumento de $\rho$ para todos los trabajadores aplana el gradiente: las rentas caen cerca de los empleos, suben en la periferia y la ciudad se expande. Si solo un grupo $H$ puede trabajar a distancia, las rentas de la periferia suben también para el grupo $L$ que no puede, y $L$ gana únicamente por las menores rentas cerca de los empleos.
+\end{proposition}
+\begin{proof}
+La pendiente en cada $x$ cae en valor absoluto con $\rho$ para una $q$ dada. Con población fija y gradientes más planos, la renta en el centro debe caer para que se vacíe el mercado de suelo, y el punto en que la renta iguala a la renta agrícola se desplaza hacia afuera. Para la segunda parte, la postura de $H$ sube respecto de la de $L$ en todo $x$ más allá del punto de cruce.
+\end{proof}
+
+\fig{f13_1}{Gradientes de renta cuando se trabaja en casa una fracción $\rho$ de los días. Las curvas están normalizadas a uno en el centro; sin trabajo remoto, el costo de traslado es 60 por ciento del ingreso en el borde.}{4.7in}
+
+La evidencia de Estados Unidos concuerda con la primera parte. \citet{gmmn} documentan el aplanamiento de los gradientes de rentas y precios durante la pandemia. \citet{delv22} simulan un aumento permanente del trabajo remoto y obtienen una ciudad en la que los empleos se concentran en el centro, los residentes se mudan a la periferia y el traslado medio disminuye. \citet{bbd23} estiman que los días trabajados en casa eran 28 por ciento del total a mediados de 2023, cuatro veces la tasa de 2019.
+
+Para América Latina importa más la segunda parte. El trabajo remoto requiere un empleo que pueda hacerse a distancia y una vivienda en la que pueda hacerse: espacio, electricidad y conexión. Ambos se concentran en los trabajadores formales de salario alto. Cabe esperar dos efectos más. El primero es \emph{internacional}: un trabajador remoto que cobra en dólares y renta en la Ciudad de México o en Medellín es un choque a $A_j$ en \eqref{eq:2sol} que trae el ingreso sin el empleo, de modo que la ganancia en demanda local de trabajo se limita a los servicios, mientras que el alza de las rentas es completa. El segundo es sobre la demanda de \emph{espacio en casa}, complemento del trabajo remoto, que eleva $q$ y favorece localizaciones periféricas con viviendas más grandes. Volver a ocupar con trabajadores remotos los conjuntos abandonados de la década de 2000 es una idea atractiva, pero \eqref{eq:13rem} sugiere preguntar antes cuánto vale $\rho$ para quienes viven ahí.
+
+\section{Automatización y mercados laborales locales}
+
+\citet{ar19} describen la tecnología como un cambio en el conjunto de tareas asignadas al capital y al trabajo. La automatización \emph{desplaza} al trabajo de algunas tareas, eleva la productividad en el resto, y las tareas nuevas lo \emph{reincorporan}. El efecto sobre la demanda de trabajo tiene signo ambiguo. \citet{ar20} estiman, para zonas de traslado de Estados Unidos, que un robot más por cada mil trabajadores reduce la razón entre empleo y población 0.2 puntos porcentuales y los salarios 0.42 por ciento. Para México, \citet{faber20} encuentra que los robots relevantes son también los instalados \emph{del otro lado de la frontera}, pues compiten con las exportaciones mexicanas.
+
+Estos estudios miden el efecto en el mercado laboral. La proposición \ref{pr:inc} con $\Delta<0$ y la asimetría de la proposición \ref{pr:asym} dicen que no es el efecto total. En una ciudad que pierde empleos manufactureros, rentas y precios caen con fuerza porque las viviendas no desaparecen. Los inquilinos quedan compensados en parte. Los trabajadores propietarios pierden dos veces, en el mercado laboral y en el activo, y la segunda pérdida les dificulta irse (proposición \ref{pr:9liq}). Una familia que vive en la ciudad de su empleador y tiene ahí toda su riqueza en una vivienda posee una cartera mal diversificada: \emph{su casa es una acción del mercado laboral local}. (¿Qué instrumento financiero le permitiría asegurarse? ¿Por qué no existe?)
+
+\section{Predicción, juicio y acción}\label{sec:13ai}
+
+\citet{gans25} propone analizar la inteligencia artificial como una caída del costo de la \emph{predicción}. Una decisión tiene tres partes: predecir un estado incierto, juzgar cuánto cuesta cada error y actuar. Cuando la predicción se abarata se usa más, y sus complementos, el juicio y la acción, se vuelven más valiosos. Los dos mercados de estas notas están llenos de decisiones de este tipo: ¿pagará esta inquilina? ¿Seguirá siendo formal este acreditado? ¿Cuánto vale esta vivienda? ¿Será productiva esta candidata?
+
+\subsection{Selección de solicitantes}
+Un acreedor o casero enfrenta a un solicitante que es bueno ($\theta=1$) con probabilidad $g$ y malo ($\theta=0$) en otro caso. Aceptar a uno bueno da una ganancia $G$; aceptar a uno malo, una pérdida $\Lambda$. La regla óptima es aceptar si la probabilidad de que sea bueno es al menos
+\begin{equation}\label{eq:13cut}
+\hat g=\frac{\Lambda}{G+\Lambda} .
+\end{equation}
+El umbral $\hat g$ es el \emph{juicio}. La \emph{predicción} es una señal $\sigma_i=\theta_i+\varsigma\,e_i$ con $e_i\sim N(0,1)$; una mejor tecnología es una $\varsigma$ menor. Considere dos grupos que difieren en $g$: trabajadores formales con historial crediticio, con $g_1>\hat g$, y trabajadores informales sin historial, con $g_0<\hat g$.
+
+\begin{proposition}\label{pr:13ai}
+Sin predicción ($\varsigma\to\infty$) se acepta a todo el grupo 1 y a nadie del grupo 0. Con predicción perfecta ($\varsigma\to0$) se acepta a una fracción $g$ de cada grupo. Una mejor predicción amplía, por tanto, el acceso del grupo excluido y puede reducir el del incluido. El valor de la tecnología para el acreedor es creciente en su precisión y máximo para los grupos con $g$ cercana a $\hat g$.
+\end{proposition}
+\begin{proof}
+Sin información, la probabilidad posterior es $g$. Con información perfecta se acepta a los buenos. El valor de la información es convexo en la posterior y nulo para $g=0$ y $g=1$; con una señal no informativa el acreedor obtiene $\max\{0,gG-(1-g)\Lambda\}$, que tiene un quiebre en $\hat g$, donde la ganancia de informarse es máxima.
+\end{proof}
+
+\fig{f13_2}{Fracción de solicitantes aprobados conforme mejora la predicción. El umbral es $\hat g=0.8$. Las líneas grises muestran la fracción de tipos buenos en cada grupo.}{4.9in}
+
+En el ejemplo de la figura \ref{fig:f13_2}, el grupo excluido contiene 65 por ciento de buenos pagadores y todos son rechazados, porque no llega al 80 por ciento que exige el acreedor. Con una señal suficientemente buena se acepta a la mayoría de estos buenos pagadores. Para los fondos de vivienda se trata de predecir la \emph{densidad de formalidad} del capítulo 10, y la ganancia potencial de acceso es grande. El modelo muestra también dónde puede fallar:
+\begin{enumerate}
+\item \emph{El juicio es privado.} $\Lambda$ incluye la pérdida del acreedor y no la de la familia que pierde su vivienda, ni el costo de la vacancia para la colonia. Una mejor predicción con el umbral equivocado toma decisiones equivocadas con mayor precisión.
+\item \emph{La señal puede ser el domicilio.} Si el algoritmo aprende que quienes viven lejos tienen más probabilidad de incumplir, convierte el desajuste espacial en una restricción de crédito, y la restricción de crédito en más distancia.
+\item \emph{La predicción afecta la conducta.} Si los solicitantes saben que se penaliza el ingreso informal visible, lo ocultan. Es otra vez la proposición \ref{pr:5cap}.
+\end{enumerate}
+
+\subsection{Efectos de sistema}
+Cuando muchos usan el mismo predictor, sus errores dejan de ser independientes. Suponga que una fracción $\phi$ de las transacciones se hace al precio que sugiere un modelo automatizado entrenado con precios recientes, $\hat p_t=p_{t-1}$, y el resto al fundamental $v$, con un choque $\varepsilon_t$:
+\begin{equation}\label{eq:13feed}
+p_t=\phi\,p_{t-1}+(1-\phi)v+\varepsilon_t .
+\end{equation}
+
+\begin{proposition}\label{pr:13feed}
+La varianza de los precios es $\sigma_\varepsilon^2/(1-\phi^2)$ y la vida media de un choque, $-\ln2/\ln\phi$, ambas crecientes en la fracción de precios automatizados. El error de predicción a un periodo del modelo \emph{no} lo revela: medido con transacciones recientes, el predictor parece más preciso conforme aumenta $\phi$.
+\end{proposition}
+\begin{proof}
+La ecuación \eqref{eq:13feed} es una autorregresión de primer orden. El error del predictor es $p_t-p_{t-1}$, con varianza $2\sigma_\varepsilon^2/(1+\phi)$, que decrece con $\phi$.
+\end{proof}
+
+Con $\phi=0.5$ la varianza de los precios es 33 por ciento mayor que sin automatización; con $\phi=0.9$, más de cinco veces mayor. La segunda afirmación es la importante para la supervisión. Una prueba de precisión basada en el mercado que el propio algoritmo ayuda a formar dice poco acerca de si sigue al fundamental. El mismo razonamiento se aplica a los salarios cuando muchos empleadores usan la misma herramienta de referencia.
+
+\citet{buchak} ofrecen una lección complementaria a partir de empresas que compran y revenden viviendas con valuaciones automatizadas. Dan liquidez a los vendedores, pero operan en el segmento de viviendas fáciles de valuar, pues en el resto aceptan la oferta quienes saben que su vivienda vale menos. En América Latina, con viviendas autoconstruidas, sin escrituras ni precios públicos de transacción, la proporción de viviendas «fáciles de valuar» es pequeña. El insumo escaso no es el algoritmo sino los datos, y generarlos (precios públicos de transacción, registros digitales) es política pública.
+
+\subsection{Empleos del sector de la vivienda}
+Valuadores, corredores y ejecutivos de crédito combinan predicción con juicio y acción. La teoría sugiere que el primer componente perderá valor y los otros lo ganarán: visitar la vivienda, negociar, responder legalmente por un avalúo. El efecto neto en el empleo tiene signo ambiguo, como en \citet{ar19}, y depende de si la predicción barata hace posibles transacciones que antes no existían. En un mercado donde la mayoría de las viviendas nunca ha tenido hipoteca, ese margen podría ser grande.
+
+\section{Una agenda de investigación para México y América Latina}
+
+El cuadro \ref{tab:13} enumera preguntas que surgen de las proposiciones de estas notas y para las que no hemos encontrado respuesta en la región. Cualquiera puede ser tema de un proyecto final o de una tesis.
+
+\begin{table}[htbp]
+\caption{Preguntas abiertas}\label{tab:13}
+\centering\footnotesize\singlespacing
+\begin{tabular}{@{}L{2.5in}L{1.4in}L{1.75in}@{}}
+\toprule
+Pregunta & Resultado & Datos y variación \\
+\midrule
+¿Quién recibió las ganancias del \emph{nearshoring} en el norte de México, los trabajadores o los dueños del suelo? & Prop.\ \ref{pr:inc} & IMSS, SHF; participaciones industriales $\times$ importaciones de Estados Unidos \\[2pt]
+¿Absorbieron las rentas parte del aumento del salario mínimo en la frontera? & Prop.\ \ref{pr:12mw} & ENIGH, anuncios; zona libre de 2019 \\[2pt]
+¿Cuánto valoran los trabajadores la subcuenta del INFONAVIT? & Prop.\ \ref{pr:5inc} & Registros del IMSS; cambios de elegibilidad \\[2pt]
+¿Un crédito por nómina con capital neto negativo empuja a la informalidad? & Prop.\ \ref{pr:5tax} & INFONAVIT vinculado con IMSS \\[2pt]
+¿Reduce la movilidad laboral la falta de escritura? & Prop.\ \ref{pr:7ten} & Censo, ENVI; campañas de titulación \\[2pt]
+¿Es friccional o estructural la vacancia? & Prop.\ \ref{pr:8eq} & Censo 2020; acceso al mercado laboral \\[2pt]
+¿Qué densidad de formalidad tienen los acreditados? & Prop.\ \ref{pr:10mort} & Historias de cotización \\[2pt]
+¿Elevan los trabajadores remotos del exterior más las rentas que los salarios locales? & Ec.\ \eqref{eq:2sol} & Anuncios, ENOE; conexiones aéreas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comentarios finales}
+
+Empezamos con un teorema según el cual la vivienda no importa para el trabajo y dedicamos doce capítulos a explicar por qué sí importa. La lista de razones es también una lista de políticas. Suelo en el que se pueda construir, transporte que llegue, contratos que aseguren, títulos que protejan, viviendas que puedan venderse y rentarse, y crédito que reconozca cómo trabaja la gente en realidad son políticas de vivienda, y son también políticas laborales. La teoría no dice que todas valgan lo que cuestan. Sí dice que evaluarlas en uno solo de los dos mercados da, en general, la respuesta equivocada.
+
+\exercises
+\begin{exercise}
+En la proposición \ref{pr:13rem}, suponga que el costo diario de traslado cae a cero para el grupo $H$ y que el grupo $L$ trabaja en servicios que $H$ consume cerca de su casa. ¿Qué ocurre con la localización de los empleos de $L$ y con sus traslados?
+\end{exercise}
+\begin{exercise}\label{ex:13cut}
+Con $G=1$ y $\Lambda=4$, calcule $\hat g$. Si la pérdida social por incumplimiento es $\Lambda+2$, encuentre el umbral social y muestre en qué solicitantes discrepan el acreedor y la sociedad.
+\end{exercise}
+\begin{exercise}\label{ex:13ar}
+Suponga que el algoritmo extrapola: $\hat p_t=p_{t-1}+\varkappa(p_{t-1}-p_{t-2})$. Escriba el proceso de $p_t$ y encuentre las condiciones sobre $\phi$ y $\varkappa$ para que los precios sean estacionarios y para que oscilen.
+\end{exercise}
+\begin{exercise}
+Elija una pregunta del cuadro \ref{tab:13}. Escriba una página con la ecuación que estimaría, el supuesto de identificación, una prueba de falsificación y la ficha de medición.
+\end{exercise}

@@ -1,0 +1,113 @@
+\chapter{Vivienda y empleo en el ciclo económico}
+
+En muchos países los precios de la vivienda y el empleo se mueven juntos a lo largo del ciclo. Este capítulo estudia tres mecanismos por los que un cambio en el valor de la vivienda modifica el empleo: la demanda de los hogares, la garantía de las empresas y la construcción. Después muestra cómo quedaría registrado cada uno en una contabilidad estándar del ciclo y qué hace falta para identificarlos.
+
+\section{Demanda de los hogares y empleo local}\label{sec:11dem}
+
+Considere una localidad con dos sectores. El sector no comerciable (comercio al menudeo, restaurantes, servicios personales) vende a los residentes; el comerciable vende al resto del mundo. El trabajo es móvil entre sectores dentro de la localidad y gana un salario $w$. Los no comerciables se producen solo con trabajo, de modo que su precio es $w$, y los residentes gastan en ellos una fracción fija del consumo $C$: $L_N=\alpha C/w$. La demanda de trabajo en los comerciables tiene elasticidad $\varepsilon_T$, y la oferta de trabajo, elasticidad $\nu$. Sea $\omega$ la participación de los no comerciables en el empleo. En cambios logarítmicos,
+\begin{equation}\label{eq:11eq}
+\underbrace{\omega(\hat C-\hat w)-(1-\omega)\varepsilon_T\hat w}_{\text{demanda}}=\underbrace{\nu\hat w}_{\text{oferta}} .
+\end{equation}
+El consumo responde a la riqueza en vivienda: $\hat C=\kappa_h\hat P$, donde $\kappa_h$ es la propensión marginal a consumir a partir de la riqueza en vivienda multiplicada por la razón entre riqueza y consumo.
+
+\begin{proposition}\label{pr:11ms}
+Si el salario es flexible, una caída de los precios de la vivienda reduce el salario, desplaza trabajadores al sector comerciable y cambia el empleo en
+\begin{equation}\label{eq:11flex}
+\hat L=\frac{\nu\,\omega}{\omega+(1-\omega)\varepsilon_T+\nu}\,\kappa_h\hat P .
+\end{equation}
+Si el salario no puede bajar, el empleo cae en $\hat L=\omega\,\kappa_h\hat P$, todo en el sector no comerciable.
+\end{proposition}
+\begin{proof}
+Despeje $\hat w$ de \eqref{eq:11eq} y use $\hat L=\nu\hat w$. Con $\hat w=0$, el empleo lo determina la demanda.
+\end{proof}
+
+\fig{f11_1}{El empleo tras un cambio del gasto causado por la riqueza en vivienda. La asimetría proviene del salario. Parámetros ilustrativos: $\omega=0.65$, $\varepsilon_T=2.9$, $\nu=0.3$.}{4.8in}
+
+Con los parámetros de la figura \ref{fig:f11_1}, una caída de 10 por ciento del gasto local reduce el empleo 1 por ciento con salarios flexibles y 6.5 por ciento con salarios rígidos. La rigidez nominal a la baja es lo que convierte una caída de los precios de la vivienda en una caída del empleo. \citet{sgu16} muestran la importancia de esta rigidez en economías abiertas con tipo de cambio fijo, situación parecida a la de una ciudad, que no tiene moneda propia.
+
+La proposición ofrece además una \emph{prueba}. Si el problema es la demanda local, la caída debe concentrarse en los empleos no comerciables. Si es otra cosa, como la incertidumbre o un choque de productividad, deberían caer los dos sectores. \citet{ms14} hacen esta prueba con condados de Estados Unidos entre 2007 y 2009. Los condados con mayor caída del patrimonio en vivienda perdieron más empleos no comerciables, sin una expansión significativa del sector comerciable, con poco ajuste de los salarios y poca emigración. Es el caso de salario rígido casi al pie de la letra. \citet{mrs13} miden la parte del consumo, $\kappa_h$, y encuentran que es mayor en los hogares más pobres y más endeudados.
+
+La literatura no es unánime. \citet{gren20} estiman los efectos de la riqueza en vivienda a lo largo de cuatro décadas y concluyen que no fueron especialmente grandes en la década de 2000. \citet{kmv20} sostienen que el auge y la caída de los precios obedecieron sobre todo a creencias acerca de la demanda futura de vivienda, y no a las condiciones de crédito, aunque una vez que los precios se mueven afectan el consumo.
+
+\subsection{¿Cuánto de esto se aplica a México?}
+El parámetro crítico es $\kappa_h$. Un hogar solo puede consumir su riqueza en vivienda si puede endeudarse contra ella o venderla. La deuda hipotecaria promedia alrededor de 8 por ciento del PIB en América Latina, frente a más de 50 por ciento en Estados Unidos. Cabe esperar, por tanto, una $\kappa_h$ cercana a cero para la mayoría de los hogares y un canal débil de demanda. En México, la transmisión de la vivienda al empleo debería venir sobre todo de la construcción, y la del empleo a la vivienda debería ser la dirección dominante. Además, el margen de ajuste no es solo el empleo sino la formalidad: con un salario mínimo en el sector formal y, en la práctica, ninguno en el informal, una caída de la demanda desplaza trabajadores de $F$ a $I$, y una regresión con el empleo total no encuentra nada.
+
+\section{El suelo como garantía de las empresas}
+
+También las empresas se endeudan contra inmuebles. Suponga que una empresa debe pagar salarios antes de vender y puede pedir prestado como máximo una fracción $\omega_f$ del valor de su suelo:
+\begin{equation}\label{eq:11coll}
+wL\le\omega_f\,P_LX .
+\end{equation}
+Maximiza $F(L)-wL$ sujeta a \eqref{eq:11coll}. Si $\zeta$ es el multiplicador,
+\begin{equation}
+F'(L)=w(1+\zeta).
+\end{equation}
+Cuando la restricción es activa, el empleo es $\omega_fP_LX/w$ y se mueve uno a uno con el precio del suelo. \citet{liu16} construyen un modelo en el que los precios del suelo y el desempleo se mueven juntos por una razón relacionada, añadiendo búsqueda en el mercado laboral: una caída del precio del suelo reduce la capacidad de las empresas para financiar inversión y crear vacantes. Para los pequeños negocios mexicanos la garantía es a menudo la \emph{casa} del dueño. En consecuencia, los títulos (capítulo 6) son relevantes para la demanda de trabajo y no solo para la oferta, siempre que se cumpla la condición de la proposición \ref{pr:6cred}.
+
+\section{Construcción, enmascaramiento y escolaridad}
+
+Un auge de vivienda demanda trabajo para la construcción, sobre todo de hombres con poca escolaridad. Esto tiene un efecto directo en el empleo y dos menos evidentes.
+
+El primero es que puede ocultar algo. \citet{chn19} estudian la década de 2000 en Estados Unidos, cuando cayó el empleo manufacturero. Los lugares con auge de vivienda no mostraron una caída del empleo mientras duró. El auge \emph{enmascaró} el declive de la manufactura, que se hizo visible al terminar. Atribuyen a la manufactura alrededor de 40 por ciento de la disminución del empleo en la década. Un analista habría concluido en 2006 que el mercado laboral estaba sano.
+
+El segundo se refiere a la escolaridad. En términos de la teoría del capital humano de \citet{bp67}, el costo de oportunidad de estudiar es el salario. Un auge eleva el salario de los jóvenes sin título. Sean $w_0$ ese salario, $w_1$ el de quienes estudiaron, $\theta_i$ el costo directo, y suponga que el auge eleva $w_0$ en el primer periodo en $\Delta$, sin efecto en el segundo. Quienes tienen
+\begin{equation}
+\frac{(w_1-w_0)}{1+r}-w_0-\Delta<\theta_i<\frac{(w_1-w_0)}{1+r}-w_0
+\end{equation}
+dejan de estudiar. El auge termina, pero por lo general no regresan. \citet{chn18} encuentran precisamente este efecto en la asistencia a la educación superior, sobre todo en programas de dos años, y que la brecha de escolaridad de las cohortes afectadas persistió tras la caída. Un choque temporal de vivienda puede tener un efecto permanente en el capital humano. (Considere los destinos turísticos de Quintana Roo y Baja California Sur a la luz de este resultado. ¿Qué compararía?)
+
+\section{La vivienda en la contabilidad del ciclo}\label{sec:11bca}
+
+\citet{ckm07} proponen describir cualquier ciclo económico como la respuesta de un modelo prototipo de crecimiento a cuatro \emph{cuñas}: de eficiencia, laboral, de inversión y de consumo público. El método no identifica causas, pero descarta clases de modelos. Es útil saber en qué cuña aparecerían los mecanismos de estas notas.
+
+La cuña laboral $\tau_\ell$ se define como la brecha entre la tasa marginal de sustitución y el producto marginal del trabajo. Con las preferencias del capítulo 4,
+\begin{equation}\label{eq:11wedge}
+1-\tau_\ell\equiv\frac{C\,n^{1/\psi}}{F_n}.
+\end{equation}
+
+\begin{proposition}\label{pr:11wedge}
+Suponga que los datos generados por cada una de las siguientes economías se interpretan con \eqref{eq:11wedge}. Entonces:
+\begin{enumerate}
+\item[(i)] Con compromisos hipotecarios que son una fracción $\mu$ del ingreso laboral (sección 3 del capítulo 4), si el consumo medido incluye los pagos de vivienda, $1-\tau_\ell=1/(1-\mu)$: la cuña laboral medida es negativa, como si se subsidiara el trabajo.
+\item[(ii)] Con un salario rígido a la baja y una caída de la demanda, $\tau_\ell>0$.
+\item[(iii)] Con la restricción de garantía \eqref{eq:11coll}, $\tau_\ell=\zeta/(1+\zeta)>0$, que sube cuando cae el precio del suelo.
+\item[(iv)] En el empleo formal, un crédito por nómina con $\chi<1$ genera $\tau_\ell=\pi(1-\chi)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Aquí $F_n=w$, el consumo medido es $C=wn$ y \eqref{eq:4mu} implica $n^{1/\psi}\,n=1/(1-\mu)$. (ii) Las empresas están en su curva de demanda, $F_n=w$, y los trabajadores querrían trabajar más, de modo que $Cn^{1/\psi}<w$. (iii) $Cn^{1/\psi}=w=F_n/(1+\zeta)$. (iv) El trabajador formal marginal compara $w_F[1-\pi(1-\chi)]$ con su alternativa.
+\end{proof}
+
+Los cuatro mecanismos aparecen en la \emph{misma} cuña, y uno de ellos con signo opuesto. Es una advertencia importante. Una cuña laboral estable en México no muestra que la vivienda sea irrelevante, pues los compromisos y la rigidez pueden compensarse, y un deterioro no dice qué mecanismo opera. La contabilidad nos dice dónde mirar, y la evidencia microeconómica, qué estamos mirando. Calcular \eqref{eq:11wedge} para México exige cuidados adicionales: $n$ debe incluir las horas informales, $C$ debe incluir las rentas imputadas (o no, pero siempre igual) y la participación del capital se ve afectada por el ingreso de los trabajadores por cuenta propia. Estas decisiones van en la ficha de medición.
+
+\section{Identificación con datos agregados y regionales}
+
+\subsection{Proyecciones locales}
+Sean $y_{jt}$ el empleo formal en el estado $j$ y $P_{jt}$ el índice de precios de la vivienda. La respuesta del empleo en el horizonte $h$ se estima con \citep{jorda05}
+\begin{equation}\label{eq:11lp}
+\ln y_{j,t+h}-\ln y_{j,t-1}=\alpha_j^h+\delta_t^h+\beta^h\,\Delta\ln P_{jt}+\Gamma^h X_{j,t-1}+u_{j,t+h}.
+\end{equation}
+Con mínimos cuadrados ordinarios $\beta^h$ no es causal, por todas las razones del capítulo 1: cualquier choque a la demanda local de trabajo mueve ambas variables. Hace falta un instrumento que mueva los precios y no el empleo directamente.
+
+\subsection{Instrumentos de sensibilidad regional}
+La idea habitual es que un choque nacional a la demanda de vivienda mueve más los precios donde la oferta es inelástica. El instrumento es $\text{(choque nacional)}_t\times\text{(inelasticidad)}_j$, con la inelasticidad medida por el terreno, como en \citet{saiz10}, o por la sensibilidad histórica de los precios locales a los regionales, como en \citet{gren20}. La restricción de exclusión es que los lugares con oferta inelástica no difieran en su exposición a otros choques nacionales. Es exigente: en México, los estados montañosos tienen además menos manufactura de exportación. Como mínimo hay que mostrar que el instrumento no predice el crecimiento del empleo antes del choque, controlar por la composición industrial interactuada con el tiempo y excluir la construcción de la variable dependiente para distinguir canales.
+
+\subsection{Regímenes}
+La proposición \ref{pr:11ms} predice que la respuesta depende del \emph{signo} del choque y de si los salarios están restringidos. Una especificación lineal promedia ambas situaciones. La ecuación \eqref{eq:11lp} puede estimarse por separado para alzas y bajas, o según la holgura del mercado laboral local. Con 32 estados y dos décadas de datos trimestrales, la potencia es limitada, y hay que reportar bandas de confianza y no solo estimaciones puntuales.
+
+\subsection{Medir el ciclo}
+Toda afirmación sobre el componente cíclico depende del filtro. Seguimos la regla del curso, tomada de \citet{ao26}: declarar el filtro, la ventana, la añada y la definición de las series antes de reportar una correlación. Con el filtro de Hodrick y Prescott, el final de la muestra queda contaminado por sus propias revisiones futuras; con el de Hamilton, un auge de más de dos años se convierte en tendencia. Los ciclos de la vivienda son largos, por lo general más que los del PIB, así que la elección no es inocua.
+
+\exercises
+\begin{exercise}\label{ex:11msr}
+Con la proposición \ref{pr:11ms}, calcule la caída del empleo tras una caída de 15 por ciento de los precios de la vivienda si $\kappa_h=0.05$ y si $\kappa_h=0.25$, con salarios flexibles y rígidos.
+\end{exercise}
+\begin{exercise}
+Añada a la sección \ref{sec:11dem} un sector informal sin rigidez salarial. Muestre que el empleo total puede no cambiar mientras cae el formal. ¿Qué encontraría una investigadora con datos del IMSS? ¿Y con la ENOE?
+\end{exercise}
+\begin{exercise}
+Demuestre con detalle la parte (iv) de la proposición \ref{pr:11wedge} y explique por qué la cuña del empleo total es menor que la del empleo formal.
+\end{exercise}
+\begin{exercise}
+(Datos.) Estime \eqref{eq:11lp} para los 32 estados con el índice SHF y el empleo del IMSS desde 2005, para horizontes de 0 a 12 trimestres. Muestre las tendencias previas. Escriba antes la ficha de medición.
+\end{exercise}

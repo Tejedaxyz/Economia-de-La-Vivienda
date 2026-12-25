@@ -1,0 +1,113 @@
+\chapter{Housing and Employment over the Business Cycle}
+
+House prices and employment move together over the cycle in many countries. This chapter studies three mechanisms through which a change in the value of housing changes employment: household demand, the collateral of firms, and construction. It then shows how each of them would be recorded in a standard accounting of the business cycle, and what is needed to identify them.
+
+\section{Household Demand and Local Employment}\label{sec:11dem}
+
+Consider a locality with two sectors. The nontradable sector (retail, restaurants, personal services) sells to residents; the tradable sector sells to the rest of the world. Labor is mobile between sectors within the locality and earns a wage $w$. Nontradables are produced with labor only, so their price is $w$, and residents spend a fixed share of consumption $C$ on them: $L_N=\alpha C/w$. Demand for labor in tradables has elasticity $\varepsilon_T$, and labor supply has elasticity $\nu$. Let $\omega$ be the share of nontradables in employment. In log changes,
+\begin{equation}\label{eq:11eq}
+\underbrace{\omega(\hat C-\hat w)-(1-\omega)\varepsilon_T\hat w}_{\text{demand}}=\underbrace{\nu\hat w}_{\text{supply}} .
+\end{equation}
+Consumption responds to housing wealth: $\hat C=\kappa_h\hat P$, where $\kappa_h$ is the marginal propensity to consume out of housing wealth times the ratio of wealth to consumption.
+
+\begin{proposition}\label{pr:11ms}
+If the wage is flexible, a fall in house prices reduces the wage, moves workers to the tradable sector and changes employment by
+\begin{equation}\label{eq:11flex}
+\hat L=\frac{\nu\,\omega}{\omega+(1-\omega)\varepsilon_T+\nu}\,\kappa_h\hat P .
+\end{equation}
+If the wage cannot fall, employment falls by $\hat L=\omega\,\kappa_h\hat P$, all of it in the nontradable sector.
+\end{proposition}
+\begin{proof}
+Solve \eqref{eq:11eq} for $\hat w$ and use $\hat L=\nu\hat w$. With $\hat w=0$, employment is determined by demand.
+\end{proof}
+
+\fig{f11_1}{Employment after a change in spending caused by housing wealth. The asymmetry comes from the wage. Illustrative parameters: $\omega=0.65$, $\varepsilon_T=2.9$, $\nu=0.3$.}{4.8in}
+
+With the parameters of Figure \ref{fig:f11_1}, a 10 percent fall in local spending reduces employment by 1 percent with flexible wages and by 6.5 percent with rigid ones. Downward nominal rigidity is what turns a fall in house prices into a fall in employment. \citet{sgu16} show how important this rigidity is in open economies with a fixed exchange rate, a situation that resembles that of a city, which has no currency of its own.
+
+The proposition also gives a \emph{test}. If the problem is local demand, the fall must be concentrated in nontradable jobs. If the problem is something else, such as uncertainty or a productivity shock, both sectors should fall. \citet{ms14} carry out this test with counties of the United States between 2007 and 2009. Counties with a larger decline in housing net worth lost more nontradable jobs, with no significant expansion of the tradable sector, little adjustment of wages and little emigration. This is the rigid wage case almost to the letter. \citet{mrs13} measure the consumption part, $\kappa_h$, and find that it is larger for poorer and more indebted households.
+
+The literature is not unanimous. \citet{gren20} estimate housing wealth effects over four decades and conclude that they were not especially large in the 2000s. \citet{kmv20} argue that the boom and bust of prices were driven mainly by beliefs about future housing demand, and not by credit conditions, although once prices move they affect consumption.
+
+\subsection{How much of this applies to Mexico?}
+The critical parameter is $\kappa_h$. A household can only consume its housing wealth if it can borrow against it or sell. Mortgage debt averages around 8 percent of GDP in Latin America, compared with more than 50 percent in the United States. We should therefore expect a $\kappa_h$ that is close to zero for most households, and a weak household demand channel. The transmission from housing to employment in Mexico should come mostly from construction, and that from employment to housing should be the dominant direction. In addition, the margin of adjustment is not only employment but formality: with a minimum wage in the formal sector and none in practice in the informal one, a fall of demand moves workers from $F$ to $I$, and a regression with total employment finds nothing.
+
+\section{Land as Collateral of Firms}
+
+Firms also borrow against real estate. Suppose that a firm must pay wages before selling, and can borrow at most a fraction $\omega_f$ of the value of its land:
+\begin{equation}\label{eq:11coll}
+wL\le\omega_f\,P_LX .
+\end{equation}
+It maximizes $F(L)-wL$ subject to \eqref{eq:11coll}. If $\zeta$ is the multiplier,
+\begin{equation}
+F'(L)=w(1+\zeta).
+\end{equation}
+When the constraint binds, employment is $\omega_fP_LX/w$ and moves one for one with the price of land. \citet{liu16} build a model in which land prices and unemployment move together for a related reason, adding search in the labor market: a fall in land prices reduces the capacity of firms to finance investment and to create vacancies. For small Mexican businesses the collateral is often the owner's \emph{home}. Consequently titles (Chapter 6) are relevant for labor demand and not only for supply, provided that the condition of Proposition \ref{pr:6cred} is met.
+
+\section{Construction, Masking and Schooling}
+
+A housing boom demands labor for construction, mainly of men with little schooling. This has a direct effect on employment and two that are less obvious.
+
+The first is that it may hide something. \citet{chn19} study the 2000s in the United States, when manufacturing employment fell. Places with housing booms did not show a fall in employment while the boom lasted. The booms \emph{masked} the decline of manufacturing, which became visible when they ended. They attribute roughly 40 percent of the decline in employment during the decade to manufacturing. An analyst in 2006 would have concluded that the labor market was healthy.
+
+The second concerns schooling. In terms of the human capital theory of \citet{bp67}, the opportunity cost of studying is the wage. A boom raises the wage of young people without a degree. Let $w_0$ be this wage, $w_1$ that of the educated, $\theta_i$ the direct cost, and suppose that the boom raises $w_0$ in the first period by $\Delta$ with no effect on the second. Those with
+\begin{equation}
+\frac{(w_1-w_0)}{1+r}-w_0-\Delta<\theta_i<\frac{(w_1-w_0)}{1+r}-w_0
+\end{equation}
+stop studying. The boom ends, but they generally do not return. \citet{chn18} find precisely this effect on college attendance, especially in two-year colleges, and that the gap in schooling of the affected cohorts persisted after the bust. A temporary housing shock can have a permanent effect on human capital. (Consider the resort towns of Quintana Roo and Baja California Sur in the light of this result. What would you compare?)
+
+\section{Housing in Business Cycle Accounting}\label{sec:11bca}
+
+\citet{ckm07} propose to describe any business cycle as the response of a prototype growth model to four \emph{wedges}: efficiency, labor, investment and government consumption. The method does not identify causes, but it discards classes of models. It is useful to know in which wedge the mechanisms of these notes would appear.
+
+The labor wedge $\tau_\ell$ is defined as the gap between the marginal rate of substitution and the marginal product of labor. With the preferences of Chapter 4,
+\begin{equation}\label{eq:11wedge}
+1-\tau_\ell\equiv\frac{C\,n^{1/\psi}}{F_n}.
+\end{equation}
+
+\begin{proposition}\label{pr:11wedge}
+Suppose that data generated by each of the following economies are interpreted with \eqref{eq:11wedge}. Then:
+\begin{enumerate}
+\item[(i)] With mortgage commitments that are a share $\mu$ of earnings (Section 3 of Chapter 4), if measured consumption includes housing payments, $1-\tau_\ell=1/(1-\mu)$: the measured labor wedge is negative, as if work were subsidized.
+\item[(ii)] With a downwardly rigid wage and a fall in demand, $\tau_\ell>0$.
+\item[(iii)] With the collateral constraint \eqref{eq:11coll}, $\tau_\ell=\zeta/(1+\zeta)>0$, which rises when the price of land falls.
+\item[(iv)] In formal employment, a payroll mortgage with $\chi<1$ generates $\tau_\ell=\pi(1-\chi)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Here $F_n=w$, measured consumption is $C=wn$ and \eqref{eq:4mu} implies $n^{1/\psi}\,n=1/(1-\mu)$. (ii) Firms are on their demand curve, $F_n=w$, and workers would like to work more, so $Cn^{1/\psi}<w$. (iii) $Cn^{1/\psi}=w=F_n/(1+\zeta)$. (iv) The marginal formal worker compares $w_F[1-\pi(1-\chi)]$ with her alternative.
+\end{proof}
+
+All four mechanisms appear in the \emph{same} wedge, and one of them with the opposite sign. This is an important warning. A stable labor wedge in Mexico does not show that housing is irrelevant, since commitments and rigidity may offset each other, and a deterioration does not say which mechanism is at work. Accounting tells us where to look, and microeconomic evidence tells us what we are looking at. Computing \eqref{eq:11wedge} for Mexico requires additional care: $n$ must include informal hours, $C$ must include imputed rents (or not, but always the same way), and the capital share is affected by self-employment income. These decisions go in the measurement sheet.
+
+\section{Identification with Aggregate and Regional Data}
+
+\subsection{Local projections}
+Let $y_{jt}$ be formal employment in state $j$ and $P_{jt}$ the house price index. The response of employment at horizon $h$ is estimated with \citep{jorda05}
+\begin{equation}\label{eq:11lp}
+\ln y_{j,t+h}-\ln y_{j,t-1}=\alpha_j^h+\delta_t^h+\beta^h\,\Delta\ln P_{jt}+\Gamma^h X_{j,t-1}+u_{j,t+h}.
+\end{equation}
+With ordinary least squares $\beta^h$ is not causal, for all the reasons given in Chapter 1: any shock to local demand for labor moves both. An instrument is needed that moves prices and not employment directly.
+
+\subsection{Regional sensitivity instruments}
+The standard idea is that a national shock to housing demand moves prices more where supply is inelastic. The instrument is $\text{(national shock)}_t\times\text{(inelasticity)}_j$, with inelasticity measured by terrain as in \citet{saiz10}, or by the historical sensitivity of local prices to regional ones, as in \citet{gren20}. The exclusion restriction is that places with inelastic supply do not differ in their exposure to other national shocks. This is demanding: in Mexico, mountainous states also have less export manufacturing. At a minimum one must show that the instrument does not predict employment growth before the shock, control for the industrial composition interacted with time, and exclude construction from the dependent variable to distinguish channels.
+
+\subsection{Regimes}
+Proposition \ref{pr:11ms} predicts that the response depends on the \emph{sign} of the shock and on whether wages are constrained. A linear specification averages both. Equation \eqref{eq:11lp} can be estimated separately for rises and falls, or according to the slack of the local labor market. With 32 states and two decades of quarterly data, power is limited, and one must report confidence bands and not only point estimates.
+
+\subsection{Measuring the cycle}
+Every statement about the cyclical component depends on the filter. We follow the course's rule, taken from \citet{ao26}: declare the filter, the window, the vintage and the definition of the series before reporting a correlation. With the Hodrick--Prescott filter the end of the sample is contaminated by its own future revisions; with Hamilton's, a boom of more than two years becomes trend. Housing cycles are long, usually longer than those of GDP, so the choice is not innocuous.
+
+\exercises
+\begin{exercise}\label{ex:11msr}
+Using Proposition \ref{pr:11ms}, compute the fall in employment after a 15 percent fall in house prices if $\kappa_h=0.05$ and if $\kappa_h=0.25$, with flexible and rigid wages.
+\end{exercise}
+\begin{exercise}
+Add an informal sector without wage rigidity to Section \ref{sec:11dem}. Show that total employment may remain unchanged while formal employment falls. What would a researcher find with IMSS data? And with ENOE?
+\end{exercise}
+\begin{exercise}
+Prove part (iv) of Proposition \ref{pr:11wedge} in detail, and explain why the wedge for total employment is smaller than that for formal employment.
+\end{exercise}
+\begin{exercise}
+(Data.) Estimate \eqref{eq:11lp} for the 32 states with the SHF index and IMSS employment since 2005, for horizons of 0 to 12 quarters. Show pre-trends. Write the measurement sheet first.
+\end{exercise}

@@ -28,3 +28,12 @@ labs/*_ejecutado.ipynb
 documentos/**/*.html
 documentos/**/*_files/
 documentos/.quarto/
+# Libro: figuras y PDF se generan con libro/compilar.sh
+libro/figures/
+libro/*.pdf
+libro/*.aux
+libro/*.log
+libro/*.out
+libro/*.toc
+libro/chapters*/*.aux
+libro/verificacion.txt

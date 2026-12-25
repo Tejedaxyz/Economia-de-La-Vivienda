@@ -1,4 +1,4 @@
-"""Figuras de las unidades A2–B5: diagramas de los modelos del anexo y resultados de los mundos
+"""Figuras de las unidades A2–B6: diagramas de los modelos del anexo y resultados de los mundos
 simulados de los laboratorios. Se registran en `figuras_curso.FIGURAS`.
 
 Las figuras teóricas no usan datos. Las de simulación dicen [SINTÉTICO] en el título.
@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-from vivienda import simulaciones as S, econometria as M
+from vivienda import busqueda as Q, simulaciones as S, econometria as M
 from vivienda.costo_uso import costo_uso
 from vivienda.graficas import titulo, t, TINTA, GRIS, AMARILLO
 
@@ -174,6 +174,58 @@ def b5_renta_corta(ruta):
     fig.savefig(ruta); plt.close(fig)
 
 
+def b6_aceptacion(ruta):
+    x = np.linspace(0, 1, 400)
+    inq, prop = (Q.reserva(K)["omega"] + np.minimum(1.2 * x, 0.024 * K) for K in (5, 30))
+    fig, ax = plt.subplots()
+    ax.fill_between(x, inq, prop, where=prop < inq, color=AMARILLO, alpha=0.55, lw=0)
+    ax.fill_between(x, inq, prop, where=prop > inq, color=GRIS, alpha=0.25, lw=0)
+    ax.plot(x, prop, color=TINTA, label=t("propietaria (K = 30)", "owner (K = 30)"))
+    ax.plot(x, inq, "--", color=TINTA, label=t("inquilina (K = 5)", "renter (K = 5)"))
+    ax.annotate(t("la propietaria acepta,\nla inquilina no", "the owner accepts,\nthe renter does not"),
+                xy=(0.12, 1.45), xytext=(0.02, 1.74), fontsize=10, arrowprops=dict(arrowstyle="-", color=TINTA, lw=0.8))
+    ax.text(0.62, 1.68, t("la inquilina acepta,\nla propietaria no", "the renter accepts,\nthe owner does not"), fontsize=10)
+    ax.set_xlim(0, 1), ax.set_ylim(1.1, 2.0)
+    ax.set_xlabel(t("distancia del empleo a la vivienda actual, x", "distance of the job from the current home, x"))
+    ax.set_ylabel(t("menor salario aceptable", "lowest acceptable wage")); ax.legend(loc="lower right")
+    titulo(ax, t("Tener casa propia cambia qué empleos se aceptan", "Owning a home changes which jobs are accepted"), False,
+           t("modelo del anexo, sección 16; parámetros ilustrativos", "model of the appendix, section 16; illustrative parameters"), y_nota=-0.24)
+    fig.savefig(ruta); plt.close(fig)
+
+
+def b6_tenencia(ruta):
+    o = np.linspace(0, 0.95, 80)
+    fig, ejes = plt.subplots(1, 2, figsize=(9.6, 4.2), sharey=True)
+    for ax, xi, et in zip(ejes, (1.0, 1.75), (t("Misma intensidad de búsqueda (ξ = 1)", "Same search intensity (ξ = 1)"),
+                                              t("Más búsqueda cerca de casa (ξ = 1.75)", "More search near home (ξ = 1.75)"))):
+        d = 100 * pd.DataFrame([Q.tenencia_desempleo(v, xi=xi) for v in o])
+        ax.plot(100 * o, d.inquilinos, "--", color=GRIS, label=t("inquilinos", "renters"))
+        ax.plot(100 * o, d.propietarios, color=GRIS, label=t("propietarios", "owners"))
+        ax.plot(100 * o, d.total, color=TINTA, lw=3, label="total")
+        ax.set_xlabel(t("tasa de propiedad (%)", "ownership rate (%)")); ax.set_ylim(3, 6)
+        titulo(ax, et, False)
+    ejes[0].set_ylabel(t("tasa de desempleo (%)", "unemployment rate (%)")); ejes[1].legend(loc="upper right")
+    ejes[0].annotate(t("Fuente: modelo del anexo, sección 16; parámetros ilustrativos.", "Source: model of the appendix, section 16; illustrative parameters."),
+                     xy=(0, -0.24), xycoords="axes fraction", fontsize=9, color=GRIS)
+    fig.tight_layout(); fig.savefig(ruta); plt.close(fig)
+
+
+def b6_micro_macro(ruta):
+    r = S.regiones_tenencia()
+    o, u, z = r.propiedad, r.u_total, r.historia_titulacion
+    mco = np.cov(o, u)[0, 1] / o.var()
+    vi = np.cov(z, u)[0, 1] / np.cov(z, o)[0, 1]
+    g = np.array([0.2, 0.8])
+    fig, ax = plt.subplots()
+    ax.scatter(100 * o, u, s=12, color=GRIS, alpha=0.6, lw=0)
+    ax.plot(100 * g, u.mean() + mco * (g - o.mean()), "--", color=TINTA, label=t(f"MCO: {mco:.1f}", f"OLS: {mco:.1f}"))
+    ax.plot(100 * g, u.mean() + vi * (g - o.mean()), color=TINTA, lw=3, label=t(f"instrumento: {vi:.1f}", f"instrument: {vi:.1f}"))
+    ax.set_xlabel(t("tasa de propiedad de la región (%)", "ownership rate of the region (%)")); ax.set_ylabel(t("desempleo total (%)", "total unemployment (%)"))
+    ax.legend(title=t("puntos de desempleo al pasar de 0 a 100% de propiedad", "points of unemployment from 0 to 100% ownership"), fontsize=10, title_fontsize=9, loc="upper left")
+    titulo(ax, t("Entre regiones, MCO exagera el efecto", "Across regions, OLS overstates the effect"), True, t("Laboratorio B6", "Lab B6"))
+    fig.savefig(ruta); plt.close(fig)
+
+
 FIGURAS_MODELOS = {
     "A2_precio_renta.png": a2_precio_renta, "A3_alonso_muth.png": a3_alonso_muth,
     "A3_rosen_roback.png": a3_rosen_roback, "A4_elasticidad.png": a4_elasticidad,
@@ -181,4 +233,5 @@ FIGURAS_MODELOS = {
     "B1_capital_negativo.png": b1_capital_negativo, "B2_irf.png": b2_irf,
     "B3_incidencia.png": b3_incidencia, "B3_frontera.png": b3_frontera,
     "B4_rd.png": b4_rd, "B5_renta_corta.png": b5_renta_corta,
+    "B6_aceptacion.png": b6_aceptacion, "B6_tenencia.png": b6_tenencia, "B6_micro_macro.png": b6_micro_macro,
 }

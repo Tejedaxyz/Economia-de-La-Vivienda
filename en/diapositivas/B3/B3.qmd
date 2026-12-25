@@ -1,6 +1,6 @@
 ---
 title: "B3 · Housing policy and subsidies"
-subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 14, sessions 27–28"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 15, session 29"
 ---
 
 ```{python}
@@ -117,7 +117,7 @@ Gravity accessibility, the cost–accessibility frontier and three rules for cho
 [Simulated world with known parameters: first check that the estimator recovers the truth; then apply it to real data.]{.nota}
 :::
 ::: {.column width="45%"}
-**Assignment 5** · due in week 15
+**Assignment 5** · due in week 16
 
 ```bash
 jupyter lab en/labs/labB3_localizacion.ipynb

@@ -274,9 +274,47 @@ Un banco que teme más sobrevaluar el colateral ($c_o > c_u$) debe usar un cuant
 
 **Valor de una mejor predicción.** Si la varianza del error cae de $\sigma_1^2$ a $\sigma_2^2$ y la pérdida es cuadrática, la ganancia esperada es $\sigma_1^2 - \sigma_2^2$ por decisión. Cuando muchos agentes usan el mismo predictor, los errores se correlacionan: el efecto de sistema (precios que se retroalimentan con las valuaciones) se discute en la unidad A5.
 
+# Búsqueda, movilidad y desempleo (B6) {#sec-busqueda}
+
+Desarrollo completo en *Lecciones de Economía de la Vivienda y del Trabajo*, capítulos 7 a 9. Implementación: `vivienda.busqueda`.
+
+**Aceptar un empleo con domicilio.** Un desempleado obtiene $b$ y recibe ofertas $(w,x)$ con tasa $\lambda$; los empleos terminan con tasa $\delta$. Pagar $K$ una vez para mudarse equivale a $(r+\delta)K$ por periodo, así que la distancia cuesta $c(x)=\min\{tx,(r+\delta)K\}$. De $rW=w-c(x)+\delta(U-W)$ y $rU=b+\lambda E\max\{W-U,0\}$ se obtiene $W-U=\frac{w-c(x)-rU}{r+\delta}$ y, con $\omega^*=rU$,
+
+$$
+\omega^*(K)=b+\frac{\lambda}{r+\delta}\,E\max\{w-c(x)-\omega^*(K),0\}.
+$$
+
+El lado derecho no crece con $\omega^*$: la solución es única. Con $k=(r+\delta)K$, $\Pi$ la probabilidad de aceptar y $\Pi_m$ la de aceptar y mudarse,
+
+$$
+\frac{d\omega^*}{dk}=-\frac{\lambda\Pi_m}{r+\delta+\lambda\Pi}\in(-1,0].
+$$
+
+Una $K$ mayor baja el salario exigido cerca de casa, $\omega^*+tx$, y sube el exigido lejos, $\omega^*+k$: el efecto sobre la salida del desempleo es ambiguo. (`reserva`)
+
+**Anclaje por la tasa.** Con pago por peso $A(i)=\frac{i}{1-(1+i)^{-T}}$, cambiar un saldo $B$ de tasa $i_0$ a $i_1>i_0$ cuesta, en valor presente a la tasa nueva, $\Delta K=B\left[1-A(i_0)/A(i_1)\right]$. (`anclaje`)
+
+**Mercado de vivienda.** Con $\theta$ compradores por vivienda en venta, tasa de venta $q(\theta)$, tasa de compra $f=q/\theta$, separación $\mu$ y fracción del vendedor $\beta$, el excedente es $S=\frac{z+c}{r+\mu+(1-\beta)f+\beta q}$. La libre entrada $V=k$ implica $rk+c=\beta q S$ y
+
+$$
+p=k+\beta S=k+\frac{rk+c}{q(\theta)}.
+$$
+
+Hay equilibrio si $z>rk$; con $r\to0$ es eficiente si y solo si $\beta$ iguala la elasticidad de los contactos respecto de las viviendas en venta (Hosios, 1990). (`mercado_vivienda`)
+
+**Propiedad y desempleo.** Una fracción $o$ es propietaria, rechaza los empleos lejanos (fracción $\varphi$) y busca cerca con intensidad $\xi$: $h_r=f(\theta)$, $h_o=\xi(1-\varphi)f(\theta)$, $u_i=\delta/(\delta+h_i)$. Las vacantes entran hasta que $\frac{\gamma_0}{q(\theta)}=(1-\varphi o)\frac{(1-\beta)(y-z)-\beta\gamma_0\theta}{r+\delta}$, de modo que $\theta$ cae con $o$. (`tenencia_desempleo`) El efecto agregado es
+
+$$
+\frac{d\bar u}{do}=\underbrace{(u_o-u_r)}_{\text{composición}}+\underbrace{o\,\frac{du_o}{do}+(1-o)\,\frac{du_r}{do}}_{\text{externalidad}\,>\,0}.
+$$
+
+Comparar personas dentro de una región identifica a lo sumo $u_o-u_r$. La externalidad es común a la región: exige variación **entre** regiones que no provenga de la demanda local de trabajo.
+
+**Censura.** Si la duración es exponencial con tasa $h$ y se observa $\min\{T_i,\bar T\}$ con indicador $d_i$ de salida, $\ln L=\sum_i d_i\ln h-h\sum_i\min\{T_i,\bar T\}$ y $\hat h=\sum d_i/\sum\min\{T_i,\bar T\}$. Usar solo a quienes salieron sobreestima $h$.
+
 # Referencias del anexo {.unnumbered}
 
-Borusyak, K., P. Hull y X. Jaravel (2022), *Review of Economic Studies*. Callaway, B. y P. Sant'Anna (2021), *Journal of Econometrics*. Calonico, S., M. Cattaneo y R. Titiunik (2014), *Econometrica*. Campbell, J. y J. Cocco (2015), *Journal of Finance*. Case, K. y R. Shiller (1987), *New England Economic Review*. Chernozhukov, V. et al. (2018), *Econometrics Journal*. Conley, T. (1999), *Journal of Econometrics*. DiPasquale, D. y W. Wheaton (1992, 1994). Gans, J. (2025), MIT Press. Glaeser, E., J. Gyourko y R. Saks (2005), *Journal of Law and Economics*. Goldsmith-Pinkham, P., I. Sorkin y H. Swift (2020), *American Economic Review*. Goodman-Bacon, A. (2021), *Journal of Econometrics*. Hamilton, J. (2018), *Review of Economics and Statistics*. Iacoviello, M. (2005), *American Economic Review*. Imbens, G. y J. Angrist (1994), *Econometrica*. Jordà, Ò. (2005), *American Economic Review*. Kaplan, G., K. Mitman y G. Violante (2020), *Journal of Political Economy*. LeSage, J. y R. K. Pace (2009), CRC Press. Ord, K. (1975), *Journal of the American Statistical Association*. Plagborg-Møller, M. y C. Wolf (2021), *Econometrica*. Poterba, J. (1984), *Quarterly Journal of Economics*. Roback, J. (1982), *Journal of Political Economy*. Rosen, S. (1974), *Journal of Political Economy*. Saiz, A. (2010), *Quarterly Journal of Economics*.
+Borusyak, K., P. Hull y X. Jaravel (2022), *Review of Economic Studies*. Callaway, B. y P. Sant'Anna (2021), *Journal of Econometrics*. Calonico, S., M. Cattaneo y R. Titiunik (2014), *Econometrica*. Campbell, J. y J. Cocco (2015), *Journal of Finance*. Case, K. y R. Shiller (1987), *New England Economic Review*. Chernozhukov, V. et al. (2018), *Econometrics Journal*. Conley, T. (1999), *Journal of Econometrics*. DiPasquale, D. y W. Wheaton (1992, 1994). Gans, J. (2025), MIT Press. Glaeser, E., J. Gyourko y R. Saks (2005), *Journal of Law and Economics*. Goldsmith-Pinkham, P., I. Sorkin y H. Swift (2020), *American Economic Review*. Goodman-Bacon, A. (2021), *Journal of Econometrics*. Hamilton, J. (2018), *Review of Economics and Statistics*. Hosios, A. (1990), *Review of Economic Studies*. Iacoviello, M. (2005), *American Economic Review*. Imbens, G. y J. Angrist (1994), *Econometrica*. Jordà, Ò. (2005), *American Economic Review*. Kaplan, G., K. Mitman y G. Violante (2020), *Journal of Political Economy*. LeSage, J. y R. K. Pace (2009), CRC Press. Ord, K. (1975), *Journal of the American Statistical Association*. Plagborg-Møller, M. y C. Wolf (2021), *Econometrica*. Poterba, J. (1984), *Quarterly Journal of Economics*. Roback, J. (1982), *Journal of Political Economy*. Rosen, S. (1974), *Journal of Political Economy*. Saiz, A. (2010), *Quarterly Journal of Economics*.
 
 ::: {.callout-note appearance="minimal"}
 Anexo bajo licencia CC BY 4.0. Verifique años y volúmenes con la biblioteca institucional antes de citarlos en trabajos propios.

@@ -1,0 +1,182 @@
+\chapter{Por qué la vivienda y el trabajo van juntos}
+
+\section{Cuestiones generales}
+
+Una de las ideas más útiles de la economía urbana es que una vivienda son tres bienes que se venden con un solo precio. Es un \emph{servicio}: espacio y abrigo, que se consumen cada mes. Es un \emph{activo}: para la mayoría de las familias, el único grande, y la garantía de casi toda su deuda. Y es un \emph{domicilio}: una posición desde la cual algunos empleos, escuelas y personas quedan cerca y otros lejos. A la economía laboral le interesan los tres. El servicio compite por el salario con el resto del consumo. El activo cambia la forma de buscar empleo, el riesgo que se acepta y la posibilidad de permitirse perder el trabajo. El domicilio determina en qué mercado laboral se está.
+
+La dependencia corre en los dos sentidos. Los salarios son la fuente de la demanda de vivienda, de modo que un auge local del empleo se convierte, tarde o temprano, en un auge de las rentas. Qué parte del auge llega a los trabajadores y qué parte a los dueños del suelo depende de lo fácil que sea construir. La pérdida de un empleo se convierte en un pago hipotecario omitido. En México el vínculo está escrito en la ley: el trabajador formal del sector privado acumula una subcuenta de vivienda en el INFONAVIT y paga su crédito por nómina, así que perder un empleo formal interrumpe, con un mismo hecho, el ingreso y el mecanismo de pago.
+
+Es tentador concluir que la razón para estudiar juntos los dos mercados es que están \emph{correlacionados}. No es del todo correcto, y conviene ser cuidadosos desde el principio. Dos mercados pueden estar muy correlacionados y entenderse bien por separado (los paraguas y las calles mojadas), y pueden estar poco correlacionados y ser imposibles de entender por separado. La tesis de estas notas es del segundo tipo. Salarios, rentas, empleo y precios se \emph{determinan conjuntamente}: los mismos choques los mueven a todos y cada uno aparece en la ecuación de los demás. La sección \ref{sec:ident} muestra que la determinación conjunta puede producir casi cualquier correlación entre salarios y precios de la vivienda, incluso cero, y los datos de la sección siguiente muestran que no se trata de una curiosidad teórica.
+
+Conviene enumerar los canales que nos ocuparán:
+
+\begin{enumerate}
+\item El canal \emph{espacial}: los trabajadores comparan entre lugares los salarios netos de rentas, por lo que la demanda local de trabajo se capitaliza en parte en el suelo (capítulos 2 y 3).
+\item El canal del \emph{balance}: las hipotecas, los compromisos de gasto y la riqueza en vivienda cambian la oferta de trabajo y el incumplimiento (capítulos 4 y 5).
+\item El canal de los \emph{derechos de propiedad}: la tenencia insegura consume tiempo y esfuerzo que podrían venderse en el mercado (capítulo 6).
+\item El canal de la \emph{movilidad}: comprar y vender viviendas es lento y costoso, por lo que los propietarios buscan empleo de otra manera (capítulos 7 a 9).
+\item El canal de la \emph{formalidad}: el acceso a la vivienda y al crédito formales depende de tener un empleo formal (capítulos 5 y 10).
+\item El canal de la \emph{demanda}: la riqueza en vivienda y la construcción mueven el empleo local a lo largo del ciclo (capítulo 11).
+\end{enumerate}
+
+Al interpretar cualquier hecho sobre vivienda y trabajo, es importante preguntar cuál de estos canales está operando. Sus implicaciones de política son distintas y, a menudo, opuestas.
+
+\section{Algunos hechos}
+
+El cuadro \ref{tab:facts} reúne algunas magnitudes para México. Tres de ellas fijan la agenda. Más de la mitad de los ocupados son informales y están, por tanto, fuera del sistema de nómina con el que se otorga y se paga la mayoría de los créditos. Más de la mitad de las viviendas propias fueron construidas por sus dueños, así que para la familia típica la inversión en vivienda se hace con trabajo y ahorro, por etapas, y no con una hipoteca. Y alquilar es una forma de tenencia minoritaria, lo cual importa porque el inquilino es el trabajador móvil de todos los modelos que siguen.
+
+\begin{table}[htbp]
+\caption{Vivienda y trabajo en México: magnitudes seleccionadas}\label{tab:facts}
+\centering\small\singlespacing
+\begin{tabular}{@{}L{3.55in}rl@{}}
+\toprule
+Hecho & Valor & Periodo \\
+\midrule
+Ocupados en condiciones de informalidad (\%) & 55.7 & oct.\ 2026 \\
+Puestos formales registrados en el IMSS (millones) & 22.8 & junio 2026 \\
+Viviendas propias construidas por sus dueños (\%) & 52.3 & 2025 \\
+Viviendas propias financiadas con crédito INFONAVIT (\%) & 20.5 & 2025 \\
+Viviendas propias financiadas con crédito bancario (\%) & 8.7 & 2025 \\
+Viviendas rentadas (\%) & 16.8 & 2025 \\
+Viviendas rentadas con contrato vigente (\%) & 59.2 & 2025 \\
+Precio mediano entre salario formal anual, estado mediano & 5.7 & junio 2026 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{5.6in}\footnotesize Fuentes: INEGI (ENOE; ENVI con INFONAVIT), IMSS y SHF. Fichas de medición en el Apéndice~B.\end{minipage}
+\end{table}
+
+La figura \ref{fig:f1_1} muestra la relación entre los dos mercados en las 32 entidades. El eje horizontal es el salario medio diario de los puestos formales registrados en el IMSS; el vertical, el precio mediano de las viviendas compradas con crédito hipotecario. La correlación de los logaritmos es 0.38. Es positiva, como cabría esperar, pero imprecisa: un intervalo de confianza por \emph{bootstrap} va de $-0.19$ a $0.69$. Sin la Ciudad de México la correlación es 0.15. Tamaulipas paga salarios formales 30 por ciento mayores que los de Nayarit, y su vivienda mediana cuesta 45 por ciento menos. Si en lugar de niveles miramos tasas de crecimiento, la correlación entre el crecimiento anual de los precios de la vivienda y el de los puestos formales es $-0.29$, es decir, del signo «equivocado».
+
+\fig{f1_1}{Precios de la vivienda y salarios formales en las 32 entidades de México, 2026. La línea continua es el ajuste por mínimos cuadrados (pendiente 0.90, error estándar robusto 0.70); la discontinua excluye la Ciudad de México (pendiente 0.28, error estándar 0.43).}{5.4in}
+
+¿Qué debemos pensar? Una lectura es que en México la vivienda y el trabajo tienen poco que ver. Otra es que salarios y precios son los dos resultados de equilibrio de un sistema con varios choques, y que un diagrama de dispersión de dos variables endógenas no identifica nada. (¿Qué otras razones se le ocurren? Antes de responder, observe quién está incluido en cada eje.) La teoría que sigue ayudará a elegir entre estas lecturas.
+
+\section{El teorema de separación entre vivienda y trabajo}\label{sec:sep}
+
+Empecemos con un caso de referencia en el que la vivienda \emph{no} importa para el trabajo, y establezcámoslo como teorema. Planteamos el modelo en tiempo continuo. Una persona tiene una utilidad instantánea $u(c)$, estrictamente creciente, descuenta el futuro a la tasa $\rho>0$ y vive $T$ periodos, por lo que su objetivo es
+\begin{equation}\label{eq:1obj}
+\max \int_0^T e^{-\rho t}\, u(c(t))\dd t .
+\end{equation}
+Existe un conjunto finito de localidades $\mathcal J$. En el momento $t$, la localidad $j$ ofrece un ingreso laboral $w_j(t)$ y una vivienda estándar que puede rentarse por $R_j(t)$ o comprarse por $P_j(t)$. Cada persona necesita exactamente una vivienda. Sea $\ell(t)\in\mathcal J$ la localidad elegida en $t$, una trayectoria constante por tramos con fechas de cambio $t_1<t_2<\dots$, y sea $\kappa\ge 0$ el costo en recursos de cada mudanza. Por último, $o(t)\in\{0,1\}$ indica si es dueña de la vivienda que ocupa.
+
+Hacemos cuatro supuestos sobre los mercados:
+\begin{enumerate}
+\item[(A1)] Mercados de capital perfectos: cualquiera puede endeudarse y ahorrar a la tasa $r$ con cargo a sus recursos de toda la vida.
+\item[(A2)] Mercados de vivienda perfectos: las viviendas se compran y venden al instante y sin costos de transacción, y el costo neto de mantener una vivienda propia es $(r+\tau+\delta)P_j-\dot P_j$, donde $\tau$ es el impuesto predial y $\delta$ la depreciación y el mantenimiento.
+\item[(A3)] Ausencia de arbitraje entre tenencias: $R_j(t)=(r+\tau+\delta)P_j(t)-\dot P_j(t)$ para todo $j$ y $t$.
+\item[(A4)] La localización solo importa a través de $w_j$ y $R_j$: no hay amenidades, costos de traslado ni acceso al crédito o al empleo que dependa de la tenencia.
+\end{enumerate}
+El supuesto (A3) es la ecuación del costo de uso de \citet{poterba84}, que \citet{hms05} emplean para juzgar si los precios son altos. En tiempo discreto y con una prima de riesgo es la ecuación $R=P\,(i+\tau+\delta+\gamma-g)$ del Lab~0. Con estos supuestos, la restricción presupuestaria de toda la vida es
+\begin{equation}\label{eq:1bc}
+\int_0^T e^{-rt}c(t)\dd t \;\le\; a_0+\int_0^T e^{-rt}\big[w_{\ell(t)}(t)-R_{\ell(t)}(t)\big]\dd t-\sum_{k}e^{-rt_k}\kappa ,
+\end{equation}
+donde $a_0$ es la riqueza inicial, incluido el valor de cualquier vivienda propia en $t=0$.
+
+\begin{theorem}[Separación]\label{th:sep}
+Suponga que se cumplen (A1)--(A4) y que $u$ es estrictamente creciente. Entonces $\{\hat c,\hat\ell,\hat o\}$ resuelve el problema de maximizar \eqref{eq:1obj} sujeto a \eqref{eq:1bc} si y solo si (i) $\hat\ell$ maximiza
+\begin{equation}\label{eq:1pdv}
+Y(\ell)\equiv\int_0^T e^{-rt}\big[w_{\ell(t)}(t)-R_{\ell(t)}(t)\big]\dd t-\sum_k e^{-rt_k}\kappa ,
+\end{equation}
+y (ii) $\hat c$ maximiza \eqref{eq:1obj} sujeto a \eqref{eq:1bc} dado $\hat\ell$. Cualquier trayectoria de tenencia $\hat o$ es óptima.
+\end{theorem}
+
+\begin{proof}
+Por (A3), en cada instante quien es dueña de una vivienda de valor $P_j$ renuncia exactamente a $R_j$, de modo que $o$ no aparece en \eqref{eq:1bc} y cualquier trayectoria de tenencia es compatible con un par $(c,\ell)$ dado. Para la parte «solo si», suponga que $\hat\ell$ no maximiza \eqref{eq:1pdv}. Entonces existe $\ell'$ con $Y(\ell')-Y(\hat\ell)=\varepsilon>0$. Siga $\ell'$ y consuma $\hat c(t)+\eta$, con $\eta=\varepsilon r/(1-e^{-rT})$. El valor presente del consumo adicional es $\varepsilon$, por lo que el plan satisface \eqref{eq:1bc}, y es estrictamente preferido porque $u$ es estrictamente creciente. Esto contradice la optimalidad de $\hat\ell$. La condición (ii) es entonces inmediata. Para la parte «si», sea $\hat\ell$ un maximizador de $Y$ y sea $\hat c$ óptimo dado $\hat\ell$. Todo plan $(c',\ell')$ estrictamente preferido debe violar \eqref{eq:1bc} evaluada en $\hat\ell$, de modo que el valor presente de $c'$ supera $a_0+Y(\hat\ell)\ge a_0+Y(\ell')$ y el plan no es factible.
+\end{proof}
+
+La intuición es sencilla. Con mercados perfectos, una vivienda en una ciudad es solo el precio que se paga por trabajar en ella. La trabajadora va a donde el salario neto de ese precio sea mayor en valor presente y después decide cómo repartir el consumo en el tiempo y si llamarse propietaria o inquilina. Una implicación inmediata merece enunciarse aparte.
+
+\begin{corollary}\label{cor:irrel}
+En las condiciones del teorema \ref{th:sep}, dos trabajadores con las mismas oportunidades de ingreso laboral eligen las mismas localidades y los mismos empleos, sin importar su riqueza $a_0$, sus preferencias $u$ y $\rho$, si son propietarios o inquilinos, ni cuánto deben.
+\end{corollary}
+
+Pocas afirmaciones de estas notas son más claramente falsas como descripción de México. Por eso mismo el teorema es útil: cada falla señala un supuesto. Las amenidades y la escasez de suelo rompen (A4) y llevan al capítulo 2. La distancia lo rompe de nuevo en el capítulo 3. Los compromisos y la deuda rompen (A1) en los capítulos 4 y 5. Los títulos inseguros implican que (A2) no se cumple, pues la vivienda no puede venderse y puede perderse cuando su ocupante está fuera (capítulo 6). La búsqueda en los mercados de vivienda y de trabajo rompe (A2) en los capítulos 7 a 9. El crédito que depende de la formalidad rompe (A1) y (A4) a la vez en el capítulo 10. (El teorema supuso además una vivienda por persona de tamaño fijo. ¿Qué cambia si la utilidad es $u(c,h)$ y puede elegirse $h$? Véase el ejercicio \ref{ex:1h}.)
+
+\section{Un modelo de dos periodos de mudanza con restricciones de crédito}
+
+Retrocedamos ahora a un modelo de dos periodos que muestra qué ocurre cuando falla (A1). En el periodo 1 una trabajadora tiene recursos $y$. Puede quedarse o pagar $\kappa$ y mudarse. El costo $\kappa$ incluye el transporte, las semanas de búsqueda y, por lo general la parte más grande, el depósito y la renta por adelantado. En el periodo 2 recibe un salario neto de renta de $n_0=w_0-R_0$ si se quedó y de $n_1=w_1-R_1$ si se mudó, con $\Delta\equiv n_1-n_0>0$. La utilidad es $\ln c_1+\ln c_2$.
+
+Con crédito perfecto, mudarse es una inversión y, por la lógica del teorema \ref{th:sep}, se hace si y solo si eleva el valor presente de los recursos:
+\begin{equation}\label{eq:1perfect}
+\kappa\le\frac{\Delta}{1+r}.
+\end{equation}
+Los recursos $y$ no aparecen en esta condición.
+
+Suponga ahora que puede ahorrar pero no endeudarse, y concentrémonos en quienes no querrían ahorrar, es decir, quienes tienen $(1+r)y\le n_0$. Las utilidades de mudarse y de quedarse son $\ln(y-\kappa)+\ln n_1$ y $\ln y+\ln n_0$. Al compararlas, se muda si y solo si
+\begin{equation}\label{eq:1constr}
+\kappa\le y\,\frac{\Delta}{n_1}.
+\end{equation}
+
+\begin{proposition}\label{pr:move}
+Para todos los trabajadores con $(1+r)y\le n_0$, la condición \eqref{eq:1constr} es estrictamente más exigente que \eqref{eq:1perfect}. Entre ellos, la probabilidad de mudarse es creciente en $y$, aunque la ganancia de hacerlo no lo es.
+\end{proposition}
+\begin{proof}
+Como $y\le n_0/(1+r)<n_1/(1+r)$, se tiene $y\Delta/n_1<\Delta/(1+r)$. La segunda afirmación se sigue de que el lado derecho de \eqref{eq:1constr} es creciente en $y$ y el de \eqref{eq:1perfect} no depende de $y$.
+\end{proof}
+
+\fig{f1_2}{La mudanza con y sin crédito. En la región sombreada mudarse eleva el ingreso de toda la vida, pero la trabajadora no puede pagarlo. Parámetros ilustrativos: $n_0=1$, $n_1=1.4$, $r=0.05$.}{4.7in}
+
+La figura \ref{fig:f1_2} dibuja los dos umbrales. La región sombreada contiene las mudanzas que son eficientes pero no ocurren. Observe que la vivienda entra dos veces: una renta alta $R_1$ en el destino reduce la ganancia $\Delta$, lo cual es eficiente, y un depósito grande eleva $\kappa$, lo cual no lo es. Una política que reduzca los depósitos, por ejemplo una garantía pública de alquiler, actúa sobre el segundo margen aunque no modifique en nada las rentas.
+
+Hay una implicación más. Si cae el salario en el origen, $\Delta$ aumenta y, con crédito perfecto, la migración crece. Con la restricción, si el mismo choque reduce también $y$, la migración puede caer. (¿Puede encontrar la condición?) La pobreza puede retener a las personas justo cuando más necesitan irse.
+
+\section{Evidencia sobre movilidad y restricciones}
+
+¿Hay evidencia de que la condición \eqref{eq:1constr}, y no \eqref{eq:1perfect}, describe la decisión? Una regresión de la migración sobre el ingreso ayuda poco, por la misma razón por la que una regresión de la escolaridad sobre el ingreso de los padres no identifica restricciones de crédito: las familias con más recursos difieren en muchas otras cosas, incluido su rendimiento de mudarse. Los experimentos son más informativos. \citet{bcm14} ofrecieron pequeños incentivos a hogares rurales de Bangladesh, condicionados a migrar por temporada a la ciudad, y encontraron que una cantidad modesta bastaba para inducir a muchos; buena parte de ellos volvió a ir en años posteriores sin el incentivo. Es difícil conciliar esto con \eqref{eq:1perfect}, salvo que las personas no conocieran su rendimiento.
+
+Una segunda línea arma las piezas en un modelo estructural. \citet{bm19} separan, para Indonesia, dos razones por las que los salarios difieren entre lugares: los costos de moverse y las diferencias de amenidades que deben compensarse. Estiman que eliminar todas las barreras elevaría la productividad del trabajo 22 por ciento, y que reducir los costos de migrar al nivel de Estados Unidos la elevaría 7 por ciento. La distinción nos importa. Una brecha salarial por amenidades es un precio de equilibrio y no hay nada que corregir; una brecha por costos de mudanza es una distorsión. La vivienda contribuye a ambas. \citet{imbert} documentan, para la India rural, que los costos no monetarios de vivir en la ciudad, de los que la vivienda es un componente natural, son una parte importante de por qué la gente no va a pesar de las grandes ganancias salariales.
+
+\section{El problema de identificación}\label{sec:ident}
+
+Podemos volver ahora a la figura \ref{fig:f1_1}. Considere la versión más simple del equilibrio espacial que el capítulo 2 desarrolla por completo. Las ciudades difieren en productividad $A_j$ y en amenidades $a_j$. Las empresas producen con rendimientos constantes usando solo trabajo, por lo que la competencia implica $\ln w_j=A_j$. Los trabajadores son móviles, gastan una fracción $s$ de su ingreso en vivienda y deben estar igual de bien en todas partes: $\ln w_j-s\ln r_j+a_j=\bar v$. Por tanto,
+\begin{equation}\label{eq:1sys}
+\ln w_j=A_j,\qquad \ln r_j=\frac{A_j+a_j-\bar v}{s}.
+\end{equation}
+
+\begin{proposition}\label{pr:corr}
+Suponga que $A_j$ y $a_j$ tienen varianzas $\sigma_A^2$ y $\sigma_a^2$ y covarianza $\sigma_{Aa}$. Entonces la pendiente de una regresión de $\ln r$ sobre $\ln w$ es
+\begin{equation}\label{eq:1slope}
+b=\frac1s\left(1+\frac{\sigma_{Aa}}{\sigma_A^2}\right),
+\end{equation}
+y, si $\sigma_{Aa}=0$, la correlación entre $\ln w$ y $\ln r$ es
+\begin{equation}\label{eq:1corr}
+\operatorname{corr}(\ln w,\ln r)=\frac{\sigma_A}{\sqrt{\sigma_A^2+\sigma_a^2}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+De \eqref{eq:1sys}, $\operatorname{cov}(\ln w,\ln r)=(\sigma_A^2+\sigma_{Aa})/s$ y $\operatorname{var}(\ln r)=(\sigma_A^2+\sigma_a^2+2\sigma_{Aa})/s^2$. Al dividir se obtienen las dos expresiones.
+\end{proof}
+
+En esta economía la vivienda y el trabajo no podrían estar más ligados: cada peso de productividad local termina, completo, en las rentas. Y aun así la correlación puede tomar cualquier valor entre cero y uno, según cuánto varíen las amenidades en relación con la productividad. La correlación dice algo sobre la \emph{mezcla de choques}, no sobre la fuerza del vínculo.
+
+Podemos llevar el ejercicio un poco más lejos con los números de México. Con una participación de la vivienda de $s=0.3$, la ecuación \eqref{eq:1slope} predice una pendiente de 3.3 cuando productividad y amenidades no están relacionadas. La pendiente estimada es 0.90, con un error estándar grande. Tomado al pie de la letra, el modelo necesita $\sigma_{Aa}/\sigma_A^2=0.3\times0.90-1=-0.73$: los estados productivos tendrían que ser poco atractivos. No es absurdo, pues los estados industriales del norte pagan bien y no son destino de vacaciones, mientras que Nayarit, Yucatán y Baja California Sur sí lo son. Pero hay al menos otras tres explicaciones, y una lectura honesta las conserva todas:
+\begin{enumerate}
+\item \emph{Medición.} El salario es el de los puestos formales privados y el precio es el de las viviendas compradas con hipoteca. Los trabajadores informales y las viviendas autoconstruidas, mayoría en varios estados, no aparecen en ninguno de los dos ejes.
+\item \emph{Composición.} El modelo compara al \emph{mismo} trabajador en dos lugares. Los datos comparan promedios de trabajadores distintos en industrias distintas.
+\item \emph{Oferta.} En \eqref{eq:1sys} el suelo es fijo y las viviendas son idénticas. Donde el suelo abunda, como en buena parte del norte, un aumento de la demanda se convierte en más casas y no en precios más altos.
+\end{enumerate}
+El capítulo 2 introduce la tercera en detalle. Las dos primeras nos acompañarán a lo largo de las notas, porque no son molestias de los datos: son la estructura dual de los mercados de trabajo y de vivienda de América Latina.
+
+La lección general es que las regresiones de precios sobre salarios, o de empleo sobre precios, no tienen interpretación causal a menos que podamos decir qué choque mueve a ambos. La mayor parte de la evidencia que se revisa en estas notas es de uno de tres tipos: un choque a la demanda de trabajo plausiblemente ajeno a las amenidades locales, combinado con diferencias en la oferta de vivienda; un sorteo o una regla que cambia la vivienda de algunos trabajadores y no la de otros, o un modelo estructural que usa las propias condiciones de equilibrio.
+
+\section{Plan de las notas}
+
+La parte 1 estudia el equilibrio conjunto en el espacio, con pocas fricciones. La parte 2 pasa al hogar: oferta de trabajo, deuda y derechos de propiedad. La parte 3 introduce la búsqueda en ambos mercados y pregunta si la propiedad de la vivienda eleva el desempleo y qué hace la informalidad con estas conclusiones. La parte 4 aborda el ciclo económico, la política y la frontera. Dejamos fuera muchos temas importantes. Los más evidentes son la formación de hogares, la vivienda y la fecundidad, la segregación y la escuela, y la economía política del uso del suelo, que merecen sus propias notas.
+
+\exercises
+\begin{exercise}\label{ex:1h}
+Sea la utilidad $u(c,h)$, con $h$ elegida a una renta $R_j$ por unidad. Muestre que la localidad que maximiza el ingreso neto de una canasta fija $\bar h$ no tiene por qué ser óptima, y que el corolario \ref{cor:irrel} falla respecto de las preferencias aunque se cumplan (A1)--(A4). ¿Con qué preferencias sobrevive respecto de la riqueza?
+\end{exercise}
+\begin{exercise}
+En el modelo con la restricción \eqref{eq:1constr}, suponga que el salario de origen cae en $\epsilon$ y los recursos del primer periodo en $\phi\epsilon$. Encuentre la condición sobre $\phi$ para que la migración caiga.
+\end{exercise}
+\begin{exercise}
+Un gobierno puede (a) subsidiar las rentas en el destino con $\sigma$ por periodo o (b) garantizar depósitos, reduciendo $\kappa$ en $\sigma/(1+r)$. Ambas opciones cuestan lo mismo por persona que se muda. Compare el número de mudanzas adicionales con cada política en función de $y$.
+\end{exercise}
+\begin{exercise}\label{ex:1corr}
+Con \eqref{eq:1corr}, encuentre la razón $\sigma_a^2/\sigma_A^2$ que implica una correlación de 0.38 y una de 0.15. Muestre después que el error de medición clásico en $\ln w$ reduce la pendiente y la correlación, y explique por qué no puede distinguirse de las amenidades con estos datos.
+\end{exercise}
+\begin{exercise}
+(Datos.) Reproduzca la figura \ref{fig:f1_1} con \texttt{code/mx\_states\_2026q2.csv}. Sustituya el salario medio por el ingreso por hora de la ENOE para todos los ocupados con secundaria. ¿Sobre cuál de las tres explicaciones de la sección \ref{sec:ident} informa la comparación?
+\end{exercise}

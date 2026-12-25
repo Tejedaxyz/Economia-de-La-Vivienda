@@ -1,0 +1,104 @@
+\chapter{Propiedad de la vivienda, movilidad y desempleo}
+
+¿La propiedad de la vivienda causa desempleo? La pregunta suena extraña, pues en casi todas partes los propietarios están desempleados con menos frecuencia que los inquilinos. \citet{oswald96} observó, sin embargo, que los países y regiones con más propietarios tienen más desempleo, y conjeturó que la propiedad era una causa importante del desempleo elevado en Europa. Este capítulo usa los modelos de los capítulos 7 y 8 para entender cómo pueden ser ciertos los dos hechos y qué dice la evidencia.
+
+\section{La conjetura}
+
+El argumento tiene una parte micro y una macro. La parte micro es la proposición \ref{pr:7ten}: los propietarios son menos móviles y rechazan empleos lejanos. La parte macro sostiene que esto perjudica a \emph{todos}. Si las empresas esperan que muchos de los trabajadores que encuentren no acepten, crean menos empleos. Además, más propietarios significan menos vivienda en alquiler para quienes quieren mudarse, traslados más largos y, quizá, más oposición a nuevos desarrollos.
+
+La parte micro puede examinarse comparando personas. La parte macro no: es una externalidad, y comparar a propietarios e inquilinos que viven en el mismo lugar la elimina por construcción. Es un problema muy común en el trabajo aplicado. Una regresión con datos individuales y efectos fijos de lugar responde una pregunta; una regresión con datos agregados responde otra, y no hay contradicción si las respuestas tienen signos distintos.
+
+\section{Un modelo con empleos locales y lejanos}
+
+Hay una medida unitaria de trabajadores, de los cuales una fracción $o$ es propietaria. Trabajadores y vacantes se encuentran al azar con una función de emparejamiento $x(u,v_\ell)$ de rendimientos constantes; la estrechez del mercado laboral es $\theta=v_\ell/u$, las vacantes se llenan con tasa $q(\theta)$ y los trabajadores encuentran empleos con tasa $f(\theta)=\theta q(\theta)$. Una fracción $\varphi$ de los encuentros corresponde a un empleo lejano. Los inquilinos aceptan todos los empleos. Los propietarios rechazan los lejanos, pero buscan empleos locales con una intensidad $\xi\ge1$ veces la de los inquilinos, en línea con las partes (ii) y (iii) de la proposición \ref{pr:7ten}. Las tasas de salida del desempleo son
+\begin{equation}\label{eq:9haz}
+h_r=f(\theta),\qquad h_o=\xi(1-\varphi)f(\theta),
+\end{equation}
+y, con una tasa de separación $\delta$, la tasa de desempleo de cada grupo es $u_i=\delta/(\delta+h_i)$.
+
+Del lado de la empresa, un empleo produce $y$ y una vacante cuesta $\gamma_0$. Un encuentro termina en contratación con probabilidad $\bar a(o)=1-\varphi o$ (dejamos de lado el efecto de la intensidad de búsqueda en la composición de los desempleados). Los salarios siguen la regla habitual, $w=(1-\beta)z+\beta(y+\gamma_0\theta)$. La libre entrada da
+\begin{equation}\label{eq:9free}
+\frac{\gamma_0}{q(\theta)}=(1-\varphi o)\,\frac{(1-\beta)(y-z)-\beta\gamma_0\theta}{r+\delta}.
+\end{equation}
+
+\begin{proposition}[Efectos micro y macro de la propiedad]\label{pr:9osw}
+(i) Los propietarios tienen menos desempleo que los inquilinos si y solo si $\xi(1-\varphi)>1$. (ii) Un aumento de la tasa de propiedad reduce la estrechez del mercado laboral y eleva la tasa de desempleo de \emph{ambos} grupos. (iii) El efecto sobre el desempleo agregado,
+\begin{equation}\label{eq:9dec}
+\frac{d\bar u}{do}=\underbrace{(u_o-u_r)}_{\text{composición}}+\underbrace{o\,\frac{du_o}{do}+(1-o)\frac{du_r}{do}}_{\text{externalidad}\,>\,0},
+\end{equation}
+tiene signo ambiguo cuando los propietarios tienen menos desempleo.
+\end{proposition}
+\begin{proof}
+La parte (i) se sigue de \eqref{eq:9haz}. Para (ii), el lado izquierdo de \eqref{eq:9free} es creciente en $\theta$ y el derecho decreciente, y un aumento de $o$ desplaza hacia abajo el lado derecho, de modo que $\theta$ cae. Ambas tasas de salida son proporcionales a $f(\theta)$. La parte (iii) es la derivada de $\bar u=ou_o+(1-o)u_r$.
+\end{proof}
+
+\fig{f9_1}{Propiedad y desempleo en el modelo. A la izquierda los propietarios buscan con la misma intensidad que los inquilinos ($\xi=1$); a la derecha buscan con más intensidad cerca de casa ($\xi=1.75$). Parámetros ilustrativos: $\varphi=0.35$, $y=1$, $z=0.6$, $\gamma_0=0.35$, $r=0.004$, $\delta=0.02$, $\beta=0.5$, $x=0.5u^{1/2}v_\ell^{1/2}$, mensuales.}{5.8in}
+
+La proposición concilia los dos hechos: una persona puede tener menos probabilidad de estar desempleada porque es propietaria, en una región donde todos tienen más probabilidad de estarlo porque hay muchos propietarios.
+
+¿Es grande la externalidad? La figura \ref{fig:f9_1} sugiere que, solo por la creación de vacantes, no. Cuando la propiedad pasa de 20 a 70 por ciento, el desempleo de los inquilinos sube apenas de 3.78 a 3.82 por ciento. En el panel derecho domina la composición y el desempleo agregado \emph{cae}. Las empresas no reducen mucho las vacantes, porque los empleos que rechazan los propietarios los toman otros. Este resultado negativo es útil. Si se encuentran efectos grandes de la propiedad en datos agregados, este mecanismo no basta como explicación, y hay que buscar otros o sospechar de la identificación.
+
+\section{Liquidez de la vivienda y movilidad laboral}
+
+En el modelo anterior $\varphi$ era constante. Pero que una propietaria acepte un empleo lejano depende de cuán fácil le resulte vender su vivienda, y esto depende de las condiciones locales. De \eqref{eq:8price}, el costo esperado de vender es
+\begin{equation}\label{eq:9K}
+K_o(\theta_h)=K_0+\frac{rk+c}{q(\theta_h)},
+\end{equation}
+donde $\theta_h$ es la estrechez del mercado de vivienda y $K_0$ son los demás costos.
+
+\begin{proposition}\label{pr:9liq}
+Considere un choque negativo a la demanda local de trabajo que reduce la llegada de hogares, de modo que $\theta_h$ cae en el corto plazo. Entonces $K_o$ sube, y suben el umbral $\hat x_o=(r+\delta)K_o/t$ y el salario de reserva de los propietarios para empleos lejanos. La movilidad de los propietarios cae cuando la ganancia de mudarse es mayor.
+\end{proposition}
+\begin{proof}
+$q$ es creciente, así que $K_o$ aumenta cuando cae $\theta_h$. El resto se sigue de la demostración de la parte (iii) de la proposición \ref{pr:7ten}.
+\end{proof}
+
+El mercado de vivienda actúa así como un impuesto a irse que sube en las recesiones locales, justo cuando irse es más valioso. \citet{hle12} analizan esta interacción en un modelo de equilibrio general con búsqueda en ambos mercados, varias ciudades y construcción endógena. Los propietarios aceptan ofertas de otras ciudades con menor frecuencia que los inquilinos. Calibrado para Estados Unidos, el modelo predice un efecto pequeño de la propiedad sobre el desempleo agregado en tiempos normales, pero económicamente significativo cuando el desempleo es alto. \citet{karahan19} estudian la caída de la vivienda en la Gran Recesión con una lógica similar, y \citet{rupert} explican con fricciones de vivienda parte de las diferencias de movilidad y desempleo entre Europa y Estados Unidos.
+
+\section{Evidencia}
+
+El cuadro \ref{tab:9} resume los estudios más conocidos. Compare la unidad de observación con el signo.
+
+\begin{table}[htbp]
+\caption{Propiedad de la vivienda y desempleo: evidencia seleccionada}\label{tab:9}
+\centering\small\singlespacing
+\begin{tabular}{@{}L{1.65in}L{1.45in}L{2.5in}@{}}
+\toprule
+Estudio & Unidad y lugar & Resultado \\
+\midrule
+\citet{oswald96} & Países y regiones & Correlación positiva entre propiedad y desempleo \\[2pt]
+\citet{munch06} & Personas, Dinamarca & Menor movilidad geográfica, pero mayor tasa total de salida del desempleo de los propietarios \\[2pt]
+\citet{coulson09} & Personas y zonas, Estados Unidos & Signos distintos según el resultado y el nivel de agregación \\[2pt]
+\citet{bo13} & Estados, Estados Unidos & A los aumentos de la propiedad les siguen, con rezagos largos, aumentos del desempleo \\[2pt]
+\citet{laamanen17} & Regiones y personas, Finlandia & Usa la desregulación de las rentas como fuente de variación; distingue los efectos sobre los propietarios de los efectos sobre la región \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\citet{bo13} estiman una elasticidad mayor que uno entre la tasa de propiedad de un estado y su desempleo posterior. No afirman que los propietarios estén más desempleados; hablan expresamente de externalidades, y documentan menor movilidad, traslados más largos y menos empresas nuevas en los estados con más propietarios. La principal objeción es que la propiedad y el desempleo pueden responder, con rezagos distintos, a un tercer factor, como el declive industrial. Un estado que declina pierde inquilinos jóvenes y su tasa de propiedad sube: la proposición \ref{pr:asym} con otra variable dependiente. La desregulación del mercado finlandés de alquiler que usa \citet{laamanen17} es una fuente de variación más creíble, porque cambió la tasa de propiedad por razones ajenas al empleo local.
+
+\section{¿Es relevante la conjetura para América Latina?}
+
+En México alrededor de dos tercios de las viviendas son propias, según la ENVI, y el desempleo abierto es bajo. Una regresión entre países lo colocaría como contraejemplo. Pero no es una prueba, por tres razones.
+
+Primera, el ajuste ante un mal choque en un mercado laboral dual no es el desempleo sino la informalidad. La variable dependiente relevante es el empleo formal, o la calidad del emparejamiento entre trabajador y empleo. Una propietaria inmóvil en un pueblo en declive no aparece como desempleada: abre un puesto frente a su casa. Su vivienda es también su lugar de negocio, una complementariedad entre propiedad y autoempleo que los modelos de los países ricos no consideran.
+
+Segunda, la propiedad es distinta. A menudo se hereda, la construye la familia en un lote compartido, sin hipoteca y sin escritura. El costo $K_o$ no proviene de un crédito con tasa baja, sino de la imposibilidad de vender a un precio razonable y de perder la red familiar de al lado. \citet{barnhardt17} miden el valor de esa red en una ciudad de la India: 14 años después de un sorteo de vivienda, los ganadores, a quienes se ofrecieron mejores viviendas en la periferia, reportaban más aislamiento y menos seguro informal, y muchos se habían ido o nunca las ocuparon.
+
+Tercera, el mercado de alquiler es pequeño y en buena parte carece de contratos: en México se renta 17 por ciento de las viviendas y cuatro de cada diez de ellas no tienen contrato vigente. La alternativa a la propiedad para un trabajador móvil no es un sector profesional de alquiler, sino un cuarto en casa de un pariente.
+
+Una reformulación adecuada para la región sería la siguiente: \emph{la propiedad informal reduce la movilidad geográfica hacia los empleos formales, y la pequeñez del mercado de alquiler extiende el efecto a quienes no son propietarios}. La ENOE es un panel rotatorio de viviendas y pierde a quienes se mudan, de modo que por sí sola no puede ponerla a prueba. Sí podría hacerlo la combinación de la pregunta censal sobre residencia cinco años antes con la tenencia, y de registros del IMSS que siguen a los trabajadores entre municipios.
+
+\exercises
+\begin{exercise}
+Deduzca la condición sobre $\xi$, $\varphi$ y los parámetros de \eqref{eq:9free} con la que $d\bar u/do>0$ aunque $u_o<u_r$, cerca de $o=0$.
+\end{exercise}
+\begin{exercise}\label{ex:9fe}
+Una investigadora estima una regresión del desempleo individual sobre la tenencia y sobre la tasa de propiedad del municipio, sin efectos fijos municipales. Interprete los dos coeficientes con la proposición \ref{pr:9osw}. ¿Qué variables omitidas amenazan a cada uno?
+\end{exercise}
+\begin{exercise}
+Con \eqref{eq:9K}, discuta el efecto sobre el desempleo regional de un fondo nacional que compra las viviendas de los trabajadores que se mudan por un empleo, al precio medio de los últimos tres años. ¿Quién asume el riesgo?
+\end{exercise}
+\begin{exercise}
+Reconsidere la proposición \ref{pr:9liq} cuando la propietaria puede rentar la vivienda anterior en lugar de venderla. ¿Qué instituciones determinan si esta opción es valiosa en México?
+\end{exercise}

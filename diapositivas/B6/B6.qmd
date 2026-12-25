@@ -1,0 +1,224 @@
+---
+title: "B6 · Búsqueda, movilidad y desempleo"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 14, sesiones 27–28"
+---
+
+```{python}
+#| include: false
+import sys, warnings
+from pathlib import Path
+RAIZ = Path.cwd().resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
+warnings.filterwarnings("ignore")
+import figuras_curso as F
+from vivienda.graficas import estilo
+estilo()
+(RAIZ / "figuras").mkdir(exist_ok=True)
+for n in ['B6_aceptacion.png', 'B6_tenencia.png', 'B6_micro_macro.png']:
+    F.FIGURAS[n](RAIZ / "figuras" / n)
+```
+
+## Pregunta de la unidad
+
+::: {.pregunta}
+¿Tener casa propia dificulta encontrar trabajo?
+:::
+
+1. Resolver la **búsqueda de empleo** de quien ya tiene un domicilio.
+2. Explicar por qué el **precio de una vivienda** incluye el costo de venderla.
+3. Distinguir el efecto **micro** de la propiedad de su efecto **macro**.
+4. Decidir qué diseño identifica cada uno, y qué falta para medirlo en México.
+
+Sesión 27: *Lecciones*, capítulo 7 y capítulo 8 (secciones 1 y 2). Sesión 28: capítulo 9.
+
+## Vender y buscar empleo son el mismo problema
+
+La propietaria recibe ofertas $p\sim F$ y mantener la casa vacía le cuesta $c$ por periodo:
+
+$$
+(1-\beta)\,p^* + c = \beta\int_{p^*}^{\bar p}(p-p^*)\,dF(p)
+$$
+
+- Izquierda: costo de esperar un periodo más. Derecha: ganancia esperada de esperar.
+- Una desempleada **cobra** mientras busca; la dueña de una casa vacía **paga**.
+- Quien pierde el empleo y no tiene ahorros vende antes y más barato: el mercado laboral **selecciona a los vendedores**.
+
+## Aceptar un empleo cuando se tiene casa
+
+Una oferta es un salario y una distancia, $(w,x)$. Se puede viajar a diario, $tx$, o pagar $K$ una vez y mudarse:
+
+$$
+\omega^*(K) = b + \frac{\lambda}{r+\delta}\;E\max\big\{\,w-\min\{tx,\,(r+\delta)K\}-\omega^*(K),\;0\,\big\}
+$$
+
+- Se acepta si el salario neto del costo de la distancia supera $\omega^*$.
+- Se muda quien acepta un empleo más lejano que $\hat x=(r+\delta)K/t$.
+- Los propietarios tienen una $K$ mayor: para mudarse deben **vender**.
+
+## Dos fuerzas opuestas
+
+![](../../figuras/B6_aceptacion.png){height="670px"}
+
+## ¿Cuál domina? Un ejemplo numérico
+
+| | Inquilina, K = 5 | Propietaria, K = 30 | Propietaria anclada, K = 60 |
+|---|---:|---:|---:|
+| Acepta ofertas cercanas, $x<0.25$ | 23% | 33% | 33% |
+| Acepta ofertas lejanas, $x>0.75$ | 22% | 5% | 0% |
+| Salida mensual del desempleo | 0.112 | 0.077 | 0.069 |
+| Tasa de desempleo | 15.2% | 20.7% | 22.4% |
+
+[K en salarios medios mensuales; parámetros ilustrativos, no calibrados a ningún país. El laboratorio reproduce este cuadro.]{.nota}
+
+::: {.fragment .caja}
+Aquí la propiedad eleva el desempleo porque las ofertas lejanas son tan frecuentes como las cercanas. Si casi todas fueran locales, el signo cambiaría: **la teoría sola no lo decide**.
+:::
+
+## ¿Qué hay en el costo de mudarse?
+
+1. **Transacción**: impuestos, notario, registro, agentes.
+2. **Tiempo de venta**: depende del estado del mercado local.
+3. **Capital neto**: si la deuda supera al precio, hay que pagar la diferencia.
+4. **Anclaje por la tasa**: mudarse es renunciar a un crédito barato.
+
+$$
+\Delta K = B\left[1-\frac{A(i_0)}{A(i_1)}\right],\qquad A(i)=\frac{i}{1-(1+i)^{-T}}
+$$
+
+De 4% a 7% con 25 años por pagar se pierde **25% del saldo**; de 9% a 11.6% con 20 años, **16%**.
+
+## Búsqueda en el mercado de vivienda
+
+Compradores y viviendas en venta se encuentran con fricciones; $\theta$ es el número de compradores por vivienda y los constructores entran hasta que $V=k$:
+
+$$
+p = k + \frac{rk+c}{q(\theta)}
+$$
+
+::: {.plano}
+**Precio = costo de reposición + costo esperado de vender.** Sin fricciones, $p=k$: el largo plazo de los cuatro cuadrantes (unidad A1).
+:::
+
+- El segundo término es también parte de $K$: en un mercado frío cuesta más irse, justo cuando más conviene.
+- Vacancia **friccional** (hace posibles las mudanzas) no es lo mismo que vacancia **estructural** (vivienda mal ubicada).
+
+## Evidencia sobre personas
+
+- **Dinamarca, Munch, Rosholm y Svarer (2006)**: los propietarios se mudan menos por trabajo, pero encuentran antes empleos locales. Domina lo segundo.
+- **Estados Unidos, Fonseca y Liu (2024)**: el anclaje por la tasa hipotecaria reduce las mudanzas y debilita la respuesta a oportunidades de empleo en otras zonas.
+- **Capital negativo**: Ferreira, Gyourko y Tracy (2010) hallan menos movilidad; Schulhofer-Wohl (2012), con la misma encuesta y otro tratamiento de las mudanzas, no la encuentra.
+
+::: {.fragment .caja}
+El desacuerdo sobre el capital negativo es de **medición**, no de teoría.
+:::
+
+## La conjetura de Oswald
+
+- Los propietarios están desempleados con **menos** frecuencia que los inquilinos.
+- Las regiones y países con más propietarios tenían **más** desempleo (Oswald, 1996).
+
+¿Pueden ser ciertas las dos cosas?
+
+::: {.fragment .plano}
+**Micro**: ¿qué le pasa a una persona por ser propietaria? Se responde comparando personas de un mismo lugar.
+
+**Macro**: ¿qué les pasa a *todos* cuando hay más propietarios? Comparar personas del mismo lugar elimina ese efecto por construcción.
+:::
+
+## Un modelo con empleos cercanos y lejanos
+
+Una fracción $\varphi$ de los encuentros es lejana y los propietarios la rechazan; a cambio buscan $\xi$ veces más cerca de casa:
+
+$$
+h_r=f(\theta),\qquad h_o=\xi(1-\varphi)f(\theta)
+$$
+
+Las vacantes entran hasta que su costo iguala al beneficio, y cada rechazo lo reduce:
+
+$$
+\frac{\gamma_0}{q(\theta)}=(1-\varphi o)\,\frac{(1-\beta)(y-z)-\beta\gamma_0\theta}{r+\delta}
+$$
+
+$$
+\frac{d\bar u}{do}=\underbrace{(u_o-u_r)}_{\text{composición}}+\underbrace{o\,\frac{du_o}{do}+(1-o)\,\frac{du_r}{do}}_{\text{externalidad}\,>\,0}
+$$
+
+## La externalidad de vacantes es pequeña
+
+![](../../figuras/B6_tenencia.png){height="430px"}
+
+Si la propiedad pasa de 20 a 70%, el desempleo de los inquilinos sube solo de 3.78 a 3.82%. Si los datos agregados muestran un efecto grande, este mecanismo **no basta**: hay que buscar otro o dudar de la identificación.
+
+## ¿Qué identifica cada diseño?
+
+| Diseño | Qué mide | Amenaza principal |
+|---|---|---|
+| Personas, con efectos fijos de lugar | Efecto micro | Quién se vuelve propietario |
+| Regiones en corte transversal | Macro + confusión | Regiones en declive pierden inquilinos jóvenes |
+| Panel de estados con rezagos (Blanchflower y Oswald, 2013) | Asociación dinámica | Un tercer factor con rezagos distintos |
+| Reforma del alquiler (Laamanen, 2017) | Macro y micro por separado | Que la reforma afecte al empleo por otra vía |
+
+## Micro negativo, macro positivo
+
+![](../../figuras/B6_micro_macro.png){height="480px"}
+
+En este mundo simulado los propietarios tienen **menos** desempleo que sus vecinos inquilinos, y aun así una región con más propietarios tiene **más**. Las vacantes son caras a propósito, para que la externalidad se vea.
+
+## ¿Y en México?
+
+- **Tenencia (ENVI 2026)**: 66.7% de las viviendas son propias y 16.8% rentadas; 59.2% de las rentadas tiene contrato vigente.
+- **La respuesta a un mal choque es la informalidad**, no el desempleo abierto: conviene mirar la entrada al empleo formal (F/I/U/N).
+- **Aquí $K$ probablemente no viene de la tasa**: 52.3% de las viviendas propias fue construida por sus dueños, y sin escritura no hay comprador con hipoteca (unidad B4).
+
+::: {.fragment .caja}
+**Hipótesis por probar**: la propiedad informal aleja de los empleos formales, y un mercado de alquiler pequeño extiende el efecto a quien no es propietario. La ENOE sigue viviendas, no personas: pierde a quien se muda.
+:::
+
+## Laboratorio B6
+
+:::: {.columns}
+::: {.column width="55%"}
+**`labs/labB6_busqueda.ipynb`**
+
+Reproduce el cuadro numérico y la figura de tenencia, recupera las tasas de salida con duraciones censuradas y separa el efecto micro del macro con un instrumento.
+
+[Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
+:::
+::: {.column width="45%"}
+Ejercicio de laboratorio · insumo del proyecto final
+
+```bash
+jupyter lab labs/labB6_busqueda.ipynb
+```
+
+Derivaciones: **anexo matemático**, sección 16.
+:::
+::::
+
+## Lecturas de B6 {.smaller}
+
+**Obligatorias**
+
+- González Tejeda, L. (2026). *Lecciones de Economía de la Vivienda y del Trabajo*, capítulos 7 a 9 (borrador 0.2).
+- Munch, J. R., M. Rosholm y M. Svarer (2006). Are Homeowners Really More Unemployed? *Economic Journal* 116(514).
+- Head, A., y H. Lloyd-Ellis (2012). Housing Liquidity, Mobility, and the Labour Market. *Review of Economic Studies* 79(4).
+
+**Complementarias**
+
+- Blanchflower, D., y A. Oswald (2013). Does High Home-Ownership Impair the Labor Market? NBER WP 19079.
+- Fonseca, J., y L. Liu (2024). Mortgage Lock-In, Mobility, and Labor Reallocation. *Journal of Finance* 79(6).
+- Laamanen, J.-P. (2017). Home-ownership and the Labour Market: Evidence from Rental Housing Market Deregulation. *Labour Economics* 48.
+- Wheaton, W. (1990). Vacancy, Search, and Prices in a Housing Market Matching Model. *Journal of Political Economy* 98(6).
+
+::: {.nota}
+Se usan las copias de la biblioteca institucional. Verifique volumen y páginas antes de citar.
+:::
+
+## Créditos y licencia
+
+- Diapositivas: **CC BY 4.0** · Código que genera las figuras: **MIT** · Datos: licencia de cada publicador (`FUENTES.md`).
+- Las figuras marcadas **[SINTÉTICO]** provienen de mundos simulados del laboratorio; las demás son diagramas de los modelos del anexo.
+
+::: {.nota}
+Cita: González Tejeda, L. *Economía de la Vivienda: México y América Latina*, primavera 2027, unidad B6. CC BY 4.0.
+:::

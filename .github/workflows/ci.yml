@@ -27,7 +27,7 @@ jobs:
       - run: pip install -r requirements.txt && pip install -e .
       - run: pytest -q
       - run: python figuras_curso.py --verificar-datos
-      - name: Ejecutar los 22 laboratorios (español e inglés) de principio a fin
+      - name: Ejecutar los 24 laboratorios (español e inglés) de principio a fin
         shell: bash
         run: |
           for nb in labs/lab*.ipynb en/labs/lab*.ipynb; do
@@ -59,3 +59,22 @@ jobs:
             documentos/**/*.html
             en/diapositivas/*/*.html
             en/documentos/**/*.html
+
+  libro:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Compilar el libro (español e inglés)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-spanish lmodern
+          bash libro/compilar.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libro
+          path: libro/*.pdf

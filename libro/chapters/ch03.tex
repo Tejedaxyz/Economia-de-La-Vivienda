@@ -1,0 +1,142 @@
+\chapter{Commuting, Access to Jobs and the City}
+
+Chapter 2 treated the city as a point. This chapter opens it. Inside a metropolitan area the wage is roughly the same for everybody with the same skills, but the \emph{cost of reaching} the wage is not, and the difference is capitalized into land. We start with the monocentric city, adding a labor supply decision. We then move to many workplaces, show that distance gives market power to employers, and study what happens when formal and informal jobs are located in different places.
+
+\section{The Monocentric City with Labor Supply}
+
+All jobs are at the center. A worker who lives at distance $x$ spends a time $\tau x$ and an amount of money $mx$ in commuting. She has one unit of time, divided between work, leisure $l$ and commuting, and earns an hourly wage $w$. She chooses consumption $c$, housing $q$ and leisure to solve
+\begin{equation}\label{eq:3prob}
+\max_{c,q,l}\,U(c,q,l)\quad\text{s.t.}\quad c+p(x)q+wl=w(1-\tau x)-mx .
+\end{equation}
+Identical workers must be equally well off at every inhabited $x$. By the envelope theorem, the derivative of indirect utility with respect to $x$ is proportional to $-p'(x)q-w\tau-m$, and setting it to zero we obtain:
+
+\begin{proposition}[Alonso--Muth with labor supply]\label{pr:am}
+In equilibrium
+\begin{equation}\label{eq:3am}
+p'(x)=-\frac{w\tau+m}{q(x)} .
+\end{equation}
+The rent gradient is convex, since $q(x)$ increases with $x$. Let $t(w)\equiv w\tau+m$. If there are two groups with wages $w_1<w_2$, group 1 lives closer to the center if and only if, at the rent where their bids cross, $t(w_1)/q_1>t(w_2)/q_2$.
+\end{proposition}
+
+Equation \eqref{eq:3am} contains the first interaction between labor and land inside the city: \emph{the wage sets the slope of the rent gradient}, because the main cost of distance is time that could be sold. A city that becomes more productive becomes steeper, and not only higher.
+
+The second part of the proposition is about who lives where. A higher wage raises the cost of commuting, which attracts the rich to the center, and also raises the demand for space, which attracts them to the periphery. If the income elasticity of housing demand is greater than the elasticity of commuting costs, the rich live in the outskirts. Figure \ref{fig:f3_1} shows that case.
+
+\fig{f3_1}{Bid rents of two groups. With unit income elasticity of housing demand and a monetary component of commuting costs, the low-wage group outbids the high-wage group near the jobs. Illustrative parameters.}{4.8in}
+
+This is often presented as the explanation of the city in the United States. In Mexico City, Lima or Bogotá the pattern is the opposite in broad terms: high-income households live near the main job centers and low-income households in the periphery. The model offers three explanations. The income elasticity of housing demand may be below that of commuting costs, once we take into account that low-income workers travel by slow modes, so their $\tau$ is larger. Amenities may be concentrated in the center. Or, and this is specific to the region, the poor may not be bidding in the same land market: land at the periphery can be occupied informally at a price below $p(x)$, paid in insecurity and in lack of services. We return to the third explanation in Chapter 6.
+
+\subsection{Effects on hours of work}
+Commuting is a time cost and an income cost. With Cobb--Douglas preferences and leisure share $\gamma$, leisure is $l=\gamma[w(1-\tau x)-mx]/w$, and hours of market work are
+\begin{equation}\label{eq:3hours}
+n(x)=1-\tau x-l=(1-\gamma)(1-\tau x)+\gamma\,\frac{mx}{w}.
+\end{equation}
+Those who live far work fewer hours because their time is used up, except that the monetary cost of transport pushes in the other direction. The second effect is inversely proportional to the wage. For a low-wage worker who spends a large part of her daily pay on two buses and a metro, distance may \emph{increase} working hours. (Total time away from home, $n+\tau x$, always increases with $x$. Why does this matter for the labor supply of the second adult in the household?)
+
+\section{Many Workplaces}
+
+In actual cities jobs are dispersed. Following \citet{ahl15}, a worker who lives in $i$ and works in $j$ receives utility
+\begin{equation}\label{eq:3u}
+u_{ij}=\frac{B_i\,w_j}{\kappa_{ij}\,r_i^{\,s}}\;\zeta_{ij},\qquad \kappa_{ij}=e^{\nu\tau_{ij}},
+\end{equation}
+where $B_i$ is a residential amenity, $r_i$ the rent, $\tau_{ij}$ the travel time and $\zeta_{ij}$ an idiosyncratic term that is independent across pairs, workers, and distributed Fréchet: $\Pr(\zeta\le z)=e^{-z^{-\epsilon}}$, with $\epsilon>1$.
+
+\begin{proposition}[Gravity]\label{pr:grav}
+Let $\Phi_{ij}=(B_iw_j/(\kappa_{ij}r_i^{\,s}))^\epsilon$. The probability that a worker chooses the pair $(i,j)$ is $\pi_{ij}=\Phi_{ij}/\sum_{k,l}\Phi_{kl}$. Conditional on living in $i$, the probability of working in $j$ is
+\begin{equation}\label{eq:3grav}
+\pi_{j\mid i}=\frac{(w_j/\kappa_{ij})^\epsilon}{\mathrm{MA}_i},\qquad \mathrm{MA}_i\equiv\sum_l (w_l/\kappa_{il})^\epsilon .
+\end{equation}
+If total population and utility are constant, rents satisfy
+\begin{equation}\label{eq:3cap}
+s\,\ln r_i=\text{constant}+\ln B_i+\frac1\epsilon\ln \mathrm{MA}_i-\frac1\epsilon\ln\pi_i ,
+\end{equation}
+with $\pi_i$ the share of workers who live in $i$.
+\end{proposition}
+\begin{proof}
+Utility $u_{ij}$ is Fréchet with scale $\Phi_{ij}$. The probability that $(i,j)$ is the maximum is
+\[
+\int_0^\infty \epsilon\,\Phi_{ij}\,u^{-\epsilon-1}\exp\Big(-u^{-\epsilon}\sum_{k,l}\Phi_{kl}\Big)du=\frac{\Phi_{ij}}{\sum_{k,l}\Phi_{kl}} .
+\]
+Dividing $\pi_{ij}$ by $\pi_i=\sum_j\pi_{ij}$ gives \eqref{eq:3grav}. Finally, $\pi_i=(B_i r_i^{-s})^\epsilon\mathrm{MA}_i/\sum\Phi$; solve for $r_i$.
+\end{proof}
+
+The term $\mathrm{MA}_i$ is \emph{commuter market access}: the sum of the wages that can be reached from $i$, discounted by travel. It is the correct version of the ``distance to the center'' that appears in so many hedonic regressions, and equation \eqref{eq:3cap} says how it should enter. It is also the theoretical counterpart of the accessibility index $A_j=\sum_kE_ke^{-\beta t_{jk}}$ used in Lab~B3, which replaces wages by employment. (Under which assumptions about wages are they proportional?)
+
+\citet{mrr18} show the implication for labor economics. The response of local employment to a local demand shock depends on how open the place is to commuters. The local employment elasticity, which many studies treat as a parameter to be estimated once, is an equilibrium object that varies from county to county.
+
+\section{Distance as Employer Market Power}
+
+If commuting is costly, jobs that are close are not perfect substitutes for jobs that are far, and an employer has some power over the workers who live nearby. Suppose that there is one employer in each workplace $j$ with marginal product of labor $z_j$. From \eqref{eq:3grav}, labor supply to $j$ from residents of $i$ is $N_i\pi_{j|i}$, with an elasticity with respect to $w_j$ equal to $\epsilon(1-\pi_{j|i})$. Total supply to $j$ has elasticity
+\begin{equation}
+\eta_j=\epsilon\Big(1-\sum_i\omega_{ij}\,\pi_{j|i}\Big),\qquad \omega_{ij}=\frac{N_i\pi_{j|i}}{\sum_kN_k\pi_{j|k}},
+\end{equation}
+and profit maximization gives the usual monopsony condition:
+\begin{equation}\label{eq:3mono}
+w_j=z_j\,\frac{\eta_j}{1+\eta_j}.
+\end{equation}
+
+\begin{proposition}\label{pr:mono}
+The markdown $z_j/w_j$ is larger where the average worker of $j$ has fewer alternatives, that is, where $\sum_i\omega_{ij}\pi_{j|i}$ is high. Transport improvements that raise $\mathrm{MA}_i$ through other workplaces reduce the markdown in $j$ and raise wages there even if no one changes job.
+\end{proposition}
+
+This result adds a benefit to transport projects that a standard cost--benefit analysis, based on time savings, does not count. It also has a housing side, which \citet{kahntracy} emphasize: in the Rosen--Roback framework, if employers in a place have market power and pay less, rents there must be lower to keep workers, so \emph{landowners share the cost of monopsony}. \citet{datta24} estimates, for a low-pay labor market in the United Kingdom, that the distaste for commuting is responsible for about one third of the total wage markdown.
+
+\section{Formal and Informal Jobs in Space}\label{sec:3inf}
+
+In Latin American cities there is an additional reason why access matters. Formal jobs are concentrated in a few places; informal jobs are everywhere, including one's own street. Suppose that each resident of $i$ chooses between a formal job, with market access $\mathrm{MA}_i^F$, and an informal one, with $\mathrm{MA}_i^I$. The probability of working formally is
+\begin{equation}\label{eq:3form}
+\pi_i^F=\frac{\mathrm{MA}_i^F}{\mathrm{MA}_i^F+\mathrm{MA}_i^I}.
+\end{equation}
+
+Formal firms pay taxes and contributions, so at the margin a formal worker produces more than she receives. Let $\tau_F$ be the wedge: marginal product is $(1+\tau_F)w^F$ in the formal sector and $w^I$ in the informal one. Consider a transport improvement that brings formal jobs closer.
+
+\begin{proposition}\label{pr:zar}
+To first order, the welfare effect of a transport improvement is
+\begin{equation}\label{eq:3welf}
+dW=\underbrace{-\sum_{i,j}L_{ij}\,w_j\,d\ln\kappa_{ij}}_{\text{savings of current users}}+\underbrace{\tau_F\,w^F\,dL_F}_{\text{reallocation to formality}} .
+\end{equation}
+In an economy without distortions ($\tau_F=0$) only the first term remains.
+\end{proposition}
+\begin{proof}
+At the private optimum, workers are indifferent at the margin between sectors, so their reallocation has no first-order effect on their own utility. It has an effect on the revenue from the wedge, which is $\tau_Fw^F$ per worker who moves into formality. Savings to existing commuters follow from the envelope theorem.
+\end{proof}
+
+\citet{zarate22} studies this mechanism with the opening of new metro lines in Mexico City. He finds that informality fell by about 7 percent near the new stations, and that the reallocation of workers toward the formal sector adds between 20 and 25 percent to the gains. In our notation, the second term of \eqref{eq:3welf} is between a fifth and a quarter of the first. The lesson for evaluation is general: \emph{in an economy with a large informal sector, access is also a labor market policy}.
+
+\section{Spatial Mismatch}
+
+\citet{kain68} argued that segregation in housing, combined with the movement of jobs to the suburbs, reduced the employment of Black workers in Detroit and Chicago. This is the \emph{spatial mismatch hypothesis}: being far from jobs causes unemployment and not only long commutes. The mechanisms, reviewed by \citet{gobillon07} and \citet{zenou09}, are several. Workers may reject jobs that are far away; they may search less or with less information; employers may discriminate against addresses or worry about punctuality.
+
+The identification problem is severe. People with a worse position in the labor market live where housing is cheap, and housing is cheap where access is bad. A correlation between distance and unemployment is therefore to be expected even if distance has no effect at all. Three designs have made progress:
+
+\begin{enumerate}
+\item \emph{Displaced workers.} \citet{andersson18} follow lower-income workers who lost their jobs in mass layoffs, and who therefore began to search for reasons unrelated to their address. Better job accessibility significantly shortens the time without a job.
+\item \emph{Experiments.} \citet{franklin18} assigns transport subsidies at random to unemployed youth in urban Ethiopia. Those who receive them search more intensively and are more likely to find good, permanent jobs. This is evidence of a cash constraint on search, close to the model of Section 4 in Chapter 1.
+\item \emph{Applications.} \citet{marinescu} use data from an online job board and find that applicants are 35 percent less likely to apply to a job 10 miles away from their home. They nevertheless conclude that geographic mismatch is a minor cause of aggregate unemployment in the United States: relocating job seekers optimally would reduce it by about 5 percent, because most already live reasonably close to vacancies.
+\end{enumerate}
+
+\citet{manning17} reach a related conclusion for Britain. Labor markets are quite local, but they overlap, so the effect of a local stimulus is diluted in a chain of neighboring markets. (Would you expect the conclusion that mismatch is minor to extend to a metropolitan area where social housing was built 40 kilometers from the main job centers? What data would you need?)
+
+Commuting is not valued equally by all. \citet{lebarb} show, with French administrative data on job seekers, that women value a shorter commute about 20 percent more than men, and that this difference accounts for 14 percent of the residual gender wage gap. Housing policy that places families far from jobs is therefore not neutral between men and women.
+
+\section{Evidence on Transport and Cities}
+
+\citet{ahl15} use the division and reunification of Berlin to estimate the parameters of the model of Section 2, in particular the elasticity of productivity and amenities with respect to density. For Latin America, \citet{tsiv} studies TransMilenio in Bogotá. The standard method of valuing time savings captures only 52 percent of the welfare gains, and the distributional effects are modest once workers relocate and wages and rents adjust. That the direct beneficiaries are bus users, who are poorer, does not mean that the final incidence is progressive: rents rise where access improves, as in \eqref{eq:3cap}.
+
+Not all projects pass the test. \citet{severen} finds that the Los Angeles metro increased commuting between connected places by 16 percent, but with annual benefits of only 12 to 25 percent of annualized costs by 2000.
+
+In Mexico there is natural variation to use: new lines of Metrobús and Cablebús, the interurban train to Toluca, and the relocation of the airport. The common difficulty is that lines are not located at random. Comparing places near stations that opened with places near stations that were planned and not built, or opened later, is more credible than comparing near and far.
+
+\exercises
+\begin{exercise}\label{ex:3hours}
+Derive \eqref{eq:3hours}. Find the wage below which hours of work increase with distance, and give a numerical example with a commute of two hours a day and a fare of 40 pesos.
+\end{exercise}
+\begin{exercise}
+In Proposition \ref{pr:am}, suppose that low-wage workers use a mode with time cost $\tau_1>\tau_2$. Find the ratio $\tau_1/\tau_2$ above which the low-wage group lives in the center in the example of Figure \ref{fig:f3_1}, and explain why the actual pattern in Mexico City is still the opposite.
+\end{exercise}
+\begin{exercise}
+Show that the effect of a new line between $i$ and $j$ on the rent in $i$ is $d\ln r_i=-(\nu/s)\,\pi_{j|i}\,d\tau_{ij}$ when wages, population shares and utility are given. How would you use commuting flows from the 2020 Census to predict which neighborhoods will see rents rise?
+\end{exercise}
+\begin{exercise}\label{ex:3mono}
+Two workplaces with $\epsilon=4$. In the first, $\sum_i\omega_{ij}\pi_{j|i}=0.05$; in the second, 0.6. Compute the ratio of wages to marginal product in each.
+\end{exercise}

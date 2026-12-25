@@ -132,7 +132,7 @@ def test_lector_bcrp():
 def test_hechos_empiricos():
     h = datos.hechos()
     assert h["id"].is_unique and h[["valor", "publicador", "anada", "unidad_curso"]].notna().all().all()
-    assert set(h["unidad_curso"]) <= {"A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5"}
+    assert set(h["unidad_curso"]) <= {"A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6"}
     d = datos.hechos("deficit_latam")
     assert len(d) == 16 and d.loc[~d["consistente"], "pais"].tolist() == ["Honduras"]
 

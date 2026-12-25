@@ -1,0 +1,112 @@
+\chapter{Política: ¿quién se beneficia y dónde?}
+
+Las políticas laborales cambian los precios del suelo y las políticas de vivienda cambian el empleo. Este capítulo estudia cuatro ejemplos: los subsidios a lugares, el salario mínimo, la localización de la vivienda social y el control de rentas. La pregunta es siempre la del capítulo 2: ¿quién termina con el dinero?
+
+\section{Subsidios a lugares}
+
+Un gobierno da a los empleadores de la ciudad $b$ un subsidio $\sigma$ por trabajador: exenciones fiscales para un parque industrial, por ejemplo. En el modelo de dos ciudades del capítulo 2 (sección \ref{sec:2inc}) equivale a un choque $\Delta=\sigma$ a la demanda de trabajo. La proposición \ref{pr:inc} da de inmediato la incidencia: la fracción $k_b/D$ va a los dueños del suelo.
+
+¿Es eficiente? \citet{kline14} dan una respuesta clara. Sin externalidades, los trabajadores ya están en el lugar correcto y moverlos tiene un costo. El subsidio cuesta $\sigma N_b$, los beneficios de primer orden son $\sigma N_b^0$ y la pérdida de eficiencia es aproximadamente
+\begin{equation}\label{eq:12dwl}
+\mathrm{DWL}\simeq\frac12\,\sigma\,n=\frac{\sigma^2}{2D}.
+\end{equation}
+
+\begin{proposition}\label{pr:12pb}
+La pérdida de eficiencia de un subsidio de base local es pequeña precisamente cuando los trabajadores y la vivienda no responden ($D$ grande), y entonces el subsidio es una transferencia a los trabajadores que ya estaban ahí (si $m$ es grande) o a los dueños del suelo (si $k_b$ es grande). Si la productividad depende del empleo local con la misma elasticidad constante en todas partes, la ganancia en $b$ se compensa con la pérdida en $a$, y no hay razón agregada para el subsidio.
+\end{proposition}
+
+La segunda parte es la más ignorada en la discusión política. No basta con que existan economías de aglomeración para justificar una política regional. Tienen que ser \emph{más fuertes} en el lugar que recibe trabajadores que en el que los pierde.
+
+\citet{bgk13} evalúan la primera ronda de las \emph{Empowerment Zones} de Estados Unidos, usando como controles zonas que se postularon y fueron rechazadas o admitidas después. Aumentaron el empleo y los salarios de los trabajadores locales, sin un aumento equivalente de la población ni del costo de vida local. En términos del modelo corresponde a una $m$ grande y poca capitalización, el caso favorable. No lo esperaríamos en una colonia pobre cercana al centro de una ciudad con escasez de suelo.
+
+Las zonas económicas especiales y los «polos de desarrollo» que varias administraciones mexicanas han anunciado deberían evaluarse con estos dos números, $k_b$ y $m$. Cuando el suelo alrededor del proyecto pertenece a unos cuantos dueños, la primera pregunta de una evaluación es quién lo compró y cuándo.
+
+\section{El salario mínimo y las rentas}
+
+Un aumento del salario mínimo eleva el ingreso de los trabajadores peor pagados, que son en su mayoría inquilinos o viven en zonas con vivienda en alquiler. ¿Se benefician sus caseros? Sean $Y$ el ingreso de los residentes afectados, $s$ la fracción que gastan en vivienda, $\varepsilon_y$ la elasticidad ingreso de la demanda de vivienda, $\varepsilon_D$ el valor absoluto de su elasticidad precio y $\varepsilon_S$ la elasticidad de la oferta de vivienda en alquiler.
+
+\begin{proposition}\label{pr:12mw}
+Las rentas suben en $\hat R=\varepsilon_y\hat Y/(\varepsilon_D+\varepsilon_S)$, y la fracción del ingreso adicional que absorben las mayores rentas de las viviendas existentes es
+\begin{equation}\label{eq:12land}
+\varrho_L=\frac{s\,\varepsilon_y}{\varepsilon_D+\varepsilon_S}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+El equilibrio exige $\varepsilon_y\hat Y-\varepsilon_D\hat R=\varepsilon_S\hat R$. La renta adicional que se paga por las viviendas existentes es $sY\hat R$; divida entre $dY=Y\hat Y$.
+\end{proof}
+
+Con $s=0.3$, $\varepsilon_y=0.7$ y $\varepsilon_D=0.6$, los caseros reciben 19 centavos de cada peso adicional si $\varepsilon_S=0.5$, y 10 centavos si $\varepsilon_S=1.5$. La elasticidad de la oferta de vivienda es, pues, parte de la evaluación de la política laboral.
+
+Hay una sutileza: el salario mínimo que importa para el ingreso de una colonia es el del lugar donde \emph{trabajan} sus residentes, mientras que el del lugar donde viven afecta además los precios de los servicios locales. \citet{borg22} aprovechan esta distinción en Estados Unidos. Un aumento de 10 por ciento del salario mínimo en el lugar de trabajo eleva las rentas 0.69 por ciento, mientras que un aumento en el lugar de residencia las reduce. Sus simulaciones sugieren que los caseros se quedan con aproximadamente 10 centavos de cada dólar. \citet{yam21} encuentra aumentos de las rentas en zonas urbanas de Estados Unidos y Japón. En cambio, \citet{bowdle25} halla solo un efecto pequeño y temporal. El desacuerdo es sobre magnitudes y duración, y todas estas estimaciones son de países con mercados formales de alquiler.
+
+México ofrece una oportunidad excepcional. Según \citet{lehr26}, el salario mínimo nacional aumentó más de 145 por ciento en términos reales entre 2016 y 2025; los autores aprovechan las diferencias de exposición entre estados y no encuentran efectos discernibles en el empleo ni en las horas, solo efectos marginales en la formalización, y ganancias salariales en la parte baja de la distribución formal. No estudian la vivienda. La ecuación \eqref{eq:12land} dice que parte de la ganancia pudo haber ido a las rentas en las localidades con más trabajadores expuestos, y la zona libre de la frontera norte, donde el salario mínimo se duplicó en 2019, es el lugar natural para buscar. El obstáculo son los datos: no hay un índice público de rentas por municipio y buena parte de los contratos son verbales.
+
+\section{¿Dónde construir vivienda social?}\label{sec:12site}
+
+Un gobierno construye viviendas para trabajadores de bajos ingresos. Cada vivienda usa $q_s$ unidades de suelo, y sus ocupantes tienen un costo de traslado $t_s$ por unidad de distancia. El suelo cuesta $p(x)$, con el gradiente de la proposición \ref{pr:am}, $p'(x)=-t/q(x)$, donde $t$ y $q(x)$ son el costo de traslado y el consumo de suelo de los residentes \emph{del mercado} en $x$. El costo social de una vivienda en $x$ es
+\begin{equation}
+C(x)=\text{construcción}+q_s\,p(x)+t_sx .
+\end{equation}
+
+\begin{proposition}[El suelo barato no es barato]\label{pr:12site}
+Alejar el proyecto de los empleos eleva su costo social siempre que
+\begin{equation}\label{eq:12site}
+\frac{q_s}{q(x)}<\frac{t_s}{t} .
+\end{equation}
+En particular, si las viviendas sociales usan menos suelo que las viviendas de mercado que las rodean y sus ocupantes no tienen menores costos de traslado, el costo social es creciente en la distancia en todas partes, aunque el costo presupuestal sea decreciente.
+\end{proposition}
+\begin{proof}
+$C'(x)=t_s-q_st/q(x)$.
+\end{proof}
+
+\fig{f12_1}{El costo de una vivienda social según la distancia a los empleos. El presupuesto registra la línea discontinua; las familias y la sociedad pagan la continua. Parámetros ilustrativos: costo de traslado de 20 por ciento del ingreso en el borde y suelo por vivienda social igual a la mitad del de la vivienda de mercado en el centro.}{4.8in}
+
+La proposición usa solo el equilibrio del mercado de suelo. Si el suelo de la periferia es barato, es porque quienes viven ahí pagan la diferencia en traslados. Para una familia que usa la cantidad media de suelo, el ahorro en suelo y el traslado adicional se cancelan. Para una que usa menos, que es el caso de la vivienda social, el ahorro es menor que el traslado adicional. \emph{Los desarrolladores y los organismos de vivienda eligen la periferia porque comparan la línea discontinua, no porque sea eficiente.} \citet{libertun} documenta el razonamiento de los desarrolladores en América Latina, para quienes el precio y el tamaño de los predios de la periferia dominan la decisión.
+
+Hay al menos dos salvedades. El gradiente de mercado puede no reflejar el verdadero costo del traslado, por ejemplo, si el transporte está subsidiado; y el centro puede tener costos de congestión. Ambas pueden incorporarse en $t$. Una tercera es que la condición \eqref{eq:12site} toma como dada la localización de los empleos, y un proyecto muy grande puede atraer los suyos.
+
+\subsection{Abandono}
+Las familias pueden irse. Sean $z_s$ el valor de los servicios de la vivienda y $\bar u$ el de la mejor alternativa, por ejemplo, vivir con parientes cerca del trabajo. Una familia con un valor idiosincrásico $\iota\sim G$ ocupa la vivienda si $z_s-t_sx+\iota\ge\bar u$. La tasa de ocupación es $1-G(\bar u-z_s+t_sx)$, decreciente en $x$, y el costo por vivienda \emph{ocupada} es
+\begin{equation}
+\frac{\text{construcción}+q_sp(x)}{1-G(\bar u-z_s+t_sx)} .
+\end{equation}
+Incluso un gobierno que solo mira su presupuesto debería elegir un sitio menos remoto que el del suelo más barato, si evalúa el programa por las viviendas habitadas y no por las entregadas.
+
+La experiencia mexicana de la década de 2000 es bien conocida \citep{reyes,monk11}: una gran expansión del crédito a trabajadores formales financió grandes conjuntos lejos de las ciudades, muchos de los cuales terminaron parcialmente abandonados. La evidencia del capítulo 10 sobre Río de Janeiro y la India completa el cuadro. El programa actual, Vivienda para el Bienestar, tiene una meta anunciada de 1.8 millones de viviendas en seis años. Su éxito como política laboral dependerá de \eqref{eq:12site}. La tarea 5 del curso es una evaluación \emph{ex ante} de este punto, y sugerimos calcular para cada sitio el acceso al mercado laboral \eqref{eq:3grav} por separado para empleos formales e informales, como en la sección \ref{sec:3inf} del capítulo 3.
+
+\section{Control de rentas y movilidad}
+
+El control de rentas protege de los aumentos a los inquilinos actuales. Suponga que una inquilina paga $\bar R<R$ y perdería la diferencia si se mudara. Su costo de mudarse, en la notación del capítulo 7, sube a
+\begin{equation}\label{eq:12rc}
+K_r=K_0+\frac{R-\bar R}{r+\mu},
+\end{equation}
+donde $\mu$ es la tasa con que se mudaría por otras razones. Por la proposición \ref{pr:7ten} se convierte, para fines del mercado laboral, en propietaria: menos móvil, más dispuesta a aceptar empleos cercanos y menos a aceptar lejanos. La inquilina era la trabajadora móvil de los capítulos anteriores; el control de rentas la vuelve inmóvil sin darle un activo.
+
+\citet{dmq19} estudian la expansión de 1994 del control de rentas en San Francisco. Los inquilinos cubiertos tuvieron una probabilidad bastante mayor de permanecer en su domicilio. Los caseros afectados redujeron 15 por ciento la oferta de vivienda en alquiler, mediante conversiones y redesarrollo, lo que elevó las rentas en el resto de la ciudad alrededor de 5 por ciento. Las ganancias de los protegidos las pagaron, en buena parte, los inquilinos futuros. En la Ciudad de México, una reforma de 2024 limitó los aumentos anuales a la inflación del año anterior. La teoría sugiere mirar tres márgenes: la renta inicial de los contratos nuevos, la conversión a otros usos y la movilidad de los inquilinos entre empleos. El último apenas se ha estudiado en algún lugar.
+
+\section{Comparar políticas}
+
+¿Cómo comparar un kilómetro de metro, un programa de titulación y un subsidio a la vivienda? Un resumen conveniente es el valor marginal de los fondos públicos (MVPF, por sus siglas en inglés): la disposición a pagar de los beneficiarios por peso de costo neto para el gobierno. Si un programa cuesta $G$ y cambia el empleo formal en $dL_F$, con una cuña fiscal $\tau_Fw_F$ por empleo formal,
+\begin{equation}\label{eq:12mvpf}
+\mathrm{MVPF}=\frac{\text{disposición a pagar}}{G-\tau_F\,w_F\,dL_F}.
+\end{equation}
+
+\begin{proposition}\label{pr:12mvpf}
+Considere dos programas de vivienda con el mismo costo y el mismo valor directo para los beneficiarios. El que tenga mayor efecto en el empleo formal tiene el mayor MVPF. Si los precios del suelo capitalizan el programa, hay que restar de la disposición a pagar de los beneficiarios el aumento de rentas que enfrentan y sumar la de los dueños del suelo con el peso que les dé el gobierno.
+\end{proposition}
+
+Aquí se encuentran las dos mitades de estas notas. La mayoría de las evaluaciones de la política de vivienda reporta viviendas entregadas; algunas, el bienestar de los ocupantes; muy pocas, el cambio en el empleo formal, que aparece en el \emph{denominador} de \eqref{eq:12mvpf} y que, según la evidencia sobre localización, puede tener cualquier signo.
+
+\exercises
+\begin{exercise}
+Un estado da 20 mil pesos por empleo a una planta de ensamble. Use la proposición \ref{pr:inc} con $\varphi=0.3$, $k_a=0.5$, $2m/N=1$ y $k_b\in\{0.5,\,3\}$ para repartir el subsidio entre trabajadores de $b$, trabajadores de $a$ y dueños del suelo.
+\end{exercise}
+\begin{exercise}\label{ex:12mw}
+Suponga que la mitad de los inquilinos de un municipio gana el salario mínimo y gasta 35 por ciento de su ingreso en renta. Con las elasticidades del texto y $\varepsilon_S=0.2$, encuentre el efecto de un aumento de 12 por ciento del salario mínimo sobre las rentas y sobre el ingreso real de los inquilinos que \emph{no} lo ganan.
+\end{exercise}
+\begin{exercise}
+Muestre que si el transporte se subsidia con una tasa $f$, de modo que el costo privado de traslado es $(1-f)t$, la condición \eqref{eq:12site} para los costos \emph{sociales} se convierte en $q_s/q(x)<t_s/[(1-f)t]$. Interprete.
+\end{exercise}
+\begin{exercise}\label{ex:12rc}
+En \eqref{eq:12rc}, calcule el aumento de $K_r$, en meses de renta, después de cinco años en los que las rentas de mercado crecieron 9 por ciento anual y las controladas 4 por ciento, con $r+\mu=0.15$ anual.
+\end{exercise}

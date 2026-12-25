@@ -1,0 +1,104 @@
+\chapter{Homeownership, Mobility and Unemployment}
+
+Does homeownership cause unemployment? The question sounds strange, since owners are unemployed less often than renters almost everywhere. \citet{oswald96} noticed, however, that countries and regions with more owners have more unemployment, and conjectured that ownership was an important cause of high unemployment in Europe. This chapter uses the models of Chapters 7 and 8 to understand how both facts can be true, and what the evidence says.
+
+\section{The Conjecture}
+
+The argument has a micro and a macro part. The micro part is Proposition \ref{pr:7ten}: owners are less mobile and reject distant jobs. The macro part holds that this harms \emph{everyone}. If firms expect that many of the workers they meet will not accept, they create fewer jobs. In addition, more owners mean fewer rental homes for those who want to move, longer commutes and, perhaps, more opposition to new development.
+
+The micro part can be examined by comparing people. The macro part cannot: it is an externality, and a comparison of owners and renters who live in the same place eliminates it by construction. This is a very common problem in applied work. A regression with individual data and place fixed effects answers one question; a regression with aggregate data answers another; and there is no contradiction if the answers have different signs.
+
+\section{A Model with Local and Distant Jobs}
+
+There is a unit measure of workers, a fraction $o$ of whom are owners. Workers and vacancies meet at random with a matching function $x(u,v_\ell)$ with constant returns; labor market tightness is $\theta=v_\ell/u$, vacancies are filled at the rate $q(\theta)$ and workers meet jobs at the rate $f(\theta)=\theta q(\theta)$. A fraction $\varphi$ of the meetings involves a distant job. Renters accept all jobs. Owners reject the distant ones, but search for local jobs with an intensity $\xi\ge1$ times that of renters, in line with parts (ii) and (iii) of Proposition \ref{pr:7ten}. The exit rates from unemployment are
+\begin{equation}\label{eq:9haz}
+h_r=f(\theta),\qquad h_o=\xi(1-\varphi)f(\theta),
+\end{equation}
+and with separation rate $\delta$ the unemployment rate of each group is $u_i=\delta/(\delta+h_i)$.
+
+On the side of the firm, a job produces $y$ and a vacancy costs $\gamma_0$. A meeting ends in a hire with probability $\bar a(o)=1-\varphi o$ (we neglect the effect of search intensity on the composition of the unemployed). Wages follow the usual rule, $w=(1-\beta)z+\beta(y+\gamma_0\theta)$. Free entry gives
+\begin{equation}\label{eq:9free}
+\frac{\gamma_0}{q(\theta)}=(1-\varphi o)\,\frac{(1-\beta)(y-z)-\beta\gamma_0\theta}{r+\delta}.
+\end{equation}
+
+\begin{proposition}[Micro and macro effects of ownership]\label{pr:9osw}
+(i) Owners have less unemployment than renters if and only if $\xi(1-\varphi)>1$. (ii) An increase in the ownership rate reduces labor market tightness and raises the unemployment rate of \emph{both} groups. (iii) The effect on aggregate unemployment,
+\begin{equation}\label{eq:9dec}
+\frac{d\bar u}{do}=\underbrace{(u_o-u_r)}_{\text{composition}}+\underbrace{o\,\frac{du_o}{do}+(1-o)\frac{du_r}{do}}_{\text{externality}\,>\,0},
+\end{equation}
+has an ambiguous sign when owners have less unemployment.
+\end{proposition}
+\begin{proof}
+Part (i) follows from \eqref{eq:9haz}. For (ii), the left side of \eqref{eq:9free} is increasing in $\theta$ and the right side decreasing, and an increase in $o$ shifts down the right side, so $\theta$ falls. Both exit rates are proportional to $f(\theta)$. Part (iii) is the derivative of $\bar u=ou_o+(1-o)u_r$.
+\end{proof}
+
+\fig{f9_1}{Ownership and unemployment in the model. On the left owners search with the same intensity as renters ($\xi=1$); on the right they search harder locally ($\xi=1.75$). Illustrative parameters: $\varphi=0.35$, $y=1$, $z=0.6$, $\gamma_0=0.35$, $r=0.004$, $\delta=0.02$, $\beta=0.5$, $x=0.5u^{1/2}v_\ell^{1/2}$, monthly.}{5.8in}
+
+The proposition reconciles the two facts: an individual may be less likely to be unemployed because she owns, in a region where everybody is more likely to be unemployed because many own.
+
+Is the externality large? Figure \ref{fig:f9_1} suggests that, through vacancy creation alone, it is not. When ownership rises from 20 to 70 percent, the unemployment rate of renters rises only from 3.78 to 3.82 percent. In the right panel composition dominates and aggregate unemployment \emph{falls}. Firms do not reduce vacancies much, because the jobs that owners reject are taken by others. This negative result is useful. If one finds large effects of ownership in aggregate data, this mechanism is not a sufficient explanation, and we should look for others or suspect the identification.
+
+\section{Housing Liquidity and Labor Mobility}
+
+In the previous model $\varphi$ was constant. But whether an owner accepts a distant job depends on how easily she can sell her home, and this depends on local conditions. From \eqref{eq:8price}, the expected cost of selling is
+\begin{equation}\label{eq:9K}
+K_o(\theta_h)=K_0+\frac{rk+c}{q(\theta_h)},
+\end{equation}
+where $\theta_h$ is the tightness of the housing market and $K_0$ are the other costs.
+
+\begin{proposition}\label{pr:9liq}
+Consider a negative shock to local labor demand that reduces the inflow of households, so that $\theta_h$ falls in the short run. Then $K_o$ rises, and the threshold $\hat x_o=(r+\delta)K_o/t$ and the reservation wage of owners for distant jobs rise. The mobility of owners falls when the gain from moving is highest.
+\end{proposition}
+\begin{proof}
+$q$ is increasing, so $K_o$ increases when $\theta_h$ falls. The rest follows from the proof of part (iii) of Proposition \ref{pr:7ten}.
+\end{proof}
+
+The housing market thus acts as a tax on leaving that rises in local slumps, exactly when leaving is most valuable. \citet{hle12} analyze this interaction in a general equilibrium model with search in both markets, several cities and endogenous construction. Owners accept offers from other cities at a lower rate than renters. Calibrated for the United States, the model predicts a small effect of ownership on aggregate unemployment in normal times, but economically significant ones when unemployment is high. \citet{karahan19} study the housing bust of the Great Recession with a similar logic, and \citet{rupert} explain with housing frictions part of the differences in mobility and unemployment between Europe and the United States.
+
+\section{Evidence}
+
+Table \ref{tab:9} summarizes the best-known studies. Compare the unit of observation with the sign.
+
+\begin{table}[htbp]
+\caption{Homeownership and unemployment: selected evidence}\label{tab:9}
+\centering\small\singlespacing
+\begin{tabular}{@{}L{1.65in}L{1.45in}L{2.5in}@{}}
+\toprule
+Study & Unit and place & Result \\
+\midrule
+\citet{oswald96} & Countries, regions & Positive correlation between ownership and unemployment \\[2pt]
+\citet{munch06} & Individuals, Denmark & Less geographic mobility, but a higher total exit rate from unemployment for owners \\[2pt]
+\citet{coulson09} & Individuals and areas, United States & Different signs depending on the outcome and the level of aggregation \\[2pt]
+\citet{bo13} & States, United States & Increases in ownership are followed, with long lags, by increases in unemployment \\[2pt]
+\citet{laamanen17} & Regions and individuals, Finland & Uses the deregulation of rents as a source of variation; distinguishes effects on owners from effects on the region \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\citet{bo13} estimate an elasticity greater than one between the ownership rate of a state and its later unemployment. They do not claim that owners are unemployed more; they speak explicitly of externalities, and document lower mobility, longer commutes and fewer new firms in states with more owners. The main objection is that ownership and unemployment may respond, with different lags, to a third factor, such as industrial decline. A state that declines loses young renters, and its ownership rate rises: Proposition \ref{pr:asym} with a different dependent variable. The deregulation of the Finnish rental market used by \citet{laamanen17} is a more credible source of variation, because it changed the ownership rate for reasons unrelated to local employment.
+
+\section{Is the Conjecture Relevant for Latin America?}
+
+In Mexico about two thirds of homes are owned, according to ENVI, and open unemployment is low. A cross-country regression would place it as a counterexample. But this is not a test, for three reasons.
+
+First, the adjustment to a bad shock in a dual labor market is not unemployment, but informality. The relevant dependent variable is formal employment, or the quality of the match between the worker and the job. An immobile owner in a declining town does not appear as unemployed: she opens a stall in front of her house. Her home is also her place of business, which is a form of complementarity between ownership and self-employment that the models of rich countries do not consider.
+
+Second, ownership is different. It is often inherited, built by the family on a shared plot, without a mortgage and without a deed. The cost $K_o$ does not come from a loan at a low rate, but from the impossibility of selling at a reasonable price, and from the loss of the family network next door. \citet{barnhardt17} measure the value of that network in an Indian city: 14 years after a housing lottery, winners who had been offered better homes in the periphery reported more isolation and less informal insurance, and many had left or never taken up the unit.
+
+Third, the rental market is small and in large part without contracts: 17 percent of homes are rented in Mexico, and four in ten of them without a valid contract. The alternative to ownership for a mobile worker is not a professional rental sector but a room in the house of a relative.
+
+A suitable reformulation for the region would be as follows: \emph{informal ownership reduces geographic mobility toward formal jobs, and the smallness of the rental market generalizes the effect to those who do not own}. ENOE is a rotating panel of dwellings and loses those who move, so it is unable to test it by itself. The combination of the Census question on residence five years earlier with tenure, and of IMSS records that follow workers across municipalities, could.
+
+\exercises
+\begin{exercise}
+Derive the condition on $\xi$, $\varphi$ and the parameters of \eqref{eq:9free} under which $d\bar u/do>0$ although $u_o<u_r$, near $o=0$.
+\end{exercise}
+\begin{exercise}\label{ex:9fe}
+A researcher regresses individual unemployment on tenure and on the ownership rate of the municipality, without municipal fixed effects. Interpret both coefficients with Proposition \ref{pr:9osw}. Which omitted variables threaten each of them?
+\end{exercise}
+\begin{exercise}
+Using \eqref{eq:9K}, discuss the effect on regional unemployment of a national fund that buys the homes of workers who move for a job at the average price of the past three years. Who bears the risk?
+\end{exercise}
+\begin{exercise}
+Reconsider Proposition \ref{pr:9liq} when the owner can rent out the old home instead of selling. Which institutions determine whether this option is valuable in Mexico?
+\end{exercise}

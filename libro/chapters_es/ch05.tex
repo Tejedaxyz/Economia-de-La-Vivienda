@@ -1,0 +1,120 @@
+\chapter{Hipotecas, crédito por nómina e incentivos}
+
+Una hipoteca es una promesa de pagar con ingreso laboral futuro. Como todo contrato que depende de lo que un trabajador haga después, plantea cuestiones de riesgo moral, responsabilidad limitada y seguro. Este capítulo usa el marco de principal y agente de la economía laboral, con el acreedor como principal y el trabajador como agente. La aplicación que tenemos en mente es el crédito con descuento por nómina de un fondo de vivienda como el INFONAVIT, en el que el empleador del acreditado cobra el pago.
+
+\section{Sobreendeudamiento y salario de reserva}
+
+Empiece con una acreditada que ha perdido su empleo. Debe un pago por periodo $m$, puede consumir $b$ mientras está desempleada y, si trabaja por un salario $w$, sufre una desutilidad $e$. Suponga que la responsabilidad es limitada: mientras está desempleada no paga y el acreedor solo puede esperar. Si trabaja, paga.
+
+Sin deuda, acepta cualquier empleo con $w-e\ge b$. Con deuda, acepta si $w-m-e\ge b$. Su salario de reserva es
+\begin{equation}\label{eq:5res}
+w^R=b+e+m .
+\end{equation}
+La deuda funciona como un impuesto a encontrar empleo: parte del beneficio de trabajar va al acreedor. Si tuviera que pagar $m$ en los dos estados (responsabilidad ilimitada), $m$ se cancelaría en ambos lados y la deuda no afectaría en nada la decisión. Lo que importa es la combinación de deuda y \emph{responsabilidad limitada}.
+
+\citet{dpt19} colocan este mecanismo en un modelo de búsqueda en equilibrio. Los hogares protegidos por la responsabilidad limitada exigen salarios más altos; las empresas responden con menos vacantes; una deuda elevada de los hogares lleva a un desempleo alto. El nivel de deuda óptimo para cada quien es demasiado alto, porque ningún acreditado toma en cuenta que su deuda reduce las vacantes disponibles para los demás.
+
+Pero este no es el único efecto de la deuda. En el capítulo 4, los compromisos que \emph{deben} pagarse aumentaban la oferta de trabajo. ¿Cuál domina? Depende de si la familia piensa pagar. Mientras la vivienda valga más que la deuda, incumplir es costoso y el pago es un compromiso, como en \eqref{eq:4mu}. Cuando la vivienda vale menos que la deuda, o la familia ha dejado de pagar, es un sobreendeudamiento, como en \eqref{eq:5res}. La relación entre deuda y oferta de trabajo cambia de signo cerca del capital neto nulo. \citet{bernstein21} estudia precisamente esa región en Estados Unidos y encuentra que el capital neto negativo reduce la oferta de trabajo del hogar entre 2 y 6 por ciento.
+
+\section{El descuento por nómina y la elección de sector}\label{sec:5payroll}
+
+Considere ahora a una acreditada cuyo pago es una fracción $\pi$ de su salario formal que descuenta el empleador. Si trabaja en la formalidad gana $w_F$, se lleva a casa $(1-\pi)w_F$ y su deuda baja. Si trabaja en la informalidad gana $w_I$, en la práctica no paga nada y su deuda crece.
+
+Sea $\chi\in[0,1]$ el valor para ella, en pesos de hoy, de reducir su deuda en un peso. Si está segura de conservar la vivienda y terminar de pagar, $\chi=1$. Si espera abandonarla, o espera que la deuda se reestructure o se condone, $\chi$ es cercano a cero. Sea $\xi$ el valor de las demás prestaciones de la formalidad, como salud y pensión, neto de las cuotas del trabajador. Elige el sector formal si y solo si
+\begin{equation}\label{eq:5sector}
+w_F\,[1-\pi(1-\chi)]+\xi\ge w_I .
+\end{equation}
+
+\begin{proposition}\label{pr:5tax}
+Un crédito con descuento por nómina actúa como un impuesto al empleo formal con tasa $\pi(1-\chi)$. El impuesto es nulo para quien tiene un capital neto seguro y llega al pago completo para quien no espera conservar la vivienda. Las políticas que reducen $\chi$ (una localización que hace que la vivienda valga menos que la deuda, expectativas de condonación) reducen el empleo formal aunque no modifiquen los pagos.
+\end{proposition}
+
+Esta proposición conecta tres temas que suelen discutirse en oficinas distintas: la localización de los conjuntos habitacionales, la morosidad y la informalidad laboral. Una vivienda lejos de los empleos pierde valor, $\chi$ cae, el descuento se vuelve un impuesto, algunos trabajadores salen de la formalidad y el crédito deja de pagarse. Quien solo ve el último paso concluirá que la informalidad causa la morosidad. En el modelo la causalidad corre en ambos sentidos.
+
+Tiene además una implicación para los programas de reestructura. Reducir el saldo de créditos que de todos modos no se pagarían \emph{eleva} $\chi$ para quien permanece, porque el siguiente peso que paga vuelve a comprar algo. Anunciar que los saldos podrían reducirse en el futuro \emph{reduce} $\chi$ para todos los demás. (Piense cómo el momento y las condiciones de un programa pueden lograr el primer efecto sin el segundo.)
+
+\section{¿Cuánto deben depender los pagos del ingreso?}\label{sec:5contract}
+
+La mayoría de las hipotecas bancarias tiene un pago fijo. Los créditos de los fondos de vivienda son, en la práctica, parcialmente contingentes: el descuento es un porcentaje del salario y los pagos pueden suspenderse al perder el empleo. ¿Qué es mejor? La pregunta es la disyuntiva entre incentivos y seguro de la economía laboral, vista desde el otro lado.
+
+La acreditada elige un esfuerzo $e$ para obtener y conservar su ingreso, con un costo $ce^2/2$. El ingreso es $y=e+\varepsilon$, con $\varepsilon\sim N(0,\sigma^2)$. El pago es lineal: $M=\alpha+\beta y$. Ella tiene aversión absoluta al riesgo constante $a$ y el acreedor es neutral al riesgo. Conserva $(1-\beta)y-\alpha$ y, con riesgo normal, su equivalente cierto es
+\begin{equation}
+(1-\beta)e-\alpha-\frac c2e^2-\frac a2(1-\beta)^2\sigma^2 .
+\end{equation}
+Elige $e=(1-\beta)/c$. El parámetro $\alpha$ solo reparte el excedente, así que la $\beta$ óptima maximiza el excedente total,
+\begin{equation}
+S(\beta)=\frac{1-\beta}{c}-\frac{(1-\beta)^2}{2c}-\frac a2(1-\beta)^2\sigma^2 .
+\end{equation}
+
+\begin{proposition}\label{pr:5beta}
+La fracción óptima del ingreso que se descuenta es
+\begin{equation}\label{eq:5beta}
+\beta^*=\frac{ac\sigma^2}{1+ac\sigma^2} .
+\end{equation}
+Crece con el riesgo del ingreso y con la aversión al riesgo, y decrece con la elasticidad del ingreso al esfuerzo, $1/c$.
+\end{proposition}
+\begin{proof}
+Sea $s=1-\beta$. La condición de primer orden es $1/c-s/c-as\sigma^2=0$, de modo que $s=1/(1+ac\sigma^2)$. La condición de segundo orden se cumple.
+\end{proof}
+
+Una hipoteca de pago fijo, $\beta=0$, solo es óptima sin riesgo o con acreditados neutrales al riesgo. En un país donde el ingreso laboral es volátil y no hay seguro de desempleo, la parte del pago que depende del ingreso debería ser grande. Es un argumento serio a favor del diseño de los fondos de vivienda.
+
+Hay, sin embargo, una salvedad importante. El acreedor solo observa el ingreso \emph{formal}. Suponga que el esfuerzo puede dirigirse al ingreso formal, con productividad uno, o al informal, con productividad $\vartheta<1$, que no se descuenta. Ambos son sustitutos perfectos en el costo del esfuerzo, $c(e_F+e_I)^2/2$. El rendimiento del esfuerzo formal es $1-\beta$ y el del informal, $\vartheta$. Si $1-\beta<\vartheta$, todo el esfuerzo va a la actividad informal, el acreedor no cobra nada y el producto cae.
+
+\begin{proposition}[La informalidad limita el seguro]\label{pr:5cap}
+Cuando no se observa el ingreso de actividades informales, el contrato óptimo que mantiene a la acreditada en la formalidad es
+\begin{equation}\label{eq:5cap}
+\beta^{**}=\min\{\beta^*,\,1-\vartheta\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$S(\beta)$ es cóncava con un máximo en $\beta^*$. La restricción $1-\beta\ge\vartheta$ es una cota superior para $\beta$. Si no es activa, la solución es $\beta^*$; si lo es, la solución es la cota. Para $\beta>1-\vartheta$ el esfuerzo va a $e_I$ y el contrato no da seguro, pues nada se descuenta.
+\end{proof}
+
+\fig{f5_1}{El descuento que asegura contra el riesgo y el límite que impone la informalidad. Las líneas continuas muestran el contrato óptimo cuando existe una actividad informal con productividad $\vartheta$.}{4.8in}
+
+La figura \ref{fig:f5_1} muestra el resultado. Los trabajadores con los ingresos más volátiles, que más ganarían con pagos contingentes, son a menudo los que tienen más cerca la alternativa informal, una $\vartheta$ alta, y son los que menos seguro pueden obtener. Es el problema general de la seguridad social en mercados laborales duales, que aquí aparece dentro de un contrato hipotecario.
+
+\section{¿Quién paga la aportación de vivienda?}
+
+En México los empleadores aportan 5 por ciento del salario base a la subcuenta de vivienda del trabajador. ¿Quién la paga? La ley dice que el empleador. La teoría económica dice que depende de las elasticidades y de cuánto valoran los trabajadores la cuenta \citep{summers89}.
+
+Suponga que la demanda de trabajo depende del costo $w(1+\tau)$ con elasticidad $\eta_D$, y la oferta, de la remuneración percibida $w(1+q\tau)$ con elasticidad $\eta_S$, donde $q$ es la valoración que hace el trabajador de un peso en la subcuenta. Para $\tau$ pequeña, el equilibrio exige $-\eta_D(\hat w+\tau)=\eta_S(\hat w+q\tau)$.
+
+\begin{proposition}\label{pr:5inc}
+Una aportación con tasa $\tau$ cambia el salario y el empleo formal en
+\begin{equation}\label{eq:5inc}
+\hat w=-\frac{\eta_D+q\eta_S}{\eta_D+\eta_S}\,\tau,\qquad
+\hat L=-\frac{\eta_D\,\eta_S\,(1-q)}{\eta_D+\eta_S}\,\tau .
+\end{equation}
+Si los trabajadores valoran la cuenta por completo ($q=1$), los salarios caen en el total de la aportación y el empleo no cambia.
+\end{proposition}
+
+El parámetro $q$ es donde entra la vivienda. Un trabajador que espera usar pronto la subcuenta para un enganche tiene $q$ cercana a uno. Para quien nunca calificará a un crédito, o ya tiene vivienda, la cuenta es una pensión de bajo rendimiento y $q$ es menor. Para quien no sabe que existe, $q=0$ y la aportación es un impuesto puro a la formalidad. El instrumento de política que reduce el costo en empleo de la aportación no es, por tanto, solo su tasa, sino el \emph{rendimiento y la liquidez} de la cuenta.
+
+¿Qué dice la evidencia? \citet{gruber97} estudia la reforma chilena que privatizó la seguridad social y redujo con fuerza los impuestos a la nómina. Encuentra que la incidencia recayó por completo en los salarios, sin efecto en el empleo. \citet{kugler09} estudian aumentos de los impuestos a la nómina en Colombia: un alza de 10 por ciento redujo los salarios entre 1.4 y 2.3 por ciento y el empleo formal entre 4 y 5 por ciento. Atribuyen la diferencia a vínculos débiles entre contribuciones y beneficios y a la rigidez de los salarios a la baja. En términos de \eqref{eq:5inc}, Chile después de la reforma tenía una $q$ alta, y Colombia, una baja. No conocemos ninguna estimación de $q$ para la aportación de vivienda en México.
+
+\section{Evidencia sobre el incumplimiento}
+
+Compiten tres teorías del incumplimiento. En la \emph{estratégica}, el acreditado deja de pagar cuando la deuda supera el valor de la vivienda. En la de \emph{flujo de efectivo}, cuando pierde su ingreso. En la del \emph{doble detonante} hacen falta las dos cosas. \citet{campcocco15} construyen un modelo que las contiene y en el que interactúan la razón entre crédito y valor y la razón entre pago e ingreso.
+
+Distinguirlas es difícil porque las pérdidas de ingreso se miden mal, de modo que los incumplimientos sin choque observado tienden a clasificarse como estratégicos. \citet{ganongnoel23} resuelven el problema comparando con acreditados que tienen capital neto positivo y ningún motivo estratégico. Concluyen que en Estados Unidos solo 6 por ciento de los incumplimientos de acreditados con capital neto negativo se debe exclusivamente a este, 70 por ciento se debe solo a eventos adversos en la vida del hogar y 24 por ciento a la interacción. \citet{gerardi18} encuentran motivos estratégicos mayores, pues más de 38 por ciento de los hogares en incumplimiento podría haber pagado sin reducir su consumo, pero también que perder el empleo tiene el mismo efecto sobre el incumplimiento que una caída de 35 por ciento del capital neto. En un artículo relacionado, \citet{ganongnoel20} muestran que lo que ayuda a los acreditados en problemas es pagar menos ahora, no deber menos en el futuro.
+
+La conclusión para nuestros fines es que \emph{el incumplimiento es, en gran medida, un hecho del mercado laboral}. Para quienes prestan por nómina debería serlo aún más, porque el evento relevante no es el desempleo sino la salida del empleo \emph{formal}, que es mucho más frecuente. Las cifras disponibles para México apuntan en esa dirección. La prensa reporta, a partir del informe del INFONAVIT al Congreso, una morosidad de 21.1 por ciento al cierre de 2025, frente a alrededor de 3 por ciento en las hipotecas bancarias. Las dos no son comparables sin ajustes, pues difieren las poblaciones, las definiciones y la antigüedad de los créditos, pero una brecha de ese tamaño es la que cabría esperar si la frecuencia de las salidas de la formalidad fuera el principal determinante. La sección \ref{sec:10mort} del capítulo 10 calcula lo que implica para el plazo del crédito.
+
+\exercises
+\begin{exercise}
+Una acreditada debe un pago $m$ con responsabilidad limitada, pero si no paga pierde la vivienda con probabilidad $\lambda$ por periodo, con una pérdida $E$ (su capital neto más los costos de mudanza). Encuentre el salario de reserva y el nivel de capital neto en el que la deuda deja de ser un sobreendeudamiento y se vuelve un compromiso.
+\end{exercise}
+\begin{exercise}\label{ex:5chi}
+En \eqref{eq:5sector}, sean $\pi=0.25$, $w_F=1$, $w_I=0.9$ y $\xi=0.05$. Encuentre la menor $\chi$ con la que la acreditada permanece en la formalidad. ¿Qué hace una caída de los precios de la vivienda?
+\end{exercise}
+\begin{exercise}
+Deduzca el contrato óptimo cuando el acreedor puede auditar el ingreso informal con un costo $k$ por acreditado. ¿A quiénes conviene auditar? Relacione su respuesta con el uso de datos alternativos en la calificación crediticia del capítulo 13.
+\end{exercise}
+\begin{exercise}\label{ex:5q}
+Con \eqref{eq:5inc} y $\eta_D=0.5$, $\eta_S=0.3$ y $\tau=0.05$, calcule los cambios en salarios y empleo formal para $q=0$, $0.5$ y $1$. ¿Cuántos empleos formales representa el caso $q=0$ si el empleo formal es de 22.8 millones?
+\end{exercise}
+\begin{exercise}
+(Discusión.) Suponga que el fondo de vivienda empieza a construir viviendas y a rentarlas a sus derechohabientes con opción a compra. ¿Qué proposiciones de este capítulo cambian y qué problema de riesgo moral es nuevo?
+\end{exercise}

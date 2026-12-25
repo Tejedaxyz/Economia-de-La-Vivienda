@@ -1,0 +1,150 @@
+\chapter{Equilibrio espacial: salarios, rentas y amenidades}
+
+Este capítulo estudia el equilibrio de muchas ciudades unidas por trabajadores móviles. La idea básica se remonta a Rosen y recibió su forma estándar de \citet{roback82}: salarios y rentas se determinan juntos, de modo que ni trabajadores ni empresas quieran moverse. Después relajamos los supuestos de movilidad perfecta y de oferta de vivienda dada, siguiendo a \citet{moretti11}, y obtenemos el resultado central sobre la incidencia. Por último, preguntamos si las restricciones a la vivienda reducen el producto agregado.
+
+\section{El modelo de Rosen y Roback}
+
+Hay muchas ciudades. La ciudad $j$ tiene productividad $A_j$ y amenidades $a_j$. Los trabajadores son idénticos y móviles, ofrecen una unidad de trabajo y gastan una fracción $s$ de su ingreso en vivienda, por lo que la utilidad indirecta es
+\begin{equation}\label{eq:2util}
+v_j=\ln w_j-s\ln r_j+a_j .
+\end{equation}
+En equilibrio $v_j=\bar v$ en toda ciudad habitada; normalizamos $\bar v=0$. Las empresas producen un bien comerciable, cuyo precio es uno, con rendimientos constantes y usando trabajo, suelo y capital móvil. Sean $\theta_N$ y $\theta_L$ las participaciones del trabajo y del suelo en el costo. La condición de beneficio nulo, en logaritmos, es
+\begin{equation}\label{eq:2firm}
+\theta_N\ln w_j+\theta_L\ln r_j=A_j .
+\end{equation}
+La ecuación \eqref{eq:2util} tiene pendiente positiva en el espacio de salarios y rentas: los trabajadores aceptan rentas más altas solo si los salarios lo son. La ecuación \eqref{eq:2firm} tiene pendiente negativa: las empresas pagan rentas más altas solo si el trabajo es más barato. Al resolver las dos,
+\begin{equation}\label{eq:2sol}
+\ln w_j=\frac{sA_j-\theta_L a_j}{s\theta_N+\theta_L},\qquad
+\ln r_j=\frac{A_j+\theta_N a_j}{s\theta_N+\theta_L}.
+\end{equation}
+
+\begin{proposition}\label{pr:rr}
+Una mejor amenidad eleva las rentas y, si las empresas usan suelo ($\theta_L>0$), reduce los salarios. Una mayor productividad eleva ambos. El valor de una amenidad para un trabajador, como fracción de su ingreso, es
+\begin{equation}\label{eq:2wtp}
+\frac{da}{dz}=s\,\frac{d\ln r}{dz}-\frac{d\ln w}{dz}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Los signos se siguen de \eqref{eq:2sol}. Al derivar $v_j=0$ respecto de una característica $z$ se obtiene \eqref{eq:2wtp}.
+\end{proof}
+
+\fig{f2_1}{Rosen y Roback. La curva creciente es la condición de indiferencia de los trabajadores y la decreciente la de beneficio nulo de las empresas. A la izquierda, una mejor amenidad; a la derecha, mayor productividad. Las curvas discontinuas y los círculos abiertos muestran el nuevo equilibrio.}{5.7in}
+
+La figura \ref{fig:f2_1} muestra los dos experimentos. La proposición tiene un uso práctico importante. Quien ve salarios bajos en Mérida y concluye que sus trabajadores están mal comete un error, y también quien concluye que están bien porque las rentas son menores que en la Ciudad de México. La ecuación \eqref{eq:2wtp} dice que necesitamos las dos cosas. Un analista que solo usa precios de la vivienda para valorar un parque nuevo, una línea de metro o una baja de la delincuencia pierde la parte del valor que se paga con salarios menores.
+
+El modelo tiene además una implicación tajante. Como $v_j=\bar v$, \emph{ninguna política ni choque local puede cambiar el bienestar de los trabajadores}, salvo que modifique $\bar v$. Toda la ganancia va al factor inmóvil, el suelo. Es una conclusión extrema, y la sección siguiente muestra que depende de dos supuestos: que los trabajadores no tienen apego a los lugares y que la oferta de vivienda está dada.
+
+\section{Incidencia con movilidad imperfecta y vivienda elástica}\label{sec:2inc}
+
+Considere dos ciudades, $a$ y $b$, y un total de $N$ trabajadores. El trabajador $i$ obtiene en la ciudad $c$
+\begin{equation}
+U_{ic}=w_c-r_c+a_c+e_{ic},
+\end{equation}
+donde todas las variables están en las mismas unidades (cada trabajador renta una vivienda) y $e_{ic}$ es un apego idiosincrásico: la familia, los amigos, un negocio, el gusto por el mar. Suponga que $e_{ia}-e_{ib}$ es uniforme en $[-m,m]$. El parámetro $m$ mide cuánto apego tienen las personas; $m=0$ es el caso de Rosen y Roback. El trabajador marginal es indiferente, y esto da una curva de oferta de trabajo hacia la ciudad $b$:
+\begin{equation}\label{eq:2ls}
+w_b-r_b=w_a-r_a+(a_a-a_b)+m\,\frac{N_b-N_a}{N}.
+\end{equation}
+La demanda de trabajo en la ciudad $c$ es $w_c=X_c-\varphi N_c$, donde $\varphi\ge0$ refleja un factor local fijo. La oferta de vivienda es $r_c=z+k_cN_c$. El parámetro $k_c$ es la pendiente de la curva de oferta inversa: es cercano a cero donde el suelo es plano, abundante y poco regulado, y grande donde hay montañas, agua, tierra \emph{ejidal} que no puede venderse o permisos que tardan años.
+
+Suponga que la demanda de trabajo en $b$ aumenta en $\Delta=dX_b>0$. Sea $n=dN_b=-dN_a$. Al diferenciar \eqref{eq:2ls} y sustituir las curvas de demanda y de oferta de vivienda,
+\begin{equation}\label{eq:2n}
+n=\frac{\Delta}{D},\qquad D\equiv 2\varphi+k_a+k_b+\frac{2m}{N}.
+\end{equation}
+
+\begin{proposition}[Incidencia]\label{pr:inc}
+Tras un choque $\Delta$ a la demanda de trabajo en $b$, los cambios en los salarios netos de renta de quienes se quedan, y en las rentas, son
+\begin{align}
+d(w_b-r_b)&=\Delta\,\frac{D-\varphi-k_b}{D}, & dr_b&=\Delta\,\frac{k_b}{D},\label{eq:2incb}\\
+d(w_a-r_a)&=\Delta\,\frac{\varphi+k_a}{D}, & dr_a&=-\Delta\,\frac{k_a}{D}.\label{eq:2inca}
+\end{align}
+(i) Si los trabajadores son inmóviles ($m\to\infty$), todo el choque va a los trabajadores de $b$. (ii) Si la oferta de vivienda en $b$ es totalmente inelástica ($k_b\to\infty$), todo va a los dueños del suelo en $b$. (iii) Si los trabajadores no tienen apego ($m=0$), los de ambas ciudades ganan lo mismo.
+\end{proposition}
+\begin{proof}
+Use $dw_b=\Delta-\varphi n$, $dr_b=k_bn$, $dw_a=\varphi n$ y $dr_a=-k_an$ junto con \eqref{eq:2n}. Para (i) e (ii) tome límites. Para (iii) observe que $D-\varphi-k_b=\varphi+k_a$ cuando $m=0$.
+\end{proof}
+
+\fig{f2_2}{¿Quién se queda con un auge local? Fracciones del choque $\Delta$ que reciben los trabajadores y los dueños del suelo de la ciudad en auge a medida que su oferta de vivienda se vuelve menos elástica. Parámetros ilustrativos: $\varphi=0.3$, $k_a=0.5$, $2m/N=0.2$ (continua) y $4$ (discontinua).}{5.0in}
+
+Esta proposición es la más importante del capítulo y reaparecerá en el capítulo 12, al discutir políticas de base local, salarios mínimos y vivienda social. Tres comentarios.
+
+Primero, la demanda de trabajo y la oferta de vivienda son complementarias en la determinación del bienestar. La misma fábrica crea sobre todo empleos en una ciudad que puede construir y sobre todo rentas en una que no puede. La relocalización manufacturera (\emph{nearshoring}) hacia el norte de México es un choque del mercado laboral cuya incidencia se decidirá en el mercado de suelo de Monterrey, Saltillo y Ciudad Juárez.
+
+Segundo, el apego es lo que permite a los trabajadores conservar parte de la ganancia. Esto tiene una lectura incómoda: los más móviles son quienes menos ganan por vivir en un lugar al que le va bien, porque son los que llegaron por el dinero e hicieron subir las rentas.
+
+Tercero, los propietarios de $b$ son a la vez trabajadores y dueños del suelo. Un inquilino de $b$ recibe $d(w_b-r_b)$; un propietario recibe $dw_b=\Delta(D-\varphi)/D$, que es mayor en $dr_b$. Los auges locales redistribuyen entre vecinos que hacen el mismo trabajo, según su tenencia.
+
+\section{Dos niveles de calificación y desigualdad del salario real}
+
+Suponga ahora que hay dos tipos de trabajadores, calificados $H$ y no calificados $L$, que compiten por las mismas viviendas. Si un choque eleva la demanda de calificados en $b$, estos llegan, las rentas suben y los no calificados de $b$ pierden, salvo que su propio salario suba lo suficiente. De ahí se siguen dos implicaciones.
+
+La primera se refiere a la medición. Si los calificados se concentran en ciudades caras, parte de su mayor salario nominal paga rentas más altas. \citet{moretti13} deflacta los salarios de Estados Unidos con índices de precios locales y encuentra que al menos 22 por ciento del aumento documentado de la prima universitaria entre 1980 y 2000 se explica por diferencias en el costo de vida. La segunda va en dirección contraria. Si los trabajadores calificados hacen además más agradable la ciudad, por ejemplo al atraer restaurantes, mejores escuelas y menos delincuencia, entonces las rentas que pagan compran algo. \citet{diamond16} estima un modelo estructural con esta característica y concluye que la desigualdad de bienestar entre universitarios y egresados de bachillerato creció \emph{más} que la brecha salarial.
+
+Es instructivo que dos artículos cuidadosos lleguen a conclusiones de signo opuesto con datos similares. La diferencia está por completo en lo que significa una renta alta: un costo en el primero, el precio de una amenidad endógena en el segundo. Para América Latina no hay ningún cálculo de calidad comparable. Requiere un índice local de precios de la vivienda, que en México no existe para inquilinos por municipio, y es una de las oportunidades de investigación enumeradas en el capítulo 13.
+
+\section{Vivienda durable y asimetría entre auges y caídas}
+
+La vivienda es durable: se construye cuando sube la demanda, pero no desaparece cuando baja. \citet{gg05} señalaron la consecuencia. Sea una oferta con un quiebre en la población actual: la pendiente es $k^+$ para los aumentos y $k^->k^+$ para las disminuciones, con $k^-$ muy grande en el corto plazo.
+
+\begin{proposition}\label{pr:asym}
+En el modelo de la sección \ref{sec:2inc}, sea $k_b=k^+$ si $n>0$ y $k_b=k^-$ si $n<0$, con $k^->k^+$. Para choques del mismo tamaño y signo opuesto, la población responde más al choque positivo y las rentas responden más al negativo.
+\end{proposition}
+\begin{proof}
+Por \eqref{eq:2n}, $|n|=|\Delta|/D(k_b)$, decreciente en $k_b$. Por \eqref{eq:2incb}, $|dr_b|=|\Delta|k_b/D(k_b)$, creciente en $k_b$.
+\end{proof}
+
+Una ciudad en declive se vuelve barata, y la vivienda barata retiene a la gente, sobre todo a quienes gastan en ella una parte grande de su ingreso. \citet{noto20} usa esta lógica para explicar por qué los trabajadores no calificados se mudan menos tras los malos choques. Sus estimaciones no atribuyen la inmovilidad a costos de mudanza más altos, sino a que cargan con una parte menor de los choques adversos: la caída del costo de la vivienda y las transferencias sociales los compensan. La implicación de política es sutil. Si las personas se quedan porque quedarse resulta relativamente atractivo, un subsidio a la mudanza tendrá poco efecto. Si se quedan porque no pueden pagar $\kappa$, como en la sección 4 del capítulo 1, tendrá uno grande.
+
+\section{Restricciones a la vivienda y producto agregado}\label{sec:misalloc}
+
+Si las ciudades productivas no construyen, los trabajadores quedan fuera de los lugares donde más producirían. ¿De qué tamaño es la pérdida? Sea el producto de la ciudad $j$ $Y_j=A_jL_j^\alpha$, de modo que la demanda de trabajo es $w_j=\alpha A_jL_j^{\alpha-1}$. Con el trabajo total normalizado a uno, el producto es máximo cuando los salarios son iguales en todas partes. Si por cualquier razón no lo son, hay una pérdida.
+
+\begin{proposition}\label{pr:loss}
+Sea $V$ la varianza de $\ln w_j$ entre ciudades, ponderada por el empleo eficiente. A segundo orden, la pérdida proporcional de producto respecto de la asignación eficiente es
+\begin{equation}\label{eq:2loss}
+\ln\frac{Y^*}{Y}\simeq\frac12\,\frac{\alpha}{1-\alpha}\,V .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Sea $L_j^*$ la asignación eficiente, que también es proporcional al producto eficiente, y sea $x_j$ la desviación de $\ln w_j$ respecto de su media. La demanda de trabajo implica $L_j=L_j^*e^{-x_j/(1-\alpha)}/\sum_iL_i^*e^{-x_i/(1-\alpha)}$. Entonces
+\[
+\frac{Y}{Y^*}=\frac{\sum_jL_j^*e^{-\alpha x_j/(1-\alpha)}}{\big(\sum_jL_j^*e^{-x_j/(1-\alpha)}\big)^{\alpha}} .
+\]
+Al tomar logaritmos y expandir a segundo orden, el numerador aporta $\frac12\frac{\alpha^2}{(1-\alpha)^2}V$ y el denominador $-\frac{\alpha}{2}\frac{1}{(1-\alpha)^2}V$. La suma es $-\frac12\frac{\alpha}{1-\alpha}V$.
+\end{proof}
+
+La ecuación \eqref{eq:2loss} sirve para cálculos rápidos. En los datos de la figura \ref{fig:f1_1}, la varianza del logaritmo del salario formal entre estados, ponderada por puestos, es 0.016. Con $\alpha=0.65$, si \emph{toda} esa dispersión se debiera a barreras y nada a amenidades o a diferencias entre trabajadores, la pérdida sería de alrededor de 1.5 por ciento del producto formal. Es una cota superior para las diferencias \emph{entre} estados, con esta tecnología simple; no dice nada sobre la mala asignación dentro de las zonas metropolitanas, que bien puede ser mayor y es el tema del capítulo siguiente.
+
+El efecto de los precios de la vivienda sobre el tamaño de las ciudades, y sus costos, habían sido cuantificados por \citet{desmet}. El artículo influyente sobre esta pregunta es el de \citet{hm19}, quienes concluyen que las restricciones a la vivienda en Nueva York, San Francisco y San José tuvieron efectos muy grandes sobre el crecimiento de Estados Unidos. El resultado ha sido revisado. \citet{greaney26} reporta que no puede reproducir el contrafactual con el código de los autores, documenta errores en él y muestra que los resultados dependen de las unidades en que se mide la población; en una versión corregida, relajar la regulación eleva el producto, pero en una cantidad dos órdenes de magnitud menor. El estudiante debe sacar dos conclusiones. El mecanismo de la proposición \ref{pr:loss} es sólido y su signo no está en disputa. Su magnitud es una pregunta abierta, y todo documento de política que cite la cifra original sin la corrección está desactualizado.
+
+(¿Cómo puede surgir una diferencia tan grande de la elección de unidades? Suponga que los precios son $P_j=\bar P_jL_j^{\gamma_j}$ con $\gamma_j$ distinta en cada ciudad. ¿Qué ocurre con los precios relativos si $L$ se mide en miles? Es el ejercicio \ref{ex:2units}.)
+
+\section{Evidencia}
+
+La estrategia empírica típica usa un choque a la demanda local de trabajo construido con el crecimiento nacional de las industrias y su peso inicial en cada ciudad:
+\begin{equation}\label{eq:2bartik}
+B_{jt}=\sum_kz_{jk0}\,g_{kt}.
+\end{equation}
+Este instrumento de participaciones y choques (\emph{shift-share}) se combina después con una medida de oferta de vivienda, como la que construye \citet{saiz10} con pendiente, agua y regulación. La exogeneidad debe provenir de las participaciones iniciales \citep{gpss20} o de los choques \citep{bhj22}, y hay que decir de cuál.
+
+\citet{bk92} encontraron que los estados de Estados Unidos se ajustan a los choques sobre todo mediante la migración, con un efecto persistente en el empleo y uno temporal en el desempleo. Trabajos posteriores hallaron menos migración y daños más persistentes: \citet{adh13} muestran que las zonas más expuestas a la competencia de las importaciones chinas sufrieron más desempleo, menor participación y menores salarios, con poca respuesta de la población. Es lo que predice \eqref{eq:2incb} con $m$ grande, es decir, con mucho apego, y lo que predice la proposición \ref{pr:asym} para choques negativos.
+
+Sobre la incidencia, \citet{sz16} estudian recortes de impuestos corporativos y concluyen que los dueños de las empresas reciben una parte importante de los beneficios, y el resto se divide entre trabajadores y dueños del suelo. \citet{gs17} vinculan la desaceleración de la convergencia del ingreso entre estados con la regulación de la vivienda: cuando esta se encarece en los estados ricos, los no calificados dejan de mudarse a ellos aunque los calificados sigan haciéndolo.
+
+Para México, \citet{faber20} usa la adopción de robots en Estados Unidos como choque a los mercados laborales locales orientados a la exportación y encuentra efectos negativos en el empleo mexicano. Qué ocurrió con los precios de la vivienda en esas ciudades es, hasta donde sabemos, una pregunta sin respuesta, y la proposición \ref{pr:inc} dice que sin ella no podemos saber quién cargó con la pérdida.
+
+\exercises
+\begin{exercise}
+Use \eqref{eq:2sol} para mostrar que, si las empresas no usan suelo, las amenidades se reflejan por completo en las rentas y nada en los salarios. ¿Qué implica para los estudios hedónicos que solo usan precios de la vivienda?
+\end{exercise}
+\begin{exercise}\label{ex:2sum}
+Muestre que los cambios en \eqref{eq:2incb}--\eqref{eq:2inca}, multiplicados por las poblaciones correspondientes cuando $N_a=N_b=N/2$, suman el excedente total creado por el choque, salvo términos de segundo orden. (No olvide a los dueños del factor fijo detrás de $\varphi$.)
+\end{exercise}
+\begin{exercise}
+Dos estados reciben la misma inversión extranjera. En uno, 40 por ciento del suelo alrededor de la ciudad principal es ejidal y sin dominio pleno. Use la proposición \ref{pr:inc} para comparar el empleo, las rentas y el bienestar de los inquilinos. ¿Cómo probaría la predicción con datos del IMSS y de la SHF?
+\end{exercise}
+\begin{exercise}\label{ex:2units}
+Sea $P_j=L_j^{\gamma_j}$ y mida la población en unidades de $\lambda$ personas. Muestre que los precios relativos de dos ciudades con $\gamma_1\neq\gamma_2$ dependen de $\lambda$. Proponga una normalización que elimine el problema.
+\end{exercise}
+\begin{exercise}
+Extienda la proposición \ref{pr:asym} a los propietarios. Tras un choque negativo, ¿quién pierde más, un propietario o un inquilino que se queda? ¿Quién es más propenso a irse?
+\end{exercise}

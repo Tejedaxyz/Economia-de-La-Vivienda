@@ -1,0 +1,138 @@
+\chapter{Buscar teniendo una vivienda: el modelo de equilibrio parcial}
+
+El mercado de vivienda sin fricciones del capítulo 1 describe mal la realidad. Las viviendas tardan meses en venderse, los compradores visitan muchas y mudarse es caro. La economía laboral tiene un lenguaje natural para esto, la teoría de la búsqueda \citep{mccall70}. En este capítulo los precios y los salarios son distribuciones de las que las personas extraen muestras, y estudiamos dos decisiones: cuándo aceptar una oferta por una vivienda y cuándo aceptar un empleo si se tiene una vivienda.
+
+\section{El problema de la vendedora}
+
+Empiece con una propietaria que quiere vender. El tiempo es discreto y el factor de descuento es $\beta$. Cada periodo recibe una oferta $p$, extraída de una distribución $F$ con soporte acotado $[0,\bar p]$. Si acepta, recibe $p$ y sale del mercado. Si rechaza, paga el costo $c$ de mantener una vivienda vacía (impuestos, mantenimiento, renta no percibida) y vuelve a extraer. Las ofertas no pueden recuperarse. El valor de tener en la mano una oferta $p$ es
+\begin{equation}\label{eq:7bell}
+v(p)=\max\Big\{p,\;-c+\beta\int_0^{\bar p}v(s)\dd F(s)\Big\}.
+\end{equation}
+El segundo término no depende de $p$, de modo que $v$ es plana y después creciente, y la regla óptima es un precio de reserva $p^*$.
+
+\begin{proposition}\label{pr:7res}
+Si $\beta\E[p]>c$, existe un único precio de reserva $p^*>0$, dado por
+\begin{equation}\label{eq:7res}
+(1-\beta)\,p^*+c=\beta\int_{p^*}^{\bar p}(p-p^*)\dd F(p).
+\end{equation}
+Decrece con el costo de mantenimiento $c$ y crece con la paciencia $\beta$. Un aumento de la dispersión de $F$ que conserva la media eleva $p^*$.
+\end{proposition}
+\begin{proof}
+En $p^*$ los dos términos de \eqref{eq:7bell} son iguales, de modo que $p^*=-c+\beta[p^*+\int_{p^*}(p-p^*)dF]$; reordene. El lado izquierdo de \eqref{eq:7res} crece con $p^*$ y el derecho decrece, desde $\beta\E[p]$ hasta cero, por lo que la solución es única y se siguen las estáticas comparativas en $c$ y $\beta$. Como $\max\{p-p^*,0\}$ es convexa, una mayor dispersión con la misma media eleva el lado derecho.
+\end{proof}
+
+El lado izquierdo de \eqref{eq:7res} es el costo de esperar un periodo más y el derecho es la ganancia esperada. La ecuación es la misma que la del salario de reserva de un trabajador desempleado, con una diferencia importante de signo. A los desempleados se les \emph{paga} mientras buscan ($b>0$); los dueños de viviendas vacías \emph{pagan} ($c>0$). Una desempleada con una vivienda vacía hace las dos cosas, y por eso los dos problemas interactúan.
+
+Considere a una propietaria desempleada y sin ahorros que debe vender para mudarse. Su costo de mantener la vivienda, medido en utilidad, es mayor, porque el dinero vale más para ella. Por la proposición \ref{pr:7res} vende antes y a menor precio. Las ventas forzadas tras perder el empleo reducen los precios, y parte de lo que llamamos una caída del mercado de vivienda es una \emph{selección de vendedores} hecha por el mercado laboral. \citet{krainer01} desarrolla el punto general: en mercados fríos conviene esperar, así que la liquidez y los precios se mueven juntos.
+
+El modelo explica también un rasgo de los mercados de vivienda que resulta extraño para un economista financiero: cuando cae la demanda, el volumen de ventas cae antes que los precios. Si los vendedores creen que $F$ no ha cambiado, o que se recuperará, $p^*$ se mantiene alto y el ajuste ocurre en el tiempo de venta.
+
+\section{Aceptar un empleo cuando se tiene un domicilio}
+
+Pasemos ahora al trabajador. El tiempo es continuo. Un desempleado obtiene $b$ y recibe ofertas de empleo con tasa $\lambda$. Una oferta es un par $(w,x)$: un salario y una distancia desde su vivienda actual, extraídos de una distribución conjunta. Si acepta, paga un costo de traslado por periodo $tx$. Los empleos terminan con tasa $\delta$. Los valores del empleo y del desempleo satisfacen
+\begin{align}
+rW(w,x)&=w-tx+\delta\,[U-W(w,x)],\\
+rU&=b+\lambda\,\E\max\{W(w,x)-U,\,0\}.
+\end{align}
+
+\begin{proposition}\label{pr:7line}
+El trabajador acepta si y solo si $w-tx\ge\omega^*$, donde $\omega^*=rU$ es la única solución de
+\begin{equation}\label{eq:7om}
+\omega^*=b+\frac{\lambda}{r+\delta}\,\E\max\{w-tx-\omega^*,\,0\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+De la primera ecuación, $W-U=(w-tx-rU)/(r+\delta)$. Sustituya en la segunda. El lado derecho de \eqref{eq:7om} es continuo y no creciente en $\omega^*$, y el izquierdo es estrictamente creciente.
+\end{proof}
+
+El salario de reserva es una recta en el espacio de distancia y salario, $w^R(x)=\omega^*+tx$, cuya pendiente es la disposición a pagar por un traslado más corto. Es lo que usan \citet{lebarb} para medir cómo valoran el traslado hombres y mujeres. Es también una advertencia: en datos de empleos aceptados, salarios y traslados estarán correlacionados positivamente aunque los empleadores no compensen en absoluto la distancia, solo porque los trabajadores rechazan empleos lejanos con salarios bajos.
+
+\section{Propietarios e inquilinos}\label{sec:7own}
+
+Añadimos ahora la opción que hace relevante la tenencia. Tras aceptar un empleo a distancia $x$, el trabajador puede trasladarse cada día o pagar una vez un costo $K$ y mudarse junto al empleo. Para un inquilino, $K$ es el depósito y la mudanza. Para un propietario incluye el costo de vender: impuestos, notario, agentes y la espera estudiada en la primera sección. Así, $K_o>K_r$. Pagar $K$ al inicio de un empleo con duración esperada $1/\delta$ equivale a un costo por periodo de $(r+\delta)K$. El trabajador elige lo más barato, de modo que el costo efectivo de la distancia es $\min\{tx,(r+\delta)K\}$ y \eqref{eq:7om} se convierte en
+\begin{equation}\label{eq:7omK}
+\omega^*(K)=b+\frac{\lambda}{r+\delta}\,\E\max\big\{w-\min\{tx,(r+\delta)K\}-\omega^*(K),\,0\big\}.
+\end{equation}
+Los trabajadores se mudan para empleos más lejanos que $\hat x=(r+\delta)K/t$ y se trasladan a los demás.
+
+\begin{proposition}[Tenencia y aceptación de empleos]\label{pr:7ten}
+Sea $K_o>K_r$ y suponga que las ofertas más allá de $\hat x_r$ se aceptan con probabilidad positiva. Entonces:
+\begin{enumerate}
+\item[(i)] $\omega^*(K_o)<\omega^*(K_r)$: los propietarios están peor mientras están desempleados.
+\item[(ii)] Para empleos cercanos, $x\le\hat x_r$, los propietarios aceptan salarios menores que los inquilinos.
+\item[(iii)] Para empleos lejanos, $x\ge\hat x_o$, los propietarios exigen salarios mayores que los inquilinos.
+\end{enumerate}
+El efecto de la propiedad sobre la probabilidad de salir del desempleo es, por tanto, ambiguo.
+\end{proposition}
+\begin{proof}
+Una $K$ mayor reduce el lado derecho de \eqref{eq:7omK} para cada $\omega$, lo que da (i). Para $x\le\hat x_r$ ambos tipos se trasladan y el salario de reserva es $\omega^*(K)+tx$, menor para los propietarios por (i). Para $x\ge\hat x_o$ ambos se mudarían y el salario de reserva es $\omega^*(K)+(r+\delta)K$. Sean $k=(r+\delta)K$, $\Pi$ la probabilidad de aceptar y $\Pi_m$ la de aceptar y mudarse. Al derivar \eqref{eq:7omK},
+\[
+\frac{d\omega^*}{dk}=-\frac{\lambda\Pi_m}{r+\delta+\lambda\Pi}\in(-1,0],
+\]
+de modo que $\omega^*(K)+(r+\delta)K$ es creciente en $K$, lo que da (iii).
+\end{proof}
+
+\fig{f7_1}{Menor salario aceptable según la distancia. Cerca de casa la propietaria acepta empleos que la inquilina rechaza (área oscura); lejos de casa rechaza empleos que la inquilina acepta (área clara). Los parámetros ilustrativos están en el cuadro \ref{tab:7}.}{4.9in}
+
+\begin{table}[htbp]
+\caption{Aceptación de empleos y desempleo según el costo de mudarse (ilustrativo)}\label{tab:7}
+\centering\small\singlespacing
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Inquilino & Propietario & Propietario anclado \\
+ & $K=5$ & $K=30$ & $K=60$ \\
+\midrule
+Salario neto de reserva $\omega^*$ & 1.44 & 1.19 & 1.18 \\
+Acepta ofertas cercanas, $x<0.25$ (\%) & 23 & 33 & 33 \\
+Acepta ofertas lejanas, $x>0.75$ (\%) & 22 & 5 & 0 \\
+Tasa mensual de salida del desempleo & 0.112 & 0.077 & 0.069 \\
+Tasa de desempleo (\%) & 15.2 & 20.7 & 22.4 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{5.4in}\footnotesize $w\sim U[0,2]$, $x\sim U[0,1]$, independientes; $b=0.4$, $\lambda=0.5$, $r=0.004$, $\delta=0.02$, $t=1.2$, mensuales. $K$ en unidades del salario medio mensual. Los parámetros se eligieron por la claridad del ejemplo y no para reproducir ningún país.\end{minipage}
+\end{table}
+
+El cuadro \ref{tab:7} da un ejemplo numérico. En este caso la propiedad eleva el desempleo, porque las ofertas lejanas son tan frecuentes como las cercanas. Si la mayoría de las ofertas fuera local, o si los propietarios buscaran con más intensidad cerca de casa, el resultado podría ser el opuesto. La teoría solo nos dice que hay dos fuerzas y que los datos de salidas \emph{totales} del desempleo no pueden separarlas.
+
+\section{¿Qué hay en el costo de mudarse?}\label{sec:7K}
+
+Vale la pena ser explícitos sobre los componentes de $K_o$:
+\begin{enumerate}
+\item \emph{Costos de transacción.} Impuestos a la adquisición de inmuebles, honorarios notariales, registro y agentes. Son proporcionales al precio y se pagan dos veces si se vende y se compra. \citet{hilber} encuentran que un impuesto a la transmisión de inmuebles en el Reino Unido reduce con fuerza las mudanzas de corta distancia y por motivos de vivienda, pero no las de trabajo ni las de larga distancia.
+\item \emph{Tiempo de venta.} El costo esperado de mantener la vivienda en venta. Es endógeno y depende del estado del mercado local (capítulo 8).
+\item \emph{Capital neto.} Si la deuda supera al precio, el propietario debe pagar la diferencia para vender.
+\item \emph{Anclaje por la tasa de interés.} Si la hipoteca actual tiene una tasa fija $i_0$ y una nueva cuesta $i_1>i_0$, mudarse significa renunciar a un crédito barato.
+\end{enumerate}
+
+El último puede calcularse. Con un saldo $B$ y $T$ años por delante, y con $A(i)=i/[1-(1+i)^{-T}]$ el pago por peso de deuda, el valor presente perdido, a la nueva tasa, es
+\begin{equation}\label{eq:7lock}
+\Delta K=B\left[1-\frac{A(i_0)}{A(i_1)}\right].
+\end{equation}
+Con $i_0=4$ por ciento, $i_1=7$ por ciento y 25 años restantes, $\Delta K$ es 25 por ciento del saldo. Fue la situación de muchos acreditados de Estados Unidos después de 2022. Con $i_0=9$, $i_1=11.6$ y 20 años, es 16 por ciento.
+
+La evidencia es reciente. \citet{fonseca24} usan registros de crédito y la fecha en que se contrató cada préstamo. Un punto porcentual menos en la diferencia entre la tasa contratada y la vigente reduce las mudanzas 9 por ciento en general, y 16 por ciento entre 2022 y 2024. El anclaje debilita además la respuesta a oportunidades de empleo situadas entre 50 y 150 millas, es decir, las que exigen mudarse. En términos de la proposición \ref{pr:7ten}, la política monetaria elevó $K_o$. \citet{flm26} estudian los efectos de equilibrio sobre la vivienda: los hogares que no venden tampoco compran y, en el balance, el anclaje elevó la demanda neta y amortiguó la caída de los precios.
+
+Sobre el capital neto negativo hay un desacuerdo que todo estudiante debe conocer, porque trata del procesamiento de datos y no de la teoría. \citet{fgt10} encontraron que reduce la movilidad. \citet{sw12} sostuvo, con la misma encuesta, que el resultado provenía de excluir algunas mudanzas de propietarios con capital neto negativo y que, al incluirlas, estos propietarios son, si acaso, ligeramente \emph{más} móviles. Incumplir es también una manera de mudarse. \citet{brown20} miran directamente las solicitudes de empleo y encuentran que quienes buscan en zonas con mercados de vivienda deprimidos solicitan menos empleos que requieren reubicarse.
+
+En México las tasas fijas son la norma y las hipotecas no son portables, así que el anclaje debería operar cuando suben las tasas. Pero el principal componente de $K_o$ es probablemente otro: más de la mitad de las viviendas propias fue construida por sus dueños, muchas sin escritura, y una vivienda así no puede venderse a quien necesita una hipoteca. El conjunto de compradores es pequeño y el tiempo de venta, largo. Es una hipótesis; no conocemos ninguna medición directa.
+
+\section{Evidencia sobre propietarios y desempleo}
+
+\citet{munch06} ponen a prueba las dos partes de la proposición \ref{pr:7ten} con datos daneses, distinguiendo las salidas hacia empleos locales de las salidas hacia empleos que exigen mudarse. Encuentran los dos efectos: la propiedad reduce la probabilidad de mudarse por trabajo y aumenta la de encontrar un empleo local. Domina el segundo, por lo que los propietarios tienen desempleos \emph{más cortos}. En un artículo complementario \citep{munch08} estudian salarios y duración del empleo, y encuentran que los propietarios tienen empleos más largos y salarios mayores, lo que es congruente con inversiones específicas a un lugar.
+
+Son resultados de equilibrio parcial, en el mismo sentido que el modelo. Comparan a un propietario y a un inquilino que enfrentan la misma distribución de ofertas. No nos dicen qué ocurriría con la distribución si todos se volvieran propietarios. Esa es la pregunta del capítulo 9.
+
+\exercises
+\begin{exercise}
+Resuelva \eqref{eq:7res} cuando $F$ es uniforme en $[0,1]$. Calcule $p^*$ y el tiempo esperado de venta para $\beta=0.99$ y $c=0.005$ y $0.02$.
+\end{exercise}
+\begin{exercise}\label{ex:7reg}
+Suponga que en las ofertas $w$ y $x$ son independientes. Muestre que entre los empleos \emph{aceptados} la regresión de $w$ sobre $x$ tiene pendiente positiva para $x<\hat x$ y nula más allá. ¿Qué concluye quien la interpreta como un diferencial compensatorio?
+\end{exercise}
+\begin{exercise}
+Suponga que las ofertas cercanas ($x\le\hat x_r$) llegan con probabilidad $q$ y las lejanas ($x\ge\hat x_o$) con probabilidad $1-q$. Muestre que hay un valor de $q$ por encima del cual los propietarios salen del desempleo más rápido que los inquilinos.
+\end{exercise}
+\begin{exercise}\label{ex:7lock}
+Verifique los dos números que siguen a \eqref{eq:7lock}. Calcule después el aumento salarial que compensaría a un trabajador con un saldo de 36 salarios mensuales por renunciar a su crédito en el segundo caso, si se espera que el empleo dure cinco años.
+\end{exercise}

@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 import statsmodels.formula.api as smf
 
-from vivienda import simulaciones as S, espacial as E, econometria as M
+from vivienda import busqueda as Q, simulaciones as S, espacial as E, econometria as M
 
 
 @pytest.fixture(scope="module")
@@ -88,5 +88,55 @@ def test_impago_crece_con_ltv():
 
 def test_simulaciones_marcadas():
     for df in [S.ciudad(n=200), S.municipios(50), S.titulacion(100), S.renta_corta(20),
-               S.accesibilidad(10)[0], S.macro_vivienda(60), S.hipotecas(100), S.linea_transporte(20)]:
+               S.accesibilidad(10)[0], S.macro_vivienda(60), S.hipotecas(100), S.linea_transporte(20),
+               S.busqueda_empleo(200), S.regiones_tenencia(20)]:
         assert df.attrs.get("sintetico") is True
+
+
+def test_reserva_reproduce_cuadro_del_libro():
+    """Cuadro 7.1 de las Lecciones: inquilino, propietario y propietario anclado."""
+    esperado = {5: (1.44, 0.112, 0.152), 30: (1.19, 0.077, 0.207), 60: (1.18, 0.069, 0.224)}
+    for K, (om, h, u) in esperado.items():
+        s = Q.reserva(K)
+        assert (round(s["omega"], 2), round(s["tasa_salida"], 3), round(s["desempleo"], 3)) == (om, h, u)
+    a, b = Q.reserva(5), Q.reserva(30)
+    assert b["acepta_cerca"] > a["acepta_cerca"] and b["acepta_lejos"] < a["acepta_lejos"]
+
+
+def test_anclaje_y_precio_con_busqueda():
+    assert Q.anclaje(0.04, 0.07, 25) == pytest.approx(0.254, abs=1e-3)
+    assert Q.anclaje(0.09, 0.116, 20) == pytest.approx(0.161, abs=1e-3)
+    assert Q.anclaje(0.08, 0.08, 20) == pytest.approx(0)
+    m = Q.mercado_vivienda()
+    assert m["precio"] == pytest.approx(10 + 0.7 * m["meses_venta"] / 12)   # costo de reposición + costo de vender
+    with pytest.raises(ValueError):
+        Q.mercado_vivienda(z=0.4)
+
+
+def test_busqueda_recupera_salidas_y_reserva():
+    d = S.busqueda_empleo()
+    v, g = d.attrs["verdad"], d.groupby("propietario")
+    h = g.encontro.sum() / g.meses.sum()                   # MV exponencial con censura
+    ee = h / np.sqrt(g.encontro.sum())
+    assert h[0] == pytest.approx(v["salida_inquilinos"], abs=3 * ee[0])
+    assert h[1] == pytest.approx(v["salida_propietarios"], abs=3 * ee[1])
+    K = np.where(d.propietario == 1, v["K_propietarios"], v["K_inquilinos"])
+    neto = d.salario - np.minimum(v["t"] * d.distancia, v["r_mas_delta"] * K)
+    omega = neto.groupby(d.propietario).min()
+    assert omega[0] == pytest.approx(v["omega_inquilinos"], abs=0.01)
+    assert omega[1] == pytest.approx(v["omega_propietarios"], abs=0.01)
+
+
+def test_tenencia_micro_y_macro_tienen_signos_opuestos():
+    mco, vi, micro = [], [], []
+    for sem in range(20, 26):
+        r = S.regiones_tenencia(semilla=sem)
+        o, u, z = r.propiedad, r.u_total, r.historia_titulacion
+        mco.append(np.cov(o, u)[0, 1] / o.var())
+        vi.append(np.cov(z, u)[0, 1] / np.cov(z, o)[0, 1])
+        micro.append((r.u_propietarios - r.u_inquilinos).mean())
+    v = r.attrs["verdad"]
+    assert v["efecto_micro"] < 0 < v["efecto_macro"]
+    assert np.mean(micro) == pytest.approx(v["efecto_micro"], abs=0.02)
+    assert np.mean(vi) == pytest.approx(v["efecto_macro"], abs=0.2)
+    assert min(mco) > 1.5 * v["efecto_macro"]              # sesgo por productividad no observada

@@ -1,0 +1,117 @@
+\chapter{Frontier: Remote Work, Automation and Prediction}
+
+This last chapter looks at three changes in technology that alter the link between the job and the home. Remote work weakens distance. Automation changes which cities have jobs. Artificial intelligence lowers the cost of prediction, and in both markets much of what intermediaries do is to predict. The evidence is recent and mostly from rich countries, so we give more weight to what the theory of the previous chapters allows us to say.
+
+\section{Remote Work}
+
+In the monocentric city of Chapter 3, suppose that a fraction $\rho$ of working days is spent at home. Commuting costs become $(1-\rho)t(w)$, and the gradient is
+\begin{equation}\label{eq:13rem}
+p'(x)=-\frac{(1-\rho)\,t(w)}{q(x)} .
+\end{equation}
+
+\begin{proposition}\label{pr:13rem}
+In a closed city, an increase in $\rho$ for all workers flattens the gradient: rents fall near the jobs and rise in the periphery, and the city expands. If only a group $H$ can work remotely, rents in the periphery rise also for the group $L$ that cannot, and $L$ gains only through lower rents near the jobs.
+\end{proposition}
+\begin{proof}
+The slope at each $x$ falls in absolute value with $\rho$ for given $q$. With fixed population and flat gradients, the rent at the center must fall for the land market to clear, and the point at which rent equals the agricultural rent moves outward. For the second part, the bid of $H$ rises relative to that of $L$ at every $x$ above the crossing point.
+\end{proof}
+
+\fig{f13_1}{Rent gradients when a share $\rho$ of the days is worked at home. Curves are normalized to one at the center; commuting costs without remote work are 60 percent of income at the edge.}{4.7in}
+
+The evidence for the United States agrees with the first part. \citet{gmmn} document the flattening of gradients of rents and prices during the pandemic. \citet{delv22} simulate a permanent increase in remote work and obtain a city in which jobs concentrate at the center, residents move to the periphery and average commuting falls. \citet{bbd23} estimate that days worked at home were 28 percent of the total in mid-2023, four times the rate of 2019.
+
+For Latin America the second part matters more. Remote work requires a job that can be done at a distance and a home in which it can be done: space, electricity and connection. Both are concentrated among high-wage formal workers. Two additional effects should be expected. The first is \emph{international}: a remote worker paid in dollars who rents in Mexico City or Medellín is a shock to $A_j$ in \eqref{eq:2sol} that brings the income without the job, so the gain in local labor demand is limited to services while the rise in rents is complete. The second is on the demand for \emph{space at home}, a complement of remote work, which raises $q$ and favors peripheral locations with larger homes. Reoccupying the abandoned developments of the 2000s with remote workers is an attractive idea, but \eqref{eq:13rem} suggests asking first what $\rho$ is for those who live there.
+
+\section{Automation and Local Labor Markets}
+
+\citet{ar19} describe technology as a change in the set of tasks assigned to capital and labor. Automation \emph{displaces} labor from some tasks, raises productivity in the rest, and new tasks \emph{reinstate} it. The effect on labor demand has an ambiguous sign. \citet{ar20} estimate, for commuting zones of the United States, that one more robot per thousand workers reduces the employment-to-population ratio by 0.2 percentage points and wages by 0.42 percent. For Mexico, \citet{faber20} finds that the relevant robots are also those installed \emph{on the other side of the border}, since they compete with Mexican exports.
+
+These studies measure the effect on the labor market. Proposition \ref{pr:inc} with $\Delta<0$ and the asymmetry of Proposition \ref{pr:asym} say that this is not the total effect. In a city that loses manufacturing jobs, rents and prices fall sharply because homes do not disappear. Renters are partially compensated. Owner-workers lose twice, in the labor market and in the asset, and the second loss makes it more difficult to leave (Proposition \ref{pr:9liq}). A family that lives in the city of its employer and has all its wealth in a home there has a badly diversified portfolio: \emph{its house is a share in the local labor market}. (Which financial instrument would allow it to insure? Why does it not exist?)
+
+\section{Prediction, Judgment and Action}\label{sec:13ai}
+
+\citet{gans25} proposes to analyze artificial intelligence as a fall in the cost of \emph{prediction}. A decision has three parts: predicting an uncertain state, judging how much each mistake costs, and acting. When prediction becomes cheap, more of it is used, and its complements, judgment and action, become more valuable. Both markets of these notes are full of decisions of this kind: Will this tenant pay? Will this borrower remain formal? How much is this home worth? Will this candidate be productive?
+
+\subsection{Screening}
+A lender or landlord faces an applicant who is good ($\theta=1$) with probability $g$ and bad ($\theta=0$) otherwise. Accepting a good one yields a gain $G$, accepting a bad one a loss $\Lambda$. The optimal rule is to accept if the probability of being good is at least
+\begin{equation}\label{eq:13cut}
+\hat g=\frac{\Lambda}{G+\Lambda} .
+\end{equation}
+The cutoff $\hat g$ is the \emph{judgment}. The \emph{prediction} is a signal $\sigma_i=\theta_i+\varsigma\,e_i$ with $e_i\sim N(0,1)$; a better technology is a lower $\varsigma$. Consider two groups that differ in $g$: formal workers with a credit record, with $g_1>\hat g$, and informal workers without one, with $g_0<\hat g$.
+
+\begin{proposition}\label{pr:13ai}
+Without prediction ($\varsigma\to\infty$) all of group 1 and none of group 0 are accepted. With perfect prediction ($\varsigma\to0$) a share $g$ of each group is accepted. Better prediction therefore expands access for the group that was excluded and may reduce it for the one that was included. The value of the technology for the lender is increasing in its precision and is highest for groups with $g$ near $\hat g$.
+\end{proposition}
+\begin{proof}
+With no information the posterior equals $g$. With perfect information good types are accepted. The value of information is convex in the posterior and zero for $g=0$ and $g=1$; with an uninformative signal the lender obtains $\max\{0,gG-(1-g)\Lambda\}$, which has a kink at $\hat g$, where the gain from information is the largest.
+\end{proof}
+
+\fig{f13_2}{Share of applicants approved as prediction improves. The cutoff is $\hat g=0.8$. Gray lines show the share of good types in each group.}{4.9in}
+
+In the example of Figure \ref{fig:f13_2}, the excluded group contains 65 percent of good payers and all are rejected, because it falls short of the 80 percent that the lender requires. With a sufficiently good signal most of these good payers are accepted. For the housing funds this is the prediction of the \emph{density of formality} of Chapter 10, and the potential gain in access is large. The model also shows where it can go wrong:
+\begin{enumerate}
+\item \emph{Judgment is private.} $\Lambda$ includes the lender's loss and not that of the family that loses its home, nor the cost of vacancy for the neighborhood. A better prediction with the wrong cutoff makes the wrong decisions more precisely.
+\item \emph{The signal may be the address.} If the algorithm learns that people who live far away are more likely to default, it converts spatial mismatch into a credit constraint, and the credit constraint into more distance.
+\item \emph{Prediction affects behavior.} If applicants know that visible informal income is penalized, they hide it. This is Proposition \ref{pr:5cap} again.
+\end{enumerate}
+
+\subsection{System effects}
+When many use the same predictor, their mistakes are no longer independent. Suppose that a share $\phi$ of transactions takes place at the price suggested by an automated model trained on recent prices, $\hat p_t=p_{t-1}$, and the rest at the fundamental $v$, with a shock $\varepsilon_t$:
+\begin{equation}\label{eq:13feed}
+p_t=\phi\,p_{t-1}+(1-\phi)v+\varepsilon_t .
+\end{equation}
+
+\begin{proposition}\label{pr:13feed}
+The variance of prices is $\sigma_\varepsilon^2/(1-\phi^2)$ and the half-life of a shock $-\ln2/\ln\phi$, both increasing in the share of automated pricing. The model's one-step prediction error does \emph{not} reveal it: measured with recent transactions, the predictor appears more accurate as $\phi$ rises.
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:13feed} is a first-order autoregression. The error of the predictor is $p_t-p_{t-1}$, with variance $2\sigma_\varepsilon^2/(1+\phi)$, which decreases with $\phi$.
+\end{proof}
+
+With $\phi=0.5$ the variance of prices is 33 percent higher than without automation; with $\phi=0.9$, more than five times. The second statement is the important one for supervision. An accuracy test based on the market that the algorithm itself helps to form tells us little about whether it follows the fundamental. The same reasoning applies to wages when many employers use the same benchmarking tool.
+
+\citet{buchak} offer a complementary lesson from companies that buy and resell homes with automated valuations. They provide liquidity to sellers, but operate in the segment of homes that are easy to value, since elsewhere those who accept the offer are the ones who know that their home is worth less. In Latin America, with self-built homes, without deeds or public transaction prices, the share of homes that are ``easy to value'' is small. The scarce input is not the algorithm but the data, and generating them (public transaction prices, digital registries) is public policy.
+
+\subsection{Jobs in the housing sector}
+Appraisers, brokers and loan officers combine prediction with judgment and action. The theory suggests that the first component will lose value and the others gain it: visiting the home, negotiating, answering legally for a valuation. The net effect on employment has an ambiguous sign, as in \citet{ar19}, and depends on whether cheap prediction makes possible transactions that did not exist before. In a market in which most homes have never had a mortgage, that margin could be large.
+
+\section{A Research Agenda for Mexico and Latin America}
+
+Table \ref{tab:13} lists questions that arise from the propositions of these notes, for which we have not found an answer for the region. Any of them can be the topic of a final project or a thesis.
+
+\begin{table}[htbp]
+\caption{Open questions}\label{tab:13}
+\centering\footnotesize\singlespacing
+\begin{tabular}{@{}L{2.5in}L{1.55in}L{1.6in}@{}}
+\toprule
+Question & Result & Data and variation \\
+\midrule
+Who received the gains of nearshoring in northern Mexico, workers or landowners? & Prop.\ \ref{pr:inc} & IMSS, SHF; industry shares $\times$ United States imports \\[2pt]
+Did rents absorb part of the minimum wage increase at the border? & Prop.\ \ref{pr:12mw} & ENIGH, listings; 2019 border zone \\[2pt]
+How much do workers value the INFONAVIT sub-account? & Prop.\ \ref{pr:5inc} & IMSS records; changes in eligibility \\[2pt]
+Does a payroll mortgage with negative equity push workers into informality? & Prop.\ \ref{pr:5tax} & INFONAVIT linked with IMSS \\[2pt]
+Does the lack of a deed reduce job mobility? & Prop.\ \ref{pr:7ten} & Census, ENVI; titling campaigns \\[2pt]
+Is vacancy frictional or structural? & Prop.\ \ref{pr:8eq} & Census 2020; commuter market access \\[2pt]
+What density of formality do borrowers have? & Prop.\ \ref{pr:10mort} & Contribution histories \\[2pt]
+Do remote workers from abroad raise rents more than local wages? & Eq.\ \eqref{eq:2sol} & Listings, ENOE; flight connections \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Concluding Remarks}
+
+We started with a theorem according to which housing does not matter for work and spent twelve chapters explaining why it does. The list of reasons is also a list of policies. Land that can be built on, transport that arrives, contracts that insure, titles that protect, homes that can be sold and rented, and credit that recognizes how people actually work are housing policies, and they are labor policies too. The theory does not say that all of them are worth their cost. It does say that evaluating them in only one of the two markets gives, in general, the wrong answer.
+
+\exercises
+\begin{exercise}
+In Proposition \ref{pr:13rem}, let commuting cost per day fall to zero for group $H$ and let group $L$ work in services consumed by $H$ near their homes. What happens to the location of $L$'s jobs and to their commuting?
+\end{exercise}
+\begin{exercise}\label{ex:13cut}
+With $G=1$ and $\Lambda=4$, compute $\hat g$. If the social loss from default is $\Lambda+2$, find the social cutoff and show for which applicants the lender and society disagree.
+\end{exercise}
+\begin{exercise}\label{ex:13ar}
+Suppose that the algorithm extrapolates: $\hat p_t=p_{t-1}+\varkappa(p_{t-1}-p_{t-2})$. Write the process for $p_t$, and find the conditions on $\phi$ and $\varkappa$ for prices to be stationary and for them to oscillate.
+\end{exercise}
+\begin{exercise}
+Choose a question from Table \ref{tab:13}. Write one page with the equation to be estimated, the identifying assumption, a falsification test and the measurement sheet.
+\end{exercise}

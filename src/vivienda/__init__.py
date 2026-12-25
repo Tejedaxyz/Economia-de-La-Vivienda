@@ -10,7 +10,8 @@ Módulos:
     graficas    estilo de figuras del curso
     espacial    pesos W, I de Moran, SAR por MV e impactos, bloques espaciales
     econometria proyecciones locales, DML, DiD escalonado, RD local
-    simulaciones mundos simulados con parámetros conocidos para los laboratorios A3-B5
+    simulaciones mundos simulados con parámetros conocidos para los laboratorios A3-B6
+    busqueda    modelos de búsqueda: tenencia, movilidad y desempleo (B6)
 """
 
 __version__ = "0.1.0"

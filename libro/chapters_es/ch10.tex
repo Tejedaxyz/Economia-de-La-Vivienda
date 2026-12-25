@@ -1,0 +1,110 @@
+\chapter{Informalidad, vivienda segmentada y acceso al empleo}
+
+Los modelos de los capítulos 7 a 9 tienen dos estados, empleo y desempleo. En América Latina hay al menos cuatro: empleo formal ($F$), empleo informal ($I$), desempleo ($U$) e inactividad ($N$). El desempleo es el más pequeño. Este capítulo adapta la teoría a esa estructura en tres pasos: la migración a una ciudad donde los empleos formales están racionados, la dinámica de un crédito ligado a la nómina y la segmentación del propio mercado de vivienda.
+
+\section{Harris y Todaro con un mercado de vivienda}
+
+\citet{harris70} explicaron por qué se sigue migrando a ciudades con mucho desempleo. Las personas comparan ingresos \emph{esperados}. Considere una ciudad con $L_F$ empleos formales, racionados con un salario $w_F$ fijado por la ley, por los sindicatos o por consideraciones de eficiencia \citep{ss84}. Quienes no obtienen uno trabajan en la informalidad por $w_I<w_F$. Hay $N$ trabajadores en la ciudad y los empleos formales se asignan al azar, de modo que la probabilidad de tener uno es $p=L_F/N$. El ingreso rural es $w_r$. Añada el elemento que falta en el modelo original, el costo de la vivienda urbana:
+\begin{equation}
+R(N)=R_0+kN,
+\end{equation}
+donde $k$ es de nuevo la pendiente de la oferta inversa de vivienda. La migración iguala el ingreso esperado neto de vivienda:
+\begin{equation}\label{eq:10ht}
+w_I+(w_F-w_I)\frac{L_F}{N}-R_0-kN=w_r .
+\end{equation}
+
+\begin{proposition}\label{pr:10ht}
+El número de trabajadores que llegan por cada empleo formal creado es
+\begin{equation}\label{eq:10dn}
+\frac{dN}{dL_F}=\frac{(w_F-w_I)/N}{(w_F-w_I)L_F/N^2+k}.
+\end{equation}
+Si la oferta de vivienda es perfectamente elástica ($k=0$), es igual a $N/L_F>1$: crear empleo formal aumenta el número de informales. Hay un umbral
+\begin{equation}\label{eq:10k}
+\bar k=\frac{(w_F-w_I)(1-p)}{N},
+\end{equation}
+por encima del cual la creación de empleo formal reduce la informalidad.
+\end{proposition}
+\begin{proof}
+Diferencie \eqref{eq:10ht}. El empleo informal es $N-L_F$, de modo que cae si y solo si $dN/dL_F<1$, es decir, $(w_F-w_I)/N<(w_F-w_I)L_F/N^2+k$.
+\end{proof}
+
+\fig{f10_1}{La paradoja de Todaro y el mercado de vivienda: migrantes por empleo formal creado. Parámetros ilustrativos: $w_F=2$, $w_I=0.75$, $w_r=0.8$, $R_0=0.05$, $L_F=0.3$.}{4.7in}
+
+El mercado de vivienda frena, pues, la paradoja de Todaro, como muestra la figura \ref{fig:f10_1}, pero es un freno con costo. Cuando $k$ es alta llega menos gente porque la ciudad es cara, y los beneficios de los nuevos empleos formales van a los dueños del suelo, como en el capítulo 2. Una política que vuelve más elástica la vivienda sin crear empleos formales aumenta la informalidad urbana; también aumenta el ingreso de quienes se mudan. Que sea bueno o malo depende de si contamos trabajadores informales o su bienestar. (¿Cuál usaría como objetivo de política?)
+
+Hay evidencia reciente sobre la utilidad del modelo. \citet{busso21} lo ponen a prueba con 449 ciudades de Brasil. La versión básica encuentra poco apoyo en los datos. Las extensiones que incorporan \emph{la informalidad y los mercados de vivienda} funcionan mucho mejor.
+
+La vivienda informal cambia aún más el análisis. Si los migrantes pueden asentarse en suelo fuera del mercado formal con un costo que no depende de $N$, la $k$ relevante es la del segmento informal, que es baja. Una regulación del suelo que encarece la vivienda formal no detiene la migración; cambia dónde viven los migrantes.
+
+\section{Los cuatro estados y el crédito por nómina}\label{sec:10mort}
+
+Suponga que los movimientos mensuales o trimestrales de un trabajador entre los cuatro estados siguen una cadena de Markov con matriz de transición $P$, como en \citet{bosch10}. Con un panel como la ENOE puede estimarse $P$ para cada grupo de trabajadores. La distribución de largo plazo es el vector $\pi$ con $\pi=\pi P$. Para nuestros fines el elemento importante es $\pi_F$, la fracción del tiempo en empleo formal, o más precisamente la \emph{densidad de formalidad} durante la vida del crédito,
+\begin{equation}
+s=\frac1T\sum_{t=1}^{T}\Pr(F_t\mid F_0).
+\end{equation}
+
+Considere un crédito de monto $B_0$ con tasa $i$ y el pago anual $m$ que lo liquidaría en $T_0$ años. El pago se hace solo cuando el trabajador es formal. En promedio el saldo evoluciona según
+\begin{equation}\label{eq:10bal}
+B_{t+1}=(1+i)B_t-sm .
+\end{equation}
+
+\begin{proposition}\label{pr:10mort}
+En términos esperados, el crédito se liquida después de
+\begin{equation}\label{eq:10T}
+T(s)=-\frac{\ln\big(1-iB_0/(sm)\big)}{\ln(1+i)}
+\end{equation}
+años si $s>s^*\equiv iB_0/m=1-(1+i)^{-T_0}$. Si $s\le s^*$ el saldo nunca llega a cero. El umbral $s^*$ crece con la tasa de interés y con el plazo $T_0$.
+\end{proposition}
+\begin{proof}
+Resuelva la ecuación en diferencias \eqref{eq:10bal}: $B_t=(1+i)^tB_0-sm[(1+i)^t-1]/i$, e imponga $B_T=0$. La solución es finita solo si $sm>iB_0$. Para la anualidad, $m=iB_0/[1-(1+i)^{-T_0}]$.
+\end{proof}
+
+\fig{f10_2}{Años necesarios para liquidar un crédito a 20 años según la fracción del tiempo en empleo formal. Por debajo del umbral $s^*$ el saldo crece sin límite.}{4.8in}
+
+La figura \ref{fig:f10_2} contiene uno de los mensajes prácticos más importantes del curso. Un trabajador que es formal 80 por ciento del tiempo liquidará un crédito a 20 años con tasa de 4 por ciento en 29 años; con 8 por ciento, en 52 años; con 11 por ciento, nunca. Y 80 por ciento es una densidad alta. Tome una matriz de transición trimestral meramente ilustrativa,
+\[
+P=\begin{pmatrix}0.90&0.05&0.02&0.03\\0.06&0.82&0.03&0.09\\0.22&0.33&0.25&0.20\\0.04&0.13&0.04&0.79\end{pmatrix}\quad\text{(orden $F,I,U,N$)},
+\]
+en la que un trabajador formal sigue siéndolo de un trimestre al siguiente con probabilidad 0.90. La densidad a lo largo de 20 años, partiendo de un empleo formal, es 43 por ciento, menor que el umbral con cualquiera de las tres tasas. El saldo crecería sin que el acreditado hiciera nada irresponsable.
+
+De ahí se siguen dos consecuencias. Un plazo \emph{más largo} no alivia a estos acreditados: eleva $s^*$. (¿Por qué?) Y la variable correcta para otorgar un crédito no es el salario actual, ni siquiera la calificación de los pagos pasados, sino la densidad esperada de formalidad futura. Estimarla es un problema de predicción al que volvemos en el capítulo 13.
+
+El cálculo exacto debe considerar que los pagos omitidos se concentran: quien lleva año y medio fuera de la formalidad no es el «promedio» de nada. El saldo esperado de \eqref{eq:10bal} oculta una distribución con muchos que terminan a tiempo y una cola cuya deuda crece. (Simúlelo. ¿Es el saldo medio una buena guía de la tasa de incumplimiento?)
+
+\section{La vivienda como prestación del empleo formal}
+
+Demos la vuelta al argumento. Si solo los trabajadores formales tienen acceso a crédito de vivienda subsidiado o más barato, un empleo formal incluye una opción sobre una vivienda. Suponga que esta opción tiene un valor por periodo $\psi$. Con libre movilidad entre sectores para un trabajador marginal, los salarios deben satisfacer
+\begin{equation}\label{eq:10comp}
+w_F(1-\tau_w)+\xi+\psi=w_I ,
+\end{equation}
+donde $\tau_w$ son las cuotas del trabajador y $\xi$ el valor de las demás prestaciones. Cuanto mejor sea el programa de vivienda, menor es el salario formal necesario para atraer al trabajador marginal y mayor el empleo formal. Es el diferencial compensatorio de la economía laboral, y es congruente con el hallazgo de \citet{meghir15} de que, en Brasil, los salarios formales e informales de trabajadores comparables contienen diferenciales compensatorios.
+
+\begin{proposition}\label{pr:10psi}
+Sea $\eta_D$ la elasticidad de la demanda de trabajo formal. Un aumento $d\psi$ del valor de la opción de vivienda eleva el empleo formal en $\eta_D\,L_F\,d\psi/[w_F(1-\tau_w)]$ cuando la oferta de trabajadores marginales es perfectamente elástica en \eqref{eq:10comp}. Dar a los trabajadores informales acceso al mismo crédito elimina este efecto.
+\end{proposition}
+
+Hay, pues, un dilema. Ligar el crédito de vivienda a la formalidad da un incentivo a ser formal y excluye a la mayoría, que es quien más lo necesita. Extenderlo a los informales los incluye y elimina el incentivo. Decide el tamaño de la elasticidad, y es una pregunta empírica. \citet{ulyssea18} estima un modelo para Brasil en el que la informalidad tiene varios márgenes: algunas empresas no están registradas y algunas registradas contratan trabajadores sin registro. Las políticas que reducen un margen pueden aumentar el otro. La revisión de \citet{ulyssea20} concluye que abaratar la formalidad tiene por lo general efectos modestos, y la fiscalización, mayores. Si esto se aplica a la vivienda, el efecto incentivo de $\psi$ sería modesto y más fuerte el argumento para incluir a los informales. \citet{albrecht09} y \citet{meghir15} son los modelos de equilibrio naturales para hacer este análisis, añadiendo la opción de vivienda a la función de valor de la formalidad.
+
+\section{Evidencia: trasladar personas a viviendas formales}
+
+¿Qué ocurre con el empleo cuando familias de bajos ingresos reciben una vivienda formal? La teoría da cuatro efectos de signos distintos: una transferencia (trabajar menos, capítulo 4), más seguridad (trabajar más, capítulo 6), menos trabajo doméstico en una vivienda con agua y electricidad (trabajar más) y una distancia distinta a los empleos (capítulo 3).
+
+\citet{belchior} usan los sorteos del programa Minha Casa Minha Vida en Río de Janeiro, vinculados con registros de empleo formal. En promedio, ganar tiene un efecto negativo sobre la probabilidad de tener empleo formal y ninguno sobre la calidad del empleo; a los beneficiarios más pobres les va mejor. Una versión anterior del artículo descompone los efectos del vecindario y atribuye a la distancia a las oportunidades de empleo entre 82 y 93 por ciento del impacto negativo. Otros trabajos sobre sorteos del mismo programa obtienen efectos positivos en el empleo formal. El signo no está resuelto, y la localización es la razón más plausible de las diferencias.
+
+\citet{franklin20} estudia la vivienda gubernamental en Sudáfrica, a menudo construida cerca del asentamiento original. Los ingresos laborales del hogar aumentaron, y el efecto se asocia con el empleo de las mujeres, en línea con la reducción del tiempo de trabajo doméstico. Para la India, \citet{kumar} estudia a los ganadores de sorteos de viviendas subsidiadas en Mumbai que podían venderse o rentarse, y reporta ganancias de ingreso y de capital humano. Compare con \citet{barnhardt17}, donde las viviendas estaban en la periferia y no podían usarse con la misma libertad, y no aparecen ganancias.
+
+El patrón es sugerente: \emph{la vivienda formal ayuda en el mercado laboral cuando no quita la localización}. El capítulo 12 lo convierte en una regla formal para elegir sitios.
+
+\exercises
+\begin{exercise}
+En \eqref{eq:10ht}, suponga que el salario informal depende del número de informales, $w_I=\bar w_I(N-L_F)^{-\epsilon}$. ¿Cómo cambia \eqref{eq:10k}?
+\end{exercise}
+\begin{exercise}\label{ex:10mort}
+Con \eqref{eq:10T}, encuentre $s^*$ para un crédito a 30 años con tasas de 4, 8 y 11 por ciento. ¿Qué política es más eficaz para un trabajador con $s=0.6$: una tasa de 4 en lugar de 8 por ciento, o un plazo de 30 en lugar de 20 años?
+\end{exercise}
+\begin{exercise}
+Estime $P$ con dos trimestres consecutivos de la ENOE para ocupados de 25 a 45 años, por escolaridad. Calcule $s$ a 20 años. ¿Qué sesgos causa la pérdida de muestra, dado que la ENOE sigue viviendas y no personas?
+\end{exercise}
+\begin{exercise}
+Con \eqref{eq:10comp}, discuta el efecto fiscal de extender el crédito de vivienda a los informales si $\eta_D=0.5$ y $\psi$ vale 5 por ciento del salario formal.
+\end{exercise}

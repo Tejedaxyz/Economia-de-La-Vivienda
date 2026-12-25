@@ -1,0 +1,122 @@
+\chapter{Búsqueda en equilibrio en el mercado de vivienda}
+
+En el capítulo 7 la distribución de ofertas estaba dada. Cerramos ahora el modelo para la vivienda con la función de emparejamiento que se ha vuelto estándar en el estudio del desempleo \citep{pissarides00}. Las viviendas vacías hacen el papel de las vacantes y las familias sin una vivienda adecuada, el de los desempleados. El primer modelo de este tipo es el de \citet{wheaton90}.
+
+\section{El modelo básico}
+
+Hay una medida unitaria de hogares. En todo momento algunos están \emph{emparejados}, es decir, viven en una vivienda que les conviene, y el resto son \emph{compradores}, en número $B$. Hay $v$ viviendas vacías en venta. Los contactos ocurren con tasa $x(B,v)$, con rendimientos constantes a escala. Definimos la estrechez del mercado como el número de compradores por vivienda en venta, $\theta\equiv B/v$, y
+\begin{equation}
+q(\theta)\equiv\frac{x(B,v)}{v}=x(\theta,1),\qquad f(\theta)\equiv\frac{x(B,v)}{B}=\frac{q(\theta)}{\theta}.
+\end{equation}
+Una vivienda se vende con tasa $q$, creciente en $\theta$, y un comprador encuentra una con tasa $f$, decreciente en $\theta$. El tiempo esperado en el mercado es $1/q$.
+
+Un hogar emparejado disfruta un flujo $z$ de su vivienda. Con tasa $\mu$ el emparejamiento se destruye: nace un hijo, una pareja se separa, \emph{o alguien encuentra empleo en otra parte de la ciudad}. La vivienda queda entonces vacía y el hogar pasa a ser comprador. Las viviendas vacías cuestan $c$ por unidad de tiempo. Cualquier constructor puede edificar viviendas nuevas con un costo $k$ (suelo incluido). Sean $J$, $V$ y $U_h$ los valores de estar emparejado, de una vivienda vacía y de ser comprador. En estado estacionario,
+\begin{align}
+rJ&=z+\mu\,(V+U_h-J),\label{eq:8J}\\
+rV&=-c+q(\theta)\,(p-V),\label{eq:8V}\\
+rU_h&=f(\theta)\,(J-p-U_h).\label{eq:8U}
+\end{align}
+El precio se determina por negociación de Nash. El excedente es $S=J-V-U_h$, y el vendedor obtiene una fracción $\beta$: $p-V=\beta S$. Por último, la libre entrada de constructores implica
+\begin{equation}\label{eq:8free}
+V=k .
+\end{equation}
+
+\begin{proposition}\label{pr:8eq}
+La estrechez en estado estacionario es la única solución de
+\begin{equation}\label{eq:8theta}
+rk+c=\frac{\beta\,q(\theta)\,(z+c)}{r+\mu+(1-\beta)f(\theta)+\beta q(\theta)},
+\end{equation}
+que existe si $z>rk$, $q(0)=0$ y $q(\infty)=\infty$. El precio es
+\begin{equation}\label{eq:8price}
+p=k+\frac{rk+c}{q(\theta)} .
+\end{equation}
+Los números de compradores y de viviendas vacías son $B=\mu/(\mu+f(\theta))$ y $v=B/\theta$.
+\end{proposition}
+\begin{proof}
+Reste \eqref{eq:8V} y \eqref{eq:8U} de \eqref{eq:8J}: $rS=z-\mu S+c-\beta qS-(1-\beta)fS$, de modo que $S=(z+c)/[r+\mu+(1-\beta)f+\beta q]$. Por \eqref{eq:8V} y \eqref{eq:8free}, $rk+c=q\beta S$, que es \eqref{eq:8theta}. Al crecer $\theta$, $q$ sube y $f$ baja, por lo que el lado derecho es creciente y la solución es única. El precio se sigue de $p=V+\beta S$. Por último, en estado estacionario $fB=\mu(1-B)$.
+\end{proof}
+
+La condición de existencia se lee directamente. Cuando $\theta\to\infty$ el lado derecho de \eqref{eq:8theta} tiende a $z+c$, así que hace falta $z>rk$: un flujo de servicios de vivienda mayor que el costo de uso de construirla.
+
+La ecuación \eqref{eq:8price} es la más útil del capítulo. \emph{El precio de una vivienda es igual a su costo de reposición más el costo esperado de venderla.} En un mercado sin fricciones $q\to\infty$ y $p=k$, la condición de largo plazo del modelo de cuatro cuadrantes de DiPasquale y Wheaton. Con fricciones hay una cuña que depende de la estrechez y que es mayor en los mercados fríos.
+
+\fig{f8_1}{Equilibrio en el mercado de vivienda. La curva creciente es el rendimiento esperado de una vivienda vacía y la recta horizontal, su costo. Cuando los servicios de vivienda valen más, entran constructores hasta que hay menos compradores por vivienda.}{4.8in}
+
+\begin{table}[htbp]
+\caption{Estática comparativa del modelo de búsqueda de vivienda}\label{tab:8}
+\centering\small\singlespacing
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Compradores & Tiempo de & & Tasa de \\
+Aumento de & por vivienda $\theta$ & venta & Precio $p$ & vacancia \\
+\midrule
+Servicios de vivienda $z$ & $-$ & $+$ & $+$ & $+$ \\
+Costo de construcción $k$ & $+$ & $-$ & $+$ & $-$ \\
+Costo de mantenimiento $c$ & $+$ & $-$ & $+$ & $-$ \\
+Rotación $\mu$ & $+$ & $-$ & $-$ & $+$ \\
+Fracción del vendedor $\beta$ & $-$ & $+$ & $+$ & $+$ \\
+Tasa de interés $r$ & $+$ & $-$ & $-$ & $-$ \\
+Eficiencia del emparejamiento & $-$ & $-$ & $-$ & $-$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{5.5in}\footnotesize Signos calculados en torno a $z=1$, $c=0.2$, $k=10$, $r=0.05$, $\mu=0.08$, $\beta=0.5$, $x=2B^{1/2}v^{1/2}$, anuales (tiempo de venta de 4.7 meses, vacancia de 3.0 por ciento). Largo plazo, con libre entrada de constructores.\end{minipage}
+\end{table}
+
+El cuadro \ref{tab:8} muestra las estáticas comparativas de largo plazo. Algunas son intuitivas y otras menos. Cuando los servicios de vivienda valen más, las viviendas tardan \emph{más} en venderse en el largo plazo. (¿Por qué? ¿Qué ocurriría en el corto plazo, antes de que se construyan viviendas nuevas?) El mercado laboral entra por $\mu$. Una ciudad con más rotación laboral tiene más mudanzas, más compradores y vendedores, un acervo mayor de viviendas vacías y un mercado más rápido. Es la primera mitad de la relación con el mercado laboral. La segunda, el efecto de $\theta$ sobre la aceptación de empleos, viene en el capítulo 9.
+
+\section{El significado de la vacancia}
+
+El modelo asigna una función a las viviendas vacías, como el modelo de búsqueda lo hace con el desempleo: hacen posibles las mudanzas. Una tasa de vacancia de cero no sería deseable, pues nadie podría mudarse. Esto plantea una pregunta incómoda para México, donde el Censo de 2020 contó 6.1 millones de viviendas deshabitadas, 14 por ciento del parque.
+
+La respuesta es que no todas las viviendas vacías son vacantes en el sentido del modelo. En \eqref{eq:8V} una vivienda vacía está en venta y encuentra comprador con tasa $q$. Una vivienda construida a 40 kilómetros de los empleos y después abandonada tiene $z<rk$: el flujo de servicios no cubre el costo de uso y ningún nivel de estrechez la hace rentable. No debió construirse con un costo $k$, y no está esperando comprador. Un estudio de la vacancia debe separar, por tanto, la vacancia \emph{friccional}, que es útil, de la \emph{estructural}, que es un error de localización. El Censo no hace esta distinción. Una forma de hacerla es combinarlo con el acceso al mercado laboral, \eqref{eq:3grav}: la vacancia que disminuye con el acceso es estructural.
+
+\section{Eficiencia}
+
+¿Es eficiente el número de viviendas vacías? Como en el mercado laboral, hay dos externalidades. Una vivienda más en venta ayuda a los compradores a encontrar (mercado denso) y dificulta a los demás vendedores hallar comprador (congestión). Considere a un planificador sujeto a las mismas fricciones. Para simplificar, sea $r\to0$, de modo que maximiza el flujo de bienestar:
+\begin{equation}
+\max_{B,v}\;z(1-B)-cv\quad\text{s.a.}\quad x(B,v)=\mu(1-B).
+\end{equation}
+
+\begin{proposition}[Condición de Hosios para la vivienda]\label{pr:8hosios}
+Sea $\eta$ la elasticidad de $x$ respecto de $v$. El equilibrio es eficiente si y solo si
+\begin{equation}
+\beta=\eta .
+\end{equation}
+Si los vendedores tienen más poder de negociación, $\beta>\eta$, se construyen demasiadas viviendas y la vacancia es excesiva.
+\end{proposition}
+\begin{proof}
+Sea $\lambda$ el multiplicador. Las condiciones de primer orden son $z=\lambda(x_B+\mu)$ y $c=\lambda x_v$, de modo que $c(x_B+\mu)=zx_v$. Con $x_v=\eta q$ y $x_B=(1-\eta)f$,
+\[
+c\,[\mu+(1-\eta)f]=z\,\eta\,q .
+\]
+De \eqref{eq:8theta} con $r=0$, el equilibrio satisface $c[\mu+(1-\beta)f]=z\beta q$. Las dos coinciden si y solo si $\beta=\eta$. Como la $\theta$ de equilibrio decrece con $\beta$, $\beta>\eta$ implica demasiadas viviendas vacías por comprador.
+\end{proof}
+
+Es el resultado de \citet{hosios90} con otros nombres. No hay razón para que la condición se cumpla con negociación. \citet{moen97} mostró, para el mercado laboral, que si un lado \emph{anuncia} precios y el otro dirige su búsqueda hacia la combinación más atractiva de precio y espera, el mercado elige la combinación correcta. Los anuncios en línea con precios públicos acercan el mercado de vivienda a ese modelo. Que los portales lo hagan más eficiente depende de si los precios anunciados son compromisos o solo el inicio de una negociación. (¿Cuál de los dos describe a su ciudad? ¿Cómo lo mediría con precios de anuncio y de escritura?)
+
+\section{Mercados calientes y fríos}
+
+Los mercados de vivienda alternan periodos en que las viviendas se venden en días con otros en que no se venden. Los movimientos de los fundamentales parecen demasiado pequeños para explicarlo. La literatura ha propuesto mecanismos de amplificación basados en la búsqueda.
+
+En \citet{novymarx09}, un choque positivo de demanda eleva la razón entre compradores y vendedores; como los vendedores salen más rápido del mercado, la razón sube aún más, y precios, volumen y tiempo en el mercado responden mucho más que el choque inicial. En \citet{nt14}, la calidad de los emparejamientos mejora cuando hay más viviendas para elegir, de modo que las mudanzas se concentran en una temporada y los precios suben con el volumen. En \citet{hls14}, la llegada de personas a una ciudad aumenta poco a poco la liquidez de la vivienda, porque construir lleva tiempo, y esto genera un crecimiento de precios correlacionado en el tiempo tras un choque al ingreso local. Este último modelo es el puente natural con la economía laboral: el choque es un aumento de los salarios locales, y la dinámica prolongada de los precios es consecuencia de la búsqueda y la construcción, no de expectativas irracionales.
+
+\citet{genesove12} ponen a prueba las implicaciones con encuestas de Estados Unidos. Los choques de demanda reducen el tiempo que compradores y vendedores pasan en el mercado y el número de viviendas que visitan los compradores, y el tiempo de los vendedores es más sensible que el de los compradores. La revisión de \citet{hanstrange15} trata la microestructura de los mercados de vivienda, incluidos los corredores.
+
+\section{Discusión}
+
+Hay que retener dos mensajes. Primero, las fricciones de búsqueda ponen una cuña entre el precio de una vivienda y su costo, y la cuña depende del estado del mercado. Segundo, el costo de mudarse $K_o$ que el capítulo 7 tomó como dado es en parte esa \emph{misma} cuña. Una propietaria que debe irse de la ciudad tiene que vender, y el costo esperado de hacerlo es exactamente el segundo término de \eqref{eq:8price}. Estamos listos para juntar los dos mercados.
+
+\exercises
+\begin{exercise}
+Muestre que cuando $\theta\to\infty$ el lado derecho de \eqref{eq:8theta} tiende a $z+c$ si $q\to\infty$ y $f\to0$, y concluya que existe un equilibrio si y solo si $z>rk$.
+\end{exercise}
+\begin{exercise}\label{ex:8short}
+En el corto plazo el acervo de viviendas $1-B+v$ está dado y $V$ no es igual a $k$. Encuentre el efecto de un aumento de $z$ sobre el precio y sobre el tiempo de venta. Compare con el cuadro \ref{tab:8}.
+\end{exercise}
+\begin{exercise}
+Un impuesto a las viviendas vacías eleva $c$. Use el cuadro \ref{tab:8} y la proposición \ref{pr:8hosios} para discutir cuándo mejora el bienestar. ¿Qué hace el impuesto con las viviendas de vacancia estructural?
+\end{exercise}
+\begin{exercise}
+Suponga que $\mu=\mu_0+\mu_1\delta$, donde $\delta$ es la tasa con que terminan los empleos. Encuentre el efecto de un mercado laboral más volátil sobre el precio de la vivienda.
+\end{exercise}

@@ -1,0 +1,150 @@
+\chapter{Spatial Equilibrium: Wages, Rents and Amenities}
+
+This chapter studies the equilibrium of many cities linked by mobile workers. The basic idea goes back to Rosen and was given its standard form by \citet{roback82}: wages and rents are determined together, so that neither workers nor firms want to move. We then relax the assumption that workers are perfectly mobile and that housing supply is given, following \citet{moretti11}, and obtain the central result on incidence. Finally, we ask whether housing constraints reduce aggregate output.
+
+\section{The Rosen--Roback Model}
+
+There are many cities. City $j$ has productivity $A_j$ and amenities $a_j$. Workers are identical and mobile, supply one unit of labor and spend a share $s$ of income on housing, so indirect utility is
+\begin{equation}\label{eq:2util}
+v_j=\ln w_j-s\ln r_j+a_j .
+\end{equation}
+In equilibrium $v_j=\bar v$ in every city that is inhabited; we normalize $\bar v=0$. Firms produce a traded good, whose price is one, with constant returns using labor, land and mobile capital. Let $\theta_N$ and $\theta_L$ be the cost shares of labor and land. The zero profit condition, in logarithms, is
+\begin{equation}\label{eq:2firm}
+\theta_N\ln w_j+\theta_L\ln r_j=A_j .
+\end{equation}
+Equation \eqref{eq:2util} slopes upward in the space of wages and rents: workers accept higher rents only if wages are higher. Equation \eqref{eq:2firm} slopes downward: firms pay higher rents only if labor is cheaper. Solving the two,
+\begin{equation}\label{eq:2sol}
+\ln w_j=\frac{sA_j-\theta_L a_j}{s\theta_N+\theta_L},\qquad
+\ln r_j=\frac{A_j+\theta_N a_j}{s\theta_N+\theta_L}.
+\end{equation}
+
+\begin{proposition}\label{pr:rr}
+A better amenity raises rents and, if firms use land ($\theta_L>0$), lowers wages. Higher productivity raises both. The value of an amenity to a worker, as a share of income, is
+\begin{equation}\label{eq:2wtp}
+\frac{da}{dz}=s\,\frac{d\ln r}{dz}-\frac{d\ln w}{dz}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The signs follow from \eqref{eq:2sol}. Differentiating $v_j=0$ with respect to a characteristic $z$ gives \eqref{eq:2wtp}.
+\end{proof}
+
+\fig{f2_1}{Rosen--Roback. The upward curve is the workers' indifference condition and the downward curve the firms' zero profit condition. On the left, a better amenity; on the right, higher productivity. Dashed curves and open circles show the new equilibrium.}{5.7in}
+
+Figure \ref{fig:f2_1} shows the two experiments. The proposition has an important practical use. A researcher who sees low wages in Mérida and concludes that its workers are badly off is making a mistake, and so is one who concludes that they are well off because rents are lower than in Mexico City. Equation \eqref{eq:2wtp} says that we need both. An analyst who only uses house prices to value a new park, a metro line or lower crime misses the part of the value that is paid through lower wages.
+
+The model also has a stark implication. Since $v_j=\bar v$, \emph{no local policy or shock can change the welfare of workers}, except by changing $\bar v$. All gains go to the immobile factor, land. This is extreme, and the next section shows that it depends on two assumptions: that workers have no attachment to places and that housing supply is given.
+
+\section{Incidence with Imperfect Mobility and Elastic Housing}\label{sec:2inc}
+
+Consider two cities, $a$ and $b$, and a total of $N$ workers. Worker $i$ obtains in city $c$
+\begin{equation}
+U_{ic}=w_c-r_c+a_c+e_{ic},
+\end{equation}
+where all variables are in the same units (each worker rents one home) and $e_{ic}$ is an idiosyncratic attachment: family, friends, a business, a taste for the sea. Assume that $e_{ia}-e_{ib}$ is uniform on $[-m,m]$. The parameter $m$ measures how attached people are; $m=0$ is the Rosen--Roback case. The marginal worker is indifferent, and this gives a labor supply curve to city $b$:
+\begin{equation}\label{eq:2ls}
+w_b-r_b=w_a-r_a+(a_a-a_b)+m\,\frac{N_b-N_a}{N}.
+\end{equation}
+Labor demand in city $c$ is $w_c=X_c-\varphi N_c$, where $\varphi\ge0$ reflects a fixed local factor. Housing supply is $r_c=z+k_cN_c$. The parameter $k_c$ is the slope of the inverse supply curve: it is close to zero where land is flat, abundant and lightly regulated, and large where there are mountains, water, \emph{ejido} land that cannot be sold, or permits that take years.
+
+Suppose that labor demand in $b$ rises by $\Delta=dX_b>0$. Let $n=dN_b=-dN_a$. Differentiating \eqref{eq:2ls} and substituting the demand and housing supply curves,
+\begin{equation}\label{eq:2n}
+n=\frac{\Delta}{D},\qquad D\equiv 2\varphi+k_a+k_b+\frac{2m}{N}.
+\end{equation}
+
+\begin{proposition}[Incidence]\label{pr:inc}
+After a shock $\Delta$ to labor demand in $b$, the changes in wages net of rents of those who stay, and in rents, are
+\begin{align}
+d(w_b-r_b)&=\Delta\,\frac{D-\varphi-k_b}{D}, & dr_b&=\Delta\,\frac{k_b}{D},\label{eq:2incb}\\
+d(w_a-r_a)&=\Delta\,\frac{\varphi+k_a}{D}, & dr_a&=-\Delta\,\frac{k_a}{D}.\label{eq:2inca}
+\end{align}
+(i) If workers are immobile ($m\to\infty$), all of the shock goes to workers in $b$. (ii) If housing supply in $b$ is totally inelastic ($k_b\to\infty$), all of it goes to landowners in $b$. (iii) If workers have no attachments ($m=0$), workers in the two cities gain the same amount.
+\end{proposition}
+\begin{proof}
+Use $dw_b=\Delta-\varphi n$, $dr_b=k_bn$, $dw_a=\varphi n$, $dr_a=-k_an$ together with \eqref{eq:2n}. For (i) and (ii) take limits. For (iii) note that $D-\varphi-k_b=\varphi+k_a$ when $m=0$.
+\end{proof}
+
+\fig{f2_2}{Who gets a local boom? Shares of the shock $\Delta$ received by workers and landowners of the booming city as its housing supply becomes less elastic. Illustrative parameters: $\varphi=0.3$, $k_a=0.5$, $2m/N=0.2$ (solid) and $4$ (dashed).}{5.0in}
+
+This proposition is the most important of the chapter, and it will reappear in Chapter 12 when we discuss place-based policies, minimum wages and social housing. Three comments are in order.
+
+First, labor demand and housing supply are complements in the determination of welfare. The same factory creates mostly jobs in a city that can build and mostly rents in a city that cannot. The ``nearshoring'' of manufacturing to northern Mexico is a labor market shock whose incidence will be decided by the land market of Monterrey, Saltillo and Ciudad Juárez.
+
+Second, attachment is what allows workers to keep part of the gain. This has an uncomfortable reading: the most mobile workers gain the least from living in a place that does well, because they are the ones who came for the money and bid up the rents.
+
+Third, homeowners in $b$ are both workers and landowners. A renter in $b$ receives $d(w_b-r_b)$; an owner receives $dw_b=\Delta(D-\varphi)/D$, which is larger by $dr_b$. Local booms redistribute between neighbors who do the same job, depending on their tenure.
+
+\section{Two Skill Groups and Real Wage Inequality}
+
+Suppose now that there are two types of workers, skilled $H$ and unskilled $L$, who compete for the same houses. If a shock raises the demand for skilled workers in $b$, skilled workers arrive, rents rise, and unskilled workers in $b$ lose unless their own wage rises enough. Two implications follow.
+
+The first concerns measurement. If skilled workers concentrate in expensive cities, part of their higher nominal wage pays for higher rents. \citet{moretti13} deflates wages in the United States with local price indices and finds that at least 22 percent of the documented increase in the college premium between 1980 and 2000 is accounted for by differences in the cost of living. The second goes in the opposite direction. If skilled workers also make a city more pleasant, for example by attracting restaurants, better schools and lower crime, then the rents they pay buy something. \citet{diamond16} estimates a structural model with this feature and concludes that welfare inequality between college and high school graduates rose by \emph{more} than the wage gap.
+
+It is instructive that two careful papers reach conclusions of opposite sign with similar data. The difference is entirely in what a high rent means: a cost in the first, the price of an endogenous amenity in the second. For Latin America neither calculation is available with comparable quality. It requires a local price index for housing, which in Mexico does not exist for renters by municipality, and is one of the research opportunities listed in Chapter 13.
+
+\section{Durable Housing and the Asymmetry of Booms and Busts}
+
+Housing is durable: it is built when demand rises, but it does not disappear when demand falls. \citet{gg05} pointed out the consequence. Let supply be kinked at the current population: the slope is $k^+$ for increases and $k^->k^+$ for decreases, with $k^-$ very large in the short run.
+
+\begin{proposition}\label{pr:asym}
+In the model of Section \ref{sec:2inc}, let $k_b=k^+$ if $n>0$ and $k_b=k^-$ if $n<0$, with $k^->k^+$. For shocks of equal size and opposite sign, population responds more to the positive shock and rents respond more to the negative one.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:2n}, $|n|=|\Delta|/D(k_b)$, decreasing in $k_b$. By \eqref{eq:2incb}, $|dr_b|=|\Delta|k_b/D(k_b)$, increasing in $k_b$.
+\end{proof}
+
+A declining city becomes cheap, and cheap housing keeps people there, especially those who spend a large part of their income on it. \citet{noto20} uses this logic to explain why unskilled workers move less after bad shocks. His estimates attribute their immobility not to higher moving costs, but to the fact that they bear a smaller part of adverse shocks: the fall in housing costs and social transfers compensate them. The policy implication is subtle. If people stay because staying is relatively attractive, a moving subsidy will have a small effect. If they stay because they cannot pay $\kappa$, as in Section 4 of Chapter 1, it will have a large one.
+
+\section{Housing Constraints and Aggregate Output}\label{sec:misalloc}
+
+If productive cities do not build, workers are kept out of the places where they would produce the most. How large is the loss? Let output in city $j$ be $Y_j=A_jL_j^\alpha$, so that labor demand is $w_j=\alpha A_jL_j^{\alpha-1}$. With total labor normalized to one, output is maximized when wages are equal everywhere. If for any reason they are not, there is a loss.
+
+\begin{proposition}\label{pr:loss}
+Let $V$ be the variance of $\ln w_j$ across cities, weighted by efficient employment. To second order, the proportional loss of output relative to the efficient allocation is
+\begin{equation}\label{eq:2loss}
+\ln\frac{Y^*}{Y}\simeq\frac12\,\frac{\alpha}{1-\alpha}\,V .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $L_j^*$ be the efficient allocation, which is also proportional to efficient output, and let $x_j$ be the deviation of $\ln w_j$ from its mean. Labor demand implies $L_j=L_j^*e^{-x_j/(1-\alpha)}/\sum_iL_i^*e^{-x_i/(1-\alpha)}$. Then
+\[
+\frac{Y}{Y^*}=\frac{\sum_jL_j^*e^{-\alpha x_j/(1-\alpha)}}{\big(\sum_jL_j^*e^{-x_j/(1-\alpha)}\big)^{\alpha}} .
+\]
+Taking logarithms and expanding to second order, the numerator contributes $\frac12\frac{\alpha^2}{(1-\alpha)^2}V$ and the denominator $-\frac{\alpha}{2}\frac{1}{(1-\alpha)^2}V$. The sum is $-\frac12\frac{\alpha}{1-\alpha}V$.
+\end{proof}
+
+Equation \eqref{eq:2loss} is a useful back-of-the-envelope device. In the data of Figure \ref{fig:f1_1} the variance of the log formal wage across states, weighted by jobs, is 0.016. With $\alpha=0.65$, if \emph{all} of that dispersion were due to barriers and none to amenities or to differences between workers, the loss would be about 1.5 percent of formal output. This is an upper bound for differences \emph{between} states, under this simple technology; it says nothing about misallocation within metropolitan areas, which may well be larger and is the subject of the next chapter.
+
+The effect of housing prices on the size of cities, and its costs, had been quantified by \citet{desmet}. The influential paper on this question is \citet{hm19}, who conclude that housing constraints in New York, San Francisco and San José had very large effects on growth in the United States. The result has been revised. \citet{greaney26} reports that he is unable to reproduce the counterfactual with the authors' code, documents errors in it, and shows that the results depend on the units in which population is measured; in a corrected version, relaxing regulation raises output, but by an amount two orders of magnitude smaller. The student should draw two conclusions. The mechanism in Proposition \ref{pr:loss} is sound, and its sign is not in dispute. Its magnitude is an open question, and any policy document that quotes the original figure without the correction is out of date.
+
+(How can such a large difference arise from the choice of units? Suppose that prices are $P_j=\bar P_jL_j^{\gamma_j}$ with $\gamma_j$ different in each city. What happens to relative prices if $L$ is measured in thousands? This is Exercise \ref{ex:2units}.)
+
+\section{Evidence}
+
+The typical empirical strategy uses a shock to local labor demand built from the national growth of industries and their initial weight in each city:
+\begin{equation}\label{eq:2bartik}
+B_{jt}=\sum_kz_{jk0}\,g_{kt}.
+\end{equation}
+This shift-share instrument is then interacted with a measure of housing supply, such as the one that \citet{saiz10} builds with slope, water and regulation. Exogeneity must come either from the initial shares \citep{gpss20} or from the shocks \citep{bhj22}, and one must say which.
+
+\citet{bk92} found that states in the United States adjust to shocks mainly through migration, with a persistent effect on employment and a temporary one on unemployment. Later work found less migration and more persistent damage: \citet{adh13} show that areas more exposed to Chinese import competition suffered higher unemployment, lower participation and lower wages, with little population response. This is what \eqref{eq:2incb} predicts for large $m$, that is, strong attachment, and what Proposition \ref{pr:asym} predicts for negative shocks.
+
+On incidence, \citet{sz16} study cuts in corporate taxes and conclude that firm owners receive a large part of the benefits, with the rest divided between workers and landowners. \citet{gs17} link the slowdown of income convergence between states to housing regulation: when housing in rich states becomes expensive, unskilled workers stop moving there although skilled workers continue to do so.
+
+For Mexico, \citet{faber20} uses the adoption of robots in the United States as a shock to local labor markets oriented to exports and finds negative effects on Mexican employment. What happened to house prices in those cities is, as far as we know, an unanswered question, and Proposition \ref{pr:inc} says that without it we cannot know who bore the loss.
+
+\exercises
+\begin{exercise}
+Use \eqref{eq:2sol} to show that if firms do not use land, amenities are fully reflected in rents and not at all in wages. What does this imply for hedonic studies that use only house prices?
+\end{exercise}
+\begin{exercise}\label{ex:2sum}
+Show that the changes in \eqref{eq:2incb}--\eqref{eq:2inca}, multiplied by the relevant populations when $N_a=N_b=N/2$, add up to the total surplus created by the shock, up to second-order terms. (Do not forget the owners of the fixed factor behind $\varphi$.)
+\end{exercise}
+\begin{exercise}
+Two states receive the same foreign investment. In one, 40 percent of the land around the main city is \emph{ejido} land without full property. Use Proposition \ref{pr:inc} to compare employment, rents and the welfare of renters. How would you test the prediction with IMSS and SHF data?
+\end{exercise}
+\begin{exercise}\label{ex:2units}
+Let $P_j=L_j^{\gamma_j}$ and measure population in units of $\lambda$ persons. Show that relative prices of two cities with $\gamma_1\neq\gamma_2$ depend on $\lambda$. Propose a normalization that eliminates the problem.
+\end{exercise}
+\begin{exercise}
+Extend Proposition \ref{pr:asym} to homeowners. After a negative shock, who loses more, an owner or a renter who stays? Who is more likely to leave?
+\end{exercise}

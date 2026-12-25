@@ -1,5 +1,6 @@
 """El curso es bilingüe: las figuras cambian de idioma y cada material en español tiene su par en inglés."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -62,3 +63,25 @@ def test_animacion_del_encabezado():
     for f in ("vinetas.mp4", "vinetas-portada.jpg"):
         assert (RAIZ / "sitio/medios" / f).stat().st_size > 10_000
     assert "cp -r sitio/medios _site/medios" in (RAIZ / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+
+
+def test_unidades_del_sitio_y_flujo_de_publicacion():
+    """Cada unidad con diapositivas aparece en el sitio (ES y EN), tiene laboratorio y se publica."""
+    unidades = sorted(p.parent.name for p in (RAIZ / "diapositivas").glob("[AB][0-9]/*.qmd"))
+    wf = (RAIZ / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    assert "for u in " + " ".join(unidades) + ";" in wf
+    for idx, labs in (("sitio/index.html", "labs"), ("en/index.html", "en/labs")):
+        h = (RAIZ / idx).read_text(encoding="utf-8")
+        mapa = dict(re.findall(r"([AB]\d):'(lab\w+)'", h))
+        assert sorted(mapa) == unidades
+        for u in unidades:
+            assert f"['{u}','" in h and (RAIZ / labs / f"{mapa[u]}.ipynb").exists()
+
+
+def test_libro_bilingue():
+    """Las dos ediciones tienen los mismos capítulos, etiquetas y ecuaciones numeradas."""
+    es, en = RAIZ / "libro/chapters_es", RAIZ / "libro/chapters"
+    assert sorted(p.name for p in es.glob("*.tex")) == sorted(p.name for p in en.glob("*.tex"))
+    for p in es.glob("*.tex"):
+        a, b = (re.findall(r"\\label\{([^}]*)\}", q.read_text(encoding="utf-8")) for q in (p, en / p.name))
+        assert a == b, p.name
