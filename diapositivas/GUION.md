@@ -1,6 +1,6 @@
-# Guion de diapositivas: unidades A2–B5
+# Guion de diapositivas: unidades A2–B6
 
-> Las 11 unidades ya están desarrolladas en Quarto (`diapositivas/A2/` … `B5/`). Este guion se conserva como índice temático de cada unidad.
+> Las 12 unidades ya están desarrolladas en Quarto (`diapositivas/A2/` … `B6/`). Este guion se conserva como índice temático de cada unidad.
 
 Plantilla: `A1/A1.qmd` (tema `_tema/vivienda.scss`, figuras generadas por `figuras_curso.py`).
 Cada unidad sigue la misma estructura: **pregunta → objetivos → modelo → medición en México y la región → identificación → laboratorio → lecturas → créditos**. Entre 22 y 30 láminas por unidad; cada figura sale de código y datos congelados.
@@ -114,7 +114,22 @@ Convenciones: ★ lectura obligatoria · 🧪 laboratorio · 📐 derivación en
 9. 🧪 Proyecciones locales con `puremacro` (Tarea 4)
 10. ★ Iacoviello (2005); ★ Kaplan, Mitman y Violante (2020); Jordà (2005)
 
-## B3 · Política de vivienda y subsidios (semana 14, sesiones 27–28)
+## B6 · Búsqueda, movilidad y desempleo (semana 14, sesiones 27–28)
+
+**Pregunta:** ¿tener casa propia dificulta encontrar trabajo?
+
+1. Precio de reserva de la vendedora y salario de reserva: el mismo problema
+2. Aceptar un empleo con costo de mudarse K 📐
+3. Componentes de K: transacción, tiempo de venta, capital neto, anclaje por la tasa
+4. Precio = costo de reposición + costo esperado de vender 📐
+5. Evidencia sobre personas: Munch et al. (2006); Fonseca y Liu (2024)
+6. Conjetura de Oswald: efecto micro contra efecto macro
+7. Composición y externalidad de vacantes 📐
+8. México: informalidad, vivienda sin escritura y alquiler ⚠ ENVI 2026
+9. 🧪 Duraciones censuradas y efecto regional con instrumento
+10. ★ *Lecciones*, caps. 7–9; ★ Munch et al. (2006); ★ Head y Lloyd-Ellis (2012)
+
+## B3 · Política de vivienda y subsidios (semana 15, sesión 29)
 
 **Pregunta:** ¿qué funciona mejor: subsidiar al hogar, al constructor o construir directamente?
 
@@ -128,7 +143,7 @@ Convenciones: ★ lectura obligatoria · 🧪 laboratorio · 📐 derivación en
 8. 🧪 Evaluación ex ante de localización (Tarea 5)
 9. ★ Cattaneo et al. (2009); ★ Diamond, McQuade y Qian (2019)
 
-## B4 · Informalidad, suelo ejidal y titulación (semana 15, sesiones 29–30)
+## B4 · Informalidad, suelo ejidal y titulación (semana 15, sesión 30)
 
 **Pregunta:** ¿dar títulos de propiedad cambia la inversión, el trabajo y la migración?
 
