@@ -1,6 +1,6 @@
 ---
 title: "B4 · Informalidad, suelo ejidal y titulación"
-subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 15, sesiones 29–30"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 15, sesión 30"
 ---
 
 ```{python}
