@@ -1,6 +1,6 @@
 ---
 title: "B3 · Política de vivienda y subsidios"
-subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 14, sesiones 27–28"
+subtitle: "Economía de la Vivienda: México y América Latina · Primavera 2027 · Semana 15, sesión 29"
 ---
 
 ```{python}
@@ -117,7 +117,7 @@ Accesibilidad gravitacional, frontera costo–accesibilidad y tres reglas para e
 [Mundo simulado con parámetros conocidos: primero se comprueba que el estimador recupera la verdad; después se aplica a datos reales.]{.nota}
 :::
 ::: {.column width="45%"}
-**Tarea 5** · se entrega en la semana 15
+**Tarea 5** · se entrega en la semana 16
 
 ```bash
 jupyter lab labs/labB3_localizacion.ipynb
