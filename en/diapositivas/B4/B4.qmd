@@ -1,6 +1,6 @@
 ---
 title: "B4 · Informality, ejido land and titling"
-subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 15, sessions 29–30"
+subtitle: "Housing Economics: Mexico and Latin America · Spring 2027 · Week 15, session 30"
 ---
 
 ```{python}
