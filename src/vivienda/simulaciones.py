@@ -1,4 +1,4 @@
-"""Mundos SIMULADOS para los laboratorios A3–B5.
+"""Mundos SIMULADOS para los laboratorios A3–B6.
 
 Cada función genera datos a partir del modelo de la unidad, con parámetros verdaderos conocidos.
 Sirven para una cosa: comprobar que un estimador recupera lo que debe antes de aplicarlo a datos
@@ -253,3 +253,65 @@ def ciudad_avm(n: int = 2000, semilla: int = 21) -> pd.DataFrame:
     verdad = dict(c.attrs.get("verdad", {}))
     verdad["efecto_remodelacion"] = 0.06
     return _marcar(c, **verdad)
+
+
+# ------------------------------------------------------------------ B6  búsqueda, movilidad y desempleo
+def busqueda_empleo(n: int = 6000, K_inq: float = 5.0, K_prop: float = 30.0, meses: float = 24.0,
+                    semilla: int = 19) -> pd.DataFrame:
+    """Personas desempleadas que reciben ofertas (salario, distancia) y aceptan con la regla óptima.
+
+    Inquilinos y propietarios enfrentan la misma distribución de ofertas; solo difiere el costo de
+    mudarse K. Se observan duración (censurada a `meses`), salario, distancia y si hubo mudanza.
+    """
+    from .busqueda import reserva
+
+    rng = np.random.default_rng(semilla)
+    lam, r, delta, t = 0.5, 0.004, 0.02, 1.2
+    prop = rng.uniform(0, 1, n) < 0.5
+    sol = {False: reserva(K_inq), True: reserva(K_prop)}
+    omega = np.where(prop, sol[True]["omega"], sol[False]["omega"])
+    kf = (r + delta) * np.where(prop, K_prop, K_inq)
+    dur, w, x = np.zeros(n), np.full(n, np.nan), np.full(n, np.nan)
+    busca = np.arange(n)
+    while len(busca):
+        dur[busca] += rng.exponential(1 / lam, len(busca))
+        wo, xo = rng.uniform(0, 2, len(busca)), rng.uniform(0, 1, len(busca))
+        ok = (wo - np.minimum(t * xo, kf[busca]) >= omega[busca]) & (dur[busca] <= meses)
+        w[busca[ok]], x[busca[ok]] = wo[ok], xo[ok]
+        busca = busca[~ok & (dur[busca] <= meses)]
+    df = pd.DataFrame({"propietario": prop.astype(int), "meses": np.minimum(dur, meses),
+                       "encontro": (~np.isnan(w)).astype(int), "salario": w, "distancia": x,
+                       "se_muda": np.where(np.isnan(w), np.nan, t * x > kf)})
+    return _marcar(df, salida_inquilinos=float(sol[False]["tasa_salida"]),
+                   salida_propietarios=float(sol[True]["tasa_salida"]),
+                   omega_inquilinos=sol[False]["omega"], omega_propietarios=sol[True]["omega"],
+                   K_inquilinos=K_inq, K_propietarios=K_prop, t=t, r_mas_delta=r + delta)
+
+
+# Poder de negociación muy bajo y vacantes caras: así la externalidad de vacantes es visible. Con los
+# valores por omisión de `tenencia_desempleo` (los del libro) es casi nula.
+PARAMETROS_REGIONES = dict(phi=0.5, xi=2.2, beta=0.05, gamma0=3.0, M=0.4)
+
+
+def regiones_tenencia(n: int = 400, semilla: int = 20) -> pd.DataFrame:
+    """Regiones con distinta tasa de propiedad; el desempleo sale del equilibrio con libre entrada.
+
+    La productividad no observada baja la propiedad y el desempleo a la vez: MCO entre regiones está
+    sesgado. `historia_titulacion` mueve la propiedad y no afecta al desempleo por otra vía (instrumento).
+    Los parámetros se eligieron para que el efecto micro (propietario contra inquilino en la misma
+    región) y el macro (más propietarios en la región) tengan signos opuestos.
+    """
+    from .busqueda import tenencia_desempleo
+
+    rng = np.random.default_rng(semilla)
+    z, a = rng.normal(0, 1, n), rng.normal(0, 1, n)
+    o = np.clip(0.5 + 0.08 * z - 0.08 * a + rng.normal(0, 0.03, n), 0.1, 0.9)
+    eq = pd.DataFrame([tenencia_desempleo(oi, y=1 + 0.03 * ai, **PARAMETROS_REGIONES) for oi, ai in zip(o, a)])
+    ruido = rng.normal(0, 0.001, n)
+    df = pd.DataFrame({"region": np.arange(n), "propiedad": o, "historia_titulacion": z,
+                       "u_inquilinos": 100 * (eq.inquilinos + ruido), "u_propietarios": 100 * (eq.propietarios + ruido)})
+    df["u_total"] = (1 - o) * df.u_inquilinos + o * df.u_propietarios
+    alto, bajo = (tenencia_desempleo(v, **PARAMETROS_REGIONES) for v in (0.6, 0.4))
+    centro = tenencia_desempleo(0.5, **PARAMETROS_REGIONES)
+    return _marcar(df, efecto_macro=100 * (alto["total"] - bajo["total"]) / 0.2,
+                   efecto_micro=100 * (centro["propietarios"] - centro["inquilinos"]))
