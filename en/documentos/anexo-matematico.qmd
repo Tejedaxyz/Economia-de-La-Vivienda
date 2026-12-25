@@ -274,9 +274,47 @@ A bank more worried about overvaluing collateral ($c_o > c_u$) should use a low 
 
 **The value of a better prediction.** If the error variance falls from $\sigma_1^2$ to $\sigma_2^2$ and the loss is quadratic, the expected gain is $\sigma_1^2 - \sigma_2^2$ per decision. When many agents use the same predictor, errors become correlated: the system effect (prices that feed back into valuations) is discussed in unit A5.
 
+# Search, mobility and unemployment (B6) {#sec-busqueda}
+
+Full development in *Lectures in Housing and Labor Economics*, chapters 7 to 9. Implementation: `vivienda.busqueda`.
+
+**Accepting a job when one has an address.** An unemployed worker gets $b$ and receives offers $(w,x)$ at rate $\lambda$; jobs end at rate $\delta$. Paying $K$ once to move is equivalent to $(r+\delta)K$ per period, so distance costs $c(x)=\min\{tx,(r+\delta)K\}$. From $rW=w-c(x)+\delta(U-W)$ and $rU=b+\lambda E\max\{W-U,0\}$ we get $W-U=\frac{w-c(x)-rU}{r+\delta}$ and, with $\omega^*=rU$,
+
+$$
+\omega^*(K)=b+\frac{\lambda}{r+\delta}\,E\max\{w-c(x)-\omega^*(K),0\}.
+$$
+
+The right-hand side does not increase with $\omega^*$: the solution is unique. With $k=(r+\delta)K$, $\Pi$ the probability of accepting and $\Pi_m$ that of accepting and moving,
+
+$$
+\frac{d\omega^*}{dk}=-\frac{\lambda\Pi_m}{r+\delta+\lambda\Pi}\in(-1,0].
+$$
+
+A larger $K$ lowers the wage required near home, $\omega^*+tx$, and raises the one required far away, $\omega^*+k$: the effect on exit from unemployment is ambiguous. (`reserva`)
+
+**Rate lock-in.** With payment per peso $A(i)=\frac{i}{1-(1+i)^{-T}}$, moving a balance $B$ from rate $i_0$ to $i_1>i_0$ costs, in present value at the new rate, $\Delta K=B\left[1-A(i_0)/A(i_1)\right]$. (`anclaje`)
+
+**Housing market.** With $\theta$ buyers per home for sale, selling rate $q(\theta)$, buying rate $f=q/\theta$, separation $\mu$ and seller share $\beta$, the surplus is $S=\frac{z+c}{r+\mu+(1-\beta)f+\beta q}$. Free entry $V=k$ implies $rk+c=\beta q S$ and
+
+$$
+p=k+\beta S=k+\frac{rk+c}{q(\theta)}.
+$$
+
+An equilibrium exists if $z>rk$; with $r\to0$ it is efficient if and only if $\beta$ equals the elasticity of contacts with respect to homes for sale (Hosios, 1990). (`mercado_vivienda`)
+
+**Ownership and unemployment.** A share $o$ owns, rejects distant jobs (a share $\varphi$) and searches nearby with intensity $\xi$: $h_r=f(\theta)$, $h_o=\xi(1-\varphi)f(\theta)$, $u_i=\delta/(\delta+h_i)$. Vacancies enter until $\frac{\gamma_0}{q(\theta)}=(1-\varphi o)\frac{(1-\beta)(y-z)-\beta\gamma_0\theta}{r+\delta}$, so $\theta$ falls with $o$. (`tenencia_desempleo`) The aggregate effect is
+
+$$
+\frac{d\bar u}{do}=\underbrace{(u_o-u_r)}_{\text{composition}}+\underbrace{o\,\frac{du_o}{do}+(1-o)\,\frac{du_r}{do}}_{\text{externality}\,>\,0}.
+$$
+
+Comparing people within a region identifies at most $u_o-u_r$. The externality is common to the region: it requires variation **across** regions that does not come from local labor demand.
+
+**Censoring.** If the duration is exponential with rate $h$ and we observe $\min\{T_i,\bar T\}$ with exit indicator $d_i$, $\ln L=\sum_i d_i\ln h-h\sum_i\min\{T_i,\bar T\}$ and $\hat h=\sum d_i/\sum\min\{T_i,\bar T\}$. Using only those who exited overstates $h$.
+
 # Appendix references {.unnumbered}
 
-Borusyak, K., P. Hull and X. Jaravel (2022), *Review of Economic Studies*. Callaway, B. and P. Sant'Anna (2021), *Journal of Econometrics*. Calonico, S., M. Cattaneo and R. Titiunik (2014), *Econometrica*. Campbell, J. and J. Cocco (2015), *Journal of Finance*. Case, K. and R. Shiller (1987), *New England Economic Review*. Chernozhukov, V. et al. (2018), *Econometrics Journal*. Conley, T. (1999), *Journal of Econometrics*. DiPasquale, D. and W. Wheaton (1992, 1994). Gans, J. (2025), MIT Press. Glaeser, E., J. Gyourko and R. Saks (2005), *Journal of Law and Economics*. Goldsmith-Pinkham, P., I. Sorkin and H. Swift (2020), *American Economic Review*. Goodman-Bacon, A. (2021), *Journal of Econometrics*. Hamilton, J. (2018), *Review of Economics and Statistics*. Iacoviello, M. (2005), *American Economic Review*. Imbens, G. and J. Angrist (1994), *Econometrica*. Jordà, Ò. (2005), *American Economic Review*. Kaplan, G., K. Mitman and G. Violante (2020), *Journal of Political Economy*. LeSage, J. and R. K. Pace (2009), CRC Press. Ord, K. (1975), *Journal of the American Statistical Association*. Plagborg-Møller, M. and C. Wolf (2021), *Econometrica*. Poterba, J. (1984), *Quarterly Journal of Economics*. Roback, J. (1982), *Journal of Political Economy*. Rosen, S. (1974), *Journal of Political Economy*. Saiz, A. (2010), *Quarterly Journal of Economics*.
+Borusyak, K., P. Hull and X. Jaravel (2022), *Review of Economic Studies*. Callaway, B. and P. Sant'Anna (2021), *Journal of Econometrics*. Calonico, S., M. Cattaneo and R. Titiunik (2014), *Econometrica*. Campbell, J. and J. Cocco (2015), *Journal of Finance*. Case, K. and R. Shiller (1987), *New England Economic Review*. Chernozhukov, V. et al. (2018), *Econometrics Journal*. Conley, T. (1999), *Journal of Econometrics*. DiPasquale, D. and W. Wheaton (1992, 1994). Gans, J. (2025), MIT Press. Glaeser, E., J. Gyourko and R. Saks (2005), *Journal of Law and Economics*. Goldsmith-Pinkham, P., I. Sorkin and H. Swift (2020), *American Economic Review*. Goodman-Bacon, A. (2021), *Journal of Econometrics*. Hamilton, J. (2018), *Review of Economics and Statistics*. Hosios, A. (1990), *Review of Economic Studies*. Iacoviello, M. (2005), *American Economic Review*. Imbens, G. and J. Angrist (1994), *Econometrica*. Jordà, Ò. (2005), *American Economic Review*. Kaplan, G., K. Mitman and G. Violante (2020), *Journal of Political Economy*. LeSage, J. and R. K. Pace (2009), CRC Press. Ord, K. (1975), *Journal of the American Statistical Association*. Plagborg-Møller, M. and C. Wolf (2021), *Econometrica*. Poterba, J. (1984), *Quarterly Journal of Economics*. Roback, J. (1982), *Journal of Political Economy*. Rosen, S. (1974), *Journal of Political Economy*. Saiz, A. (2010), *Quarterly Journal of Economics*.
 
 ::: {.callout-note appearance="minimal"}
 Appendix licensed CC BY 4.0. Check years and volumes with the institutional library before citing them in your own work.
