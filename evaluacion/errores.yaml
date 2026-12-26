@@ -1,0 +1,61 @@
+# Catálogo de errores conceptuales de A1–A3. Cada distractor de un reactivo encarna uno de estos errores,
+# de modo que una respuesta equivocada diagnostica qué malentendió el estudiante.
+# El tutor socrático (.github/copilot-instructions.md) usa los mismos códigos.
+
+EC-RENTA-UC:
+  es: Confundir la renta con el costo de uso, u olvidar restar la apreciación esperada g
+  en: Confusing rent with user cost, or forgetting to subtract expected appreciation g
+EC-PR-BURBUJA:
+  es: Leer una razón precio/renta alta como prueba de burbuja sin considerar tasas y expectativas
+  en: Reading a high price-to-rent ratio as proof of a bubble without considering rates and expectations
+EC-JENSEN:
+  es: Ignorar que el precio fundamental es convexo en g, de modo que la incertidumbre sube el precio esperado
+  en: Ignoring that the fundamental price is convex in g, so uncertainty raises the expected price
+EC-CUADRANTE:
+  es: Mover el cuadrante equivocado del modelo de cuatro cuadrantes ante un choque
+  en: Shifting the wrong quadrant of the four-quadrant model after a shock
+EC-CORTO-LARGO:
+  es: Confundir la respuesta de corto plazo, con stock fijo, con la de largo plazo, cuando el stock se ajusta
+  en: Confusing the short-run response, with fixed stock, with the long-run response, when stock adjusts
+EC-COMPOSICION:
+  es: Ignorar el sesgo de composición, leer el precio promedio como si comparara viviendas equivalentes
+  en: Ignoring composition bias, reading the average price as if it compared equivalent homes
+EC-SHF-MERCADO:
+  es: Leer el índice SHF, o cualquier índice de crédito formal, como el precio de todo el mercado
+  en: Reading the SHF index, or any formal-credit index, as the price of the whole market
+EC-INDICES-NOMINALES:
+  es: Comparar variaciones de índices que miden cosas distintas, avalúo, anuncio o vivienda nueva, como si fueran equivalentes
+  en: Comparing changes in indices that measure different things, appraisal, listing or new homes, as if equivalent
+EC-REAL-NOMINAL:
+  es: Mezclar cifras nominales y reales, o deflactar con el último mes en vez del promedio del periodo
+  en: Mixing nominal and real figures, or deflating with the last month instead of the period average
+EC-HP-COLA:
+  es: Usar el filtro HP en el extremo de la muestra sin advertir que el ciclo reciente se revisa
+  en: Using the HP filter at the end of the sample without noting that the recent cycle gets revised
+EC-SINCRONIA:
+  es: Atribuir a la economía una diferencia entre ciclos que puede venir de la medición
+  en: Attributing to the economy a difference between cycles that may come from measurement
+EC-ATENUACION:
+  es: Ignorar que el ingreso corriente medido con error transitorio atenúa la elasticidad estimada
+  en: Ignoring that current income measured with transitory error attenuates the estimated elasticity
+EC-ARBITRAJE-PERFECTO:
+  es: Suponer que todos los hogares enfrentan el mismo costo de uso y pueden elegir libremente entre rentar y comprar
+  en: Assuming every household faces the same user cost and can freely choose between renting and buying
+EC-GRADIENTE-LINEAL:
+  es: Suponer que el gradiente de precios es lineal o que no depende del tamaño de la vivienda
+  en: Assuming the price gradient is linear or does not depend on dwelling size
+EC-CERRADA-ABIERTA:
+  es: Confundir la estática comparativa de la ciudad cerrada, población fija, con la de la ciudad abierta, utilidad fija
+  en: Confusing the comparative statics of the closed city, fixed population, with those of the open city, fixed utility
+EC-ROSEN-ROBACK:
+  es: Medir el valor de una amenidad solo con rentas, olvidando el ajuste de salarios
+  en: Valuing an amenity with rents only, forgetting the wage adjustment
+EC-OMITIDA-ESPACIAL:
+  es: Interpretar el coeficiente de distancia al centro como causal sin controlar subcentros ni amenidades
+  en: Reading the distance-to-center coefficient as causal without controlling for subcenters or amenities
+EC-MORAN:
+  es: Ignorar la autocorrelación espacial de los residuos y confiar en los errores estándar de MCO
+  en: Ignoring spatial autocorrelation in the residuals and trusting OLS standard errors
+EC-FICHA:
+  es: Usar una cifra sin declarar publicador, añada, unidad, cobertura o sesgos
+  en: Using a figure without declaring publisher, vintage, unit, coverage or biases

@@ -1,0 +1,42 @@
+# Objetivos de aprendizaje de A1–A3, tal como los enuncian las diapositivas («Qué vas a poder hacer»).
+# Cada reactivo del banco de práctica y del inventario conceptual apunta a uno de estos objetivos.
+
+A1.1:
+  es: Explicar por qué la vivienda es dos mercados, espacio (renta) y activos (precio)
+  en: Explain why housing is two markets, space (rent) and assets (price)
+A1.2:
+  es: Usar el modelo de cuatro cuadrantes para predecir la respuesta de rentas, precios, construcción y stock a un choque
+  en: Use the four-quadrant model to predict how rents, prices, construction and stock respond to a shock
+A1.3:
+  es: Distinguir índices hedónicos, de ventas repetidas, de avalúos y de anuncios, y sus sesgos
+  en: Tell apart hedonic, repeat-sales, appraisal and listing indices, and their biases
+A1.4:
+  es: Escribir una ficha de medición antes de usar cualquier cifra, incluida la conversión de nominal a real
+  en: Write a measurement sheet before using any figure, including the nominal-to-real conversion
+A1.5:
+  es: Separar tendencia y ciclo con Hamilton (2018) y saber por qué HP reescribe el pasado
+  en: Separate trend and cycle with Hamilton (2018) and know why HP rewrites the past
+A2.1:
+  es: Derivar el costo de uso y el precio fundamental P* = R/uc
+  en: Derive the user cost and the fundamental price P* = R/uc
+A2.2:
+  es: Explicar por qué la razón precio/renta cambia con tasas y expectativas, y cuándo aparece una burbuja racional
+  en: Explain why the price-to-rent ratio moves with rates and expectations, and when a rational bubble appears
+A2.3:
+  es: Estimar elasticidades ingreso de la demanda con ingreso permanente
+  en: Estimate income elasticities of demand with permanent income
+A2.4:
+  es: Identificar dónde falla el arbitraje en México y la región, crédito, informalidad y fondos de vivienda
+  en: Identify where arbitrage fails in Mexico and the region, credit, informality and housing funds
+A3.1:
+  es: Derivar la condición de Alonso–Muth y el gradiente de precios
+  en: Derive the Alonso–Muth condition and the price gradient
+A3.2:
+  es: Explicar el equilibrio Rosen–Roback entre salarios, rentas y amenidades
+  en: Explain the Rosen–Roback equilibrium between wages, rents and amenities
+A3.3:
+  es: Entender la lógica de los modelos cuantitativos espaciales y de las ciudades policéntricas
+  en: Understand the logic of quantitative spatial models and polycentric cities
+A3.4:
+  es: Estimar gradientes y detectar dependencia espacial en ciudades mexicanas
+  en: Estimate gradients and detect spatial dependence in Mexican cities

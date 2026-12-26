@@ -1,0 +1,64 @@
+# Identificador de cada diapositiva publicada (id de la sección en el HTML de Quarto), por idioma, unidad y título.
+# Se usa para enlazar cada reactivo a su diapositiva. Si cambia un título, tests/test_evaluacion.py falla hasta actualizarlo aquí.
+en:
+  A1:
+    Before saying "the cycles are synchronized": before-saying-the-cycles-are-synchronized
+    Hamilton's regression filter: hamiltons-regression-filter
+    'Lab 0: the market''s implicit prediction': lab-0-the-markets-implicit-prediction
+    Nominal, real, and why the deflator matters: nominal-real-and-why-the-deflator-matters
+    Option 1 · Hedonic indices: option-1-hedonic-indices
+    Option 2 · Repeat sales: option-2-repeat-sales
+    Option 3 · Appraisals, new housing and listings: option-3-appraisals-new-housing-and-listings
+    The measurement sheet: the-measurement-sheet
+    'The problem: every home is different': the-problem-every-home-is-different
+    Three shocks to practice: three-shocks-to-practice
+    'Two markets: space and assets': two-markets-space-and-assets
+    Why not use HP: why-not-use-hp
+  A2:
+    Arbitrage between renting and buying: arbitrage-between-renting-and-buying
+    Convexity and rational bubbles: convexity-and-rational-bubbles
+    Demand for housing services: demand-for-housing-services
+    Rates, expectations and the price-to-rent ratio: rates-expectations-and-the-price-to-rent-ratio
+    Taxes and leverage: taxes-and-leverage
+    Tenure in Mexico and the region: tenure-in-mexico-and-the-region
+    When arbitrage fails: when-arbitrage-fails
+  A3:
+    Comparative statics: comparative-statics
+    From the gradient to spatial dependence: from-the-gradient-to-spatial-dependence
+    Lab A3: lab-a3
+    Polycentric cities: polycentric-cities
+    Quantitative spatial models: quantitative-spatial-models
+    'Rosen–Roback: wages, rents and amenities': rosenroback-wages-rents-and-amenities
+    The gradient and the commuting cost: the-gradient-and-the-commuting-cost
+    The monocentric city: the-monocentric-city
+es:
+  A1:
+    Antes de decir «los ciclos están sincronizados»: antes-de-decir-los-ciclos-están-sincronizados
+    'Dos mercados: espacio y activos': dos-mercados-espacio-y-activos
+    El filtro de regresión de Hamilton: el-filtro-de-regresión-de-hamilton
+    'El problema: cada vivienda es distinta': el-problema-cada-vivienda-es-distinta
+    La ficha de medición: la-ficha-de-medición
+    'Laboratorio 0: la predicción implícita del mercado': laboratorio-0-la-predicción-implícita-del-mercado
+    Nominal, real, y por qué importa el deflactor: nominal-real-y-por-qué-importa-el-deflactor
+    Opción 1 · Índices hedónicos: opción-1-índices-hedónicos
+    Opción 2 · Ventas repetidas: opción-2-ventas-repetidas
+    Opción 3 · Avalúos, vivienda nueva y anuncios: opción-3-avalúos-vivienda-nueva-y-anuncios
+    Por qué no usar HP: por-qué-no-usar-hp
+    Tres choques para practicar: tres-choques-para-practicar
+  A2:
+    Arbitraje entre rentar y comprar: arbitraje-entre-rentar-y-comprar
+    Convexidad y burbujas racionales: convexidad-y-burbujas-racionales
+    Cuándo falla el arbitraje: cuándo-falla-el-arbitraje
+    Demanda de servicios habitacionales: demanda-de-servicios-habitacionales
+    Impuestos y apalancamiento: impuestos-y-apalancamiento
+    Tasas, expectativas y la razón precio/renta: tasas-expectativas-y-la-razón-preciorenta
+    Tenencia en México y la región: tenencia-en-méxico-y-la-región
+  A3:
+    Ciudad monocéntrica: ciudad-monocéntrica
+    Ciudades policéntricas: ciudades-policéntricas
+    Del gradiente a la dependencia espacial: del-gradiente-a-la-dependencia-espacial
+    El gradiente y el costo de transporte: el-gradiente-y-el-costo-de-transporte
+    Estática comparativa: estática-comparativa
+    Laboratorio A3: laboratorio-a3
+    Modelos cuantitativos espaciales: modelos-cuantitativos-espaciales
+    'Rosen–Roback: salarios, rentas y amenidades': rosenroback-salarios-rentas-y-amenidades

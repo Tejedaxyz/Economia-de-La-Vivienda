@@ -1,0 +1,515 @@
+# Banco de práctica · A1 · Hechos estilizados y medición de precios
+# Cada opción incorrecta lleva el código del error conceptual que encarna (evaluacion/errores.yaml).
+# Licencia: CC BY 4.0, como el resto del texto del curso.
+
+- id: A1-01
+  objetivo: A1.1
+  enunciado:
+    es: "Los compradores de una ciudad empiezan a esperar más plusvalía, y nada más cambia: ni el ingreso, ni la tasa, ni el número de viviendas. En el corto plazo, ¿qué pasa?"
+    en: "Buyers in a city start expecting more appreciation, and nothing else changes: not income, not the interest rate, not the number of homes. In the short run, what happens?"
+  opciones:
+    - es: "Sube el precio; la renta no cambia porque el stock y la demanda de espacio son los mismos"
+      en: "The price rises; rent does not change because the stock and the demand for space are the same"
+      correcta: true
+      retro:
+        es: "Una g más alta baja el costo de uso y sube P = R/uc en el mercado de activos. La renta se fija en el mercado de espacio, que no se movió."
+        en: "A higher g lowers the user cost and raises P = R/uc in the asset market. Rent is set in the space market, which did not move."
+    - es: "Suben el precio y la renta en la misma proporción"
+      en: "Price and rent rise in the same proportion"
+      error: EC-CUADRANTE
+      retro:
+        es: "La renta vacía el mercado de espacio (cuadrante I). Las expectativas de plusvalía entran por el cuadrante II, no por el I."
+        en: "Rent clears the space market (quadrant I). Appreciation expectations enter through quadrant II, not quadrant I."
+    - es: "Baja el precio, porque un costo de uso más alto encarece comprar"
+      en: "The price falls, because a higher user cost makes buying more expensive"
+      error: EC-RENTA-UC
+      retro:
+        es: "La plusvalía esperada se resta en uc = i + τ + δ + γ − g: más g significa un costo de uso más bajo, no más alto."
+        en: "Expected appreciation is subtracted in uc = i + τ + δ + γ − g: more g means a lower user cost, not a higher one."
+    - es: "Aumenta de inmediato el número de viviendas"
+      en: "The number of homes increases immediately"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "El stock se ajusta despacio, vía construcción (cuadrantes III y IV). En el corto plazo está fijo."
+        en: "The stock adjusts slowly, through construction (quadrants III and IV). In the short run it is fixed."
+  ref: {unidad: A1, es: "Dos mercados: espacio y activos", en: "Two markets: space and assets", anexo: sec-cuatro}
+
+- id: A1-02
+  objetivo: A1.2
+  enunciado:
+    es: "Sube la tasa de interés hipotecaria. Según el modelo de cuatro cuadrantes, ¿qué ocurre?"
+    en: "The mortgage interest rate rises. According to the four-quadrant model, what happens?"
+  opciones:
+    - es: "Rota el cuadrante II: baja el precio y baja la construcción; a largo plazo cae el stock y la renta sube en parte"
+      en: "Quadrant II rotates: price and construction fall; in the long run the stock falls and rent rises partly"
+      correcta: true
+      retro:
+        es: "Una tasa más alta sube uc y rota la recta P = R/uc. Con menos construcción el stock se reduce y la renta sube parcialmente."
+        en: "A higher rate raises uc and rotates the line P = R/uc. With less construction the stock shrinks and rent rises partly."
+    - es: "Se desplaza la demanda del cuadrante I hacia adentro: baja la renta y nada más cambia"
+      en: "Demand in quadrant I shifts inward: rent falls and nothing else changes"
+      error: EC-CUADRANTE
+      retro:
+        es: "La tasa entra por el costo de uso, que es el cuadrante II. El cuadrante I es la demanda de espacio."
+        en: "The rate enters through the user cost, which is quadrant II. Quadrant I is the demand for space."
+    - es: "Sube el precio porque las rentas suben de inmediato"
+      en: "The price rises because rents rise immediately"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "Con el stock fijo la renta no cambia al principio. Sube solo a largo plazo, cuando se construye menos."
+        en: "With a fixed stock, rent does not change at first. It rises only in the long run, when less is built."
+    - es: "A largo plazo baja la renta, porque el precio bajó"
+      en: "In the long run rent falls, because the price fell"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "Es al revés: un precio más bajo reduce la construcción, el stock cae y la renta sube."
+        en: "It is the opposite: a lower price reduces construction, the stock falls and rent rises."
+  ref: {unidad: A1, es: "Tres choques para practicar", en: "Three shocks to practice", anexo: sec-cuatro}
+
+- id: A1-03
+  objetivo: A1.2
+  enunciado:
+    es: "Sube el empleo en una ciudad. Con la oferta de vivienda que responde con lentitud, ¿cómo se compara la renta de largo plazo con la de corto plazo?"
+    en: "Employment rises in a city. With housing supply that responds slowly, how does long-run rent compare with short-run rent?"
+  opciones:
+    - es: "La renta sube mucho al principio y luego baja en parte, porque se construye y crece el stock"
+      en: "Rent rises a lot at first and then falls back partly, because construction adds to the stock"
+      correcta: true
+      retro:
+        es: "El choque mueve el cuadrante I. Con stock fijo, todo el ajuste cae en la renta; al crecer el stock, la renta regresa parcialmente."
+        en: "The shock moves quadrant I. With fixed stock, all adjustment falls on rent; as the stock grows, rent comes back partly."
+    - es: "La renta sigue subiendo con el tiempo, más que en el corto plazo"
+      en: "Rent keeps rising over time, more than in the short run"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "La construcción nueva agrega oferta. A largo plazo la renta sube menos que en el corto, no más."
+        en: "New construction adds supply. In the long run rent rises less than in the short run, not more."
+    - es: "La renta termina por debajo del nivel inicial"
+      en: "Rent ends up below its initial level"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "El stock crece hasta que la construcción iguala la depreciación; con la demanda más alta, la renta queda por encima del nivel inicial salvo que la oferta sea perfectamente elástica."
+        en: "The stock grows until construction equals depreciation; with higher demand, rent stays above its initial level unless supply is perfectly elastic."
+    - es: "La renta no cambia, porque sube el precio en su lugar"
+      en: "Rent does not change, because the price rises instead"
+      error: EC-CUADRANTE
+      retro:
+        es: "El empleo desplaza la demanda de espacio: la renta es lo primero que se mueve, y el precio la capitaliza."
+        en: "Employment shifts the demand for space: rent moves first, and the price capitalizes it."
+  ref: {unidad: A1, es: "Tres choques para practicar", en: "Three shocks to practice", anexo: sec-cuatro}
+
+- id: A1-04
+  objetivo: A1.2
+  enunciado:
+    es: "Una ciudad restringe el suelo urbanizable y encarece construir. A largo plazo, ¿qué pasa con el precio de la vivienda?"
+    en: "A city restricts buildable land and building becomes more expensive. In the long run, what happens to house prices?"
+  opciones:
+    - es: "Sube: se construye menos, el stock cae, sube la renta y el precio la capitaliza"
+      en: "It rises: less is built, the stock falls, rent rises and the price capitalizes it"
+      correcta: true
+      retro:
+        es: "El choque desplaza el cuadrante III. El efecto llega a la renta vía un stock menor, y de ahí al precio."
+        en: "The shock shifts quadrant III. The effect reaches rent through a smaller stock, and from there the price."
+    - es: "Baja, porque construir cuesta más y hay menos proyectos"
+      en: "It falls, because building costs more and there are fewer projects"
+      error: EC-CUADRANTE
+      retro:
+        es: "Menos proyectos significa menos stock, no un precio más bajo. Escasez de oferta sube rentas y precios."
+        en: "Fewer projects mean less stock, not a lower price. Scarce supply raises rents and prices."
+    - es: "No cambia, porque el costo de construir no aparece en P = R/uc"
+      en: "It does not change, because the building cost does not appear in P = R/uc"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "En el corto plazo, cierto. A largo plazo el costo de construir cambia el stock y, por esa vía, la renta y el precio."
+        en: "In the short run, true. In the long run the building cost changes the stock and, through it, rent and price."
+    - es: "Sube la renta pero baja el precio"
+      en: "Rent rises but the price falls"
+      error: EC-RENTA-UC
+      retro:
+        es: "Con uc constante, P = R/uc: si la renta sube, el precio sube en la misma proporción."
+        en: "With uc constant, P = R/uc: if rent rises, the price rises in the same proportion."
+  ref: {unidad: A1, es: "Tres choques para practicar", en: "Three shocks to practice", anexo: sec-cuatro}
+
+- id: A1-05
+  objetivo: A1.2
+  enunciado:
+    es: "En México, la tasa de política monetaria subió y aun así el índice SHF siguió al alza. ¿Qué haría consistente ese hecho con el modelo de cuatro cuadrantes?"
+    en: "In Mexico the policy rate rose and the SHF index still kept rising. What would make that fact consistent with the four-quadrant model?"
+  opciones:
+    - es: "Que al mismo tiempo la demanda de espacio se haya desplazado hacia afuera, o que una g esperada más alta haya compensado el alza de i en el costo de uso"
+      en: "That demand for space shifted outward at the same time, or that a higher expected g offset the rise in i within the user cost"
+      correcta: true
+      retro:
+        es: "El modelo predice el efecto de un choque con todo lo demás fijo. Si otro cuadrante se movió, el resultado neto puede ser un precio más alto."
+        en: "The model predicts the effect of one shock holding everything else fixed. If another quadrant moved, the net result can be a higher price."
+    - es: "Nada: el hecho refuta el modelo"
+      en: "Nothing: the fact refutes the model"
+      error: EC-CUADRANTE
+      retro:
+        es: "Un modelo de estática comparativa no se refuta con un solo hecho donde varios choques ocurrieron juntos."
+        en: "A comparative-statics model is not refuted by a single fact in which several shocks happened together."
+    - es: "Que se haya abaratado construir, desplazando el cuadrante III hacia afuera"
+      en: "That building became cheaper, shifting quadrant III outward"
+      error: EC-CUADRANTE
+      retro:
+        es: "Más construcción eleva el stock y baja la renta y el precio. Ese choque iría en la dirección contraria."
+        en: "More construction raises the stock and lowers rent and price. That shock would go the other way."
+    - es: "Que el índice SHF mide precios nominales, así que la tasa no importa"
+      en: "That the SHF index measures nominal prices, so the rate does not matter"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Deflactar es indispensable, pero no anula el efecto de la tasa sobre el costo de uso."
+        en: "Deflating is essential, but it does not cancel the effect of the rate on the user cost."
+  ref: {unidad: A1, es: "Tres choques para practicar", en: "Three shocks to practice", anexo: sec-cuatro}
+
+- id: A1-06
+  objetivo: A1.3
+  enunciado:
+    es: "En un trimestre, el precio promedio de las viviendas vendidas sube 10%, pero un índice hedónico de la misma ciudad sube 3%. ¿Cuál es la explicación más probable?"
+    en: "In one quarter the average price of homes sold rises 10%, but a hedonic index for the same city rises 3%. What is the most likely explanation?"
+  opciones:
+    - es: "Ese trimestre se vendieron viviendas más grandes o mejor ubicadas: el promedio mezcla calidad con precio"
+      en: "Larger or better-located homes sold that quarter: the average mixes quality with price"
+      correcta: true
+      retro:
+        es: "Es el sesgo de composición. El índice hedónico compara viviendas de características fijas; el promedio no."
+        en: "That is composition bias. The hedonic index compares homes with fixed characteristics; the average does not."
+    - es: "El índice hedónico está mal calculado"
+      en: "The hedonic index is miscalculated"
+      error: EC-COMPOSICION
+      retro:
+        es: "No hace falta un error: los dos números miden cosas distintas. Solo el índice controla la calidad."
+        en: "No error is needed: the two numbers measure different things. Only the index controls for quality."
+    - es: "La diferencia es la inflación del trimestre"
+      en: "The difference is the quarter's inflation"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Ambas cifras son nominales; la inflación las afecta por igual y no explica la brecha."
+        en: "Both figures are nominal; inflation affects them equally and does not explain the gap."
+    - es: "Hay burbuja: el promedio refleja el precio real de mercado"
+      en: "There is a bubble: the average reflects the true market price"
+      error: EC-COMPOSICION
+      retro:
+        es: "Un promedio sube aunque ningún precio cambie si cambia la mezcla de lo que se vende."
+        en: "An average rises even if no price changes when the mix of what sells changes."
+  ref: {unidad: A1, es: "El problema: cada vivienda es distinta", en: "The problem: every home is different", anexo: sec-hedonicos}
+
+- id: A1-07
+  objetivo: A1.3
+  enunciado:
+    es: "En la regresión hedónica ln P = α + X'β + Σ δ_τ D_τ + ε, ¿qué representa exp(δ_t)?"
+    en: "In the hedonic regression ln P = α + X'β + Σ δ_τ D_τ + ε, what does exp(δ_t) represent?"
+  opciones:
+    - es: "El precio, relativo al periodo base, de una vivienda con características fijas"
+      en: "The price, relative to the base period, of a home with fixed characteristics"
+      correcta: true
+      retro:
+        es: "Los efectos de tiempo capturan el cambio de precio una vez que X controla la calidad."
+        en: "The time effects capture the price change once X controls for quality."
+    - es: "El precio promedio de las viviendas vendidas en t"
+      en: "The average price of homes sold in t"
+      error: EC-COMPOSICION
+      retro:
+        es: "El promedio incluye la mezcla de calidades. δ_t la quita al condicionar en X."
+        en: "The average includes the mix of qualities. δ_t removes it by conditioning on X."
+    - es: "El cambio de precio de las viviendas vendidas dos veces"
+      en: "The price change of homes sold twice"
+      error: EC-INDICES-NOMINALES
+      retro:
+        es: "Ese es el índice de ventas repetidas, otro método con otros supuestos."
+        en: "That is the repeat-sales index, a different method with different assumptions."
+    - es: "El valor que asigna un perito en un avalúo"
+      en: "The value an appraiser assigns"
+      error: EC-INDICES-NOMINALES
+      retro:
+        es: "El avalúo es un dato posible de entrada, no lo que mide el coeficiente de tiempo."
+        en: "An appraisal is a possible input, not what the time coefficient measures."
+  ref: {unidad: A1, es: "Opción 1 · Índices hedónicos", en: "Option 1 · Hedonic indices", anexo: sec-hedonicos}
+
+- id: A1-08
+  objetivo: A1.3
+  enunciado:
+    es: "¿Por qué casi no hay índices de ventas repetidas en México y gran parte de América Latina?"
+    en: "Why are there almost no repeat-sales indices in Mexico and most of Latin America?"
+  opciones:
+    - es: "Faltan registros públicos de transacciones repetidas con el precio real de cierre"
+      en: "Public records of repeat transactions with the actual closing price are missing"
+      correcta: true
+      retro:
+        es: "Sin precios de cierre de la misma vivienda en dos fechas no se puede construir el índice; por eso dominan avalúos y anuncios."
+        en: "Without closing prices for the same home on two dates the index cannot be built; that is why appraisals and listings dominate."
+    - es: "Porque las viviendas de la región no se revenden"
+      en: "Because homes in the region are never resold"
+      error: EC-SHF-MERCADO
+      retro:
+        es: "Sí se revenden; el problema es que la transacción no queda registrada con su precio."
+        en: "They are resold; the problem is that the transaction is not recorded with its price."
+    - es: "Porque el método hedónico es siempre superior"
+      en: "Because the hedonic method is always superior"
+      error: EC-INDICES-NOMINALES
+      retro:
+        es: "Cada método tiene supuestos y sesgos. Ninguno domina en abstracto; la elección depende de los datos."
+        en: "Each method has assumptions and biases. Neither dominates in the abstract; the choice depends on the data."
+    - es: "Porque la inflación alta impide comparar precios en el tiempo"
+      en: "Because high inflation prevents comparing prices over time"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "La inflación se corrige deflactando. No impide construir un índice de ventas repetidas."
+        en: "Inflation is corrected by deflating. It does not prevent building a repeat-sales index."
+  ref: {unidad: A1, es: "Opción 2 · Ventas repetidas", en: "Option 2 · Repeat sales", anexo: sec-hedonicos}
+
+- id: A1-09
+  objetivo: A1.3
+  enunciado:
+    es: "Una familia construye su casa por etapas, con ahorro propio, en un municipio periurbano. ¿Entra esa vivienda al índice SHF de precios?"
+    en: "A family builds its home in stages, with its own savings, in a peri-urban municipality. Does that home enter the SHF price index?"
+  opciones:
+    - es: "No: el índice SHF se construye con avalúos de viviendas con crédito hipotecario"
+      en: "No: the SHF index is built from appraisals of homes with a mortgage"
+      correcta: true
+      retro:
+        es: "La autoproducción y la compraventa en efectivo quedan fuera. En México eso es más de la mitad de la vivienda propia."
+        en: "Self-built homes and cash purchases are left out. In Mexico that is more than half of owner-occupied housing."
+    - es: "Sí: el índice SHF cubre todas las viviendas del país"
+      en: "Yes: the SHF index covers every home in the country"
+      error: EC-SHF-MERCADO
+      retro:
+        es: "Revisa su ficha de medición: cobertura limitada al crédito formal."
+        en: "Check its measurement sheet: coverage limited to formal credit."
+    - es: "Sí, cuando la familia la registre ante el catastro"
+      en: "Yes, once the family registers it with the land registry"
+      error: EC-SHF-MERCADO
+      retro:
+        es: "El registro catastral no la convierte en una vivienda con avalúo hipotecario."
+        en: "Cadastral registration does not turn it into a home with a mortgage appraisal."
+    - es: "Solo si está en una zona metropolitana"
+      en: "Only if it is in a metropolitan area"
+      error: EC-FICHA
+      retro:
+        es: "La geografía no es el criterio; el criterio es que haya crédito y avalúo."
+        en: "Geography is not the criterion; the criterion is credit with an appraisal."
+  ref: {unidad: A1, es: "Opción 3 · Avalúos, vivienda nueva y anuncios", en: "Option 3 · Appraisals, new housing and listings", anexo: sec-hedonicos}
+
+- id: A1-10
+  objetivo: A1.3
+  enunciado:
+    es: "En Brasil, FipeZap empieza a subir dos trimestres antes que el IVG-R. ¿Qué explicación debes descartar primero?"
+    en: "In Brazil, FipeZap starts rising two quarters before IVG-R. Which explanation should you rule out first?"
+  opciones:
+    - es: "La de medición: el precio de anuncio reacciona antes y el valor de garantía, como un avalúo, se suaviza"
+      en: "Measurement: listing prices react earlier and the guarantee value, like an appraisal, is smoothed"
+      correcta: true
+      retro:
+        es: "Las explicaciones de medición son las más baratas de descartar. Solo después se busca una explicación económica."
+        en: "Measurement explanations are the cheapest to rule out. Only then do you look for an economic one."
+    - es: "Que los vendedores de São Paulo anticiparon mejor el ciclo económico"
+      en: "That São Paulo sellers anticipated the business cycle better"
+      error: EC-SINCRONIA
+      retro:
+        es: "Puede ser, pero es una explicación económica cara de probar. Primero revisa qué mide cada índice."
+        en: "Maybe, but it is a costly economic explanation to test. First check what each index measures."
+    - es: "Que FipeZap tiene errores de captura"
+      en: "That FipeZap has data-entry errors"
+      error: EC-INDICES-NOMINALES
+      retro:
+        es: "No hace falta suponer errores: los dos índices miden precios distintos en momentos distintos de la transacción."
+        en: "No need to assume errors: the two indices measure different prices at different moments of the transaction."
+    - es: "Que la inflación de Brasil afecta solo a FipeZap"
+      en: "That Brazilian inflation only affects FipeZap"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "La inflación afecta a ambos si los comparas en las mismas unidades."
+        en: "Inflation affects both if you compare them in the same units."
+  ref: {unidad: A1, es: "Antes de decir «los ciclos están sincronizados»", en: "Before saying \"the cycles are synchronized\"", anexo: sec-series}
+
+- id: A1-11
+  objetivo: A1.4
+  enunciado:
+    es: "Un índice de vivienda sube 7.0% nominal en un año, y la inflación anual promedio del periodo es 3.8%. ¿Cuál es, aproximadamente, la variación real?"
+    en: "A housing index rises 7.0% nominal in a year, and average annual inflation over the period is 3.8%. Approximately what is the real change?"
+  opciones:
+    - es: "3.1%"
+      en: "3.1%"
+      correcta: true
+      retro:
+        es: "1.070 / 1.038 − 1 ≈ 3.1%. La resta simple, 7.0 − 3.8 = 3.2%, es una buena aproximación cuando la inflación es baja."
+        en: "1.070 / 1.038 − 1 ≈ 3.1%. Simple subtraction, 7.0 − 3.8 = 3.2%, is a good approximation when inflation is low."
+    - es: "10.8%"
+      en: "10.8%"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "La inflación se resta, no se suma: parte del alza nominal es solo que todos los precios subieron."
+        en: "Inflation is subtracted, not added: part of the nominal rise is just that all prices went up."
+    - es: "7.0%"
+      en: "7.0%"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Esa es la variación nominal. La real descuenta la inflación."
+        en: "That is the nominal change. The real change discounts inflation."
+    - es: "1.84%"
+      en: "1.84%"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Dividir 7.0 entre 3.8 no tiene sentido económico: la deflación es una razón de índices, no de tasas."
+        en: "Dividing 7.0 by 3.8 has no economic meaning: deflating is a ratio of indices, not of rates."
+  ref: {unidad: A1, es: "Nominal, real, y por qué importa el deflactor", en: "Nominal, real, and why the deflator matters"}
+
+- id: A1-12
+  objetivo: A1.4
+  enunciado:
+    es: "Vas a deflactar un índice trimestral de vivienda con el INPC, que es mensual. ¿Qué valor del INPC usas para cada trimestre?"
+    en: "You are going to deflate a quarterly housing index with the CPI, which is monthly. Which CPI value do you use for each quarter?"
+  opciones:
+    - es: "El promedio de los tres meses del trimestre"
+      en: "The average of the quarter's three months"
+      correcta: true
+      retro:
+        es: "El índice mide un nivel promedio de transacciones en el trimestre; el deflactor debe medir lo mismo."
+        en: "The index measures an average level of transactions in the quarter; the deflator should measure the same."
+    - es: "El último mes del trimestre"
+      en: "The last month of the quarter"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Tomar el último mes desfasa el deflactor respecto del periodo que mide el índice."
+        en: "Taking the last month misaligns the deflator with the period the index measures."
+    - es: "El primer mes del trimestre"
+      en: "The first month of the quarter"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Mismo problema que con el último mes: un mes no representa el trimestre."
+        en: "Same problem as with the last month: one month does not represent the quarter."
+    - es: "No hace falta deflactar si la inflación es menor a 5%"
+      en: "No need to deflate if inflation is below 5%"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Con 4% anual, en diez años el nivel de precios sube casi 50%. Siempre se deflacta para hablar de precios reales."
+        en: "At 4% a year, the price level rises almost 50% in ten years. Always deflate to talk about real prices."
+  ref: {unidad: A1, es: "Nominal, real, y por qué importa el deflactor", en: "Nominal, real, and why the deflator matters"}
+
+- id: A1-13
+  objetivo: A1.4
+  enunciado:
+    es: "Dos reportes dicen que «el precio de la vivienda en México» subió 9% y 5% en el mismo año. ¿Qué haces primero?"
+    en: "Two reports say that \"house prices in Mexico\" rose 9% and 5% in the same year. What do you do first?"
+  opciones:
+    - es: "Pongo sus fichas lado a lado: publicador, cobertura, nominal o real, unidad y añada"
+      en: "I put their measurement sheets side by side: publisher, coverage, nominal or real, unit and vintage"
+      correcta: true
+      retro:
+        es: "Es la regla del curso: nunca compares dos cifras sin sus fichas. Lo más probable es que midan cosas distintas."
+        en: "That is the course rule: never compare two figures without their sheets. Most likely they measure different things."
+    - es: "Las promedio: 7%"
+      en: "I average them: 7%"
+      error: EC-INDICES-NOMINALES
+      retro:
+        es: "Promediar cifras que miden objetos distintos no produce una mejor estimación de ninguno."
+        en: "Averaging figures that measure different objects does not give a better estimate of either."
+    - es: "Uso la más reciente"
+      en: "I use the most recent one"
+      error: EC-FICHA
+      retro:
+        es: "La fecha de publicación no dice qué se mide. Primero la ficha."
+        en: "The publication date does not tell you what is measured. Sheet first."
+    - es: "Uso la de la fuente oficial y descarto la otra"
+      en: "I use the official source and discard the other"
+      error: EC-FICHA
+      retro:
+        es: "Una fuente oficial también tiene cobertura y sesgos. Ambas pueden ser correctas para objetos distintos."
+        en: "An official source also has coverage and biases. Both may be correct for different objects."
+  ref: {unidad: A1, es: "La ficha de medición", en: "The measurement sheet"}
+
+- id: A1-14
+  objetivo: A1.5
+  enunciado:
+    es: "Un analista calcula hoy el ciclo de precios con el filtro HP y concluye que «estamos sobre la tendencia». ¿Cuál es el principal problema?"
+    en: "An analyst computes the price cycle today with the HP filter and concludes that \"we are above trend\". What is the main problem?"
+  opciones:
+    - es: "HP es de dos lados: el ciclo del final de la muestra depende de datos futuros y se revisará"
+      en: "HP is two-sided: the cycle at the end of the sample depends on future data and will be revised"
+      correcta: true
+      retro:
+        es: "En el Laboratorio A1 se mide esa revisión: la lectura de hoy cambia cuando llegan trimestres nuevos."
+        en: "Lab A1 measures that revision: today's reading changes when new quarters arrive."
+    - es: "λ = 1600 es demasiado pequeño para datos trimestrales"
+      en: "λ = 1600 is too small for quarterly data"
+      error: EC-HP-COLA
+      retro:
+        es: "El valor de λ es arbitrario, pero cambiarlo no resuelve el problema del final de la muestra."
+        en: "The value of λ is arbitrary, but changing it does not fix the end-of-sample problem."
+    - es: "Ninguno: HP es el estándar en bancos centrales"
+      en: "None: HP is the standard at central banks"
+      error: EC-HP-COLA
+      retro:
+        es: "Que sea común no lo hace confiable en tiempo real. Hamilton (2018) documenta sus problemas."
+        en: "Being common does not make it reliable in real time. Hamilton (2018) documents its problems."
+    - es: "Debió usar Hamilton, que tampoco se revisa pero da ciclos más suaves"
+      en: "They should have used Hamilton, which is also not revised but gives smoother cycles"
+      error: EC-HP-COLA
+      retro:
+        es: "La ventaja de Hamilton es que es de un solo lado: el ciclo de t usa solo información hasta t. No es que sea más suave."
+        en: "Hamilton's advantage is that it is one-sided: the cycle at t uses only information up to t. Not that it is smoother."
+  ref: {unidad: A1, es: "Por qué no usar HP", en: "Why not use HP", anexo: sec-series}
+
+- id: A1-15
+  objetivo: A1.5
+  enunciado:
+    es: "Con datos trimestrales y el filtro de Hamilton (h = 8, p = 4), ¿qué es el ciclo?"
+    en: "With quarterly data and Hamilton's filter (h = 8, p = 4), what is the cycle?"
+  opciones:
+    - es: "El error de pronóstico a dos años: la parte de y_{t+8} que no predicen y_t, …, y_{t−3}"
+      en: "The two-year forecast error: the part of y_{t+8} not predicted by y_t, …, y_{t−3}"
+      correcta: true
+      retro:
+        es: "Por eso se pierden las primeras h + p − 1 = 11 observaciones, y el ciclo de hoy no cambia al llegar datos nuevos."
+        en: "That is why the first h + p − 1 = 11 observations are lost, and today's cycle does not change when new data arrive."
+    - es: "La diferencia entre la serie y su promedio móvil de 8 trimestres"
+      en: "The difference between the series and its 8-quarter moving average"
+      error: EC-HP-COLA
+      retro:
+        es: "Un promedio móvil es otro filtro. Hamilton usa una regresión de pronóstico."
+        en: "A moving average is another filter. Hamilton uses a forecasting regression."
+    - es: "La serie menos una tendencia lineal"
+      en: "The series minus a linear trend"
+      error: EC-HP-COLA
+      retro:
+        es: "Quitar una tendencia lineal supone una tendencia determinista; Hamilton no lo supone."
+        en: "Removing a linear trend assumes a deterministic trend; Hamilton does not."
+    - es: "El componente que minimiza la suma de cuadrados penalizada por λ"
+      en: "The component that minimizes the sum of squares penalized by λ"
+      error: EC-HP-COLA
+      retro:
+        es: "Esa es la definición del filtro HP, no del de Hamilton."
+        en: "That is the definition of the HP filter, not Hamilton's."
+  ref: {unidad: A1, es: "El filtro de regresión de Hamilton", en: "Hamilton's regression filter", anexo: sec-series}
+
+- id: A1-16
+  objetivo: A1.1
+  enunciado:
+    es: "Un mismo departamento se anuncia en renta y en venta. Según el curso, ¿qué determina cada precio?"
+    en: "The same apartment is listed for rent and for sale. According to the course, what determines each price?"
+  opciones:
+    - es: "La renta se fija en el mercado de espacio, por el stock y la demanda de uso; el precio de venta, en el mercado de activos, al capitalizar esa renta con el costo de uso"
+      en: "Rent is set in the space market, by the stock and the demand for use; the sale price, in the asset market, by capitalizing that rent with the user cost"
+      correcta: true
+      retro:
+        es: "Son dos mercados conectados: el cuadrante I da la renta y el II la convierte en precio con P = R/uc."
+        en: "They are two connected markets: quadrant I gives the rent and quadrant II turns it into a price with P = R/uc."
+    - es: "Ambos se fijan en el mismo mercado, así que siempre se mueven en la misma proporción"
+      en: "Both are set in the same market, so they always move in the same proportion"
+      error: EC-CUADRANTE
+      retro:
+        es: "Si cambian la tasa o las expectativas, el precio se mueve aunque la renta no cambie: son mercados distintos."
+        en: "If the rate or expectations change, the price moves even if rent does not: they are different markets."
+    - es: "El precio de venta lo fija el costo de construir; la renta, el precio de venta"
+      en: "The sale price is set by the building cost; rent, by the sale price"
+      error: EC-CUADRANTE
+      retro:
+        es: "El costo de construir determina cuánto se construye (cuadrante III), no el precio de una vivienda existente en el corto plazo."
+        en: "The building cost determines how much is built (quadrant III), not the price of an existing home in the short run."
+    - es: "La renta es el precio de venta multiplicado por la tasa de interés"
+      en: "Rent is the sale price multiplied by the interest rate"
+      error: EC-RENTA-UC
+      retro:
+        es: "La renta capitaliza con el costo de uso completo, i + τ + δ + γ − g, no solo con la tasa."
+        en: "Rent capitalizes with the full user cost, i + τ + δ + γ − g, not just the rate."
+  ref: {unidad: A1, es: "Dos mercados: espacio y activos", en: "Two markets: space and assets", anexo: sec-cuatro}

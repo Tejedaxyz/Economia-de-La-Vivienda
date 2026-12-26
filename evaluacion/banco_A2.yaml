@@ -1,0 +1,484 @@
+# Banco de práctica · A2 · Costo de uso, tenencia y demanda
+# Supuestos base del Laboratorio 0 (vivienda.costo_uso.Supuestos):
+# i = 11.6%, τ = 0.1%, δ = 2.5%, γ = 2.0%, g = 7.0%  ⇒  uc = 9.2%.
+# Licencia: CC BY 4.0.
+
+- id: A2-01
+  objetivo: A2.1
+  enunciado:
+    es: "Con i = 11.6%, predial τ = 0.1%, depreciación y mantenimiento δ = 2.5%, prima de riesgo γ = 2.0% y plusvalía esperada g = 7.0%, ¿cuál es el costo de uso anual?"
+    en: "With i = 11.6%, property tax τ = 0.1%, depreciation and maintenance δ = 2.5%, risk premium γ = 2.0% and expected appreciation g = 7.0%, what is the annual user cost?"
+  opciones:
+    - es: "9.2%"
+      en: "9.2%"
+      correcta: true
+      retro:
+        es: "uc = 11.6 + 0.1 + 2.5 + 2.0 − 7.0 = 9.2%. La plusvalía se resta porque es una ganancia del dueño."
+        en: "uc = 11.6 + 0.1 + 2.5 + 2.0 − 7.0 = 9.2%. Appreciation is subtracted because it is a gain to the owner."
+    - es: "16.2%"
+      en: "16.2%"
+      error: EC-RENTA-UC
+      retro:
+        es: "Olvidaste restar g. Comprar cuesta los cuatro primeros términos, pero el dueño gana la plusvalía."
+        en: "You forgot to subtract g. Buying costs the first four terms, but the owner earns the appreciation."
+    - es: "23.2%"
+      en: "23.2%"
+      error: EC-RENTA-UC
+      retro:
+        es: "La plusvalía reduce el costo de ser dueño; no se suma."
+        en: "Appreciation reduces the cost of owning; it is not added."
+    - es: "4.6%"
+      en: "4.6%"
+      error: EC-RENTA-UC
+      retro:
+        es: "Restaste g de la tasa, pero omitiste el predial, la depreciación y la prima de riesgo."
+        en: "You subtracted g from the rate, but left out property tax, depreciation and the risk premium."
+  ref: {unidad: A2, es: "Arbitraje entre rentar y comprar", en: "Arbitrage between renting and buying", anexo: sec-costo-uso}
+
+- id: A2-02
+  objetivo: A2.1
+  enunciado:
+    es: "Una vivienda se renta en $10,000 al mes y el costo de uso es 9.2% anual. ¿Cuál es su precio fundamental P* = R/uc?"
+    en: "A home rents for MXN 10,000 a month and the user cost is 9.2% a year. What is its fundamental price P* = R/uc?"
+  opciones:
+    - es: "Alrededor de $1.30 millones"
+      en: "About MXN 1.30 million"
+      correcta: true
+      retro:
+        es: "R debe ser anual: 120,000 / 0.092 ≈ 1,304,000. Si la vivienda se ofrece en $2 millones, está 53% por encima del fundamental con estos supuestos."
+        en: "R must be annual: 120,000 / 0.092 ≈ 1,304,000. If the home is offered at MXN 2 million, it is 53% above fundamental under these assumptions."
+    - es: "Alrededor de $109 mil"
+      en: "About MXN 109 thousand"
+      error: EC-RENTA-UC
+      retro:
+        es: "Usaste la renta mensual con un costo de uso anual. Convierte la renta a anual: ×12."
+        en: "You used the monthly rent with an annual user cost. Convert rent to annual: ×12."
+    - es: "Alrededor de $0.74 millones"
+      en: "About MXN 0.74 million"
+      error: EC-RENTA-UC
+      retro:
+        es: "Ese resultado sale de un costo de uso de 16.2%, es decir, sin restar la plusvalía esperada."
+        en: "That result comes from a 16.2% user cost, that is, without subtracting expected appreciation."
+    - es: "$2 millones, porque el precio de mercado es por definición el fundamental"
+      en: "MXN 2 million, because the market price is by definition the fundamental"
+      error: EC-PR-BURBUJA
+      retro:
+        es: "El fundamental depende de supuestos sobre i, τ, δ, γ y g. El precio observado puede diferir de él."
+        en: "The fundamental depends on assumptions about i, τ, δ, γ and g. The observed price can differ from it."
+  ref: {unidad: A2, es: "Arbitraje entre rentar y comprar", en: "Arbitrage between renting and buying", anexo: sec-costo-uso}
+
+- id: A2-03
+  objetivo: A2.1
+  enunciado:
+    es: "La misma vivienda, que se renta en $10,000 al mes, se ofrece en $2,000,000. Con i, τ, δ y γ como en el caso base, ¿qué plusvalía anual tiene que esperar el comprador para que ese sea el precio fundamental?"
+    en: "The same home, renting for MXN 10,000 a month, is offered at MXN 2,000,000. With i, τ, δ and γ as in the base case, what annual appreciation must the buyer expect for that to be the fundamental price?"
+  opciones:
+    - es: "Alrededor de 10.2%"
+      en: "About 10.2%"
+      correcta: true
+      retro:
+        es: "El precio implica uc = 120,000 / 2,000,000 = 6%. Entonces g = 11.6 + 0.1 + 2.5 + 2.0 − 6.0 = 10.2%: es la predicción implícita del mercado."
+        en: "The price implies uc = 120,000 / 2,000,000 = 6%. So g = 11.6 + 0.1 + 2.5 + 2.0 − 6.0 = 10.2%: the market's implicit prediction."
+    - es: "7.0%, la plusvalía del caso base"
+      en: "7.0%, the base-case appreciation"
+      error: EC-PR-BURBUJA
+      retro:
+        es: "Con g = 7% el fundamental es $1.30 millones, no $2 millones. La pregunta pide la g que justifica el precio observado."
+        en: "With g = 7% the fundamental is MXN 1.30 million, not 2 million. The question asks for the g that justifies the observed price."
+    - es: "6.0%"
+      en: "6.0%"
+      error: EC-RENTA-UC
+      retro:
+        es: "6% es el costo de uso implícito, no la plusvalía. Despeja g de uc = i + τ + δ + γ − g."
+        en: "6% is the implied user cost, not the appreciation. Solve for g in uc = i + τ + δ + γ − g."
+    - es: "16.2%"
+      en: "16.2%"
+      error: EC-RENTA-UC
+      retro:
+        es: "Esa es la suma de los costos sin plusvalía. Falta restar el costo de uso implícito de 6%."
+        en: "That is the sum of costs without appreciation. You still need to subtract the implied user cost of 6%."
+  ref: {unidad: A1, es: "Laboratorio 0: la predicción implícita del mercado", en: "Lab 0: the market's implicit prediction", anexo: sec-costo-uso}
+
+- id: A2-04
+  objetivo: A2.2
+  enunciado:
+    es: "Las tasas hipotecarias bajan 3 puntos porcentuales y las rentas no cambian. La razón precio/renta sube 40%. ¿Qué concluyes?"
+    en: "Mortgage rates fall 3 percentage points and rents do not change. The price-to-rent ratio rises 40%. What do you conclude?"
+  opciones:
+    - es: "El alza puede ser consistente con fundamentales: P/R = 1/uc, y un uc más bajo sube la razón sin burbuja"
+      en: "The rise can be consistent with fundamentals: P/R = 1/uc, and a lower uc raises the ratio without a bubble"
+      correcta: true
+      retro:
+        es: "Si uc pasa de 9.2% a 6.2%, P/R sube cerca de 48%. Una razón alta no prueba una burbuja si cambiaron las tasas."
+        en: "If uc goes from 9.2% to 6.2%, P/R rises about 48%. A high ratio does not prove a bubble if rates changed."
+    - es: "Hay burbuja: los precios subieron sin que subieran las rentas"
+      en: "There is a bubble: prices rose without rents rising"
+      error: EC-PR-BURBUJA
+      retro:
+        es: "El precio depende de la renta y del costo de uso. Si baja la tasa, el precio sube aunque la renta no cambie."
+        en: "The price depends on rent and on the user cost. If the rate falls, the price rises even if rent does not change."
+    - es: "Los precios deberían haber bajado, porque el crédito barato aumenta la oferta"
+      en: "Prices should have fallen, because cheap credit increases supply"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "A largo plazo puede construirse más, pero en el corto plazo el efecto directo de una tasa menor es subir el precio."
+        en: "In the long run more may be built, but in the short run the direct effect of a lower rate is a higher price."
+    - es: "Nada: la razón precio/renta no depende de las tasas"
+      en: "Nothing: the price-to-rent ratio does not depend on rates"
+      error: EC-RENTA-UC
+      retro:
+        es: "De P = R/uc se sigue P/R = 1/uc, y la tasa es el primer término de uc."
+        en: "From P = R/uc it follows that P/R = 1/uc, and the rate is the first term of uc."
+  ref: {unidad: A2, es: "Tasas, expectativas y la razón precio/renta", en: "Rates, expectations and the price-to-rent ratio", anexo: sec-costo-uso}
+
+- id: A2-05
+  objetivo: A2.2
+  enunciado:
+    es: "Dos mercados tienen la misma plusvalía esperada promedio, pero en uno los compradores discrepan mucho más sobre g. Con todo lo demás igual, ¿dónde es mayor el precio fundamental esperado?"
+    en: "Two markets have the same average expected appreciation, but in one buyers disagree much more about g. With everything else equal, where is the expected fundamental price higher?"
+  opciones:
+    - es: "Donde hay más dispersión, porque P* es convexo en g (desigualdad de Jensen)"
+      en: "Where there is more dispersion, because P* is convex in g (Jensen's inequality)"
+      correcta: true
+      retro:
+        es: "Como ∂²P*/∂g² > 0, E[P*(g)] > P*(E[g]). El Laboratorio 0 lo simula."
+        en: "Since ∂²P*/∂g² > 0, E[P*(g)] > P*(E[g]). Lab 0 simulates it."
+    - es: "Es igual en ambos, porque el promedio de g es el mismo"
+      en: "It is the same in both, because average g is the same"
+      error: EC-JENSEN
+      retro:
+        es: "Eso sería cierto si P* fuera lineal en g. No lo es: P* = R/(i + τ + δ + γ − g)."
+        en: "That would be true if P* were linear in g. It is not: P* = R/(i + τ + δ + γ − g)."
+    - es: "Donde hay menos dispersión, porque la incertidumbre siempre baja el precio"
+      en: "Where there is less dispersion, because uncertainty always lowers the price"
+      error: EC-JENSEN
+      retro:
+        es: "La aversión al riesgo entra por γ. Manteniendo γ fija, la convexidad hace que la dispersión de g suba el precio esperado."
+        en: "Risk aversion enters through γ. Holding γ fixed, convexity makes the dispersion of g raise the expected price."
+    - es: "No se puede saber sin conocer la renta"
+      en: "It cannot be known without the rent"
+      error: EC-JENSEN
+      retro:
+        es: "La renta escala el precio en ambos mercados por igual. El resultado depende solo de la convexidad."
+        en: "Rent scales the price equally in both markets. The result depends only on convexity."
+  ref: {unidad: A2, es: "Convexidad y burbujas racionales", en: "Convexity and rational bubbles", anexo: sec-costo-uso}
+
+- id: A2-06
+  objetivo: A2.2
+  enunciado:
+    es: "¿Bajo qué condición el precio fundamental deja de ser finito y aparece la posibilidad de una burbuja racional?"
+    en: "Under what condition does the fundamental price stop being finite, opening the possibility of a rational bubble?"
+  opciones:
+    - es: "Cuando la plusvalía esperada iguala o supera i + τ + δ + γ"
+      en: "When expected appreciation equals or exceeds i + τ + δ + γ"
+      correcta: true
+      retro:
+        es: "Entonces uc ≤ 0 y R/uc no está acotado. Por eso los supuestos sobre g son los que más pesan."
+        en: "Then uc ≤ 0 and R/uc is unbounded. That is why assumptions about g weigh the most."
+    - es: "Cuando la razón precio/renta supera 25"
+      en: "When the price-to-rent ratio exceeds 25"
+      error: EC-PR-BURBUJA
+      retro:
+        es: "No hay un umbral universal de P/R. Una razón de 25 es fundamental si uc = 4%."
+        en: "There is no universal P/R threshold. A ratio of 25 is fundamental if uc = 4%."
+    - es: "Cuando la tasa de interés es cero"
+      en: "When the interest rate is zero"
+      error: EC-RENTA-UC
+      retro:
+        es: "Con i = 0, uc = τ + δ + γ − g puede seguir siendo positivo. Lo que importa es el signo de uc completo."
+        en: "With i = 0, uc = τ + δ + γ − g can still be positive. What matters is the sign of the whole uc."
+    - es: "Cuando las rentas crecen más rápido que la inflación"
+      en: "When rents grow faster than inflation"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "Rentas reales crecientes suben el fundamental, pero lo mantienen finito mientras uc > 0."
+        en: "Rising real rents raise the fundamental, but keep it finite as long as uc > 0."
+  ref: {unidad: A2, es: "Convexidad y burbujas racionales", en: "Convexity and rational bubbles", anexo: sec-costo-uso}
+
+- id: A2-07
+  objetivo: A2.2
+  enunciado:
+    es: "Con uc = 9.2%, la plusvalía esperada sube un punto porcentual, de 7% a 8%. ¿En cuánto sube, aproximadamente, el precio fundamental?"
+    en: "With uc = 9.2%, expected appreciation rises one percentage point, from 7% to 8%. By approximately how much does the fundamental price rise?"
+  opciones:
+    - es: "Alrededor de 12%"
+      en: "About 12%"
+      correcta: true
+      retro:
+        es: "uc pasa de 9.2% a 8.2%, y P* sube en 9.2/8.2 − 1 ≈ 12%. Cuanto menor es uc, más sensible es el precio a g."
+        en: "uc goes from 9.2% to 8.2%, and P* rises by 9.2/8.2 − 1 ≈ 12%. The smaller uc is, the more sensitive the price is to g."
+    - es: "Alrededor de 1%"
+      en: "About 1%"
+      error: EC-JENSEN
+      retro:
+        es: "El precio no responde punto por punto a g: responde al inverso de uc, que es muy sensible cuando uc es pequeño."
+        en: "The price does not respond point for point to g: it responds to the inverse of uc, which is very sensitive when uc is small."
+    - es: "Alrededor de 9.2%"
+      en: "About 9.2%"
+      error: EC-JENSEN
+      retro:
+        es: "9.2% es el nivel de uc, no la respuesta del precio. Calcula 9.2/8.2."
+        en: "9.2% is the level of uc, not the price response. Compute 9.2/8.2."
+    - es: "Baja alrededor de 12%"
+      en: "It falls about 12%"
+      error: EC-RENTA-UC
+      retro:
+        es: "Más plusvalía baja el costo de uso y sube el precio."
+        en: "More appreciation lowers the user cost and raises the price."
+  ref: {unidad: A2, es: "Convexidad y burbujas racionales", en: "Convexity and rational bubbles", anexo: sec-costo-uso}
+
+- id: A2-08
+  objetivo: A2.1
+  enunciado:
+    es: "Si los intereses hipotecarios fueran deducibles a la tasa marginal t_y, ¿qué pasaría con el costo de uso y el precio fundamental?"
+    en: "If mortgage interest were deductible at the marginal rate t_y, what would happen to the user cost and the fundamental price?"
+  opciones:
+    - es: "El costo de uso bajaría, porque la tasa efectiva pasa a ℓ i_m (1 − t_y) + (1 − ℓ) i_a, y el precio fundamental subiría"
+      en: "The user cost would fall, because the effective rate becomes ℓ i_m (1 − t_y) + (1 − ℓ) i_a, and the fundamental price would rise"
+      correcta: true
+      retro:
+        es: "La deducción reduce el costo financiero de la parte financiada. En México existe con topes y pesa menos que en EE. UU."
+        en: "The deduction lowers the financing cost of the financed share. In Mexico it exists with caps and weighs less than in the US."
+    - es: "No cambiaría nada, porque los impuestos no entran en el costo de uso"
+      en: "Nothing would change, because taxes do not enter the user cost"
+      error: EC-RENTA-UC
+      retro:
+        es: "Entran dos veces: el predial τ y, si hay deducción, en la tasa efectiva."
+        en: "They enter twice: property tax τ and, if there is a deduction, the effective rate."
+    - es: "El costo de uso subiría, porque hay que pagar más impuestos"
+      en: "The user cost would rise, because more taxes must be paid"
+      error: EC-RENTA-UC
+      retro:
+        es: "Una deducción reduce la carga fiscal del dueño; baja el costo de uso."
+        en: "A deduction reduces the owner's tax burden; it lowers the user cost."
+    - es: "Bajaría la renta de mercado en la misma proporción"
+      en: "Market rent would fall in the same proportion"
+      error: EC-CUADRANTE
+      retro:
+        es: "La deducción actúa en el mercado de activos (cuadrante II). La renta se fija en el de espacio."
+        en: "The deduction acts on the asset market (quadrant II). Rent is set in the space market."
+  ref: {unidad: A2, es: "Impuestos y apalancamiento", en: "Taxes and leverage", anexo: sec-costo-uso}
+
+- id: A2-09
+  objetivo: A2.3
+  enunciado:
+    es: "Con preferencias Cobb–Douglas, h* = α y / r. Si el ingreso sube 10% y el precio de los servicios habitacionales no cambia, ¿cuánto sube la cantidad demandada?"
+    en: "With Cobb–Douglas preferences, h* = α y / r. If income rises 10% and the price of housing services does not change, how much does quantity demanded rise?"
+  opciones:
+    - es: "10%: la elasticidad ingreso es 1 y la participación del gasto en vivienda es constante"
+      en: "10%: the income elasticity is 1 and the housing expenditure share is constant"
+      correcta: true
+      retro:
+        es: "Con Cobb–Douglas, r h / y = α siempre. Los datos suelen dar elasticidades menores a 1, lo que obliga a otras formas funcionales o a corregir la medición del ingreso."
+        en: "With Cobb–Douglas, r h / y = α always. Data often give elasticities below 1, which calls for other functional forms or better income measurement."
+    - es: "α × 10%"
+      en: "α × 10%"
+      error: EC-ATENUACION
+      retro:
+        es: "α es la participación del gasto, no la elasticidad. En logaritmos, ln h = ln α + ln y − ln r."
+        en: "α is the expenditure share, not the elasticity. In logs, ln h = ln α + ln y − ln r."
+    - es: "Nada, porque el precio no cambió"
+      en: "Nothing, because the price did not change"
+      error: EC-ATENUACION
+      retro:
+        es: "La demanda depende del ingreso y del precio. Con más ingreso se demanda más vivienda."
+        en: "Demand depends on income and price. With more income, more housing is demanded."
+    - es: "Más de 10%, porque la vivienda es un bien de lujo"
+      en: "More than 10%, because housing is a luxury good"
+      error: EC-ATENUACION
+      retro:
+        es: "Con Cobb–Douglas la elasticidad es exactamente 1. La evidencia empírica tampoco apunta a un bien de lujo."
+        en: "With Cobb–Douglas the elasticity is exactly 1. Empirical evidence does not point to a luxury good either."
+  ref: {unidad: A2, es: "Demanda de servicios habitacionales", en: "Demand for housing services", anexo: sec-demanda}
+
+- id: A2-10
+  objetivo: A2.3
+  enunciado:
+    es: "Con datos de la ENIGH, regresas el gasto en vivienda sobre el ingreso corriente y obtienes una elasticidad de 0.4. ¿Qué esperas de la elasticidad respecto del ingreso permanente?"
+    en: "With ENIGH data, you regress housing spending on current income and get an elasticity of 0.4. What do you expect of the elasticity with respect to permanent income?"
+  opciones:
+    - es: "Que sea mayor: el ingreso corriente tiene un componente transitorio que actúa como error de medición y atenúa la estimación"
+      en: "That it is larger: current income has a transitory component that acts as measurement error and attenuates the estimate"
+      correcta: true
+      retro:
+        es: "plim β̂ = β · Var(ln y^P) / [Var(ln y^P) + Var(v)] < β. Se corrige con instrumentos del ingreso permanente."
+        en: "plim β̂ = β · Var(ln y^P) / [Var(ln y^P) + Var(v)] < β. It is corrected with instruments for permanent income."
+    - es: "Que sea la misma, porque MCO es insesgado"
+      en: "That it is the same, because OLS is unbiased"
+      error: EC-ATENUACION
+      retro:
+        es: "MCO es insesgado solo si el regresor se mide sin error. El ingreso corriente mide con error el permanente."
+        en: "OLS is unbiased only if the regressor is measured without error. Current income measures permanent income with error."
+    - es: "Que sea menor, porque el ingreso permanente varía menos"
+      en: "That it is smaller, because permanent income varies less"
+      error: EC-ATENUACION
+      retro:
+        es: "Varía menos, sí; justamente por eso el ruido transitorio pesa más en el ingreso corriente y sesga hacia cero."
+        en: "It varies less, yes; that is exactly why transitory noise weighs more in current income and biases toward zero."
+    - es: "Que tenga el signo contrario"
+      en: "That it has the opposite sign"
+      error: EC-ATENUACION
+      retro:
+        es: "El error de medición clásico atenúa hacia cero, no cambia el signo."
+        en: "Classical measurement error attenuates toward zero; it does not flip the sign."
+  ref: {unidad: A2, es: "Demanda de servicios habitacionales", en: "Demand for housing services", anexo: sec-demanda}
+
+- id: A2-11
+  objetivo: A2.3
+  enunciado:
+    es: "¿Cuál de estas variables es un instrumento razonable del ingreso permanente al estimar la demanda de vivienda?"
+    en: "Which of these variables is a reasonable instrument for permanent income when estimating housing demand?"
+  opciones:
+    - es: "La escolaridad del jefe del hogar"
+      en: "The household head's education"
+      correcta: true
+      retro:
+        es: "Predice el ingreso de largo plazo y, plausiblemente, no afecta la demanda de vivienda por otra vía. Ocupación e ingreso de periodos previos son alternativas."
+        en: "It predicts long-run income and plausibly does not affect housing demand through another channel. Occupation and past income are alternatives."
+    - es: "La renta que paga el hogar"
+      en: "The rent the household pays"
+      error: EC-ATENUACION
+      retro:
+        es: "La renta es parte de la variable dependiente: el instrumento sería endógeno."
+        en: "Rent is part of the dependent variable: the instrument would be endogenous."
+    - es: "El número de cuartos de la vivienda"
+      en: "The number of rooms in the home"
+      error: EC-ATENUACION
+      retro:
+        es: "El número de cuartos es una medida de la cantidad de vivienda: es un resultado, no un instrumento."
+        en: "The number of rooms is a measure of housing quantity: it is an outcome, not an instrument."
+    - es: "El valor de la vivienda"
+      en: "The value of the home"
+      error: EC-ATENUACION
+      retro:
+        es: "El valor depende de la vivienda elegida; está determinado junto con la demanda."
+        en: "Value depends on the home chosen; it is determined jointly with demand."
+  ref: {unidad: A2, es: "Demanda de servicios habitacionales", en: "Demand for housing services", anexo: sec-demanda}
+
+- id: A2-12
+  objetivo: A2.4
+  enunciado:
+    es: "Una trabajadora con crédito Infonavit usa su subcuenta de vivienda como enganche. En su costo de uso, ¿cuál es el costo de oportunidad de ese enganche?"
+    en: "A worker with an Infonavit loan uses her housing sub-account as the down payment. In her user cost, what is the opportunity cost of that down payment?"
+  opciones:
+    - es: "El rendimiento que la subcuenta habría pagado si no la usara"
+      en: "The return the sub-account would have paid had she not used it"
+      correcta: true
+      retro:
+        es: "Su costo de uso no es el de un hogar con crédito bancario: la tasa es la del instituto y el enganche tiene otro costo de oportunidad."
+        en: "Her user cost is not that of a household with a bank loan: the rate is the institute's and the down payment has another opportunity cost."
+    - es: "La tasa hipotecaria bancaria promedio"
+      en: "The average bank mortgage rate"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "Esa sería la tasa de la parte financiada por un banco. La subcuenta tiene su propio rendimiento."
+        en: "That would be the rate on a bank-financed share. The sub-account has its own return."
+    - es: "Cero, porque la subcuenta no es dinero disponible"
+      en: "Zero, because the sub-account is not available money"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "Aunque no sea líquida, la subcuenta rinde. Usarla tiene costo."
+        en: "Even if it is not liquid, the sub-account earns a return. Using it has a cost."
+    - es: "La inflación"
+      en: "Inflation"
+      error: EC-REAL-NOMINAL
+      retro:
+        es: "El costo de oportunidad es un rendimiento perdido, no la inflación por sí sola."
+        en: "The opportunity cost is a forgone return, not inflation by itself."
+  ref: {unidad: A2, es: "Impuestos y apalancamiento", en: "Taxes and leverage", anexo: sec-costo-uso}
+
+- id: A2-13
+  objetivo: A2.4
+  enunciado:
+    es: "Un trabajador informal no tiene historial de ingreso formal. Según el curso, ¿qué implica eso para el arbitraje entre rentar y comprar?"
+    en: "An informal worker has no formal income history. According to the course, what does that imply for the arbitrage between renting and buying?"
+  opciones:
+    - es: "El arbitraje no aplica igual: sin crédito hipotecario, sus alternativas reales son autoproducir o rentar en el mercado informal"
+      en: "Arbitrage does not apply in the same way: without a mortgage, his real alternatives are self-building or renting informally"
+      correcta: true
+      retro:
+        es: "Por eso la tenencia en la región no responde solo a la comparación entre R y P·uc."
+        en: "That is why tenure in the region does not respond only to the comparison between R and P·uc."
+    - es: "Ninguna: compra si R > P·uc, como cualquier hogar"
+      en: "None: he buys if R > P·uc, like any household"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "La regla supone que puede financiar la compra. Sin crédito, esa opción no existe para él."
+        en: "The rule assumes he can finance the purchase. Without credit, that option does not exist for him."
+    - es: "Que siempre le conviene rentar, porque su costo de uso es más bajo"
+      en: "That renting always pays, because his user cost is lower"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "Si acaso su costo de uso efectivo es más alto: γ es mayor para quien no puede diversificar ni acceder a crédito."
+        en: "If anything his effective user cost is higher: γ is larger for someone who cannot diversify or access credit."
+    - es: "Que el Infonavit le asigna un crédito con tasa preferencial"
+      en: "That Infonavit assigns him a loan at a preferential rate"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "El Infonavit atiende a trabajadores formales con subcuenta. Un trabajador informal no cotiza."
+        en: "Infonavit serves formal workers with a sub-account. An informal worker does not contribute."
+  ref: {unidad: A2, es: "Cuándo falla el arbitraje", en: "When arbitrage fails"}
+
+- id: A2-14
+  objetivo: A2.4
+  enunciado:
+    es: "Comprar implica impuestos, escrituración y búsqueda. ¿Cómo cambian esos costos de transacción la decisión de rentar o comprar?"
+    en: "Buying involves taxes, titling and search. How do these transaction costs change the rent-or-buy decision?"
+  opciones:
+    - es: "La hacen depender del horizonte: quien espera mudarse pronto tiende a rentar"
+      en: "They make it depend on the horizon: someone expecting to move soon tends to rent"
+      correcta: true
+      retro:
+        es: "Los costos fijos de comprar se prorratean entre los años de permanencia. Con un horizonte corto, el costo de uso efectivo sube."
+        en: "The fixed costs of buying are spread over the years of residence. With a short horizon, the effective user cost rises."
+    - es: "No la cambian, porque se pagan una sola vez"
+      en: "They do not change it, because they are paid only once"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "Justamente por pagarse una vez pesan más cuanto menos tiempo te quedes."
+        en: "Precisely because they are paid once, they weigh more the shorter you stay."
+    - es: "Hacen que comprar convenga siempre, porque la vivienda se aprecia"
+      en: "They make buying always worthwhile, because housing appreciates"
+      error: EC-PR-BURBUJA
+      retro:
+        es: "La apreciación ya está en uc. Los costos de transacción son adicionales."
+        en: "Appreciation is already in uc. Transaction costs are additional."
+    - es: "Solo afectan al vendedor"
+      en: "They only affect the seller"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "Escrituración, impuestos de adquisición y búsqueda los paga en buena parte el comprador."
+        en: "Titling, acquisition taxes and search are largely paid by the buyer."
+  ref: {unidad: A2, es: "Cuándo falla el arbitraje", en: "When arbitrage fails"}
+
+- id: A2-15
+  objetivo: A2.4
+  enunciado:
+    es: "Según la ENVI 2026, 52.3% de las viviendas propias en México fue construida por sus dueños. ¿Qué implica eso para el modelo de dos opciones, rentar o comprar?"
+    en: "According to ENVI 2026, 52.3% of owner-occupied homes in Mexico were built by their owners. What does that imply for the two-option model, rent or buy?"
+  opciones:
+    - es: "Que para muchos hogares la «compra» es una secuencia de inversiones progresivas, un estado que el modelo de dos opciones omite"
+      en: "That for many households \"buying\" is a sequence of incremental investments, a state the two-option model leaves out"
+      correcta: true
+      retro:
+        es: "La autoproducción, la vivienda prestada y la propiedad sin escritura son estados frecuentes en la región."
+        en: "Self-building, borrowed homes and untitled ownership are common states in the region."
+    - es: "Que el índice SHF mide bien esas viviendas"
+      en: "That the SHF index measures those homes well"
+      error: EC-SHF-MERCADO
+      retro:
+        es: "Al revés: la autoproducción queda fuera del índice SHF."
+        en: "The opposite: self-built homes are outside the SHF index."
+    - es: "Que en México comprar es más barato que rentar"
+      en: "That in Mexico buying is cheaper than renting"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "El dato habla del modo de producción y financiamiento, no de una comparación de costos de uso."
+        en: "The figure is about how housing is produced and financed, not a user-cost comparison."
+    - es: "Nada: es un dato de oferta, no de tenencia"
+      en: "Nothing: it is a supply figure, not a tenure figure"
+      error: EC-ARBITRAJE-PERFECTO
+      retro:
+        es: "Es ambas cosas: describe cómo se llega a la tenencia en propiedad."
+        en: "It is both: it describes how households reach ownership."
+  ref: {unidad: A2, es: "Tenencia en México y la región", en: "Tenure in Mexico and the region"}

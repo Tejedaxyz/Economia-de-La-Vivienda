@@ -1,0 +1,482 @@
+# Banco de práctica · A3 · Equilibrio espacial y economía urbana
+# Licencia: CC BY 4.0.
+
+- id: A3-01
+  objetivo: A3.1
+  enunciado:
+    es: "En la ciudad monocéntrica, la condición de Alonso–Muth es p'(x) = −t / q(x). ¿Qué dice en palabras?"
+    en: "In the monocentric city, the Alonso–Muth condition is p'(x) = −t / q(x). What does it say in words?"
+  opciones:
+    - es: "El precio por m² cae con la distancia justo lo necesario para compensar el costo de transporte adicional, repartido entre los m² que se consumen"
+      en: "The price per m² falls with distance exactly enough to offset the extra commuting cost, spread over the m² consumed"
+      correcta: true
+      retro:
+        es: "Con utilidad igual en todas partes, mudarse un km más lejos no puede mejorar a nadie: el ahorro en vivienda iguala el gasto extra en transporte."
+        en: "With equal utility everywhere, moving one km farther cannot make anyone better off: the saving on housing equals the extra commuting cost."
+    - es: "El precio cae con la distancia porque las viviendas lejanas son de peor calidad"
+      en: "The price falls with distance because far-away homes are of lower quality"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "En el modelo las viviendas son idénticas salvo por la ubicación. El gradiente sale del costo de transporte."
+        en: "In the model homes are identical except for location. The gradient comes from commuting cost."
+    - es: "Cada km de distancia baja el precio total de la vivienda en t pesos"
+      en: "Each km of distance lowers the total home price by t pesos"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "La condición es por m² y depende de q(x): el costo t se reparte entre el espacio consumido."
+        en: "The condition is per m² and depends on q(x): the cost t is spread over the space consumed."
+    - es: "Los hogares lejanos tienen menor utilidad y por eso pagan menos"
+      en: "Far-away households have lower utility and that is why they pay less"
+      error: EC-CERRADA-ABIERTA
+      retro:
+        es: "En equilibrio espacial la utilidad es la misma en toda la ciudad, U = ū. Eso es lo que genera el gradiente."
+        en: "In spatial equilibrium utility is the same across the city, U = ū. That is what generates the gradient."
+  ref: {unidad: A3, es: "Ciudad monocéntrica", en: "The monocentric city", anexo: sec-ciudad}
+
+- id: A3-02
+  objetivo: A3.1
+  enunciado:
+    es: "¿Por qué el gradiente de precios de la ciudad monocéntrica es convexo, empinado cerca del centro y plano en la periferia?"
+    en: "Why is the monocentric city's price gradient convex, steep near the center and flat at the edge?"
+  opciones:
+    - es: "Porque los hogares lejanos consumen más m², y el mismo costo de transporte se reparte entre más espacio"
+      en: "Because far-away households consume more m², and the same commuting cost is spread over more space"
+      correcta: true
+      retro:
+        es: "Como q(x) crece con x, |p'(x)| = t/q(x) se hace más pequeño: el gradiente se aplana."
+        en: "Since q(x) grows with x, |p'(x)| = t/q(x) gets smaller: the gradient flattens."
+    - es: "Porque el costo de transporte por km baja con la distancia"
+      en: "Because the commuting cost per km falls with distance"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "En el modelo básico t es constante por km. La convexidad viene del consumo de espacio."
+        en: "In the basic model t is constant per km. Convexity comes from space consumption."
+    - es: "No lo es: el modelo predice un gradiente lineal"
+      en: "It is not: the model predicts a linear gradient"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "Sería lineal solo si q fuera fija. Con sustitución entre espacio y consumo, es convexo."
+        en: "It would be linear only if q were fixed. With substitution between space and consumption, it is convex."
+    - es: "Porque en la periferia hay más amenidades"
+      en: "Because there are more amenities at the edge"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "El modelo no tiene amenidades. Si las hubiera, el patrón podría ser otro."
+        en: "The model has no amenities. If there were any, the pattern could be different."
+  ref: {unidad: A3, es: "Ciudad monocéntrica", en: "The monocentric city", anexo: sec-ciudad}
+
+- id: A3-03
+  objetivo: A3.1
+  enunciado:
+    es: "Un hogar gasta $6,000 al año por cada km adicional de traslado y vive en 60 m². Según Alonso–Muth, ¿cuánto cae el precio anual de la vivienda por m² al alejarse un km?"
+    en: "A household spends MXN 6,000 a year per extra km of commuting and lives in 60 m². According to Alonso–Muth, how much does the annual housing price per m² fall when moving one km farther?"
+  opciones:
+    - es: "$100 por m² al año"
+      en: "MXN 100 per m² per year"
+      correcta: true
+      retro:
+        es: "|p'(x)| = t / q = 6,000 / 60 = 100. En el total de 60 m², el ahorro es exactamente $6,000."
+        en: "|p'(x)| = t / q = 6,000 / 60 = 100. Over the total 60 m², the saving is exactly MXN 6,000."
+    - es: "$6,000 por m² al año"
+      en: "MXN 6,000 per m² per year"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "$6,000 es la caída del gasto total en vivienda, no por m². Divide entre q."
+        en: "MXN 6,000 is the fall in total housing spending, not per m². Divide by q."
+    - es: "$360,000 por m² al año"
+      en: "MXN 360,000 per m² per year"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "Multiplicaste t por q; la condición divide."
+        en: "You multiplied t by q; the condition divides."
+    - es: "El precio sube $100 por m²"
+      en: "The price rises MXN 100 per m²"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "El signo es negativo: alejarse del centro abarata la vivienda."
+        en: "The sign is negative: moving away from the center makes housing cheaper."
+  ref: {unidad: A3, es: "El gradiente y el costo de transporte", en: "The gradient and the commuting cost", anexo: sec-ciudad}
+
+- id: A3-04
+  objetivo: A3.4
+  enunciado:
+    es: "En una regresión ln(precio por m²) = α + γ · distancia, estimas γ = −0.03 con la distancia en km. ¿Cómo lo interpretas?"
+    en: "In a regression ln(price per m²) = α + γ · distance, you estimate γ = −0.03 with distance in km. How do you interpret it?"
+  opciones:
+    - es: "Cada km adicional se asocia con un precio por m² cerca de 3% menor"
+      en: "Each extra km is associated with a price per m² about 3% lower"
+      correcta: true
+      retro:
+        es: "Es una semielasticidad: 100 · (e^−0.03 − 1) ≈ −2.96%. «Se asocia»: sin controles, mezcla el gradiente con otras variables."
+        en: "It is a semi-elasticity: 100 · (e^−0.03 − 1) ≈ −2.96%. \"Is associated\": without controls it mixes the gradient with other variables."
+    - es: "Cada km adicional baja el precio por m² en 0.03 pesos"
+      en: "Each extra km lowers the price per m² by 0.03 pesos"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "La variable dependiente está en logaritmos: γ es un cambio proporcional, no en pesos."
+        en: "The dependent variable is in logs: γ is a proportional change, not in pesos."
+    - es: "Cada 1% más de distancia baja el precio 0.03%"
+      en: "Each 1% more distance lowers the price 0.03%"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "Esa sería una elasticidad, con la distancia en logaritmos. Aquí la distancia está en km."
+        en: "That would be an elasticity, with distance in logs. Here distance is in km."
+    - es: "Alejarse un km causa que el precio baje 3%"
+      en: "Moving one km away causes the price to fall 3%"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "Sin controlar subcentros, tamaño ni amenidades, el coeficiente no es causal."
+        en: "Without controlling for subcenters, size or amenities, the coefficient is not causal."
+  ref: {unidad: A3, es: "Laboratorio A3", en: "Lab A3", anexo: sec-ciudad}
+
+- id: A3-05
+  objetivo: A3.1
+  enunciado:
+    es: "En una ciudad cerrada, con población fija, abren un sistema de transporte que baja el costo de traslado t. ¿Qué predice el modelo?"
+    en: "In a closed city, with fixed population, a transit system opens that lowers commuting cost t. What does the model predict?"
+  opciones:
+    - es: "El gradiente se aplana, la ciudad se expande y la utilidad de los residentes sube"
+      en: "The gradient flattens, the city expands and residents' utility rises"
+      correcta: true
+      retro:
+        es: "Con población fija, la ganancia del transporte más barato se queda con los residentes."
+        en: "With fixed population, the gain from cheaper commuting stays with residents."
+    - es: "Las rentas suben en toda la ciudad y llega más población, con la utilidad sin cambio"
+      en: "Rents rise across the city and more people arrive, with utility unchanged"
+      error: EC-CERRADA-ABIERTA
+      retro:
+        es: "Esa es la predicción de la ciudad abierta, donde la utilidad está fija y la población se ajusta."
+        en: "That is the open-city prediction, where utility is fixed and population adjusts."
+    - es: "El gradiente se vuelve más empinado"
+      en: "The gradient becomes steeper"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "|p'(x)| = t/q: si t baja, el gradiente se aplana."
+        en: "|p'(x)| = t/q: if t falls, the gradient flattens."
+    - es: "Nada cambia hasta que se construyan nuevas viviendas"
+      en: "Nothing changes until new homes are built"
+      error: EC-CORTO-LARGO
+      retro:
+        es: "El precio relativo entre ubicaciones se ajusta de inmediato, aunque el stock tarde."
+        en: "Relative prices across locations adjust immediately, even if the stock takes time."
+  ref: {unidad: A3, es: "Estática comparativa", en: "Comparative statics", anexo: sec-ciudad}
+
+- id: A3-06
+  objetivo: A3.1
+  enunciado:
+    es: "Ahora la ciudad es abierta: la utilidad está fija por la de otras ciudades. Baja el costo de transporte. ¿Quién se queda con la ganancia?"
+    en: "Now the city is open: utility is pinned down by other cities. Commuting cost falls. Who captures the gain?"
+  opciones:
+    - es: "Los dueños del suelo: la ganancia se capitaliza en rentas y llega población hasta que la utilidad regresa a su nivel"
+      en: "Landowners: the gain is capitalized into rents and people arrive until utility returns to its level"
+      correcta: true
+      retro:
+        es: "Con migración libre, la ventaja se traslada a los precios del suelo. Es la base de la recuperación de plusvalías."
+        en: "With free migration, the advantage shifts into land prices. It is the basis of land value capture."
+    - es: "Los residentes, cuya utilidad sube"
+      en: "Residents, whose utility rises"
+      error: EC-CERRADA-ABIERTA
+      retro:
+        es: "Eso ocurre en la ciudad cerrada. En la abierta, la llegada de población anula la ganancia de utilidad."
+        en: "That happens in the closed city. In the open city, arriving population cancels the utility gain."
+    - es: "Los gobiernos locales, vía tarifas de transporte"
+      en: "Local governments, through transit fares"
+      error: EC-CERRADA-ABIERTA
+      retro:
+        es: "El modelo no incluye tarifas; la ganancia se distribuye por precios del suelo."
+        en: "The model has no fares; the gain is distributed through land prices."
+    - es: "Nadie: el efecto se compensa entre zonas"
+      en: "Nobody: the effect offsets across zones"
+      error: EC-CERRADA-ABIERTA
+      retro:
+        es: "Hay una ganancia neta: el transporte más barato ahorra recursos reales. La pregunta es quién la captura."
+        en: "There is a net gain: cheaper commuting saves real resources. The question is who captures it."
+  ref: {unidad: A3, es: "Estática comparativa", en: "Comparative statics", anexo: sec-ciudad}
+
+- id: A3-07
+  objetivo: A3.1
+  enunciado:
+    es: "En una ciudad cerrada sube el ingreso de todos los hogares. Si la vivienda es un bien normal, ¿qué forma urbana predice el modelo?"
+    en: "In a closed city, every household's income rises. If housing is a normal good, what urban form does the model predict?"
+  opciones:
+    - es: "Suburbanización: los hogares demandan más espacio y la ciudad se expande hacia la periferia"
+      en: "Suburbanization: households demand more space and the city expands outward"
+      correcta: true
+      retro:
+        es: "Más ingreso eleva q; el gradiente se aplana y la periferia se vuelve relativamente más atractiva."
+        en: "More income raises q; the gradient flattens and the edge becomes relatively more attractive."
+    - es: "Densificación del centro, porque los hogares ricos prefieren el centro"
+      en: "Densification of the center, because rich households prefer the center"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "Puede ocurrir si hay amenidades centrales o si el valor del tiempo sube con el ingreso, pero no en el modelo básico."
+        en: "It can happen if there are central amenities or if the value of time rises with income, but not in the basic model."
+    - es: "Nada cambia, porque la población está fija"
+      en: "Nothing changes, because population is fixed"
+      error: EC-CERRADA-ABIERTA
+      retro:
+        es: "Con población fija sí cambia el consumo de espacio por hogar, y con él la extensión de la ciudad."
+        en: "With fixed population, space consumption per household does change, and with it the city's extent."
+    - es: "Bajan las rentas en toda la ciudad"
+      en: "Rents fall across the city"
+      error: EC-CERRADA-ABIERTA
+      retro:
+        es: "Con más demanda de espacio y la misma población, las rentas no bajan en todas partes."
+        en: "With more demand for space and the same population, rents do not fall everywhere."
+  ref: {unidad: A3, es: "Estática comparativa", en: "Comparative statics", anexo: sec-ciudad}
+
+- id: A3-08
+  objetivo: A3.1
+  enunciado:
+    es: "Si la vivienda se produce con suelo y capital, H = A L^(1−β) K^β, ¿qué es más sensible a la distancia al centro?"
+    en: "If housing is produced with land and capital, H = A L^(1−β) K^β, what is more sensitive to distance from the center?"
+  opciones:
+    - es: "La renta del suelo, más que el precio de la vivienda; por eso la densidad cae con la distancia"
+      en: "Land rent, more than the house price; that is why density falls with distance"
+      correcta: true
+      retro:
+        es: "Cerca del centro el suelo es caro y se sustituye por capital: edificios más altos. El precio del suelo absorbe la mayor parte del gradiente."
+        en: "Near the center land is expensive and is replaced with capital: taller buildings. Land prices absorb most of the gradient."
+    - es: "El precio de la vivienda, porque incluye el capital"
+      en: "The house price, because it includes capital"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "El costo del capital no varía con la ubicación; lo que varía es el suelo."
+        en: "The cost of capital does not vary with location; land does."
+    - es: "Ambos por igual"
+      en: "Both equally"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "Solo sería así sin sustitución entre suelo y capital."
+        en: "That would only be so without substitution between land and capital."
+    - es: "Ninguno: la distancia solo afecta el costo de transporte"
+      en: "Neither: distance only affects commuting cost"
+      error: EC-GRADIENTE-LINEAL
+      retro:
+        es: "El costo de transporte se capitaliza en los precios: ese es el contenido del modelo."
+        en: "Commuting cost is capitalized into prices: that is the content of the model."
+  ref: {unidad: A3, es: "Estática comparativa", en: "Comparative statics", anexo: sec-ciudad}
+
+- id: A3-09
+  objetivo: A3.2
+  enunciado:
+    es: "Una amenidad, un clima agradable por ejemplo, la valoran los hogares pero no afecta la productividad de las empresas. En el equilibrio de Rosen–Roback, ¿qué pasa con rentas y salarios donde abunda?"
+    en: "An amenity, say a pleasant climate, is valued by households but does not affect firms' productivity. In the Rosen–Roback equilibrium, what happens to rents and wages where it is abundant?"
+  opciones:
+    - es: "Las rentas son más altas y los salarios más bajos"
+      en: "Rents are higher and wages are lower"
+      correcta: true
+      retro:
+        es: "Los hogares aceptan pagar más renta y ganar menos para vivir ahí. Las empresas, con costos C(w, r) = 1, compensan la renta alta con salarios bajos."
+        en: "Households accept paying more rent and earning less to live there. Firms, with costs C(w, r) = 1, offset high rents with low wages."
+    - es: "Las rentas son más altas y los salarios no cambian"
+      en: "Rents are higher and wages do not change"
+      error: EC-ROSEN-ROBACK
+      retro:
+        es: "Con movilidad de empresas, una renta más alta tiene que compensarse con salarios más bajos."
+        en: "With mobile firms, higher rent must be offset by lower wages."
+    - es: "Las rentas y los salarios son más altos"
+      en: "Rents and wages are higher"
+      error: EC-ROSEN-ROBACK
+      retro:
+        es: "Ese patrón corresponde a una ventaja de productividad para las empresas, no a una amenidad de consumo."
+        en: "That pattern corresponds to a productivity advantage for firms, not a consumption amenity."
+    - es: "Ninguno cambia, porque la amenidad es gratuita"
+      en: "Neither changes, because the amenity is free"
+      error: EC-ROSEN-ROBACK
+      retro:
+        es: "No tiene precio explícito, pero se paga implícitamente en rentas y salarios."
+        en: "It has no explicit price, but it is paid implicitly through rents and wages."
+  ref: {unidad: A3, es: "Rosen–Roback: salarios, rentas y amenidades", en: "Rosen–Roback: wages, rents and amenities", anexo: sec-rosen-roback}
+
+- id: A3-10
+  objetivo: A3.2
+  enunciado:
+    es: "Donde hay una amenidad, las rentas son 10% más altas y los salarios 5% más bajos. La vivienda pesa 30% del gasto (s_h = 0.3) y el salario 70% del ingreso (s_w = 0.7). ¿Cuál es la disposición a pagar por la amenidad, como fracción del ingreso?"
+    en: "Where there is an amenity, rents are 10% higher and wages 5% lower. Housing is 30% of spending (s_h = 0.3) and wages are 70% of income (s_w = 0.7). What is the willingness to pay for the amenity, as a share of income?"
+  opciones:
+    - es: "6.5%"
+      en: "6.5%"
+      correcta: true
+      retro:
+        es: "p_s = s_h · d ln r − s_w · d ln w = 0.3 · 0.10 − 0.7 · (−0.05) = 0.03 + 0.035 = 6.5%."
+        en: "p_s = s_h · d ln r − s_w · d ln w = 0.3 · 0.10 − 0.7 · (−0.05) = 0.03 + 0.035 = 6.5%."
+    - es: "3%"
+      en: "3%"
+      error: EC-ROSEN-ROBACK
+      retro:
+        es: "Eso cuenta solo el lado de las rentas. El salario más bajo también es parte del precio implícito."
+        en: "That counts only the rent side. The lower wage is also part of the implicit price."
+    - es: "−0.5%"
+      en: "−0.5%"
+      error: EC-ROSEN-ROBACK
+      retro:
+        es: "Un salario más bajo es un costo que el hogar acepta: se suma a la disposición a pagar, no se resta."
+        en: "A lower wage is a cost the household accepts: it adds to willingness to pay, it is not subtracted."
+    - es: "15%"
+      en: "15%"
+      error: EC-ROSEN-ROBACK
+      retro:
+        es: "Sumaste las variaciones sin ponderar por las participaciones s_h y s_w."
+        en: "You added the changes without weighting by the shares s_h and s_w."
+  ref: {unidad: A3, es: "Rosen–Roback: salarios, rentas y amenidades", en: "Rosen–Roback: wages, rents and amenities", anexo: sec-rosen-roback}
+
+- id: A3-11
+  objetivo: A3.3
+  enunciado:
+    es: "Estimas el gradiente de precios de la Zona Metropolitana del Valle de México usando solo la distancia al Zócalo. ¿Cuál es el principal problema?"
+    en: "You estimate the price gradient of the Mexico City metro area using only distance to the Zócalo. What is the main problem?"
+  opciones:
+    - es: "La ciudad es policéntrica: la distancia al centro histórico se correlaciona con la distancia a otros subcentros de empleo, una variable omitida"
+      en: "The city is polycentric: distance to the historic center correlates with distance to other job subcenters, an omitted variable"
+      correcta: true
+      retro:
+        es: "Ubica subcentros con el DENUE, mide tiempos por red vial y controla su distancia, o estima gradientes locales."
+        en: "Locate subcenters with DENUE, measure network travel times and control for their distance, or estimate local gradients."
+    - es: "Ninguno: el modelo monocéntrico describe bien cualquier ciudad"
+      en: "None: the monocentric model describes any city well"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "Las zonas metropolitanas mexicanas tienen varios subcentros de empleo; el gradiente es local a cada uno."
+        en: "Mexican metro areas have several job subcenters; the gradient is local to each one."
+    - es: "Que debería usar distancia euclidiana en vez de tiempo de traslado"
+      en: "That it should use Euclidean distance instead of travel time"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "Es al revés: el tiempo por red vial mide mejor el costo de transporte que la distancia en línea recta."
+        en: "The opposite: network travel time measures commuting cost better than straight-line distance."
+    - es: "Que la muestra tiene pocas observaciones cerca del centro"
+      en: "That the sample has few observations near the center"
+      error: EC-MORAN
+      retro:
+        es: "Puede ser un problema de precisión, pero el sesgo de variable omitida no se resuelve con más datos."
+        en: "It may be a precision problem, but omitted-variable bias is not solved with more data."
+  ref: {unidad: A3, es: "Ciudades policéntricas", en: "Polycentric cities", anexo: sec-ciudad}
+
+- id: A3-12
+  objetivo: A3.3
+  enunciado:
+    es: "Ahlfeldt, Redding, Sturm y Wolf (2015) estudian la división y reunificación de Berlín. ¿Qué les permite identificar ese episodio?"
+    en: "Ahlfeldt, Redding, Sturm and Wolf (2015) study the division and reunification of Berlin. What does that episode let them identify?"
+  opciones:
+    - es: "La fuerza de las economías de aglomeración: un experimento natural que cortó y restableció el acceso entre bloques"
+      en: "The strength of agglomeration economies: a natural experiment that cut and restored access between blocks"
+      correcta: true
+      retro:
+        es: "El muro cambió el acceso al empleo de manera exógena; la respuesta de precios y densidades revela los derrames."
+        en: "The wall changed access to employment exogenously; the response of prices and densities reveals the spillovers."
+    - es: "La elasticidad de la oferta de vivienda en Alemania"
+      en: "The elasticity of housing supply in Germany"
+      error: EC-CUADRANTE
+      retro:
+        es: "El foco es la productividad y las amenidades endógenas a la densidad, no la oferta."
+        en: "The focus is productivity and amenities endogenous to density, not supply."
+    - es: "El efecto de la política monetaria sobre los precios"
+      en: "The effect of monetary policy on prices"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "No es un estudio macro; es un modelo espacial cuantitativo a nivel de bloque."
+        en: "It is not a macro study; it is a block-level quantitative spatial model."
+    - es: "Que la distancia al centro no importa"
+      en: "That distance to the center does not matter"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "Al contrario: muestran que el acceso a la actividad económica importa mucho."
+        en: "The opposite: they show that access to economic activity matters a lot."
+  ref: {unidad: A3, es: "Modelos cuantitativos espaciales", en: "Quantitative spatial models"}
+
+- id: A3-13
+  objetivo: A3.3
+  enunciado:
+    es: "¿Por qué el curso recomienda celdas H3 de tamaño fijo, o AGEB, en vez de municipios o colonias como unidad espacial?"
+    en: "Why does the course recommend fixed-size H3 cells, or AGEBs, instead of municipalities or neighborhoods as the spatial unit?"
+  opciones:
+    - es: "Para no depender de límites administrativos que cambian de tamaño y forma y alteran los resultados"
+      en: "To avoid depending on administrative boundaries whose varying size and shape alter the results"
+      correcta: true
+      retro:
+        es: "Es el problema de la unidad de área modificable. Una malla regular hace comparables las celdas."
+        en: "It is the modifiable areal unit problem. A regular grid makes cells comparable."
+    - es: "Porque los datos oficiales solo vienen en H3"
+      en: "Because official data only come in H3"
+      error: EC-FICHA
+      retro:
+        es: "Los datos oficiales vienen por AGEB, municipio o entidad; H3 se construye agregando."
+        en: "Official data come by AGEB, municipality or state; H3 is built by aggregating."
+    - es: "Para tener más observaciones y errores estándar más pequeños"
+      en: "To have more observations and smaller standard errors"
+      error: EC-MORAN
+      retro:
+        es: "Más celdas no corrigen la dependencia espacial; los errores estándar pueden seguir subestimados."
+        en: "More cells do not fix spatial dependence; standard errors may still be underestimated."
+    - es: "Porque elimina la autocorrelación espacial"
+      en: "Because it removes spatial autocorrelation"
+      error: EC-MORAN
+      retro:
+        es: "La malla no elimina la dependencia entre vecinos; hay que medirla, por ejemplo con la I de Moran."
+        en: "The grid does not remove dependence between neighbors; it must be measured, for example with Moran's I."
+  ref: {unidad: A3, es: "Ciudades policéntricas", en: "Polycentric cities"}
+
+- id: A3-14
+  objetivo: A3.4
+  enunciado:
+    es: "Los residuos de tu regresión hedónica tienen una I de Moran positiva y significativa. ¿Qué implica?"
+    en: "The residuals of your hedonic regression have a positive and significant Moran's I. What does it imply?"
+  opciones:
+    - es: "Los errores estándar de MCO son demasiado pequeños y queda estructura espacial que un modelo espacial puede aprovechar"
+      en: "OLS standard errors are too small and there is spatial structure a spatial model can exploit"
+      correcta: true
+      retro:
+        es: "Barrios, derrames y variables omitidas con estructura geográfica. La unidad A6 desarrolla los modelos SAR y SEM."
+        en: "Neighborhoods, spillovers and omitted variables with geographic structure. Unit A6 develops SAR and SEM models."
+    - es: "Que los coeficientes de MCO están sesgados con certeza"
+      en: "That the OLS coefficients are certainly biased"
+      error: EC-MORAN
+      retro:
+        es: "Depende del proceso: con dependencia solo en el error, MCO sigue siendo insesgado pero ineficiente; con rezago espacial de la variable dependiente, se sesga."
+        en: "It depends on the process: with dependence only in the error, OLS stays unbiased but inefficient; with a spatial lag of the dependent variable, it is biased."
+    - es: "Nada: la I de Moran solo describe el mapa de precios"
+      en: "Nothing: Moran's I only describes the price map"
+      error: EC-MORAN
+      retro:
+        es: "Aplicada a los residuos, dice que el modelo no capturó la estructura espacial."
+        en: "Applied to residuals, it says the model did not capture the spatial structure."
+    - es: "Que hay que agregar más variables de distancia hasta que la I sea cero"
+      en: "That you must add distance variables until I is zero"
+      error: EC-MORAN
+      retro:
+        es: "Agregar controles ayuda si eran omitidos, pero perseguir I = 0 sin un modelo es buscar especificaciones a ciegas."
+        en: "Adding controls helps if they were omitted, but chasing I = 0 without a model is blind specification search."
+  ref: {unidad: A3, es: "Del gradiente a la dependencia espacial", en: "From the gradient to spatial dependence", anexo: sec-espacial}
+
+- id: A3-15
+  objetivo: A3.4
+  enunciado:
+    es: "En el Laboratorio A3, el coeficiente de distancia al centro cambia mucho al pasar de la regresión simple a la hedónica. ¿Por qué?"
+    en: "In Lab A3, the distance-to-center coefficient changes a lot from the simple regression to the hedonic one. Why?"
+  opciones:
+    - es: "Porque la regresión simple omite variables correlacionadas con la distancia, como el tamaño, la distancia a subcentros o los parques"
+      en: "Because the simple regression omits variables correlated with distance, such as size, distance to subcenters or parks"
+      correcta: true
+      retro:
+        es: "Es el sesgo de variable omitida. En el mundo simulado conoces el gradiente verdadero y puedes ver cuál especificación lo recupera."
+        en: "It is omitted-variable bias. In the simulated world you know the true gradient and can see which specification recovers it."
+    - es: "Porque la regresión hedónica tiene más observaciones"
+      en: "Because the hedonic regression has more observations"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "Ambas usan las mismas observaciones. El cambio viene de los controles."
+        en: "Both use the same observations. The change comes from the controls."
+    - es: "Por la autocorrelación espacial de los residuos"
+      en: "Because of spatial autocorrelation in the residuals"
+      error: EC-MORAN
+      retro:
+        es: "La autocorrelación afecta sobre todo los errores estándar; el salto en el coeficiente viene de las variables omitidas."
+        en: "Autocorrelation mainly affects standard errors; the jump in the coefficient comes from omitted variables."
+    - es: "Por azar: con otra muestra el coeficiente sería igual"
+      en: "By chance: with another sample the coefficient would be the same"
+      error: EC-OMITIDA-ESPACIAL
+      retro:
+        es: "El cambio es sistemático, no muestral: la omisión de variables correlacionadas sesga el estimador."
+        en: "The change is systematic, not sampling noise: omitting correlated variables biases the estimator."
+  ref: {unidad: A3, es: "Laboratorio A3", en: "Lab A3", anexo: sec-ciudad}
