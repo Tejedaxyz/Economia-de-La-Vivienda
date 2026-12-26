@@ -15,9 +15,10 @@
 | `labB3_localizacion.ipynb` | B3 | ¿Cuánto acceso al empleo se sacrifica por suelo barato? | Tarea 5 |
 | `labB4_titulacion.ipynb` | B4 | ¿Un título de propiedad cambia el trabajo? | Proyecto |
 | `labB5_renta_corta.ipynb` | B5 | ¿La renta corta encarece la renta de largo plazo? | Proyecto |
+| `labB6_busqueda.ipynb` | B6 | ¿Tener casa propia dificulta encontrar trabajo? | Proyecto |
 
 - **A1 y Laboratorio 0** usan series oficiales congeladas (o sintéticas, marcadas, si aún no congelas).
-- **A3–B5** empiezan en un *mundo simulado* con parámetros conocidos (`df.attrs["verdad"]`) para comprobar que el estimador recupera la verdad; los ejercicios piden repetirlo con datos reales.
+- **A3–B6** empiezan en un *mundo simulado* con parámetros conocidos (`df.attrs["verdad"]`) para comprobar que el estimador recupera la verdad; los ejercicios piden repetirlo con datos reales.
 - Los notebooks se guardan **sin salidas**; la integración continua los ejecuta de principio a fin.
 - Entrega: notebook ejecutado, fichas validadas y declaración de uso de IA. Enunciados en `documentos/tareas/`.
 - Versión en inglés: [`../en/labs/`](../en/labs/).
