@@ -1,0 +1,661 @@
+# Examen de posicionamiento · Economía de la Vivienda: México y América Latina
+# 20 reactivos encadenados en un mismo caso, de nivel básico (1) a muy avanzado (4), cinco por nivel.
+# No califica: ubica al lector y genera una ruta de estudio. Se publica en sitio/nivel.html y en/nivel.html.
+# Dimensiones: teoria, medicion, finanzas, espacio, politica, metodos.
+# Licencia: CC BY 4.0.
+
+caso:
+  es: >-
+    Valle Alto es una zona metropolitana mexicana ficticia de 2.4 millones de habitantes. Mariana trabaja en la agencia estatal
+    de vivienda y tiene que preparar el expediente de tres decisiones: una línea de transporte rápido hacia la periferia oriente,
+    un programa de vivienda social en suelo ejidal cercano a esa línea y un piloto de valuación automática con un banco local.
+    Cada pregunta es una pieza del expediente; avanzan de lo básico a lo muy avanzado.
+  en: >-
+    Valle Alto is a fictional Mexican metro area of 2.4 million people. Mariana works at the state housing agency and has to
+    prepare the file for three decisions: a rapid transit line to the eastern outskirts, a social housing program on ejido land
+    near that line, and an automated-valuation pilot with a local bank. Each question is a piece of the file; they move from
+    basic to very advanced.
+
+reactivos:
+
+# ------------------------------------------------------------------ NIVEL 1 · BÁSICO
+- id: N01
+  nivel: 1
+  dimensiones: [teoria]
+  unidades: [A1]
+  anexo: sec-cuatro
+  contexto:
+    es: "Mariana revisa el último año en la periferia oriente: las rentas no cambiaron, pero el precio de venta subió 9%."
+    en: "Mariana reviews the last year on the eastern outskirts: rents did not change, but sale prices rose 9%."
+  enunciado:
+    es: "¿Cuál es la lectura más precisa de esos dos datos?"
+    en: "What is the most accurate reading of those two facts?"
+  opciones:
+    - es: "El mercado de espacio (uso) no se movió, pero el de activos sí: cambiaron las tasas o las expectativas"
+      en: "The space (use) market did not move, but the asset market did: rates or expectations changed"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Es un error de los datos: renta y precio siempre se mueven juntos"
+      en: "It is a data error: rent and price always move together"
+      nota: {es: "Se mueven juntos solo si el costo de uso no cambia.", en: "They move together only if the user cost does not change."}
+    - es: "Hay demasiadas viviendas en la periferia"
+      en: "There are too many homes on the outskirts"
+      nota: {es: "Un exceso de oferta bajaría la renta, y la renta no cambió.", en: "Excess supply would lower rent, and rent did not change."}
+    - es: "Los inquilinos se están yendo al centro"
+      en: "Renters are moving to the center"
+      nota: {es: "Eso movería la demanda de espacio y, con ella, la renta.", en: "That would shift the demand for space and, with it, rent."}
+  discusion:
+    es: "La vivienda es dos mercados conectados. La renta vacía el mercado de espacio, donde se compra el uso de la vivienda; el precio vacía el mercado de activos, donde se compra el derecho a recibir esa renta. Los une P = R/uc. Si R no cambió y P subió 9%, el costo de uso bajó cerca de 8%: bajaron las tasas, subió la plusvalía esperada o bajó la prima de riesgo. Es la primera pregunta del expediente porque decide dónde buscar la causa."
+    en: "Housing is two connected markets. Rent clears the space market, where the use of a home is bought; price clears the asset market, where the right to receive that rent is bought. They are linked by P = R/uc. If R did not change and P rose 9%, the user cost fell about 8%: rates fell, expected appreciation rose or the risk premium fell. It is the first question in the file because it decides where to look for the cause."
+  puente:
+    es: "En finanzas es la misma lógica que separa el dividendo del precio de una acción; en urbanismo, la que separa el uso del suelo de su valor."
+    en: "In finance it is the same logic that separates a stock's dividend from its price; in urban planning, the one that separates land use from land value."
+
+- id: N02
+  nivel: 1
+  dimensiones: [medicion]
+  unidades: [A1]
+  contexto:
+    es: "Para el informe anual, Mariana tiene el índice SHF de Valle Alto, que subió 7.0% nominal, y una inflación anual promedio de 3.8%."
+    en: "For the annual report, Mariana has the SHF index for Valle Alto, which rose 7.0% nominal, and average annual inflation of 3.8%."
+  enunciado:
+    es: "¿Cuánto subió, aproximadamente, el precio real?"
+    en: "Approximately how much did the real price rise?"
+  opciones:
+    - es: "3.1%"
+      en: "3.1%"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "7.0%"
+      en: "7.0%"
+      nota: {es: "Es la variación nominal; falta descontar la inflación.", en: "That is the nominal change; inflation still has to be discounted."}
+    - es: "10.8%"
+      en: "10.8%"
+      nota: {es: "La inflación se resta, no se suma.", en: "Inflation is subtracted, not added."}
+    - es: "1.8%"
+      en: "1.8%"
+      nota: {es: "Dividir tasas no tiene sentido; se dividen índices.", en: "Dividing rates has no meaning; you divide indices."}
+  discusion:
+    es: "Precio real = 1.070 / 1.038 − 1 ≈ 3.1%. La resta simple, 7.0 − 3.8, da 3.2% y basta cuando la inflación es baja. Con inflaciones de dos dígitos, como las de Argentina, la diferencia entre ambos métodos se vuelve grande. Toda cifra del expediente debe declarar si es nominal o real y con qué deflactor: es parte de la ficha de medición del curso."
+    en: "Real price = 1.070 / 1.038 − 1 ≈ 3.1%. Simple subtraction, 7.0 − 3.8, gives 3.2% and is enough when inflation is low. With double-digit inflation, as in Argentina, the gap between the two methods becomes large. Every figure in the file must state whether it is nominal or real and which deflator it uses: that is part of the course's measurement sheet."
+  puente:
+    es: "Cualquier análisis de series de precios, salarios o ventas en el tiempo enfrenta la misma conversión."
+    en: "Any analysis of prices, wages or sales over time faces the same conversion."
+
+- id: N03
+  nivel: 1
+  dimensiones: [medicion, politica]
+  unidades: [A1, B4]
+  anexo: sec-hedonicos
+  contexto:
+    es: "En la periferia oriente, la mayoría de las viviendas se construyó por etapas, con ahorro propio y sin crédito."
+    en: "On the eastern outskirts, most homes were built in stages, with own savings and no credit."
+  enunciado:
+    es: "¿Qué tan bien describe el índice SHF los precios de esa zona?"
+    en: "How well does the SHF index describe prices in that area?"
+  opciones:
+    - es: "Mal: el índice se construye con avalúos de viviendas con crédito, y ahí casi no hay"
+      en: "Poorly: the index is built from appraisals of homes with a mortgage, and there are almost none there"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Bien: es el índice oficial de precios de vivienda"
+      en: "Well: it is the official housing price index"
+      nota: {es: "Oficial no significa que cubra todo el mercado.", en: "Official does not mean it covers the whole market."}
+    - es: "Bien, si se deflacta"
+      en: "Well, if it is deflated"
+      nota: {es: "Deflactar corrige la inflación, no la cobertura.", en: "Deflating corrects inflation, not coverage."}
+    - es: "Mejor que en el centro, porque hay más viviendas"
+      en: "Better than downtown, because there are more homes"
+      nota: {es: "Importa cuántas transacciones con crédito hay, no cuántas viviendas.", en: "What matters is how many credit transactions there are, not how many homes."}
+  discusion:
+    es: "Según la ENVI 2026, 52.3% de las viviendas propias en México fue construida por sus dueños. El índice SHF mide un segmento: viviendas con crédito hipotecario y avalúo. En una periferia autoproducida describe una fracción pequeña y distinta del mercado. El expediente debe decirlo antes de usar el índice como si fuera el precio de la zona: es el sesgo de cobertura, el error de medición más común en la región."
+    en: "According to ENVI 2026, 52.3% of owner-occupied homes in Mexico were built by their owners. The SHF index measures one segment: homes with a mortgage and an appraisal. On a self-built periphery it describes a small and different fraction of the market. The file must say so before using the index as if it were the area's price: it is coverage bias, the most common measurement error in the region."
+  puente:
+    es: "Es el mismo problema de una encuesta que solo llega a quien tiene teléfono fijo: la muestra decide lo que se puede concluir."
+    en: "It is the same problem as a survey that only reaches people with landlines: the sample decides what can be concluded."
+
+- id: N04
+  nivel: 1
+  dimensiones: [teoria, finanzas]
+  unidades: [A2]
+  anexo: sec-costo-uso
+  contexto:
+    es: "Mariana quiere saber si una vivienda típica está cara. Usa los supuestos de referencia del curso: tasa 11.6%, predial 0.1%, depreciación y mantenimiento 2.5%, prima de riesgo 2.0% y plusvalía esperada 7.0%."
+    en: "Mariana wants to know whether a typical home is expensive. She uses the course's reference assumptions: rate 11.6%, property tax 0.1%, depreciation and maintenance 2.5%, risk premium 2.0% and expected appreciation 7.0%."
+  enunciado:
+    es: "¿Cuál es el costo de uso anual de ser dueño?"
+    en: "What is the annual user cost of owning?"
+  opciones:
+    - es: "9.2%"
+      en: "9.2%"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "16.2%"
+      en: "16.2%"
+      nota: {es: "Falta restar la plusvalía esperada.", en: "Expected appreciation has not been subtracted."}
+    - es: "11.6%"
+      en: "11.6%"
+      nota: {es: "La tasa es solo uno de los cinco términos.", en: "The rate is only one of the five terms."}
+    - es: "23.2%"
+      en: "23.2%"
+      nota: {es: "La plusvalía se resta, no se suma.", en: "Appreciation is subtracted, not added."}
+  discusion:
+    es: "uc = i + τ + δ + γ − g = 11.6 + 0.1 + 2.5 + 2.0 − 7.0 = 9.2%. El dueño paga el costo de oportunidad de su dinero, el predial, el desgaste y el riesgo, y gana la plusvalía. Con una renta de $10,000 al mes, el precio fundamental es 120,000 / 0.092 ≈ $1.30 millones. El Laboratorio 0 hace esta cuenta con datos de Banxico."
+    en: "uc = i + τ + δ + γ − g = 11.6 + 0.1 + 2.5 + 2.0 − 7.0 = 9.2%. The owner pays the opportunity cost of money, property tax, wear and risk, and earns the appreciation. With rent of MXN 10,000 a month, the fundamental price is 120,000 / 0.092 ≈ MXN 1.30 million. Lab 0 does this calculation with Banxico data."
+  puente:
+    es: "Es la misma idea que el costo de uso del capital en una empresa, o el costo total de propiedad de un vehículo."
+    en: "It is the same idea as a firm's user cost of capital, or the total cost of owning a vehicle."
+
+- id: N05
+  nivel: 1
+  dimensiones: [espacio]
+  unidades: [A3]
+  anexo: sec-ciudad
+  contexto:
+    es: "En Valle Alto casi todo el empleo formal está en el centro. El precio por m² cae a medida que uno se aleja hacia la periferia oriente."
+    en: "In Valle Alto almost all formal jobs are downtown. The price per m² falls as one moves toward the eastern outskirts."
+  enunciado:
+    es: "Según el modelo de ciudad monocéntrica, ¿por qué?"
+    en: "According to the monocentric city model, why?"
+  opciones:
+    - es: "Porque vivir lejos cuesta más tiempo y dinero de traslado, y el precio de la vivienda lo compensa"
+      en: "Because living far away costs more commuting time and money, and the housing price compensates for it"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Porque las viviendas lejanas son de peor calidad"
+      en: "Because far-away homes are of lower quality"
+      nota: {es: "En el modelo las viviendas son iguales; el gradiente sale del transporte.", en: "In the model homes are identical; the gradient comes from commuting."}
+    - es: "Porque los hogares de la periferia tienen menor utilidad"
+      en: "Because households on the outskirts have lower utility"
+      nota: {es: "En equilibrio espacial la utilidad es igual en toda la ciudad.", en: "In spatial equilibrium utility is equal across the city."}
+    - es: "Porque el gobierno fija precios más bajos en la periferia"
+      en: "Because the government sets lower prices on the outskirts"
+      nota: {es: "Los precios del modelo los fija el mercado.", en: "Prices in the model are set by the market."}
+  discusion:
+    es: "Si todos pueden mudarse, nadie puede mejorar cambiando de colonia: la utilidad es la misma en toda la ciudad. Por eso el ahorro en vivienda de vivir más lejos iguala el costo adicional de traslado: p'(x) = −t / q(x). Esa condición, de Alonso, Muth y Mills, es la base de todo lo que sigue en el expediente, incluido el efecto de la nueva línea de transporte."
+    en: "If everyone can move, nobody can do better by changing neighborhoods: utility is the same across the city. So the housing saving from living farther away equals the extra commuting cost: p'(x) = −t / q(x). That condition, from Alonso, Muth and Mills, underlies everything that follows in the file, including the effect of the new transit line."
+  puente:
+    es: "Arquitectos y urbanistas lo ven en la densidad: edificios altos donde el suelo es caro y casas bajas donde es barato."
+    en: "Architects and planners see it in density: tall buildings where land is expensive and low houses where it is cheap."
+
+# ------------------------------------------------------------------ NIVEL 2 · INTERMEDIO
+- id: N06
+  nivel: 2
+  dimensiones: [teoria, finanzas]
+  unidades: [A2]
+  anexo: sec-costo-uso
+  contexto:
+    es: "Una vivienda junto a la futura estación se ofrece en $2,000,000 y se renta en $10,000 al mes. Con los mismos supuestos de N04, su precio fundamental sería $1.30 millones."
+    en: "A home next to the future station is offered at MXN 2,000,000 and rents for MXN 10,000 a month. With the same assumptions as N04, its fundamental price would be MXN 1.30 million."
+  enunciado:
+    es: "¿Qué plusvalía anual tiene que esperar el comprador para que $2,000,000 sea el precio fundamental?"
+    en: "What annual appreciation must the buyer expect for MXN 2,000,000 to be the fundamental price?"
+  opciones:
+    - es: "Alrededor de 10.2%"
+      en: "About 10.2%"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "7.0%"
+      en: "7.0%"
+      nota: {es: "Con 7% el fundamental es $1.30 millones, no $2 millones.", en: "With 7% the fundamental is MXN 1.30 million, not 2 million."}
+    - es: "6.0%"
+      en: "6.0%"
+      nota: {es: "6% es el costo de uso implícito, no la plusvalía.", en: "6% is the implied user cost, not the appreciation."}
+    - es: "No se puede calcular sin conocer la inflación"
+      en: "It cannot be computed without knowing inflation"
+      nota: {es: "Basta con la renta, el precio y los demás términos del costo de uso.", en: "Rent, price and the other user-cost terms are enough."}
+  discusion:
+    es: "El precio implica uc = 120,000 / 2,000,000 = 6%. Despejando, g = 16.2 − 6.0 = 10.2%. Esa es la predicción implícita del mercado: quien paga $2 millones apuesta a que la estación revalorizará la zona más de 10% al año. Mariana no tiene que decidir si hay burbuja; tiene que decidir si esa predicción es creíble, por ejemplo comparándola con lo que pasó cerca de otras líneas. Es la distinción entre predicción y juicio del enfoque de Gans."
+    en: "The price implies uc = 120,000 / 2,000,000 = 6%. Solving, g = 16.2 − 6.0 = 10.2%. That is the market's implicit prediction: whoever pays MXN 2 million is betting that the station will lift the area's value more than 10% a year. Mariana does not have to decide whether there is a bubble; she has to decide whether that prediction is credible, for example by comparing it with what happened near other lines. It is the distinction between prediction and judgment in Gans's framework."
+  puente:
+    es: "Es la misma técnica que extrae la inflación esperada de los bonos o el crecimiento implícito en el precio de una acción."
+    en: "It is the same technique that extracts expected inflation from bonds or the growth implied by a stock price."
+
+- id: N07
+  nivel: 2
+  dimensiones: [teoria, politica]
+  unidades: [A1, A4]
+  anexo: sec-oferta
+  contexto:
+    es: "El municipio de la periferia oriente propone limitar la densidad a dos niveles junto a las estaciones, para «proteger la imagen urbana»."
+    en: "The eastern municipality proposes capping density at two stories next to the stations, to \"protect the urban image\"."
+  enunciado:
+    es: "Si la línea aumenta la demanda de vivienda en la zona, ¿qué predice el modelo de cuatro cuadrantes para el largo plazo con ese límite?"
+    en: "If the line raises housing demand in the area, what does the four-quadrant model predict for the long run with that cap?"
+  opciones:
+    - es: "Rentas y precios más altos que sin el límite, y menos vivienda nueva"
+      en: "Higher rents and prices than without the cap, and less new housing"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Precios más bajos, porque se construye menos"
+      en: "Lower prices, because less is built"
+      nota: {es: "Menos construcción significa menos stock, y eso sube rentas y precios.", en: "Less construction means less stock, which raises rents and prices."}
+    - es: "Ningún efecto, porque el límite solo cambia la altura"
+      en: "No effect, because the cap only changes height"
+      nota: {es: "La altura es cantidad de vivienda por m² de suelo.", en: "Height is the amount of housing per m² of land."}
+    - es: "Más vivienda nueva, porque cada proyecto es más pequeño y más rápido"
+      en: "More new housing, because each project is smaller and faster"
+      nota: {es: "Los proyectos más pequeños no compensan la capacidad perdida.", en: "Smaller projects do not offset the lost capacity."}
+  discusion:
+    es: "El límite de densidad hace más inelástica la oferta: desplaza el cuadrante III. Ante el mismo aumento de demanda, el ajuste recae más en precios y menos en cantidades. Glaeser y Gyourko documentan esa brecha entre precio y costo de construir en ciudades reguladas de EE. UU.; en la región, la combinación de regulación y suelo ejidal produce efectos parecidos. La unidad A4 mide la elasticidad de oferta y el Laboratorio A4 la estima."
+    en: "The density cap makes supply more inelastic: it shifts quadrant III. Facing the same rise in demand, adjustment falls more on prices and less on quantities. Glaeser and Gyourko document that gap between price and construction cost in regulated US cities; in the region, the mix of regulation and ejido land produces similar effects. Unit A4 measures supply elasticity and Lab A4 estimates it."
+  puente:
+    es: "Para quien diseña ciudades, es el costo económico de una norma de uso de suelo; para quien invierte, el origen de la escasez."
+    en: "For those who design cities, it is the economic cost of a land-use rule; for investors, the source of scarcity."
+
+- id: N08
+  nivel: 2
+  dimensiones: [espacio, politica]
+  unidades: [A3]
+  anexo: sec-ciudad
+  contexto:
+    es: "La línea reduce a la mitad el tiempo de traslado desde la periferia oriente. Valle Alto atrae con facilidad migrantes de otras ciudades."
+    en: "The line halves commuting time from the eastern outskirts. Valle Alto easily attracts migrants from other cities."
+  enunciado:
+    es: "A largo plazo, ¿quién se queda con la mayor parte de la ganancia?"
+    en: "In the long run, who captures most of the gain?"
+  opciones:
+    - es: "Los dueños del suelo cerca de las estaciones"
+      en: "Landowners near the stations"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Los inquilinos que ya vivían ahí"
+      en: "Renters who already lived there"
+      nota: {es: "Ganan al principio, pero la renta sube hasta absorber el ahorro.", en: "They gain at first, but rent rises until it absorbs the saving."}
+    - es: "Los nuevos migrantes"
+      en: "New migrants"
+      nota: {es: "Llegan hasta que su utilidad iguala la que tendrían en otra ciudad.", en: "They arrive until their utility equals what they would have elsewhere."}
+    - es: "Se reparte por igual entre todos los residentes de la ciudad"
+      en: "It is shared equally among all city residents"
+      nota: {es: "El beneficio se concentra donde mejora el acceso.", en: "The benefit concentrates where access improves."}
+  discusion:
+    es: "En una ciudad abierta la utilidad está fija por la de otras ciudades. El ahorro de transporte se capitaliza en rentas y precios del suelo, y llega población hasta que la utilidad regresa a su nivel. Por eso la recuperación de plusvalías, cobrar a los dueños parte del aumento de valor, puede financiar la obra. En una ciudad cerrada, en cambio, la ganancia se queda con los residentes. Saber cuál de los dos casos describe mejor a Valle Alto cambia la recomendación."
+    en: "In an open city utility is pinned down by other cities. The commuting saving is capitalized into rents and land prices, and people arrive until utility returns to its level. That is why land value capture, charging owners part of the value increase, can finance the project. In a closed city, by contrast, the gain stays with residents. Knowing which case better describes Valle Alto changes the recommendation."
+  puente:
+    es: "Ingenieros de transporte y financieros de infraestructura lo usan para diseñar esquemas de financiamiento con base en el valor del suelo."
+    en: "Transport engineers and infrastructure financiers use it to design land-value-based funding schemes."
+
+- id: N09
+  nivel: 2
+  dimensiones: [finanzas]
+  unidades: [B1]
+  anexo: sec-hipotecas
+  contexto:
+    es: "Una familia quiere comprar en el nuevo desarrollo con un crédito de $900,000 a 20 años, con tasa de 11% anual y pagos mensuales fijos. El banco exige que el pago no supere 30% del ingreso."
+    en: "A family wants to buy in the new development with a MXN 900,000 loan over 20 years, at 11% annual interest with fixed monthly payments. The bank requires the payment not to exceed 30% of income."
+  enunciado:
+    es: "¿Qué ingreso mensual necesita, aproximadamente?"
+    en: "Approximately what monthly income does it need?"
+  opciones:
+    - es: "Alrededor de $31,000"
+      en: "About MXN 31,000"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Alrededor de $9,300"
+      en: "About MXN 9,300"
+      nota: {es: "Ese es el pago mensual, no el ingreso.", en: "That is the monthly payment, not the income."}
+    - es: "Alrededor de $12,500"
+      en: "About MXN 12,500"
+      nota: {es: "Esa cuenta reparte el crédito en 240 meses sin intereses.", en: "That splits the loan over 240 months without interest."}
+    - es: "Alrededor de $3,750"
+      en: "About MXN 3,750"
+      nota: {es: "Es el abono a capital sin intereses, y además no es un ingreso.", en: "It is the principal-only installment, and it is not an income."}
+  discusion:
+    es: "El pago de una anualidad es P = L · r / (1 − (1 + r)^−n), con r = 0.11/12 y n = 240: unos $9,290 al mes. Si no puede superar 30% del ingreso, la familia necesita cerca de $31,000. Omitir los intereses, como hace la regla de «ingreso necesario» que solo divide el precio entre los meses, subestima ese umbral a menos de la mitad. Con 55.7% de los ocupados en la informalidad, una parte grande de la demanda no puede comprobar ese ingreso: por eso el programa de Mariana necesita algo más que crédito."
+    en: "An annuity payment is P = L · r / (1 − (1 + r)^−n), with r = 0.11/12 and n = 240: about MXN 9,290 a month. If it cannot exceed 30% of income, the family needs about MXN 31,000. Ignoring interest, as the \"required income\" rule that just divides the price by the months does, understates that threshold by more than half. With 55.7% of workers in informality, a large part of demand cannot prove that income: that is why Mariana's program needs more than credit."
+  puente:
+    es: "Es la fórmula de cualquier crédito con pagos fijos: automotriz, educativo o de nómina."
+    en: "It is the formula for any fixed-payment loan: auto, student or payroll."
+
+- id: N10
+  nivel: 2
+  dimensiones: [medicion, metodos]
+  unidades: [A1, A5]
+  anexo: sec-hedonicos
+  contexto:
+    es: "Un año después de anunciar la línea, el precio promedio de las viviendas vendidas cerca de las estaciones sube 18%. Ese año se vendieron sobre todo departamentos nuevos y más grandes."
+    en: "A year after the line is announced, the average price of homes sold near the stations rises 18%. That year mostly new, larger apartments were sold."
+  enunciado:
+    es: "¿Qué hace falta para saber cuánto subió el precio de una misma vivienda?"
+    en: "What is needed to know how much the price of the same home rose?"
+  opciones:
+    - es: "Un índice que controle las características, como uno hedónico, para separar el cambio de precio del cambio de calidad"
+      en: "An index that controls for characteristics, such as a hedonic one, to separate the price change from the quality change"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Nada: el promedio ya lo dice"
+      en: "Nothing: the average already says it"
+      nota: {es: "El promedio sube aunque ningún precio cambie si cambia la mezcla.", en: "The average rises even if no price changes when the mix changes."}
+    - es: "Deflactar el promedio"
+      en: "Deflate the average"
+      nota: {es: "Deflactar corrige la inflación, no la composición.", en: "Deflating corrects inflation, not composition."}
+    - es: "Usar la mediana en lugar del promedio"
+      en: "Use the median instead of the average"
+      nota: {es: "La mediana también cambia con la mezcla de lo que se vende.", en: "The median also changes with the mix of what sells."}
+  discusion:
+    es: "Es el sesgo de composición. En ln P = α + X'β + Σ δ_t D_t + ε, los efectos de tiempo δ_t miden el cambio de precio con las características X fijas. Un promedio mezcla precio y calidad; el índice hedónico los separa, aunque sigue dependiendo de que X capture lo relevante. La unidad A5 lleva esa regresión a la valuación automática."
+    en: "It is composition bias. In ln P = α + X'β + Σ δ_t D_t + ε, the time effects δ_t measure the price change with characteristics X held fixed. An average mixes price and quality; the hedonic index separates them, though it still depends on X capturing what matters. Unit A5 takes that regression to automated valuation."
+  puente:
+    es: "Los institutos de estadística usan ajustes hedónicos para computadoras y teléfonos en el índice de precios al consumidor."
+    en: "Statistical agencies use hedonic adjustments for computers and phones in consumer price indices."
+
+# ------------------------------------------------------------------ NIVEL 3 · AVANZADO
+- id: N11
+  nivel: 3
+  dimensiones: [metodos, espacio]
+  unidades: [A6]
+  anexo: sec-espacial
+  contexto:
+    es: "Mariana estima una regresión hedónica para toda la ciudad. Los residuos positivos se agrupan en ciertas colonias y los negativos en otras; la I de Moran de los residuos es positiva y significativa."
+    en: "Mariana estimates a city-wide hedonic regression. Positive residuals cluster in some neighborhoods and negative ones in others; the residuals' Moran's I is positive and significant."
+  enunciado:
+    es: "¿Qué debe concluir?"
+    en: "What should she conclude?"
+  opciones:
+    - es: "Que el modelo omite algo con estructura espacial y que los errores estándar de MCO son demasiado pequeños"
+      en: "That the model omits something with spatial structure and that OLS standard errors are too small"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Que los coeficientes están sesgados con certeza"
+      en: "That the coefficients are certainly biased"
+      nota: {es: "Depende de si la dependencia está en el error o en la variable dependiente.", en: "It depends on whether the dependence is in the error or in the dependent variable."}
+    - es: "Nada: es normal que los precios se parezcan entre vecinos"
+      en: "Nothing: it is normal for neighbors' prices to be similar"
+      nota: {es: "Que los precios se parezcan es normal; que los residuos se parezcan, no.", en: "Similar prices are normal; similar residuals are not."}
+    - es: "Que hay que eliminar las colonias con residuos grandes"
+      en: "That neighborhoods with large residuals must be dropped"
+      nota: {es: "Eliminar datos esconde el problema y sesga la muestra.", en: "Dropping data hides the problem and biases the sample."}
+  discusion:
+    es: "La autocorrelación espacial de los residuos dice que el modelo no capturó la estructura geográfica: amenidades del barrio, derrames entre vecinos o variables omitidas que varían en el espacio. Si la dependencia está solo en el error (SEM), MCO sigue siendo insesgado pero ineficiente y sus errores estándar engañan; si hay rezago espacial de la variable dependiente (SAR), MCO se sesga y los coeficientes ya no son efectos marginales: hay que calcular impactos directos e indirectos. La unidad A6 y el Laboratorio A6 eligen entre ambos."
+    en: "Spatial autocorrelation in the residuals says the model did not capture the geographic structure: neighborhood amenities, spillovers between neighbors or omitted variables that vary over space. If dependence is only in the error (SEM), OLS stays unbiased but inefficient and its standard errors mislead; if there is a spatial lag of the dependent variable (SAR), OLS is biased and coefficients are no longer marginal effects: direct and indirect impacts must be computed. Unit A6 and Lab A6 choose between the two."
+  puente:
+    es: "Epidemiólogos, ecólogos y geógrafos usan la misma I de Moran para detectar conglomerados de casos, especies o pobreza."
+    en: "Epidemiologists, ecologists and geographers use the same Moran's I to detect clusters of cases, species or poverty."
+
+- id: N12
+  nivel: 3
+  dimensiones: [metodos, politica]
+  unidades: [A6, B3]
+  anexo: sec-causal
+  contexto:
+    es: "Para medir el efecto de la línea, Mariana compara el cambio de precios cerca de las estaciones con el de colonias lejanas, antes y después de la inauguración. Encuentra que los precios cerca de las estaciones empezaron a subir el día del anuncio, dos años antes de inaugurar."
+    en: "To measure the line's effect, Mariana compares the price change near the stations with that of distant neighborhoods, before and after the opening. She finds that prices near the stations started rising the day it was announced, two years before opening."
+  enunciado:
+    es: "¿Qué implica para su estimación de diferencias en diferencias?"
+    en: "What does it imply for her difference-in-differences estimate?"
+  opciones:
+    - es: "Si usa la inauguración como fecha del tratamiento, subestima el efecto: parte ya se capitalizó con el anuncio"
+      en: "If she uses the opening as the treatment date, she underestimates the effect: part was already capitalized at the announcement"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Que la estimación es correcta, porque el tratamiento es la inauguración"
+      en: "That the estimate is correct, because treatment is the opening"
+      nota: {es: "Los precios capitalizan expectativas: el anuncio ya es información.", en: "Prices capitalize expectations: the announcement is already information."}
+    - es: "Que hay que descartar el método, porque los precios se movieron antes"
+      en: "That the method must be discarded, because prices moved earlier"
+      nota: {es: "Basta con fechar bien el tratamiento y revisar tendencias previas al anuncio.", en: "It is enough to date treatment correctly and check pre-announcement trends."}
+    - es: "Que la línea no tuvo efecto, porque el alza fue antes de que operara"
+      en: "That the line had no effect, because the rise came before it operated"
+      nota: {es: "Un activo sube cuando cambian los flujos esperados, no cuando llegan.", en: "An asset rises when expected flows change, not when they arrive."}
+  discusion:
+    es: "La vivienda es un activo: su precio sube cuando cambian los flujos esperados, no cuando se materializan. Con la inauguración como fecha, el periodo «antes» ya está contaminado por el efecto anticipado y la estimación se va hacia cero. El diseño correcto fecha el tratamiento en el anuncio, revisa que las tendencias previas al anuncio sean paralelas y, con estudio de eventos, muestra el efecto periodo por periodo. La unidad A6 trata las amenazas a la identificación; la B3, su uso en política."
+    en: "Housing is an asset: its price rises when expected flows change, not when they materialize. With the opening as the date, the \"before\" period is already contaminated by the anticipated effect and the estimate shrinks toward zero. The right design dates treatment at the announcement, checks that pre-announcement trends are parallel and, with an event study, shows the effect period by period. Unit A6 covers threats to identification; B3, their use in policy."
+  puente:
+    es: "En finanzas corporativas, los estudios de eventos miden el efecto de un anuncio, no de su ejecución, por la misma razón."
+    en: "In corporate finance, event studies measure the effect of an announcement, not its execution, for the same reason."
+
+- id: N13
+  nivel: 3
+  dimensiones: [metodos, medicion]
+  unidades: [A5]
+  anexo: sec-ia
+  contexto:
+    es: "El banco del piloto entrena un modelo de valuación automática (AVM) con 40,000 avalúos y reporta un error mediano de 4% usando una partición aleatoria 80/20 entre entrenamiento y prueba."
+    en: "The pilot's bank trains an automated valuation model (AVM) on 40,000 appraisals and reports a median error of 4% using a random 80/20 train-test split."
+  enunciado:
+    es: "¿Qué debería pedir Mariana antes de confiar en ese 4%?"
+    en: "What should Mariana ask for before trusting that 4%?"
+  opciones:
+    - es: "Una validación por bloques espaciales, porque con partición aleatoria los vecinos de cada vivienda de prueba están en el entrenamiento"
+      en: "Spatial block validation, because with a random split each test home's neighbors are in the training set"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Más datos, porque 40,000 son pocos"
+      en: "More data, because 40,000 is too few"
+      nota: {es: "El problema no es el tamaño sino la fuga de información entre vecinos.", en: "The problem is not size but information leaking between neighbors."}
+    - es: "Un modelo más complejo, como una red neuronal"
+      en: "A more complex model, such as a neural network"
+      nota: {es: "Un modelo más flexible aprovecha aún más la fuga y luce mejor.", en: "A more flexible model exploits the leak even more and looks better."}
+    - es: "Nada: 80/20 es el estándar"
+      en: "Nothing: 80/20 is the standard"
+      nota: {es: "Es estándar con datos independientes; los precios vecinos no lo son.", en: "It is standard for independent data; neighboring prices are not."}
+  discusion:
+    es: "Con dependencia espacial, una partición aleatoria deja casi siempre un vecino de cada vivienda de prueba en el entrenamiento: el modelo «memoriza» el barrio y el error de prueba sale optimista. La validación por bloques, que separa áreas completas como celdas H3 o AGEB, mide cómo se desempeña el modelo donde no ha visto datos, que es justo donde el banco quiere usarlo. En el Laboratorio A5 la brecha entre ambos errores se mide con datos simulados donde se conoce la verdad."
+    en: "With spatial dependence, a random split almost always leaves a neighbor of each test home in the training set: the model \"memorizes\" the neighborhood and the test error looks optimistic. Block validation, which holds out whole areas such as H3 cells or AGEBs, measures how the model performs where it has not seen data, which is exactly where the bank wants to use it. In Lab A5 the gap between the two errors is measured with simulated data where the truth is known."
+  puente:
+    es: "En ciencia de datos se llama fuga de información; aparece igual en series de tiempo, en pacientes de un mismo hospital o en imágenes satelitales."
+    en: "In data science it is called data leakage; it appears in the same way in time series, in patients from the same hospital or in satellite images."
+
+- id: N14
+  nivel: 3
+  dimensiones: [politica, teoria]
+  unidades: [B3]
+  anexo: sec-incidencia
+  contexto:
+    es: "El gobierno estatal propone un subsidio de $100,000 por familia para comprar vivienda en la zona de la línea, donde el suelo urbanizable es escaso y la oferta responde poco."
+    en: "The state government proposes a MXN 100,000 per-family subsidy to buy housing in the line's area, where buildable land is scarce and supply responds little."
+  enunciado:
+    es: "Con una elasticidad de oferta de 0.2 y de demanda de −0.6, ¿qué parte del subsidio se traslada al precio de la vivienda?"
+    en: "With a supply elasticity of 0.2 and a demand elasticity of −0.6, what share of the subsidy passes into the house price?"
+  opciones:
+    - es: "Alrededor de 75%: los vendedores capturan la mayor parte"
+      en: "About 75%: sellers capture most of it"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Alrededor de 25%"
+      en: "About 25%"
+      nota: {es: "Ese es el beneficio que conservan los compradores, no lo que se traslada al precio.", en: "That is the benefit buyers keep, not the pass-through to price."}
+    - es: "0%: el subsidio lo recibe la familia"
+      en: "0%: the family receives the subsidy"
+      nota: {es: "Quién recibe el cheque no decide quién se queda con el beneficio.", en: "Who receives the check does not decide who keeps the benefit."}
+    - es: "100%, siempre"
+      en: "100%, always"
+      nota: {es: "Solo si la oferta fuera perfectamente inelástica.", en: "Only if supply were perfectly inelastic."}
+  discusion:
+    es: "Un subsidio a la demanda desplaza la demanda; el precio sube en la fracción |ε_d| / (ε_s + |ε_d|) = 0.6 / 0.8 = 75% del subsidio. Con oferta inelástica, el subsidio se capitaliza en el precio y beneficia sobre todo a los dueños del suelo. Por eso la política de vivienda en zonas con suelo escaso suele combinar subsidios con medidas de oferta, como liberar suelo o densidad. Es la incidencia que la unidad B3 estima para los programas de la región."
+    en: "A demand subsidy shifts demand; the price rises by the fraction |ε_d| / (ε_s + |ε_d|) = 0.6 / 0.8 = 75% of the subsidy. With inelastic supply, the subsidy is capitalized into the price and mostly benefits landowners. That is why housing policy where land is scarce usually pairs subsidies with supply measures, such as releasing land or density. It is the incidence unit B3 estimates for the region's programs."
+  puente:
+    es: "Es el mismo análisis de incidencia que se aplica a becas educativas, subsidios a gasolina o impuestos al consumo."
+    en: "It is the same incidence analysis applied to student grants, fuel subsidies or consumption taxes."
+
+- id: N15
+  nivel: 3
+  dimensiones: [politica, metodos]
+  unidades: [B4]
+  contexto:
+    es: "El programa de vivienda social se haría en suelo ejidal. Una parte del expediente propone, además, titular las viviendas irregulares de la zona para que «sus dueños accedan a crédito»."
+    en: "The social housing program would be built on ejido land. Part of the file also proposes titling the area's irregular homes so that \"their owners can access credit\"."
+  enunciado:
+    es: "¿Qué dice la mejor evidencia sobre los efectos de titular?"
+    en: "What does the best evidence say about the effects of titling?"
+  opciones:
+    - es: "Que aumenta la inversión en la vivienda y la seguridad de tenencia, pero que el efecto sobre el crédito suele ser pequeño"
+      en: "That it raises investment in the home and tenure security, but that the effect on credit is usually small"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Que libera el crédito, como sostiene la tesis del «capital muerto»"
+      en: "That it unlocks credit, as the \"dead capital\" thesis claims"
+      nota: {es: "La evidencia causal encuentra efectos pequeños sobre el crédito.", en: "Causal evidence finds small effects on credit."}
+    - es: "Que no tiene ningún efecto medible"
+      en: "That it has no measurable effect"
+      nota: {es: "Sí hay efectos en inversión y en otras decisiones del hogar.", en: "There are effects on investment and other household decisions."}
+    - es: "Que baja el valor de las viviendas por los impuestos"
+      en: "That it lowers home values because of taxes"
+      nota: {es: "La seguridad de tenencia suele elevar el valor.", en: "Tenure security usually raises value."}
+  discusion:
+    es: "Galiani y Schargrodsky aprovecharon un experimento natural en Buenos Aires: familias que ocuparon terrenos recibieron o no título por razones ajenas a ellas. Las tituladas invirtieron más en sus viviendas y cambiaron otras decisiones del hogar, pero su acceso al crédito apenas cambió. El crédito depende también del ingreso comprobable, y con informalidad laboral alta el título no basta. La unidad B4 discute ese hallazgo y el Laboratorio B4 lo replica en un mundo simulado."
+    en: "Galiani and Schargrodsky exploited a natural experiment in Buenos Aires: families who occupied land did or did not receive title for reasons outside their control. Titled families invested more in their homes and changed other household decisions, but their access to credit barely changed. Credit also depends on provable income, and with high labor informality a title is not enough. Unit B4 discusses this finding and Lab B4 replicates it in a simulated world."
+  puente:
+    es: "Abogados, sociólogos y especialistas en desarrollo debaten la misma pregunta sobre derechos de propiedad en tierras agrícolas y comunales."
+    en: "Lawyers, sociologists and development specialists debate the same question about property rights on farm and communal land."
+
+# ------------------------------------------------------------------ NIVEL 4 · MUY AVANZADO
+- id: N16
+  nivel: 4
+  dimensiones: [metodos, finanzas]
+  unidades: [B2]
+  anexo: sec-series
+  contexto:
+    es: "Mientras se discute el programa, Banxico sube su tasa. Un consultor regresa el crecimiento del índice SHF sobre la tasa de política y encuentra un coeficiente positivo: «subir tasas sube los precios»."
+    en: "While the program is debated, Banxico raises its rate. A consultant regresses SHF index growth on the policy rate and finds a positive coefficient: \"raising rates raises prices\"."
+  enunciado:
+    es: "¿Cuál es el problema principal de esa conclusión y cómo se corrige?"
+    en: "What is the main problem with that conclusion, and how is it fixed?"
+  opciones:
+    - es: "La tasa responde a la economía, que también mueve los precios; se usan choques monetarios identificados, por ejemplo de alta frecuencia, con proyecciones locales"
+      en: "The rate responds to the economy, which also moves prices; identified monetary shocks, for example high-frequency ones, are used with local projections"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Faltan observaciones; con una serie más larga el signo sería negativo"
+      en: "Observations are missing; with a longer series the sign would be negative"
+      nota: {es: "El sesgo por endogeneidad no desaparece con más datos.", en: "Endogeneity bias does not vanish with more data."}
+    - es: "Hay que deflactar el índice y el problema desaparece"
+      en: "The index must be deflated and the problem disappears"
+      nota: {es: "Deflactar es necesario, pero no resuelve la causalidad inversa.", en: "Deflating is necessary, but it does not solve reverse causality."}
+    - es: "Hay que usar el filtro HP sobre los precios antes de la regresión"
+      en: "The HP filter must be applied to prices before the regression"
+      nota: {es: "Filtrar no identifica el choque; además HP es de dos lados.", en: "Filtering does not identify the shock; besides, HP is two-sided."}
+  discusion:
+    es: "Banxico sube la tasa cuando la economía y la inflación están fuertes, que es cuando también suben los precios de la vivienda: la correlación positiva refleja la regla de política, no su efecto. La identificación separa la parte inesperada de la decisión, por ejemplo con el cambio de tasas de mercado en una ventana estrecha alrededor del anuncio, y traza la respuesta con proyecciones locales de Jordà. Es el marco de identificación de Macroeconomía Avanzada que la unidad B2 aplica a la vivienda, con su ficha de medición declarada."
+    en: "Banxico raises the rate when the economy and inflation are strong, which is when house prices also rise: the positive correlation reflects the policy rule, not its effect. Identification isolates the unexpected part of the decision, for example with the change in market rates in a narrow window around the announcement, and traces the response with Jordà local projections. It is the Advanced Macroeconomics identification framework that unit B2 applies to housing, with its declared measurement sheet."
+  puente:
+    es: "La misma lógica separa correlación de efecto en marketing (precio y ventas), en salud (tratamiento y gravedad) o en educación (tutorías y desempeño)."
+    en: "The same logic separates correlation from effect in marketing (price and sales), health (treatment and severity) or education (tutoring and performance)."
+
+- id: N17
+  nivel: 4
+  dimensiones: [finanzas, teoria]
+  unidades: [B1, B2]
+  anexo: sec-colateral
+  contexto:
+    es: "En la reunión, un asesor dice que si Banxico baja 300 puntos base, los precios de Valle Alto subirán tanto como predice el costo de uso, porque «P = R/uc»."
+    en: "At the meeting, an adviser says that if Banxico cuts 300 basis points, Valle Alto prices will rise as much as the user cost predicts, because \"P = R/uc\"."
+  enunciado:
+    es: "¿Por qué la respuesta real probablemente será menor en Valle Alto?"
+    en: "Why will the actual response probably be smaller in Valle Alto?"
+  opciones:
+    - es: "Porque muchos compradores no pueden apalancarse: el crédito es pequeño, el ingreso formal limita el pago y la regla de pago a ingreso pesa más que la tasa"
+      en: "Because many buyers cannot borrow: credit is small, formal income limits the payment and the payment-to-income rule binds more than the rate"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Porque P = R/uc es falsa"
+      en: "Because P = R/uc is false"
+      nota: {es: "Es una condición de arbitraje; lo que falla es que todos puedan arbitrar.", en: "It is an arbitrage condition; what fails is that everyone can arbitrage."}
+    - es: "Porque las rentas bajarán en la misma proporción"
+      en: "Because rents will fall in the same proportion"
+      nota: {es: "No hay razón para que una baja de tasas reduzca la demanda de espacio.", en: "There is no reason for a rate cut to reduce the demand for space."}
+    - es: "Porque los precios de vivienda no responden a tasas en economías emergentes"
+      en: "Because house prices do not respond to rates in emerging economies"
+      nota: {es: "Responden, pero a través de las condiciones de crédito.", en: "They respond, but through credit conditions."}
+  discusion:
+    es: "P = R/uc supone que el comprador marginal puede pedir prestado lo que quiera a la tasa de mercado. Duca, Muellbauer y Murphy muestran que la transmisión de tasas a precios depende de las condiciones de crédito: límites de enganche, de pago a ingreso y acceso al crédito. En México la deuda hipotecaria ronda 8% del PIB, el Infonavit coloca dos de cada tres créditos con reglas propias y más de la mitad de los ocupados es informal. Una baja de tasas relaja poco la restricción efectiva, que es la de pago a ingreso. Es la principal crítica de la literatura al modelo simple, y el curso la integra en B1 y B2."
+    en: "P = R/uc assumes the marginal buyer can borrow as much as wanted at the market rate. Duca, Muellbauer and Murphy show that the pass-through from rates to prices depends on credit conditions: down-payment limits, payment-to-income limits and access to credit. In Mexico mortgage debt is around 8% of GDP, Infonavit originates two of three loans under its own rules and more than half of workers are informal. A rate cut barely relaxes the binding constraint, the payment-to-income one. It is the literature's main critique of the simple model, and the course builds it into B1 and B2."
+  puente:
+    es: "En finanzas corporativas es la diferencia entre el costo del capital y la restricción de liquidez: una empresa sin acceso al crédito no invierte aunque la tasa baje."
+    en: "In corporate finance it is the difference between the cost of capital and the liquidity constraint: a firm without access to credit does not invest even if the rate falls."
+
+- id: N18
+  nivel: 4
+  dimensiones: [teoria, espacio]
+  unidades: [B6]
+  anexo: sec-busqueda
+  contexto:
+    es: "Una empresa grande abre una planta en el norte de Valle Alto, a dos horas de la periferia oriente. Muchos residentes de la periferia, dueños de vivienda con crédito Infonavit, siguen desempleados aunque hay vacantes."
+    en: "A large firm opens a plant in northern Valle Alto, two hours from the eastern outskirts. Many residents of the outskirts, homeowners with Infonavit loans, remain unemployed even though there are vacancies."
+  enunciado:
+    es: "¿Qué mecanismo del curso explica mejor ese desajuste?"
+    en: "Which course mechanism best explains that mismatch?"
+  opciones:
+    - es: "La propiedad con crédito ancla al hogar: vender es caro y lento, mudarse cuesta, y la búsqueda de empleo se restringe a un radio de traslado viable"
+      en: "Mortgaged ownership anchors the household: selling is costly and slow, moving is expensive, and job search is restricted to a feasible commuting radius"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Que los residentes no quieren trabajar"
+      en: "That residents do not want to work"
+      nota: {es: "Es una explicación sin mecanismo; el modelo de búsqueda explica el desajuste con costos.", en: "It is an explanation without a mechanism; the search model explains the mismatch with costs."}
+    - es: "Que el salario de la planta es demasiado alto"
+      en: "That the plant's wage is too high"
+      nota: {es: "Un salario más alto atraería, no alejaría, a los buscadores.", en: "A higher wage would attract, not repel, job seekers."}
+    - es: "Que la vivienda en la periferia es demasiado barata"
+      en: "That housing on the outskirts is too cheap"
+      nota: {es: "El precio bajo refleja el mal acceso; no causa el desempleo por sí solo.", en: "The low price reflects poor access; it does not cause unemployment by itself."}
+  discusion:
+    es: "En un modelo de búsqueda con vivienda, el domicilio fija el conjunto de empleos alcanzables. Vender una vivienda tarda y cuesta, y una hipoteca con reglas de un organismo puede ser difícil de trasladar; además, la periferia autoproducida es poco líquida. Así, la propiedad reduce la movilidad y el salario de reserva depende de la distancia. La hipótesis de Oswald relaciona propiedad y desempleo; la evidencia es mixta y la identificación es difícil, porque quienes compran ya son distintos. La unidad B6 une ambos mercados, el de vivienda y el de trabajo."
+    en: "In a search model with housing, the home address fixes the set of reachable jobs. Selling a home takes time and money, and a mortgage under an agency's rules can be hard to transfer; moreover, the self-built periphery is illiquid. Thus ownership reduces mobility and the reservation wage depends on distance. Oswald's hypothesis links ownership and unemployment; the evidence is mixed and identification is hard, because those who buy are already different. Unit B6 joins both markets, housing and labor."
+  puente:
+    es: "Economistas laborales, planificadores de transporte y sociólogos urbanos estudian el mismo desajuste espacial entre empleo y vivienda."
+    en: "Labor economists, transport planners and urban sociologists study the same spatial mismatch between jobs and housing."
+
+- id: N19
+  nivel: 4
+  dimensiones: [metodos, espacio]
+  unidades: [A3, A6]
+  anexo: sec-espacial
+  contexto:
+    es: "La estimación de diferencias en diferencias de N12, bien fechada, dice que la línea subió 12% el precio cerca de las estaciones respecto de las colonias lejanas. El secretario quiere multiplicarlo por el valor de esas viviendas y llamarlo «beneficio total de la obra»."
+    en: "N12's difference-in-differences estimate, properly dated, says the line raised prices near the stations 12% relative to distant neighborhoods. The secretary wants to multiply it by the value of those homes and call it the project's \"total benefit\"."
+  enunciado:
+    es: "¿Por qué ese cálculo puede ser engañoso?"
+    en: "Why can that calculation be misleading?"
+  opciones:
+    - es: "Porque la línea también cambia las colonias de comparación: hogares y empresas se reubican, así que la diferencia relativa no es la ganancia agregada"
+      en: "Because the line also changes the comparison neighborhoods: households and firms relocate, so the relative difference is not the aggregate gain"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Porque 12% es poco y el efecto real es mayor"
+      en: "Because 12% is small and the real effect is larger"
+      nota: {es: "El problema no es el tamaño sino qué mide una diferencia relativa.", en: "The problem is not the size but what a relative difference measures."}
+    - es: "Porque habría que deflactar"
+      en: "Because it should be deflated"
+      nota: {es: "La diferencia en diferencias ya compara periodos; deflactar no cambia la lógica.", en: "Difference-in-differences already compares periods; deflating does not change the logic."}
+    - es: "No es engañoso: es el estándar para evaluar proyectos"
+      en: "It is not misleading: it is the standard for evaluating projects"
+      nota: {es: "Es estándar para efectos locales, no para beneficios de toda la ciudad.", en: "It is standard for local effects, not for city-wide benefits."}
+  discusion:
+    es: "La diferencia en diferencias mide un efecto relativo bajo el supuesto de que el tratamiento no afecta al grupo de control. Una línea de transporte lo viola: la demanda que llega a las estaciones sale de otras colonias, cuyos precios bajan; parte del 12% es reubicación, no creación de valor. Para la ganancia agregada se usan modelos cuantitativos espaciales de equilibrio general, como el de Ahlfeldt, Redding, Sturm y Wolf, que simulan el contrafactual de toda la ciudad. Es la frontera que conecta las unidades A3 y A6."
+    en: "Difference-in-differences measures a relative effect under the assumption that treatment does not affect the control group. A transit line violates it: demand arriving at the stations leaves other neighborhoods, whose prices fall; part of the 12% is relocation, not value creation. For the aggregate gain, general-equilibrium quantitative spatial models are used, such as Ahlfeldt, Redding, Sturm and Wolf's, which simulate the whole city's counterfactual. It is the frontier connecting units A3 and A6."
+  puente:
+    es: "En evaluación de impacto se llama violación del supuesto de no interferencia (SUTVA); aparece en vacunas, en programas de empleo y en mercados digitales."
+    en: "In impact evaluation it is called a violation of the no-interference assumption (SUTVA); it appears with vaccines, job programs and digital markets."
+
+- id: N20
+  nivel: 4
+  dimensiones: [metodos, politica]
+  unidades: [A5, B4, B5]
+  anexo: sec-ia
+  contexto:
+    es: "El banco quiere usar el AVM para aprobar créditos en minutos. Funciona bien en fraccionamientos formales, con muchos avalúos, y mal en la periferia autoproducida, con pocos datos."
+    en: "The bank wants to use the AVM to approve loans in minutes. It works well in formal developments, with many appraisals, and poorly on the self-built periphery, with little data."
+  enunciado:
+    es: "Desde el enfoque de Gans, en el que la IA abarata la predicción, ¿qué efecto de sistema debe anticipar Mariana?"
+    en: "From Gans's framework, in which AI makes prediction cheaper, what system effect should Mariana anticipate?"
+  opciones:
+    - es: "El crédito se abarata y acelera donde la predicción es buena, y se encarece o se raciona donde los datos escasean: la brecha entre vivienda formal e informal puede crecer"
+      en: "Credit gets cheaper and faster where prediction is good, and dearer or rationed where data are scarce: the gap between formal and informal housing can widen"
+      correcta: true
+      nota: {es: "", en: ""}
+    - es: "Todos los hogares se benefician por igual, porque la valuación es más barata"
+      en: "All households benefit equally, because valuation is cheaper"
+      nota: {es: "La predicción barata solo llega donde hay datos para predecir.", en: "Cheap prediction only arrives where there are data to predict from."}
+    - es: "Desaparece la necesidad de valuadores humanos"
+      en: "The need for human appraisers disappears"
+      nota: {es: "El juicio se vuelve más valioso donde la predicción falla.", en: "Judgment becomes more valuable where prediction fails."}
+    - es: "Ninguno: el AVM solo cambia la velocidad del proceso"
+      en: "None: the AVM only changes the speed of the process"
+      nota: {es: "Cambiar el costo de predecir cambia qué decisiones conviene tomar.", en: "Changing the cost of prediction changes which decisions are worth making."}
+  discusion:
+    es: "Gans descompone cada decisión en predicción, juicio y acción. El AVM abarata la predicción donde hay datos densos; el juicio humano y los datos se vuelven complementos más valiosos, y donde faltan datos la decisión sigue siendo cara o se evita. El resultado de sistema puede ser una reasignación del crédito hacia lo formal y estandarizado, justo lo contrario de lo que busca el programa de vivienda social. Mariana debería pedir métricas de error por tipo de zona, umbrales de intervención humana y un plan para generar datos en la periferia. Es el cierre del curso: medición, identificación y política, unidas por una tecnología nueva."
+    en: "Gans breaks each decision into prediction, judgment and action. The AVM makes prediction cheap where data are dense; human judgment and data become more valuable complements, and where data are lacking the decision stays expensive or is avoided. The system outcome can be a reallocation of credit toward the formal and standardized, exactly the opposite of what the social housing program seeks. Mariana should ask for error metrics by type of area, thresholds for human review and a plan to generate data on the periphery. It is the course's closing thread: measurement, identification and policy, joined by a new technology."
+  puente:
+    es: "La misma dinámica aparece en el crédito a pequeñas empresas, en seguros y en salud: la IA mejora donde hay datos y puede excluir donde no los hay."
+    en: "The same dynamic appears in small-business lending, insurance and health: AI improves where there are data and can exclude where there are none."

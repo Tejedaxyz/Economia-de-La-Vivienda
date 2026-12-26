@@ -1,6 +1,7 @@
 """Valida el banco de práctica y genera sus salidas.
 
-    python evaluacion/construir.py                       # valida y escribe sitio/practica.html y en/practica.html
+    python evaluacion/construir.py                       # valida y escribe sitio/practica.html y en/practica.html,
+                                                          # y el examen de posicionamiento (sitio/nivel.html, en/nivel.html)
     python evaluacion/construir.py --qti salida/          # además, paquetes QTI 1.2 para Canvas (uno por unidad e idioma)
     python evaluacion/construir.py --inventario RUTA.yaml --qti salida/
                                                           # el inventario conceptual (privado) a QTI, sin retroalimentación
@@ -412,6 +413,9 @@ def main(argv=None):
     (RAIZ / "sitio/practica.html").write_text(pagina(items, obj, err, anc, "es"), encoding="utf-8")
     (RAIZ / "en/practica.html").write_text(pagina(items, obj, err, anc, "en"), encoding="utf-8")
     print("Escrito: sitio/practica.html, en/practica.html")
+    import construir_nivel                                  # examen de posicionamiento: mismo flujo de construcción
+    if construir_nivel.main([]):
+        return 1
     if a.qti:
         for L in IDIOMAS:
             for u in UNIDADES:

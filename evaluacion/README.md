@@ -7,6 +7,7 @@
 | `banco_A1.yaml` … `banco_A3.yaml` | Banco de práctica bilingüe: cada distractor lleva su código de error y cada opción su retroalimentación y la diapositiva a la que remite |
 | `anclas.yaml` | Identificador de cada diapositiva publicada, para enlazar los reactivos |
 | `construir.py` | Valida el banco, genera `sitio/practica.html` y `en/practica.html`, y exporta paquetes QTI para Canvas |
+| `posicionamiento.yaml`, `construir_nivel.py` | Examen de posicionamiento: 20 reactivos encadenados en un caso y el tablero con la ruta de estudio (`sitio/nivel.html`, `en/nivel.html`) |
 | `analizar_inventario.py` | Ganancia normalizada de Hake, avance por objetivo y errores conceptuales antes y después |
 
 ```bash
