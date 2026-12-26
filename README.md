@@ -87,6 +87,8 @@ Sitio publicado: https://tejedaxyz.github.io/Economia-de-La-Vivienda/ · en ingl
 
 El **inventario conceptual** (24 reactivos, antes y después del curso) no se publica en el repositorio, para no invalidar la medición; quien imparta el curso puede pedirlo al autor. `evaluacion/analizar_inventario.py` calcula la ganancia normalizada de Hake, el avance por objetivo y la frecuencia de cada error conceptual antes y después.
 
+El **examen de posicionamiento** ([«¿Desde dónde empiezo?»](https://tejedaxyz.github.io/Economia-de-La-Vivienda/nivel.html)) son 20 reactivos encadenados en un caso, de nivel básico a muy avanzado (`evaluacion/posicionamiento.yaml`). Discute cada solución, conecta la idea con otros campos y termina en un tablero con el nivel de entrada, fortalezas por dimensión, mapa de unidades y una ruta de estudio según perfil, objetivo y horas disponibles.
+
 Los laboratorios 0, A1 y A3 traen celdas «Comprueba tu comprensión» (`vivienda.autoevaluacion.comprobar`): dicen si una respuesta calculada a mano es correcta y, si no, dan una pista, sin revelar el valor.
 
 ## Curso bilingüe
