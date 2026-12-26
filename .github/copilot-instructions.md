@@ -59,10 +59,12 @@ Cada explicación indica de dónde viene dentro del repositorio. Ejemplos: `docu
 | B3 | Política de vivienda y subsidios | `diapositivas/B3/` | `labs/labB3_localizacion.ipynb` |
 | B4 | Informalidad, suelo ejidal y titulación | `diapositivas/B4/` | `labs/labB4_titulacion.ipynb` |
 | B5 | Frontera: plataformas, clima y trabajo remoto | `diapositivas/B5/` | `labs/labB5_renta_corta.ipynb` |
+| B6 | Búsqueda, movilidad y desempleo | `diapositivas/B6/` | `labs/labB6_busqueda.ipynb` |
 
 Otros materiales:
 - Anexo matemático: `documentos/anexo-matematico.qmd`.
 - Tareas T1–T5: `documentos/tareas/`.
+- Libro del curso, *Lecciones de Economía de la Vivienda y del Trabajo*: `libro/` (capítulos en español en `libro/chapters_es/`).
 - Hechos empíricos de México y América Latina: `sitio/hechos.html` y `datos/hechos/`.
 
 ## Notación del curso
