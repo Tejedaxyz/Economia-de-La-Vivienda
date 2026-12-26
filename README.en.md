@@ -2,6 +2,8 @@
 
 [Español](README.md) · **English**
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Tejedaxyz/Economia-de-La-Vivienda?quickstart=1) · **Socratic tutor with GitHub Copilot:** see [TUTOR.md](TUTOR.md#course-socratic-tutor-github-copilot)
+
 Open, reproducible materials for the course *Housing Economics: Mexico and Latin America* (*Economía de la Vivienda*; Dr. Leonardo González Tejeda, spring 2027 edition): Quarto slides, Jupyter labs, the `vivienda` package and the infrastructure to freeze official data. The course is bilingual: the English version lives in `en/` with the same structure as the Spanish one.
 
 Published site: https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/ · Spanish: https://tejedaxyz.github.io/Economia-de-La-Vivienda/
@@ -20,12 +22,11 @@ Economia-de-La-Vivienda/
 │                          econometrics (LP, DML, DiD, RD) and simulated worlds
 ├── datos/                 source catalog (fuentes.yaml), frozen snapshots with sha256,
 │                          SYNTHETIC test data, API response samples
-├── labs/ · en/labs/       12 labs (Spanish · English): lab00 (user cost), A1, A3–A6, B1–B6
-├── diapositivas/ · en/diapositivas/   Quarto reveal.js: the 12 units (A1–A6, B1–B6)
+├── labs/ · en/labs/       11 labs (Spanish · English): lab00 (user cost), A1, A3–A6, B1–B5
+├── diapositivas/ · en/diapositivas/   Quarto reveal.js: the 11 units (A1–A6, B1–B5)
 ├── documentos/ · en/documentos/       mathematical appendix and Assignments 1–5
 ├── sitio/index.html · en/index.html   public course page
 ├── sitio/hechos.html · en/hechos.html empirical fact sheet (data in datos/hechos/)
-├── libro/                 Lectures in Housing and Labor Economics (LaTeX, Spanish and English)
 ├── tests/                 pytest (includes bilingual parity checks)
 ├── figuras/               output of figuras_curso.py: Spanish in figuras/, English in figuras/en/
 └── figuras_curso.py       regenerates every figure offline, in both languages
@@ -48,7 +49,7 @@ Slides and documents (requires [Quarto](https://quarto.org) ≥ 1.5):
 
 ```bash
 python diapositivas/_tema/preparar.py                 # once: local MathJax and fonts
-quarto render en/diapositivas                         # the 12 English decks
+quarto render en/diapositivas                         # the 11 English decks
 quarto render en/documentos                           # appendix and assignments in English
 ```
 
@@ -70,7 +71,7 @@ Document-based figures (surveys, bulletins, reports) live in `datos/hechos/` wit
 
 ## Labs: the simulated world first
 
-Every lab from A3 to B6 starts in a simulated world (`vivienda.simulaciones`) with known true parameters and checks that the estimator recovers them; `tests/test_modelos.py` verifies this on every change. Then it is repeated with frozen real data. No number from a simulated world describes Mexico or the region. Continuous integration runs all 24 notebooks (Spanish and English) from top to bottom on Linux, Windows and macOS.
+Every lab from A3 to B5 starts in a simulated world (`vivienda.simulaciones`) with known true parameters and checks that the estimator recovers them; `tests/test_modelos.py` verifies this on every change. Then it is repeated with frozen real data. No number from a simulated world describes Mexico or the region. Continuous integration runs all 22 notebooks (Spanish and English) from top to bottom on Linux, Windows and macOS.
 
 ## AI use
 

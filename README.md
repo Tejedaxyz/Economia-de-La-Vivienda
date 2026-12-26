@@ -2,11 +2,13 @@
 
 **Español** · [English](README.en.md)
 
+[![Abrir en GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Tejedaxyz/Economia-de-La-Vivienda?quickstart=1) · **Tutor socrático con GitHub Copilot:** ver [TUTOR.md](TUTOR.md)
+
 Materiales abiertos y reproducibles del curso *Economía de la Vivienda* (Dr. Leonardo González Tejeda, edición primavera 2027): diapositivas en Quarto, laboratorios en Jupyter, la paquetería `vivienda` y la infraestructura para congelar datos oficiales.
 
 | Contenido | Licencia |
 |---|---|
-| Diapositivas, notas, enunciados y sitio (`diapositivas/`, `sitio/`, textos de `labs/` y `libro/`) | [CC BY 4.0](LICENSE-CONTENIDO.md) |
+| Diapositivas, notas, enunciados y sitio (`diapositivas/`, `sitio/`, textos de `labs/`) | [CC BY 4.0](LICENSE-CONTENIDO.md) |
 | Código (`src/`, `tests/`, `figuras_curso.py`, celdas de código de `labs/`) | [MIT](LICENSE) |
 | Datos (`datos/congelados/`) | La de cada publicador; ver [FUENTES.md](FUENTES.md) |
 
@@ -22,10 +24,9 @@ Economia-de-La-Vivienda/
 │   ├── prueba/            datos SINTÉTICOS para pruebas y CI (nunca para conclusiones)
 │   ├── muestras/          respuestas de ejemplo de cada API para probar los lectores
 │   └── hechos/            cifras de documento con su ficha (respaldo del fact sheet)
-├── labs/                  12 laboratorios: lab00 (costo de uso), A1, A3–A6, B1–B6
-├── diapositivas/          Quarto reveal.js: tema y las 12 unidades (A1–A6, B1–B6)
+├── labs/                  11 laboratorios: lab00 (costo de uso), A1, A3–A6, B1–B5
+├── diapositivas/          Quarto reveal.js: tema y las 11 unidades (A1–A6, B1–B5)
 ├── documentos/            anexo matemático y enunciados de las Tareas 1–5 (Quarto HTML)
-├── libro/                 Lecciones de Economía de la Vivienda y del Trabajo (LaTeX, español e inglés)
 ├── tests/                 pytest
 ├── sitio/                 página pública del curso y fact sheet empírico (hechos.html)
 ├── en/                    versión en inglés con la misma estructura: index.html, hechos.html,
@@ -49,11 +50,10 @@ Diapositivas (requiere [Quarto](https://quarto.org) ≥ 1.5):
 
 ```bash
 python diapositivas/_tema/preparar.py                 # una vez: MathJax y fuentes locales
-quarto render diapositivas                            # las 12 presentaciones
+quarto render diapositivas                            # las 11 presentaciones
 quarto render documentos                              # anexo matemático y tareas
 quarto render en/diapositivas && quarto render en/documentos   # versión en inglés
 quarto render diapositivas/A1/A1.qmd --to pdf         # opcional, requiere TinyTeX
-bash libro/compilar.sh                                   # los dos PDF del libro, requiere LaTeX
 ```
 
 ## Datos: congelar, verificar, nunca depender de la red el día del examen
@@ -74,13 +74,13 @@ Las cifras de documento (encuestas, boletines, informes) viven en `datos/hechos/
 
 ## Laboratorios: primero el mundo simulado
 
-Cada laboratorio de A3 a B6 empieza en un mundo simulado (`vivienda.simulaciones`) con parámetros verdaderos conocidos y comprueba que el estimador los recupera; `tests/test_modelos.py` lo verifica en cada cambio. Después se repite con datos reales congelados. Ninguna cifra de un mundo simulado describe a México ni a la región.
+Cada laboratorio de A3 a B5 empieza en un mundo simulado (`vivienda.simulaciones`) con parámetros verdaderos conocidos y comprueba que el estimador los recupera; `tests/test_modelos.py` lo verifica en cada cambio. Después se repite con datos reales congelados. Ninguna cifra de un mundo simulado describe a México ni a la región.
 
 Sitio publicado: https://tejedaxyz.github.io/Economia-de-La-Vivienda/ · en inglés: https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/
 
 ## Curso bilingüe
 
-Todo el material existe en español e inglés: sitio, 12 presentaciones, anexo matemático, 5 tareas, 12 laboratorios y el libro. La versión en inglés vive en `en/` con la misma estructura, y cada página publicada tiene un selector **ES | EN** que lleva a la página equivalente. Las figuras se generan en ambos idiomas (`figuras_curso.py --idioma es|en|ambos`; en código, `vivienda.graficas.estilo("en")`). Los nombres de funciones, variables y campos de la ficha de medición quedan en español en ambas versiones, porque son la interfaz de la paquetería `vivienda`. `tests/test_bilingue.py` comprueba que cada material en español tenga su par en inglés con la misma estructura.
+Todo el material existe en español e inglés: sitio, 11 presentaciones, anexo matemático, 5 tareas y 11 laboratorios. La versión en inglés vive en `en/` con la misma estructura, y cada página publicada tiene un selector **ES | EN** que lleva a la página equivalente. Las figuras se generan en ambos idiomas (`figuras_curso.py --idioma es|en|ambos`; en código, `vivienda.graficas.estilo("en")`). Los nombres de funciones, variables y campos de la ficha de medición quedan en español en ambas versiones, porque son la interfaz de la paquetería `vivienda`. `tests/test_bilingue.py` comprueba que cada material en español tenga su par en inglés con la misma estructura.
 
 ## Uso de IA
 
