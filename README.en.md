@@ -27,6 +27,7 @@ Economia-de-La-Vivienda/
 ├── documentos/ · en/documentos/       mathematical appendix and Assignments 1–5
 ├── sitio/index.html · en/index.html   public course page
 ├── sitio/hechos.html · en/hechos.html empirical fact sheet (data in datos/hechos/)
+├── evaluacion/ → sitio/practica.html · en/practica.html   practice bank for A1–A3 and Canvas export
 ├── libro/                 Lectures in Housing and Labor Economics (LaTeX, Spanish and English)
 ├── tests/                 pytest (includes bilingual parity checks)
 ├── figuras/               output of figuras_curso.py: Spanish in figuras/, English in figuras/en/
@@ -69,6 +70,8 @@ python -m vivienda estado                           # which series are real and 
 If a real snapshot is missing, the labs fall back to the synthetic version in `datos/prueba/` and **every figure says so in its title**. No course conclusion is ever written with synthetic data.
 
 Document-based figures (surveys, bulletins, reports) live in `datos/hechos/` with their measurement sheet and feed the site's [empirical fact sheet](https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/hechos.html) (`sitio/hechos.html`, `en/hechos.html`).
+
+**Practice and formative assessment.** `evaluacion/` holds a bilingual bank of 46 practice items for A1–A3, tied to learning objectives (`objetivos.yaml`) and to a catalog of misconceptions (`errores.yaml`): every distractor embodies one misconception, and the feedback points to the slide where the idea lives. `python evaluacion/construir.py` validates the bank and builds the [practice page](https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/practica.html); with `--qti folder/` it writes QTI packages for Canvas. The **concept inventory** (24 items, before and after the course) is not published in the repository, so as not to invalidate the measurement; instructors can request it from the author. `evaluacion/analizar_inventario.py` computes Hake's normalized gain, gains by objective and the frequency of each misconception before and after. Labs 0, A1 and A3 include "Check your understanding" cells (`vivienda.autoevaluacion.comprobar`) that say whether a hand-computed answer is right and, if not, give a hint without revealing the value.
 
 ## Labs: the simulated world first
 

@@ -24,12 +24,13 @@ Economia-de-La-Vivienda/
 │   ├── prueba/            datos SINTÉTICOS para pruebas y CI (nunca para conclusiones)
 │   ├── muestras/          respuestas de ejemplo de cada API para probar los lectores
 │   └── hechos/            cifras de documento con su ficha (respaldo del fact sheet)
+├── evaluacion/            banco de práctica de A1–A3 con su catálogo de objetivos y errores conceptuales; genera sitio/practica.html y paquetes para Canvas
 ├── labs/                  12 laboratorios: lab00 (costo de uso), A1, A3–A6, B1–B6
 ├── diapositivas/          Quarto reveal.js: tema y las 12 unidades (A1–A6, B1–B6)
 ├── documentos/            anexo matemático y enunciados de las Tareas 1–5 (Quarto HTML)
 ├── libro/                 Lecciones de Economía de la Vivienda y del Trabajo (LaTeX, español e inglés)
 ├── tests/                 pytest
-├── sitio/                 página pública del curso y fact sheet empírico (hechos.html)
+├── sitio/                 página pública del curso, fact sheet empírico (hechos.html) y práctica (practica.html)
 ├── en/                    versión en inglés con la misma estructura: index.html, hechos.html,
 │                          diapositivas/, documentos/ y labs/
 ├── figuras/               salida de figuras_curso.py: es en figuras/, en en figuras/en/ (no se versiona)
@@ -79,6 +80,14 @@ Las cifras de documento (encuestas, boletines, informes) viven en `datos/hechos/
 Cada laboratorio de A3 a B6 empieza en un mundo simulado (`vivienda.simulaciones`) con parámetros verdaderos conocidos y comprueba que el estimador los recupera; `tests/test_modelos.py` lo verifica en cada cambio. Después se repite con datos reales congelados. Ninguna cifra de un mundo simulado describe a México ni a la región.
 
 Sitio publicado: https://tejedaxyz.github.io/Economia-de-La-Vivienda/ · en inglés: https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/
+
+## Práctica y evaluación formativa
+
+`evaluacion/` reúne un banco de 46 reactivos de práctica para A1–A3, bilingüe, ligado a los objetivos de aprendizaje (`objetivos.yaml`) y a un catálogo de errores conceptuales (`errores.yaml`): cada distractor encarna un error, y la retroalimentación remite a la diapositiva donde está la idea. `python evaluacion/construir.py` valida el banco y genera la [página de práctica](https://tejedaxyz.github.io/Economia-de-La-Vivienda/practica.html) (`sitio/practica.html`, `en/practica.html`); con `--qti carpeta/` produce paquetes QTI para importar en Canvas.
+
+El **inventario conceptual** (24 reactivos, antes y después del curso) no se publica en el repositorio, para no invalidar la medición; quien imparta el curso puede pedirlo al autor. `evaluacion/analizar_inventario.py` calcula la ganancia normalizada de Hake, el avance por objetivo y la frecuencia de cada error conceptual antes y después.
+
+Los laboratorios 0, A1 y A3 traen celdas «Comprueba tu comprensión» (`vivienda.autoevaluacion.comprobar`): dicen si una respuesta calculada a mano es correcta y, si no, dan una pista, sin revelar el valor.
 
 ## Curso bilingüe
 
