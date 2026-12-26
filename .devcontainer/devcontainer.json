@@ -1,0 +1,26 @@
+{
+  "name": "Economía de la Vivienda · MX·LatAm",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "postCreateCommand": "pip install -r requirements.txt && pip install -e .",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "jupyter.notebookFileRoot": "${workspaceFolder}",
+        "github.copilot.chat.codeGeneration.useInstructionFiles": true
+      }
+    },
+    "codespaces": {
+      "openFiles": ["TUTOR.md", "labs/lab00_costo_uso.ipynb"]
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2
+  }
+}
