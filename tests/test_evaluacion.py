@@ -148,3 +148,39 @@ def test_laboratorios_traen_comprobaciones():
             texto = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
             assert texto.count("comprobar(\"") == n, f"{carpeta}/{nombre}"
             assert all(not c.get("outputs") for c in nb["cells"] if c["cell_type"] == "code"), "notebooks sin salidas"
+
+
+# ---------------------------------------------------------------- examen de posicionamiento
+import construir_nivel as N  # noqa: E402
+
+
+def test_posicionamiento_valido():
+    d = N.cargar()
+    assert N.validar(d) == []
+    rs = d["reactivos"]
+    assert len(rs) <= 20
+    assert collections.Counter(r["nivel"] for r in rs) == {1: 5, 2: 5, 3: 5, 4: 5}
+    assert {dim for r in rs for dim in r["dimensiones"]} == set(N.DIMENSIONES)      # cubre todas las dimensiones
+    assert {u for r in rs for u in r["unidades"]} == set(N.UNIDADES)                # y las doce unidades
+
+
+def test_posicionamiento_detecta_problemas():
+    d = N.cargar()
+    malo = {**d, "reactivos": d["reactivos"][::-1] + d["reactivos"][:1]}
+    p = N.validar(malo)
+    assert any("entre 1 y 20" in x for x in p) and any("básico a muy avanzado" in x for x in p)
+
+
+def test_posicionamiento_paginas_al_dia_y_enlazadas():
+    d = N.cargar()
+    for L, ruta in (("es", "sitio/nivel.html"), ("en", "en/nivel.html")):
+        assert (RAIZ / ruta).read_text(encoding="utf-8") == N.pagina(d, L), f"{ruta} no está al día"
+    for f in ("sitio/index.html", "en/index.html"):
+        assert (RAIZ / f).read_text(encoding="utf-8").count('href="nivel.html"') == 2, f
+    wf = (RAIZ / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    assert "sitio/nivel.html" in wf and "en/nivel.html" in wf
+    for lab in {v[2] for v in N.UNIDADES.values()}:
+        assert (RAIZ / "labs" / lab).exists() and (RAIZ / "en/labs" / lab).exists(), lab
+    for fase in N.REGLAS["fases"].values():
+        assert all(f["es"] and f["en"] and set(f["u"]) <= set(N.UNIDADES) for f in fase)
+    assert set(N.REGLAS["perfil"]) == set(N.TXT["es"]["profiles"]) == set(N.TXT["en"]["profiles"])
