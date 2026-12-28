@@ -55,6 +55,8 @@ jobs:
           cp -r diapositivas/_tema/mathjax _site/diapositivas/_tema/mathjax
           mkdir -p _site/libro && cp libro/*.pdf _site/libro/
           touch _site/.nojekyll
+          # Métricas anónimas (GoatCounter) en todas las páginas; se activan con CODIGO en sitio/medios/analitica.js
+          python sitio/inyectar_analitica.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,41 @@
+name: trafico
+
+# Cada lunes guarda el tráfico del repositorio (vistas, clones, referentes, rutas) en datos/trafico/,
+# porque GitHub solo conserva 14 días. Necesita el secreto TRAFICO_TOKEN: un token de acceso
+# fine-grained limitado a este repositorio con permiso «Administration: Read-only».
+# Sin el secreto, el flujo termina sin error y sin cambios.
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trafico
+  cancel-in-progress: false
+
+jobs:
+  guardar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python .github/scripts/trafico.py
+        env:
+          TRAFICO_TOKEN: ${{ secrets.TRAFICO_TOKEN }}
+      - name: Guardar cambios
+        run: |
+          if [ -n "$(git status --porcelain datos/trafico)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add datos/trafico
+            git commit -m "Tráfico del repositorio: corte semanal"
+            git push
+          else
+            echo "Sin cambios en datos/trafico."
+          fi
