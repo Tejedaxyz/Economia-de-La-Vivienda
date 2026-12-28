@@ -98,6 +98,7 @@ El sitio cuenta su uso de forma anónima con [GoatCounter](https://www.goatcount
 - **Qué se registra:** visitas por página, país, dispositivo y sitio de origen; en el examen de posicionamiento, inicios, avance (preguntas 5, 10, 15 y 20), perfil y objetivo declarados, nivel de entrada y preguntas falladas o respondidas con «No lo sé»; en la práctica, rondas, rondas terminadas y reactivos fallados; descargas del libro y salidas a laboratorios y Codespaces.
 - **Qué no se registra:** nombres, correos, respuestas completas ni identificadores. No se puede reconstruir el recorrido de una persona.
 - **Se respeta** «Do Not Track» y Global Privacy Control: con ellos activos no se envía nada.
+- **Las estadísticas son públicas:** [vivienda.goatcounter.com](https://vivienda.goatcounter.com/) (se actualizan cada hora).
 
 El tráfico del repositorio (vistas, clones, sitios de referencia y rutas) se guarda cada lunes en `datos/trafico/` con el flujo `trafico`, porque GitHub solo conserva 14 días. Necesita el secreto `TRAFICO_TOKEN`: un token fine-grained limitado a este repositorio, con permiso *Administration: Read-only*.
 
