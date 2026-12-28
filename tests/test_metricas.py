@@ -110,3 +110,11 @@ def test_aviso_de_privacidad():
     for f in ("sitio/index.html", "en/index.html"):
         html = (RAIZ / f).read_text(encoding="utf-8")
         assert "GoatCounter" in html and "https://vivienda.goatcounter.com/" in html, f
+
+
+def test_contador_publico_en_portada():
+    for f in ("sitio/index.html", "en/index.html"):
+        html = (RAIZ / f).read_text(encoding="utf-8")
+        assert 'id="contador" hidden' in html and 'id="contador-n"' in html, f
+        assert "vivienda.goatcounter.com/counter/TOTAL.json?start=2026-12-01" in html, f
+        assert html.index('id="contador"') < html.index('id="programa"'), f   # en el encabezado
