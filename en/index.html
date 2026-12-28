@@ -113,13 +113,13 @@ pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",monospace;font-siz
 
 <section class="band" id="audio" style="padding-bottom:0" aria-label="Audio overview · podcast"><div class="in">
 <div class="audio">
-<a class="play" href="https://notebooklm.link.google/FL38DI6ivVWH" target="_blank" rel="noopener" aria-label="Listen to the English audio overview on NotebookLM (opens in a new tab)" data-evento="audio-en/notebooklm">▶</a>
+<button type="button" class="play" data-for="audiop" aria-label="Play the audio overview" data-play="Play the audio overview" data-pause="Pause the audio overview">▶</button>
 <div><p class="k">Audio overview · podcast</p><h2>Testing home values with monthly rent</h2><p class="d">A 5-minute conversation in English, to listen to before the first unit or to share with anyone curious about the course.</p></div>
 <span class="dur">4:58</span>
-<div class="bar"><a href="https://notebooklm.link.google/FL38DI6ivVWH" target="_blank" rel="noopener" data-evento="audio-en/notebooklm">Listen on NotebookLM ↗</a><span class="sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftejedaxyz.github.io%2FEconomia-de-La-Vivienda%2Fen%2F%3Futm_campaign%3Dlanzamiento%26utm_source%3Dlinkedin" target="_blank" rel="noopener" data-evento="compartir/linkedin">Share the course on LinkedIn ↗</a>
+<div class="bar"><audio id="audiop" data-ev="audio-en" controls preload="none" aria-label="English audio overview player" src="../medios/audio-overview-en.m4a"></audio><a href="../medios/audio-overview-en.m4a" download data-evento="audio-en/descarga">Download the audio (.m4a, 1.5 MB)</a><span class="sep" aria-hidden="true">·</span><a href="https://notebooklm.link.google/FL38DI6ivVWH" target="_blank" rel="noopener" data-evento="audio-en/notebooklm">Open on NotebookLM ↗</a><span class="sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftejedaxyz.github.io%2FEconomia-de-La-Vivienda%2Fen%2F%3Futm_campaign%3Dlanzamiento%26utm_source%3Dlinkedin" target="_blank" rel="noopener" data-evento="compartir/linkedin">Share the course on LinkedIn ↗</a>
 <p class="k" style="flex-basis:100%;margin:14px 0 0">In Spanish · longer version</p>
 <p style="flex-basis:100%;margin:0;font-weight:700">«Cómo saber si una casa está sobrevaluada» · 11:46</p>
-<audio id="audiop" controls preload="none" aria-label="Spanish audio overview player" src="../medios/resumen-audio.m4a"></audio><a href="../medios/resumen-audio.m4a" download data-evento="audio/descarga">Download the Spanish audio (.m4a, 3.7 MB)</a><span class="sep" aria-hidden="true">·</span><a href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener" data-evento="audio/notebooklm">Open on NotebookLM ↗</a>
+<audio id="audiop2" data-ev="audio" controls preload="none" aria-label="Spanish audio overview player" src="../medios/resumen-audio.m4a"></audio><a href="../medios/resumen-audio.m4a" download data-evento="audio/descarga">Download the Spanish audio (.m4a, 3.7 MB)</a><span class="sep" aria-hidden="true">·</span><a href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener" data-evento="audio/notebooklm">Open on NotebookLM ↗</a>
 <span class="note" style="flex-basis:100%;margin:2px 0 0">AI-generated audio on NotebookLM.</span></div>
 </div>
 </div></section>
@@ -636,14 +636,14 @@ cp('copy','cmd');cp('copyc','cite');
 fetch('https://vivienda.goatcounter.com/counter/TOTAL.json?start=2026-12-01').then(function(r){return r.ok?r.json():null}).then(function(d){
  var n=d?parseInt(String(d.count).replace(/[^0-9]/g,''),10):0;if(!n)return;
  var nb=document.getElementById('contador-n'),t=document.getElementById('contador-t');nb.textContent=n.toLocaleString('en-US');nb.hidden=false;t.textContent=t.dataset.con}).catch(function(){})})();</script>
-<script>/* Resumen en audio: botón grande, reproductor nativo y eventos anónimos (inicio, mitad, completo). */
-{const a=document.getElementById('audiop'),b=document.getElementById('audiob');
-if(a){const ev=n=>{try{window.vivEvento&&window.vivEvento(n)}catch(e){}};let ini=0,mit=0;
-const pinta=()=>{if(!b)return;const on=!a.paused;b.textContent=on?'❚❚':'▶';b.setAttribute('aria-label',on?b.dataset.pause:b.dataset.play)};
-if(b)b.addEventListener('click',()=>{if(a.paused)a.play();else a.pause()});
-a.addEventListener('play',()=>{pinta();if(!ini){ini=1;ev('audio/reproducir')}});a.addEventListener('pause',pinta);
-a.addEventListener('timeupdate',()=>{if(!mit&&a.duration&&a.currentTime/a.duration>=.5){mit=1;ev('audio/mitad')}});
-a.addEventListener('ended',()=>{pinta();ev('audio/completo')})}}
+<script>/* Resúmenes en audio: botón grande, reproductores nativos y eventos anónimos (inicio, mitad, completo). */
+{const ev=n=>{try{window.vivEvento&&window.vivEvento(n)}catch(e){}};
+document.querySelectorAll('audio[data-ev]').forEach(a=>{const p=a.dataset.ev,b=document.querySelector('[data-for="'+a.id+'"]');let ini=0,mit=0;
+ const pinta=()=>{if(!b)return;const on=!a.paused;b.textContent=on?'❚❚':'▶';b.setAttribute('aria-label',on?b.dataset.pause:b.dataset.play)};
+ if(b)b.addEventListener('click',()=>{if(a.paused)a.play();else a.pause()});
+ a.addEventListener('play',()=>{document.querySelectorAll('audio[data-ev]').forEach(o=>{if(o!==a)o.pause()});pinta();if(!ini){ini=1;ev(p+'/reproducir')}});a.addEventListener('pause',pinta);
+ a.addEventListener('timeupdate',()=>{if(!mit&&a.duration&&a.currentTime/a.duration>=.5){mit=1;ev(p+'/mitad')}});
+ a.addEventListener('ended',()=>{pinta();ev(p+'/completo')})})}
 </script>
 </body>
 </html>
