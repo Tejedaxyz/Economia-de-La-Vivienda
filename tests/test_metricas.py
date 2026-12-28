@@ -108,4 +108,5 @@ def test_aviso_de_privacidad():
     assert "## Métricas y privacidad" in (RAIZ / "README.md").read_text(encoding="utf-8")
     assert "## Metrics and privacy" in (RAIZ / "README.en.md").read_text(encoding="utf-8")
     for f in ("sitio/index.html", "en/index.html"):
-        assert "GoatCounter" in (RAIZ / f).read_text(encoding="utf-8"), f
+        html = (RAIZ / f).read_text(encoding="utf-8")
+        assert "GoatCounter" in html and "https://vivienda.goatcounter.com/" in html, f
