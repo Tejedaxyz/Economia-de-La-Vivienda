@@ -1,0 +1,1536 @@
+{
+ "actualizado": "2026-12-27",
+ "avisos": [],
+ "openalex": {
+  "serie": [
+   {
+    "anio": 2000,
+    "vivienda": 373,
+    "vivienda_econ": 246,
+    "econ": 100839,
+    "latam": 12
+   },
+   {
+    "anio": 2001,
+    "vivienda": 438,
+    "vivienda_econ": 304,
+    "econ": 105840,
+    "latam": 6
+   },
+   {
+    "anio": 2002,
+    "vivienda": 461,
+    "vivienda_econ": 312,
+    "econ": 115626,
+    "latam": 14
+   },
+   {
+    "anio": 2003,
+    "vivienda": 600,
+    "vivienda_econ": 404,
+    "econ": 125883,
+    "latam": 11
+   },
+   {
+    "anio": 2004,
+    "vivienda": 731,
+    "vivienda_econ": 491,
+    "econ": 134450,
+    "latam": 15
+   },
+   {
+    "anio": 2005,
+    "vivienda": 830,
+    "vivienda_econ": 583,
+    "econ": 145282,
+    "latam": 27
+   },
+   {
+    "anio": 2006,
+    "vivienda": 963,
+    "vivienda_econ": 699,
+    "econ": 157427,
+    "latam": 35
+   },
+   {
+    "anio": 2007,
+    "vivienda": 1276,
+    "vivienda_econ": 917,
+    "econ": 168750,
+    "latam": 53
+   },
+   {
+    "anio": 2008,
+    "vivienda": 1507,
+    "vivienda_econ": 1110,
+    "econ": 187670,
+    "latam": 52
+   },
+   {
+    "anio": 2009,
+    "vivienda": 1641,
+    "vivienda_econ": 1194,
+    "econ": 206159,
+    "latam": 67
+   },
+   {
+    "anio": 2010,
+    "vivienda": 1904,
+    "vivienda_econ": 1387,
+    "econ": 217402,
+    "latam": 73
+   },
+   {
+    "anio": 2011,
+    "vivienda": 2075,
+    "vivienda_econ": 1505,
+    "econ": 233003,
+    "latam": 79
+   },
+   {
+    "anio": 2012,
+    "vivienda": 2360,
+    "vivienda_econ": 1671,
+    "econ": 246530,
+    "latam": 130
+   },
+   {
+    "anio": 2013,
+    "vivienda": 2353,
+    "vivienda_econ": 1662,
+    "econ": 248248,
+    "latam": 113
+   },
+   {
+    "anio": 2014,
+    "vivienda": 2422,
+    "vivienda_econ": 1679,
+    "econ": 258976,
+    "latam": 121
+   },
+   {
+    "anio": 2015,
+    "vivienda": 2505,
+    "vivienda_econ": 1733,
+    "econ": 265371,
+    "latam": 146
+   },
+   {
+    "anio": 2016,
+    "vivienda": 2671,
+    "vivienda_econ": 1778,
+    "econ": 258931,
+    "latam": 150
+   },
+   {
+    "anio": 2017,
+    "vivienda": 2849,
+    "vivienda_econ": 1861,
+    "econ": 246106,
+    "latam": 167
+   },
+   {
+    "anio": 2018,
+    "vivienda": 2886,
+    "vivienda_econ": 1898,
+    "econ": 241251,
+    "latam": 165
+   },
+   {
+    "anio": 2019,
+    "vivienda": 3064,
+    "vivienda_econ": 2012,
+    "econ": 245540,
+    "latam": 206
+   },
+   {
+    "anio": 2020,
+    "vivienda": 2839,
+    "vivienda_econ": 1846,
+    "econ": 257669,
+    "latam": 175
+   },
+   {
+    "anio": 2021,
+    "vivienda": 2808,
+    "vivienda_econ": 1822,
+    "econ": 232959,
+    "latam": 180
+   },
+   {
+    "anio": 2022,
+    "vivienda": 2809,
+    "vivienda_econ": 1882,
+    "econ": 215671,
+    "latam": 202
+   },
+   {
+    "anio": 2023,
+    "vivienda": 3054,
+    "vivienda_econ": 1955,
+    "econ": 233475,
+    "latam": 223
+   },
+   {
+    "anio": 2024,
+    "vivienda": 3405,
+    "vivienda_econ": 2199,
+    "econ": 245627,
+    "latam": 229
+   },
+   {
+    "anio": 2025,
+    "vivienda": 4190,
+    "vivienda_econ": 2555,
+    "econ": 288208,
+    "latam": 281
+   }
+  ],
+  "ventana": [
+   2021,
+   2025
+  ],
+  "obras_ventana": 16266,
+  "paises": [
+   {
+    "pais": "US",
+    "nombre": "United States",
+    "n": 2426
+   },
+   {
+    "pais": "CN",
+    "nombre": "China",
+    "n": 1428
+   },
+   {
+    "pais": "GB",
+    "nombre": "United Kingdom",
+    "n": 990
+   },
+   {
+    "pais": "AU",
+    "nombre": "Australia",
+    "n": 601
+   },
+   {
+    "pais": "BR",
+    "nombre": "Brazil",
+    "n": 595
+   },
+   {
+    "pais": "KR",
+    "nombre": "South Korea",
+    "n": 512
+   },
+   {
+    "pais": "CA",
+    "nombre": "Canada",
+    "n": 457
+   },
+   {
+    "pais": "ES",
+    "nombre": "Spain",
+    "n": 457
+   },
+   {
+    "pais": "DE",
+    "nombre": "Germany",
+    "n": 451
+   },
+   {
+    "pais": "IN",
+    "nombre": "India",
+    "n": 397
+   },
+   {
+    "pais": "ID",
+    "nombre": "Indonesia",
+    "n": 342
+   },
+   {
+    "pais": "TR",
+    "nombre": "Turkey",
+    "n": 313
+   },
+   {
+    "pais": "MY",
+    "nombre": "Malaysia",
+    "n": 299
+   },
+   {
+    "pais": "IT",
+    "nombre": "Italy",
+    "n": 275
+   },
+   {
+    "pais": "NL",
+    "nombre": "Netherlands",
+    "n": 273
+   },
+   {
+    "pais": "HK",
+    "nombre": "Hong Kong",
+    "n": 270
+   },
+   {
+    "pais": "RU",
+    "nombre": "Russia",
+    "n": 253
+   },
+   {
+    "pais": "PL",
+    "nombre": "Poland",
+    "n": 244
+   },
+   {
+    "pais": "FR",
+    "nombre": "France",
+    "n": 233
+   },
+   {
+    "pais": "NZ",
+    "nombre": "New Zealand",
+    "n": 188
+   },
+   {
+    "pais": "NG",
+    "nombre": "Nigeria",
+    "n": 178
+   },
+   {
+    "pais": "SE",
+    "nombre": "Sweden",
+    "n": 159
+   },
+   {
+    "pais": "CH",
+    "nombre": "Switzerland",
+    "n": 157
+   },
+   {
+    "pais": "JP",
+    "nombre": "Japan",
+    "n": 146
+   },
+   {
+    "pais": "TW",
+    "nombre": "Taiwan",
+    "n": 146
+   }
+  ],
+  "regiones": {
+   "Europa": 5070,
+   "Asia oriental y Pacífico": 4197,
+   "Norteamérica": 2883,
+   "América Latina y el Caribe": 1143,
+   "Medio Oriente y África": 769,
+   "Asia meridional": 524,
+   "Otras": 201
+  },
+  "latam_paises": [
+   {
+    "pais": "BR",
+    "nombre": "Brazil",
+    "n": 595
+   },
+   {
+    "pais": "CO",
+    "nombre": "Colombia",
+    "n": 127
+   },
+   {
+    "pais": "AR",
+    "nombre": "Argentina",
+    "n": 101
+   },
+   {
+    "pais": "CL",
+    "nombre": "Chile",
+    "n": 98
+   },
+   {
+    "pais": "MX",
+    "nombre": "Mexico",
+    "n": 96
+   },
+   {
+    "pais": "PE",
+    "nombre": "Peru",
+    "n": 55
+   },
+   {
+    "pais": "EC",
+    "nombre": "Ecuador",
+    "n": 35
+   },
+   {
+    "pais": "UY",
+    "nombre": "Uruguay",
+    "n": 8
+   },
+   {
+    "pais": "CR",
+    "nombre": "Costa Rica",
+    "n": 6
+   },
+   {
+    "pais": "PA",
+    "nombre": "Panama",
+    "n": 4
+   },
+   {
+    "pais": "CU",
+    "nombre": "Cuba",
+    "n": 3
+   },
+   {
+    "pais": "DO",
+    "nombre": "Dominican Rep.",
+    "n": 2
+   },
+   {
+    "pais": "GT",
+    "nombre": "Guatemala",
+    "n": 2
+   },
+   {
+    "pais": "JM",
+    "nombre": "Jamaica",
+    "n": 2
+   },
+   {
+    "pais": "PY",
+    "nombre": "Paraguay",
+    "n": 2
+   },
+   {
+    "pais": "SV",
+    "nombre": "El Salvador",
+    "n": 2
+   },
+   {
+    "pais": "BO",
+    "nombre": "Bolivia",
+    "n": 1
+   },
+   {
+    "pais": "HN",
+    "nombre": "Honduras",
+    "n": 1
+   },
+   {
+    "pais": "NI",
+    "nombre": "Nicaragua",
+    "n": 1
+   },
+   {
+    "pais": "PR",
+    "nombre": "Puerto Rico",
+    "n": 1
+   },
+   {
+    "pais": "VE",
+    "nombre": "Venezuela",
+    "n": 1
+   }
+  ],
+  "metodos": {
+   "hedonicos": {
+    "antes": 360,
+    "ahora": 665
+   },
+   "ventas_repetidas": {
+    "antes": 43,
+    "ahora": 64
+   },
+   "espacial": {
+    "antes": 39,
+    "ahora": 117
+   },
+   "aprendizaje_automatico": {
+    "antes": 29,
+    "ahora": 1197
+   },
+   "costo_uso": {
+    "antes": 31,
+    "ahora": 27
+   },
+   "credito": {
+    "antes": 50,
+    "ahora": 195
+   },
+   "causal": {
+    "antes": 34,
+    "ahora": 521
+   }
+  },
+  "base_metodos": {
+   "antes": 6217,
+   "ahora": 16266,
+   "antes_rango": [
+    2005,
+    2009
+   ]
+  },
+  "consulta": "\"house prices\" OR \"house price\" OR \"housing market\" OR \"housing markets\" OR \"housing affordability\" OR \"housing demand\" OR \"housing supply\" OR \"housing economics\" OR \"residential property prices\" OR \"precio de la vivienda\" OR \"precios de la vivienda\" OR \"mercado de vivienda\" OR \"mercado de la vivienda\" OR \"vivienda asequible\" OR \"mercado inmobiliario\" OR \"mercado imobiliário\" OR \"preço dos imóveis\" OR \"preços dos imóveis\" OR \"mercado habitacional\"",
+  "campo_economia": "OpenAlex field 20: Economics, Econometrics and Finance"
+ },
+ "bis": {
+  "economias_spp": [
+   {
+    "pais": "PH",
+    "nombre": "Philippines",
+    "periodo": "2026-Q2",
+    "real_anual": -6.01
+   },
+   {
+    "pais": "CA",
+    "nombre": "Canada",
+    "periodo": "2026-Q3",
+    "real_anual": -5.88
+   },
+   {
+    "pais": "TR",
+    "nombre": "Türkiye",
+    "periodo": "2026-Q3",
+    "real_anual": -5.84
+   },
+   {
+    "pais": "CN",
+    "nombre": "China",
+    "periodo": "2026-Q3",
+    "real_anual": -5.79
+   },
+   {
+    "pais": "NZ",
+    "nombre": "New Zealand",
+    "periodo": "2026-Q2",
+    "real_anual": -4.57
+   },
+   {
+    "pais": "LU",
+    "nombre": "Luxembourg",
+    "periodo": "2026-Q2",
+    "real_anual": -4.54
+   },
+   {
+    "pais": "FI",
+    "nombre": "Finland",
+    "periodo": "2026-Q2",
+    "real_anual": -4.45
+   },
+   {
+    "pais": "IL",
+    "nombre": "Israel",
+    "periodo": "2026-Q2",
+    "real_anual": -3.47
+   },
+   {
+    "pais": "IS",
+    "nombre": "Iceland",
+    "periodo": "2026-Q3",
+    "real_anual": -3.28
+   },
+   {
+    "pais": "FR",
+    "nombre": "France",
+    "periodo": "2026-Q2",
+    "real_anual": -2.84
+   },
+   {
+    "pais": "ID",
+    "nombre": "Indonesia",
+    "periodo": "2026-Q3",
+    "real_anual": -2.45
+   },
+   {
+    "pais": "DE",
+    "nombre": "Germany",
+    "periodo": "2026-Q2",
+    "real_anual": -1.95
+   },
+   {
+    "pais": "AU",
+    "nombre": "Australia",
+    "periodo": "2026-Q3",
+    "real_anual": -1.67
+   },
+   {
+    "pais": "US",
+    "nombre": "United States",
+    "periodo": "2026-Q3",
+    "real_anual": -1.64
+   },
+   {
+    "pais": "BE",
+    "nombre": "Belgium",
+    "periodo": "2026-Q2",
+    "real_anual": -1.63
+   },
+   {
+    "pais": "GB",
+    "nombre": "United Kingdom",
+    "periodo": "2026-Q3",
+    "real_anual": -1.42
+   },
+   {
+    "pais": "MY",
+    "nombre": "Malaysia",
+    "periodo": "2026-Q3",
+    "real_anual": -1.29
+   },
+   {
+    "pais": "AT",
+    "nombre": "Austria",
+    "periodo": "2026-Q3",
+    "real_anual": -1.14
+   },
+   {
+    "pais": "IN",
+    "nombre": "India",
+    "periodo": "2026-Q2",
+    "real_anual": -0.28
+   },
+   {
+    "pais": "MA",
+    "nombre": "Morocco",
+    "periodo": "2026-Q2",
+    "real_anual": -0.12
+   },
+   {
+    "pais": "KR",
+    "nombre": "Korea",
+    "periodo": "2026-Q3",
+    "real_anual": 0.03
+   },
+   {
+    "pais": "NO",
+    "nombre": "Norway",
+    "periodo": "2026-Q3",
+    "real_anual": 0.11
+   },
+   {
+    "pais": "ZA",
+    "nombre": "South Africa",
+    "periodo": "2026-Q3",
+    "real_anual": 0.66
+   },
+   {
+    "pais": "GR",
+    "nombre": "Greece",
+    "periodo": "2026-Q3",
+    "real_anual": 0.66
+   },
+   {
+    "pais": "IT",
+    "nombre": "Italy",
+    "periodo": "2026-Q2",
+    "real_anual": 0.97
+   },
+   {
+    "pais": "SG",
+    "nombre": "Singapore",
+    "periodo": "2026-Q2",
+    "real_anual": 1.05
+   },
+   {
+    "pais": "TH",
+    "nombre": "Thailand",
+    "periodo": "2026-Q3",
+    "real_anual": 1.18
+   },
+   {
+    "pais": "NL",
+    "nombre": "Netherlands",
+    "periodo": "2026-Q2",
+    "real_anual": 1.21
+   },
+   {
+    "pais": "IE",
+    "nombre": "Ireland",
+    "periodo": "2026-Q3",
+    "real_anual": 1.28
+   },
+   {
+    "pais": "RO",
+    "nombre": "Romania",
+    "periodo": "2026-Q2",
+    "real_anual": 1.52
+   },
+   {
+    "pais": "BR",
+    "nombre": "Brazil",
+    "periodo": "2026-Q3",
+    "real_anual": 1.91
+   },
+   {
+    "pais": "RS",
+    "nombre": "Serbia",
+    "periodo": "2026-Q2",
+    "real_anual": 2.02
+   },
+   {
+    "pais": "EE",
+    "nombre": "Estonia",
+    "periodo": "2026-Q2",
+    "real_anual": 2.58
+   },
+   {
+    "pais": "JP",
+    "nombre": "Japan",
+    "periodo": "2026-Q2",
+    "real_anual": 2.87
+   },
+   {
+    "pais": "CO",
+    "nombre": "Colombia",
+    "periodo": "2026-Q2",
+    "real_anual": 2.92
+   },
+   {
+    "pais": "CL",
+    "nombre": "Chile",
+    "periodo": "2026-Q2",
+    "real_anual": 2.94
+   },
+   {
+    "pais": "PL",
+    "nombre": "Poland",
+    "periodo": "2026-Q2",
+    "real_anual": 3.29
+   },
+   {
+    "pais": "CH",
+    "nombre": "Switzerland",
+    "periodo": "2026-Q3",
+    "real_anual": 3.68
+   },
+   {
+    "pais": "MX",
+    "nombre": "Mexico",
+    "periodo": "2026-Q3",
+    "real_anual": 3.71
+   },
+   {
+    "pais": "MT",
+    "nombre": "Malta",
+    "periodo": "2026-Q2",
+    "real_anual": 4.19
+   },
+   {
+    "pais": "SE",
+    "nombre": "Sweden",
+    "periodo": "2026-Q3",
+    "real_anual": 4.65
+   },
+   {
+    "pais": "PE",
+    "nombre": "Peru",
+    "periodo": "2026-Q3",
+    "real_anual": 4.68
+   },
+   {
+    "pais": "SI",
+    "nombre": "Slovenia",
+    "periodo": "2026-Q2",
+    "real_anual": 5.5
+   },
+   {
+    "pais": "CY",
+    "nombre": "Cyprus",
+    "periodo": "2026-Q2",
+    "real_anual": 5.54
+   },
+   {
+    "pais": "LV",
+    "nombre": "Latvia",
+    "periodo": "2026-Q3",
+    "real_anual": 5.88
+   },
+   {
+    "pais": "CZ",
+    "nombre": "Czechia",
+    "periodo": "2026-Q2",
+    "real_anual": 6.43
+   },
+   {
+    "pais": "SK",
+    "nombre": "Slovakia",
+    "periodo": "2026-Q3",
+    "real_anual": 6.67
+   },
+   {
+    "pais": "HR",
+    "nombre": "Croatia",
+    "periodo": "2026-Q2",
+    "real_anual": 7.15
+   },
+   {
+    "pais": "MK",
+    "nombre": "North Macedonia",
+    "periodo": "2026-Q3",
+    "real_anual": 7.54
+   },
+   {
+    "pais": "DK",
+    "nombre": "Denmark",
+    "periodo": "2026-Q2",
+    "real_anual": 7.56
+   },
+   {
+    "pais": "HU",
+    "nombre": "Hungary",
+    "periodo": "2026-Q2",
+    "real_anual": 8.16
+   },
+   {
+    "pais": "HK",
+    "nombre": "Hong Kong SAR",
+    "periodo": "2026-Q3",
+    "real_anual": 8.53
+   },
+   {
+    "pais": "BG",
+    "nombre": "Bulgaria",
+    "periodo": "2026-Q2",
+    "real_anual": 8.59
+   },
+   {
+    "pais": "ES",
+    "nombre": "Spain",
+    "periodo": "2026-Q2",
+    "real_anual": 8.63
+   },
+   {
+    "pais": "RU",
+    "nombre": "Russia",
+    "periodo": "2026-Q3",
+    "real_anual": 8.84
+   },
+   {
+    "pais": "LT",
+    "nombre": "Lithuania",
+    "periodo": "2026-Q3",
+    "real_anual": 9.27
+   },
+   {
+    "pais": "PT",
+    "nombre": "Portugal",
+    "periodo": "2026-Q2",
+    "real_anual": 12.78
+   }
+  ],
+  "n_spp": 57,
+  "n_dpp": 60,
+  "con_descripcion": 56,
+  "metodos_cuenta": {
+   "hedonico": 26,
+   "ventas_repetidas": 6,
+   "spar": 4,
+   "estratificacion": 10,
+   "tasacion": 12,
+   "promedio": 18
+  },
+  "con_ajuste_calidad": 48,
+  "compiladores": {
+   "National Statistical Office": 39,
+   "Central bank": 22,
+   "Private sector": 16,
+   "General Government": 8,
+   "Public corporations": 2,
+   "IO(Eurostat)": 2
+  },
+  "tabla": [
+   {
+    "pais": "AR",
+    "nombre": "Argentina",
+    "metodos": [],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "AU",
+    "nombre": "Australia",
+    "metodos": [
+     "hedonico",
+     "ventas_repetidas"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "AT",
+    "nombre": "Austria",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "BE",
+    "nombre": "Belgium",
+    "metodos": [
+     "hedonico",
+     "estratificacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "BR",
+    "nombre": "Brazil",
+    "metodos": [
+     "tasacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "BG",
+    "nombre": "Bulgaria",
+    "metodos": [],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "CA",
+    "nombre": "Canada",
+    "metodos": [
+     "hedonico",
+     "ventas_repetidas"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "CL",
+    "nombre": "Chile",
+    "metodos": [
+     "estratificacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "CN",
+    "nombre": "China",
+    "metodos": [],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "CO",
+    "nombre": "Colombia",
+    "metodos": [
+     "ventas_repetidas",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "HR",
+    "nombre": "Croatia",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "CY",
+    "nombre": "Cyprus",
+    "metodos": [
+     "hedonico",
+     "tasacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "CZ",
+    "nombre": "Czechia",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "DK",
+    "nombre": "Denmark",
+    "metodos": [
+     "spar",
+     "tasacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "EE",
+    "nombre": "Estonia",
+    "metodos": [
+     "tasacion"
+    ],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "FI",
+    "nombre": "Finland",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "FR",
+    "nombre": "France",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "General Government",
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "DE",
+    "nombre": "Germany",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "GR",
+    "nombre": "Greece",
+    "metodos": [
+     "estratificacion",
+     "tasacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "HK",
+    "nombre": "Hong Kong SAR",
+    "metodos": [
+     "promedio"
+    ],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "HU",
+    "nombre": "Hungary",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "IS",
+    "nombre": "Iceland",
+    "metodos": [],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "IN",
+    "nombre": "India",
+    "metodos": [
+     "estratificacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "ID",
+    "nombre": "Indonesia",
+    "metodos": [
+     "promedio"
+    ],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "IE",
+    "nombre": "Ireland",
+    "metodos": [
+     "estratificacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "IL",
+    "nombre": "Israel",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "IT",
+    "nombre": "Italy",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "JP",
+    "nombre": "Japan",
+    "metodos": [
+     "hedonico",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "General Government",
+     "Public corporations"
+    ]
+   },
+   {
+    "pais": "KR",
+    "nombre": "Korea",
+    "metodos": [
+     "tasacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "General Government",
+     "Private sector",
+     "Public corporations"
+    ]
+   },
+   {
+    "pais": "LV",
+    "nombre": "Latvia",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "LT",
+    "nombre": "Lithuania",
+    "metodos": [
+     "estratificacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "IO(Eurostat)"
+    ]
+   },
+   {
+    "pais": "LU",
+    "nombre": "Luxembourg",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "MY",
+    "nombre": "Malaysia",
+    "metodos": [],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "MT",
+    "nombre": "Malta",
+    "metodos": [
+     "promedio"
+    ],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "MX",
+    "nombre": "Mexico",
+    "metodos": [
+     "hedonico",
+     "ventas_repetidas"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "MA",
+    "nombre": "Morocco",
+    "metodos": [
+     "ventas_repetidas"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "NL",
+    "nombre": "Netherlands",
+    "metodos": [
+     "spar",
+     "tasacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "NZ",
+    "nombre": "New Zealand",
+    "metodos": [
+     "spar"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "General Government"
+    ]
+   },
+   {
+    "pais": "MK",
+    "nombre": "North Macedonia",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "NO",
+    "nombre": "Norway",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "PE",
+    "nombre": "Peru",
+    "metodos": [
+     "hedonico",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "PH",
+    "nombre": "Philippines",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "PL",
+    "nombre": "Poland",
+    "metodos": [
+     "hedonico",
+     "estratificacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank",
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "PT",
+    "nombre": "Portugal",
+    "metodos": [
+     "hedonico",
+     "tasacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "RO",
+    "nombre": "Romania",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "RU",
+    "nombre": "Russia",
+    "metodos": [
+     "tasacion",
+     "promedio"
+    ],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "SA",
+    "nombre": "Saudi Arabia",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "RS",
+    "nombre": "Serbia",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "General Government",
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "SG",
+    "nombre": "Singapore",
+    "metodos": [],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "General Government"
+    ]
+   },
+   {
+    "pais": "SK",
+    "nombre": "Slovakia",
+    "metodos": [],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "SI",
+    "nombre": "Slovenia",
+    "metodos": [
+     "hedonico"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "ZA",
+    "nombre": "South Africa",
+    "metodos": [
+     "hedonico",
+     "estratificacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "ES",
+    "nombre": "Spain",
+    "metodos": [
+     "hedonico",
+     "tasacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "General Government",
+     "IO(Eurostat)",
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "SE",
+    "nombre": "Sweden",
+    "metodos": [
+     "hedonico",
+     "spar",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "CH",
+    "nombre": "Switzerland",
+    "metodos": [
+     "hedonico",
+     "tasacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office",
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "TH",
+    "nombre": "Thailand",
+    "metodos": [
+     "hedonico",
+     "estratificacion",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "TR",
+    "nombre": "Türkiye",
+    "metodos": [
+     "hedonico",
+     "tasacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "Central bank"
+    ]
+   },
+   {
+    "pais": "AE",
+    "nombre": "United Arab Emirates",
+    "metodos": [],
+    "ajuste_calidad": false,
+    "compiladores": [
+     "Private sector"
+    ]
+   },
+   {
+    "pais": "GB",
+    "nombre": "United Kingdom",
+    "metodos": [
+     "estratificacion"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "National Statistical Office"
+    ]
+   },
+   {
+    "pais": "US",
+    "nombre": "United States",
+    "metodos": [
+     "ventas_repetidas",
+     "promedio"
+    ],
+    "ajuste_calidad": true,
+    "compiladores": [
+     "General Government",
+     "National Statistical Office",
+     "Private sector"
+    ]
+   }
+  ]
+ }
+}
