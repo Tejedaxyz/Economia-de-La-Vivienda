@@ -118,3 +118,12 @@ def test_contador_publico_en_portada():
         assert 'id="contador" aria-live' in html and 'id="contador-n" hidden' in html and 'id="contador-t"' in html, f
         assert "vivienda.goatcounter.com/counter/TOTAL.json?start=2026-12-01" in html, f
         assert html.index('id="contador"') < html.index('id="programa"'), f   # en el encabezado
+
+
+def test_resumen_en_audio_bilingue():
+    for f, h in (("sitio/index.html", "Cómo saber si una casa está sobrevaluada"), ("en/index.html", "How to tell whether a house is overvalued")):
+        html = (RAIZ / f).read_text(encoding="utf-8")
+        assert 'id="audio"' in html and h in html, f
+        assert html.count('href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener"') == 2, f
+        assert html.index('id="audio"') < html.index('id="programa"'), f
+    assert "a.dataset.evento" in JS
