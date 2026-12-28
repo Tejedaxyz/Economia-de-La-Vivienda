@@ -1,0 +1,4331 @@
+{
+ "actualizado": "2026-12-27",
+ "avisos": [],
+ "openalex": {
+  "ventanas": [
+   [
+    2017,
+    2019
+   ],
+   [
+    2020,
+    2022
+   ],
+   [
+    2023,
+    2025
+   ]
+  ],
+  "totales": [
+   8799,
+   8456,
+   10649
+  ],
+  "total_latam": 733,
+  "temas": [
+   {
+    "id": "asequibilidad",
+    "n": [
+     1196,
+     1289,
+     2130
+    ],
+    "cuota": [
+     13.592,
+     15.244,
+     20.002
+    ],
+    "consulta": "\"housing affordability\" OR \"affordable housing\" OR \"price-to-income\" OR \"vivienda asequible\" OR \"habitação acessível\"",
+    "momento": 0.312,
+    "momento_previo": 0.121,
+    "latam": 58,
+    "latam_pct": 2.7,
+    "grande": true
+   },
+   {
+    "id": "oferta",
+    "n": [
+     870,
+     841,
+     1189
+    ],
+    "cuota": [
+     9.887,
+     9.946,
+     11.165
+    ],
+    "consulta": "\"housing supply\" OR \"zoning\" OR \"land use regulation\" OR \"building permits\" OR \"upzoning\"",
+    "momento": 0.123,
+    "momento_previo": 0.006,
+    "latam": 20,
+    "latam_pct": 1.7,
+    "grande": true
+   },
+   {
+    "id": "financiarizacion",
+    "n": [
+     1436,
+     1284,
+     1795
+    ],
+    "cuota": [
+     16.32,
+     15.184,
+     16.856
+    ],
+    "consulta": "\"financialization\" OR \"financialisation\" OR \"institutional investors\" OR \"real estate investment trust\" OR \"build-to-rent\"",
+    "momento": 0.11,
+    "momento_previo": -0.07,
+    "latam": 34,
+    "latam_pct": 1.9,
+    "grande": true
+   },
+   {
+    "id": "clima",
+    "n": [
+     248,
+     292,
+     565
+    ],
+    "cuota": [
+     2.819,
+     3.453,
+     5.306
+    ],
+    "consulta": "\"climate\" OR \"flood\" OR \"energy efficiency\" OR \"wildfire\" OR \"sea level\"",
+    "momento": 0.536,
+    "momento_previo": 0.225,
+    "latam": 11,
+    "latam_pct": 1.9,
+    "grande": true
+   },
+   {
+    "id": "informalidad",
+    "n": [
+     141,
+     137,
+     158
+    ],
+    "cuota": [
+     1.602,
+     1.62,
+     1.484
+    ],
+    "consulta": "\"informal settlement\" OR \"informal settlements\" OR \"informal housing\" OR \"self-built\" OR \"slum\" OR \"favela\" OR \"vivienda informal\" OR \"autoconstrucción\"",
+    "momento": -0.084,
+    "momento_previo": 0.011,
+    "latam": 17,
+    "latam_pct": 10.8,
+    "grande": true
+   },
+   {
+    "id": "alquiler",
+    "n": [
+     502,
+     579,
+     763
+    ],
+    "cuota": [
+     5.705,
+     6.847,
+     7.165
+    ],
+    "consulta": "\"rental market\" OR \"rent control\" OR \"eviction\" OR \"tenants\" OR \"alquiler\" OR \"arrendamiento\" OR \"aluguel\"",
+    "momento": 0.046,
+    "momento_previo": 0.2,
+    "latam": 49,
+    "latam_pct": 6.4,
+    "grande": true
+   },
+   {
+    "id": "renta_corta",
+    "n": [
+     80,
+     153,
+     164
+    ],
+    "cuota": [
+     0.909,
+     1.809,
+     1.54
+    ],
+    "consulta": "\"airbnb\" OR \"short-term rental\" OR \"short-term rentals\"",
+    "momento": -0.149,
+    "momento_previo": 0.99,
+    "latam": 16,
+    "latam_pct": 9.8,
+    "grande": true
+   },
+   {
+    "id": "sinhogar",
+    "n": [
+     112,
+     154,
+     155
+    ],
+    "cuota": [
+     1.273,
+     1.821,
+     1.456
+    ],
+    "consulta": "\"homelessness\" OR \"homeless\"",
+    "momento": -0.201,
+    "momento_previo": 0.431,
+    "latam": 2,
+    "latam_pct": 1.3,
+    "grande": true
+   },
+   {
+    "id": "migracion",
+    "n": [
+     364,
+     316,
+     503
+    ],
+    "cuota": [
+     4.137,
+     3.737,
+     4.723
+    ],
+    "consulta": "\"migration\" OR \"immigrants\" OR \"remote work\" OR \"working from home\" OR \"telework\"",
+    "momento": 0.264,
+    "momento_previo": -0.097,
+    "latam": 4,
+    "latam_pct": 0.8,
+    "grande": true
+   },
+   {
+    "id": "monetaria",
+    "n": [
+     687,
+     610,
+     854
+    ],
+    "cuota": [
+     7.808,
+     7.214,
+     8.02
+    ],
+    "consulta": "\"monetary policy\" OR \"interest rate\" OR \"interest rates\"",
+    "momento": 0.112,
+    "momento_previo": -0.076,
+    "latam": 7,
+    "latam_pct": 0.8,
+    "grande": true
+   },
+   {
+    "id": "credito",
+    "n": [
+     366,
+     349,
+     387
+    ],
+    "cuota": [
+     4.16,
+     4.127,
+     3.634
+    ],
+    "consulta": "\"mortgage credit\" OR \"macroprudential\" OR \"loan-to-value\" OR \"credit conditions\" OR \"mortgage lending\"",
+    "momento": -0.119,
+    "momento_previo": -0.008,
+    "latam": 1,
+    "latam_pct": 0.3,
+    "grande": true
+   },
+   {
+    "id": "ia",
+    "n": [
+     134,
+     414,
+     845
+    ],
+    "cuota": [
+     1.523,
+     4.896,
+     7.935
+    ],
+    "consulta": "\"machine learning\" OR \"artificial intelligence\" OR \"automated valuation\" OR \"deep learning\" OR \"big data\"",
+    "momento": 0.621,
+    "momento_previo": 2.215,
+    "latam": 18,
+    "latam_pct": 2.1,
+    "grande": true
+   },
+   {
+    "id": "desigualdad",
+    "n": [
+     510,
+     502,
+     721
+    ],
+    "cuota": [
+     5.796,
+     5.937,
+     6.771
+    ],
+    "consulta": "\"inequality\" OR \"housing wealth\" OR \"intergenerational\" OR \"wealth gap\"",
+    "momento": 0.14,
+    "momento_previo": 0.024,
+    "latam": 21,
+    "latam_pct": 2.9,
+    "grande": true
+   },
+   {
+    "id": "demografia",
+    "n": [
+     170,
+     128,
+     199
+    ],
+    "cuota": [
+     1.932,
+     1.514,
+     1.869
+    ],
+    "consulta": "\"ageing\" OR \"aging population\" OR \"older adults\" OR \"household formation\" OR \"demographic change\"",
+    "momento": 0.235,
+    "momento_previo": -0.217,
+    "latam": 1,
+    "latam_pct": 0.5,
+    "grande": true
+   },
+   {
+    "id": "social",
+    "n": [
+     399,
+     353,
+     457
+    ],
+    "cuota": [
+     4.535,
+     4.175,
+     4.291
+    ],
+    "consulta": "\"social housing\" OR \"public housing\" OR \"housing subsidy\" OR \"housing subsidies\" OR \"vivienda social\" OR \"habitação social\"",
+    "momento": 0.028,
+    "momento_previo": -0.079,
+    "latam": 32,
+    "latam_pct": 7.0,
+    "grande": true
+   },
+   {
+    "id": "segregacion",
+    "n": [
+     334,
+     326,
+     441
+    ],
+    "cuota": [
+     3.796,
+     3.855,
+     4.141
+    ],
+    "consulta": "\"gentrification\" OR \"segregation\" OR \"displacement\"",
+    "momento": 0.074,
+    "momento_previo": 0.016,
+    "latam": 13,
+    "latam_pct": 2.9,
+    "grande": true
+   },
+   {
+    "id": "transporte",
+    "n": [
+     447,
+     505,
+     790
+    ],
+    "cuota": [
+     5.08,
+     5.972,
+     7.419
+    ],
+    "consulta": "\"transit\" OR \"commuting\" OR \"accessibility\" OR \"transport\"",
+    "momento": 0.242,
+    "momento_previo": 0.176,
+    "latam": 12,
+    "latam_pct": 1.5,
+    "grande": true
+   },
+   {
+    "id": "suelo",
+    "n": [
+     137,
+     153,
+     168
+    ],
+    "cuota": [
+     1.557,
+     1.809,
+     1.578
+    ],
+    "consulta": "\"land value capture\" OR \"land value\" OR \"property tax\" OR \"land tax\"",
+    "momento": -0.128,
+    "momento_previo": 0.162,
+    "latam": 10,
+    "latam_pct": 6.0,
+    "grande": true
+   },
+   {
+    "id": "pandemia",
+    "n": [
+     2,
+     667,
+     685
+    ],
+    "cuota": [
+     0.023,
+     7.888,
+     6.433
+    ],
+    "consulta": "\"covid\" OR \"pandemic\"",
+    "momento": -0.185,
+    "momento_previo": 346.028,
+    "latam": 31,
+    "latam_pct": 4.5,
+    "grande": true
+   }
+  ],
+  "nodos": [
+   {
+    "id": "I129604602",
+    "nombre": "The University of Sydney",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 126,
+    "temas": {
+     "asequibilidad": 32,
+     "oferta": 17,
+     "financiarizacion": 26,
+     "clima": 4,
+     "informalidad": 4,
+     "alquiler": 14,
+     "renta_corta": 5,
+     "sinhogar": 3,
+     "migracion": 3,
+     "monetaria": 13,
+     "credito": 8,
+     "ia": 3,
+     "desigualdad": 19,
+     "demografia": 1,
+     "social": 6,
+     "segregacion": 2,
+     "transporte": 7,
+     "suelo": 5,
+     "pandemia": 11
+    }
+   },
+   {
+    "id": "I1321305853",
+    "nombre": "National Bureau of Economic Research",
+    "pais": "US",
+    "tipo": "nonprofit",
+    "obras": 123,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 14,
+     "financiarizacion": 21,
+     "clima": 8,
+     "alquiler": 7,
+     "sinhogar": 2,
+     "migracion": 9,
+     "monetaria": 9,
+     "credito": 9,
+     "desigualdad": 6,
+     "demografia": 2,
+     "segregacion": 4,
+     "transporte": 4,
+     "suelo": 1,
+     "pandemia": 10
+    }
+   },
+   {
+    "id": "I45129253",
+    "nombre": "University College London",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 118,
+    "temas": {
+     "asequibilidad": 21,
+     "oferta": 10,
+     "financiarizacion": 16,
+     "clima": 3,
+     "informalidad": 3,
+     "alquiler": 7,
+     "renta_corta": 2,
+     "sinhogar": 1,
+     "migracion": 7,
+     "monetaria": 6,
+     "credito": 2,
+     "ia": 8,
+     "desigualdad": 15,
+     "demografia": 5,
+     "social": 6,
+     "segregacion": 5,
+     "transporte": 13,
+     "suelo": 7,
+     "pandemia": 13
+    }
+   },
+   {
+    "id": "I17974374",
+    "nombre": "Universidade de São Paulo",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 114,
+    "temas": {
+     "oferta": 3,
+     "financiarizacion": 5,
+     "informalidad": 3,
+     "alquiler": 6,
+     "renta_corta": 3,
+     "ia": 5,
+     "social": 4,
+     "pandemia": 7
+    }
+   },
+   {
+    "id": "I889458895",
+    "nombre": "University of Hong Kong",
+    "pais": "HK",
+    "tipo": "education",
+    "obras": 99,
+    "temas": {
+     "asequibilidad": 18,
+     "oferta": 17,
+     "financiarizacion": 15,
+     "clima": 4,
+     "informalidad": 7,
+     "alquiler": 7,
+     "renta_corta": 2,
+     "migracion": 6,
+     "credito": 3,
+     "ia": 9,
+     "desigualdad": 9,
+     "demografia": 2,
+     "social": 10,
+     "segregacion": 10,
+     "transporte": 14,
+     "pandemia": 10
+    }
+   },
+   {
+    "id": "I136199984",
+    "nombre": "Harvard University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 91,
+    "temas": {
+     "asequibilidad": 25,
+     "oferta": 23,
+     "financiarizacion": 14,
+     "clima": 7,
+     "informalidad": 2,
+     "alquiler": 11,
+     "renta_corta": 2,
+     "sinhogar": 1,
+     "migracion": 5,
+     "monetaria": 6,
+     "ia": 7,
+     "desigualdad": 10,
+     "demografia": 2,
+     "social": 2,
+     "segregacion": 7,
+     "transporte": 5,
+     "suelo": 3,
+     "pandemia": 6
+    }
+   },
+   {
+    "id": "I185261750",
+    "nombre": "University of Toronto",
+    "pais": "CA",
+    "tipo": "education",
+    "obras": 89,
+    "temas": {
+     "asequibilidad": 28,
+     "oferta": 29,
+     "financiarizacion": 13,
+     "clima": 5,
+     "alquiler": 7,
+     "renta_corta": 1,
+     "sinhogar": 1,
+     "migracion": 8,
+     "monetaria": 3,
+     "credito": 5,
+     "ia": 4,
+     "desigualdad": 6,
+     "demografia": 1,
+     "social": 2,
+     "segregacion": 9,
+     "transporte": 12,
+     "suelo": 4,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I31746571",
+    "nombre": "UNSW Sydney",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 84,
+    "temas": {
+     "asequibilidad": 27,
+     "oferta": 17,
+     "financiarizacion": 16,
+     "clima": 4,
+     "alquiler": 10,
+     "renta_corta": 3,
+     "sinhogar": 5,
+     "migracion": 6,
+     "monetaria": 6,
+     "credito": 4,
+     "ia": 6,
+     "desigualdad": 8,
+     "social": 4,
+     "segregacion": 4,
+     "transporte": 8,
+     "pandemia": 8
+    }
+   },
+   {
+    "id": "I154130895",
+    "nombre": "University of Auckland",
+    "pais": "NZ",
+    "tipo": "education",
+    "obras": 82,
+    "temas": {
+     "asequibilidad": 22,
+     "oferta": 13,
+     "financiarizacion": 6,
+     "clima": 4,
+     "informalidad": 1,
+     "alquiler": 5,
+     "renta_corta": 5,
+     "sinhogar": 1,
+     "migracion": 3,
+     "monetaria": 6,
+     "desigualdad": 4,
+     "social": 6,
+     "segregacion": 4,
+     "transporte": 5,
+     "suelo": 1,
+     "pandemia": 12
+    }
+   },
+   {
+    "id": "I165779595",
+    "nombre": "The University of Melbourne",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 80,
+    "temas": {
+     "asequibilidad": 35,
+     "oferta": 8,
+     "financiarizacion": 15,
+     "clima": 11,
+     "informalidad": 2,
+     "alquiler": 8,
+     "sinhogar": 5,
+     "migracion": 3,
+     "monetaria": 2,
+     "credito": 2,
+     "ia": 4,
+     "desigualdad": 17,
+     "demografia": 1,
+     "social": 5,
+     "segregacion": 3,
+     "transporte": 11,
+     "suelo": 2,
+     "pandemia": 10
+    }
+   },
+   {
+    "id": "I82724352",
+    "nombre": "Universiti Teknologi MARA",
+    "pais": "MY",
+    "tipo": "education",
+    "obras": 80,
+    "temas": {
+     "asequibilidad": 31,
+     "oferta": 4,
+     "financiarizacion": 24,
+     "clima": 2,
+     "monetaria": 14,
+     "credito": 2,
+     "social": 2,
+     "transporte": 6,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I40120149",
+    "nombre": "University of Oxford",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 78,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 5,
+     "financiarizacion": 19,
+     "clima": 4,
+     "informalidad": 1,
+     "alquiler": 9,
+     "monetaria": 10,
+     "credito": 12,
+     "desigualdad": 10,
+     "social": 4,
+     "segregacion": 6,
+     "transporte": 5,
+     "suelo": 2,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I79576946",
+    "nombre": "University of Pennsylvania",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 78,
+    "temas": {
+     "asequibilidad": 15,
+     "oferta": 17,
+     "financiarizacion": 12,
+     "clima": 4,
+     "alquiler": 3,
+     "migracion": 6,
+     "monetaria": 8,
+     "credito": 6,
+     "desigualdad": 4,
+     "demografia": 3,
+     "segregacion": 6,
+     "transporte": 5,
+     "suelo": 2,
+     "pandemia": 9
+    }
+   },
+   {
+    "id": "I241749",
+    "nombre": "University of Cambridge",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 74,
+    "temas": {
+     "asequibilidad": 10,
+     "oferta": 3,
+     "financiarizacion": 13,
+     "clima": 12,
+     "informalidad": 3,
+     "alquiler": 7,
+     "sinhogar": 2,
+     "migracion": 3,
+     "monetaria": 5,
+     "credito": 2,
+     "ia": 3,
+     "desigualdad": 4,
+     "social": 4,
+     "segregacion": 2,
+     "transporte": 5,
+     "suelo": 1,
+     "pandemia": 6
+    }
+   },
+   {
+    "id": "I4210140326",
+    "nombre": "Centre for Economic Policy Research",
+    "pais": "GB",
+    "tipo": "nonprofit",
+    "obras": 71,
+    "temas": {
+     "oferta": 4,
+     "financiarizacion": 17,
+     "clima": 5,
+     "alquiler": 3,
+     "migracion": 2,
+     "monetaria": 15,
+     "credito": 5,
+     "desigualdad": 4,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I99065089",
+    "nombre": "Tsinghua University",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 70,
+    "temas": {
+     "oferta": 4,
+     "financiarizacion": 7,
+     "alquiler": 5,
+     "migracion": 6,
+     "monetaria": 3,
+     "desigualdad": 4,
+     "segregacion": 2,
+     "transporte": 3,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I78988378",
+    "nombre": "Renmin University of China",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 66,
+    "temas": {
+     "asequibilidad": 10,
+     "oferta": 5,
+     "financiarizacion": 10,
+     "informalidad": 1,
+     "alquiler": 5,
+     "migracion": 3,
+     "desigualdad": 6,
+     "transporte": 4,
+     "suelo": 3,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I82951845",
+    "nombre": "RMIT University",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 66,
+    "temas": {
+     "asequibilidad": 23,
+     "oferta": 13,
+     "financiarizacion": 14,
+     "clima": 6,
+     "informalidad": 1,
+     "sinhogar": 5,
+     "migracion": 5,
+     "monetaria": 4,
+     "desigualdad": 7,
+     "demografia": 2,
+     "social": 4,
+     "segregacion": 2,
+     "transporte": 11,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I909854389",
+    "nombre": "London School of Economics and Political Science",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 66,
+    "temas": {
+     "asequibilidad": 5,
+     "oferta": 9,
+     "financiarizacion": 13,
+     "clima": 7,
+     "alquiler": 4,
+     "renta_corta": 2,
+     "credito": 2,
+     "ia": 3,
+     "desigualdad": 3,
+     "social": 2,
+     "transporte": 4,
+     "suelo": 3
+    }
+   },
+   {
+    "id": "I57206974",
+    "nombre": "New York University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 65,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 11,
+     "financiarizacion": 14,
+     "clima": 6,
+     "alquiler": 5,
+     "migracion": 5,
+     "credito": 3,
+     "ia": 3,
+     "desigualdad": 7,
+     "social": 2,
+     "segregacion": 3,
+     "pandemia": 7
+    }
+   },
+   {
+    "id": "I165932596",
+    "nombre": "National University of Singapore",
+    "pais": "SG",
+    "tipo": "education",
+    "obras": 64,
+    "temas": {
+     "asequibilidad": 5,
+     "oferta": 5,
+     "financiarizacion": 11,
+     "clima": 2,
+     "alquiler": 3,
+     "migracion": 3,
+     "monetaria": 3,
+     "credito": 2,
+     "ia": 5,
+     "desigualdad": 4,
+     "demografia": 2,
+     "social": 5,
+     "transporte": 5,
+     "suelo": 2,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I20231570",
+    "nombre": "Peking University",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 59,
+    "temas": {
+     "asequibilidad": 10,
+     "oferta": 4,
+     "financiarizacion": 4,
+     "clima": 4,
+     "informalidad": 1,
+     "alquiler": 4,
+     "renta_corta": 1,
+     "sinhogar": 1,
+     "ia": 7,
+     "desigualdad": 9,
+     "demografia": 2,
+     "social": 3,
+     "segregacion": 4,
+     "transporte": 8,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I95457486",
+    "nombre": "University of California, Berkeley",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 59,
+    "temas": {
+     "asequibilidad": 17,
+     "oferta": 13,
+     "financiarizacion": 12,
+     "clima": 7,
+     "alquiler": 6,
+     "sinhogar": 2,
+     "migracion": 4,
+     "monetaria": 5,
+     "credito": 2,
+     "desigualdad": 8,
+     "social": 2,
+     "segregacion": 15
+    }
+   },
+   {
+    "id": "I14243506",
+    "nombre": "Hong Kong Polytechnic University",
+    "pais": "HK",
+    "tipo": "education",
+    "obras": 58,
+    "temas": {
+     "asequibilidad": 13,
+     "oferta": 10,
+     "financiarizacion": 8,
+     "clima": 3,
+     "informalidad": 2,
+     "alquiler": 5,
+     "migracion": 2,
+     "ia": 5,
+     "desigualdad": 7,
+     "demografia": 3,
+     "social": 4,
+     "segregacion": 3,
+     "transporte": 6,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I2802905149",
+    "nombre": "Federal Reserve Board of Governors",
+    "pais": "US",
+    "tipo": "government",
+    "obras": 56,
+    "temas": {
+     "asequibilidad": 4,
+     "oferta": 5,
+     "financiarizacion": 16,
+     "migracion": 2,
+     "monetaria": 11,
+     "credito": 9,
+     "demografia": 1,
+     "suelo": 3,
+     "pandemia": 11
+    }
+   },
+   {
+    "id": "I32971472",
+    "nombre": "Yale University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 53,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 4,
+     "financiarizacion": 14,
+     "clima": 7,
+     "alquiler": 8,
+     "renta_corta": 1,
+     "monetaria": 6,
+     "credito": 3,
+     "demografia": 1,
+     "segregacion": 2,
+     "suelo": 2
+    }
+   },
+   {
+    "id": "I76130692",
+    "nombre": "Zhejiang University",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 53,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 4,
+     "informalidad": 1,
+     "migracion": 2,
+     "desigualdad": 4,
+     "segregacion": 3,
+     "transporte": 9
+    }
+   },
+   {
+    "id": "I139264467",
+    "nombre": "Seoul National University",
+    "pais": "KR",
+    "tipo": "education",
+    "obras": 52,
+    "temas": {
+     "asequibilidad": 8,
+     "oferta": 14,
+     "financiarizacion": 9,
+     "informalidad": 2,
+     "alquiler": 4,
+     "sinhogar": 2,
+     "migracion": 3,
+     "monetaria": 3,
+     "credito": 3,
+     "ia": 6,
+     "desigualdad": 3,
+     "demografia": 1,
+     "social": 3,
+     "segregacion": 2,
+     "transporte": 7,
+     "suelo": 4,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I135310074",
+    "nombre": "University of Wisconsin–Madison",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 51,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 5,
+     "financiarizacion": 7,
+     "clima": 2,
+     "informalidad": 1,
+     "alquiler": 6,
+     "sinhogar": 1,
+     "migracion": 3,
+     "monetaria": 3,
+     "credito": 1,
+     "ia": 2,
+     "desigualdad": 4,
+     "social": 1,
+     "segregacion": 4,
+     "transporte": 2,
+     "suelo": 2,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I181679659",
+    "nombre": "Shanghai University of Finance and Economics",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 51,
+    "temas": {
+     "asequibilidad": 4,
+     "oferta": 5,
+     "financiarizacion": 5,
+     "migracion": 7,
+     "credito": 3,
+     "ia": 2,
+     "desigualdad": 2,
+     "transporte": 4,
+     "suelo": 1,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I98358874",
+    "nombre": "Delft University of Technology",
+    "pais": "NL",
+    "tipo": "education",
+    "obras": 51,
+    "temas": {
+     "asequibilidad": 13,
+     "oferta": 3,
+     "financiarizacion": 11,
+     "clima": 12,
+     "alquiler": 5,
+     "migracion": 5,
+     "credito": 3,
+     "desigualdad": 5,
+     "demografia": 5,
+     "social": 6,
+     "segregacion": 4,
+     "transporte": 4,
+     "suelo": 2
+    }
+   },
+   {
+    "id": "I157725225",
+    "nombre": "University of Illinois Urbana-Champaign",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 50,
+    "temas": {
+     "asequibilidad": 10,
+     "oferta": 9,
+     "financiarizacion": 5,
+     "clima": 4,
+     "alquiler": 2,
+     "renta_corta": 1,
+     "migracion": 5,
+     "monetaria": 3,
+     "ia": 4,
+     "desigualdad": 4,
+     "segregacion": 6,
+     "suelo": 2
+    }
+   },
+   {
+    "id": "I63966007",
+    "nombre": "Massachusetts Institute of Technology",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 50,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 11,
+     "financiarizacion": 5,
+     "clima": 8,
+     "informalidad": 2,
+     "alquiler": 6,
+     "migracion": 5,
+     "credito": 5,
+     "ia": 5,
+     "segregacion": 2,
+     "transporte": 3
+    }
+   },
+   {
+    "id": "I56590836",
+    "nombre": "Monash University",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 49,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 3,
+     "financiarizacion": 10,
+     "clima": 4,
+     "informalidad": 1,
+     "alquiler": 4,
+     "migracion": 4,
+     "ia": 6,
+     "desigualdad": 7,
+     "transporte": 6,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I114017466",
+    "nombre": "University of Technology Sydney",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 48,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 8,
+     "financiarizacion": 15,
+     "clima": 5,
+     "alquiler": 4,
+     "migracion": 3,
+     "credito": 2,
+     "desigualdad": 3,
+     "social": 1,
+     "transporte": 5,
+     "suelo": 1,
+     "pandemia": 6
+    }
+   },
+   {
+    "id": "I141945490",
+    "nombre": "University of British Columbia",
+    "pais": "CA",
+    "tipo": "education",
+    "obras": 48,
+    "temas": {
+     "asequibilidad": 18,
+     "oferta": 7,
+     "financiarizacion": 7,
+     "alquiler": 3,
+     "sinhogar": 1,
+     "migracion": 4,
+     "ia": 3,
+     "desigualdad": 2,
+     "social": 2,
+     "segregacion": 6,
+     "transporte": 10,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I151201029",
+    "nombre": "Consejo Nacional de Investigaciones Científicas y Técnicas",
+    "pais": "AR",
+    "tipo": "government",
+    "obras": 47,
+    "temas": {
+     "alquiler": 9,
+     "renta_corta": 2,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I530967",
+    "nombre": "Toronto Metropolitan University",
+    "pais": "CA",
+    "tipo": "education",
+    "obras": 47,
+    "temas": {
+     "asequibilidad": 27,
+     "oferta": 10,
+     "financiarizacion": 11,
+     "alquiler": 6,
+     "sinhogar": 3,
+     "migracion": 4,
+     "credito": 2,
+     "segregacion": 5,
+     "transporte": 7,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I78577930",
+    "nombre": "Columbia University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 47,
+    "temas": {
+     "asequibilidad": 16,
+     "oferta": 8,
+     "financiarizacion": 8,
+     "clima": 4,
+     "informalidad": 1,
+     "alquiler": 9,
+     "sinhogar": 2,
+     "migracion": 5,
+     "credito": 2,
+     "ia": 3,
+     "desigualdad": 5,
+     "demografia": 2,
+     "segregacion": 2,
+     "transporte": 3,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I887064364",
+    "nombre": "University of Amsterdam",
+    "pais": "NL",
+    "tipo": "education",
+    "obras": 47,
+    "temas": {
+     "asequibilidad": 8,
+     "financiarizacion": 7,
+     "clima": 2,
+     "alquiler": 4,
+     "renta_corta": 2,
+     "migracion": 4,
+     "credito": 3,
+     "desigualdad": 17,
+     "segregacion": 3
+    }
+   },
+   {
+    "id": "I1174212",
+    "nombre": "University of Southern California",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 46,
+    "temas": {
+     "asequibilidad": 5,
+     "oferta": 12,
+     "financiarizacion": 3,
+     "clima": 3,
+     "informalidad": 3,
+     "alquiler": 5,
+     "renta_corta": 2,
+     "migracion": 9,
+     "ia": 4,
+     "desigualdad": 5,
+     "social": 2,
+     "segregacion": 5,
+     "pandemia": 6
+    }
+   },
+   {
+    "id": "I96580804",
+    "nombre": "Universidad Pontificia Comillas",
+    "pais": "ES",
+    "tipo": "education",
+    "obras": 46,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 5,
+     "financiarizacion": 7,
+     "alquiler": 9,
+     "monetaria": 3,
+     "ia": 6,
+     "social": 2,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I161318765",
+    "nombre": "University of California, Los Angeles",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 45,
+    "temas": {
+     "asequibilidad": 19,
+     "oferta": 11,
+     "financiarizacion": 4,
+     "alquiler": 6,
+     "renta_corta": 1,
+     "sinhogar": 2,
+     "desigualdad": 7,
+     "demografia": 1,
+     "social": 3,
+     "segregacion": 3,
+     "transporte": 5,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I37461747",
+    "nombre": "Wuhan University",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 45,
+    "temas": {
+     "asequibilidad": 8,
+     "sinhogar": 1,
+     "migracion": 3,
+     "ia": 12,
+     "desigualdad": 5,
+     "social": 2,
+     "transporte": 8,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I99464096",
+    "nombre": "KU Leuven",
+    "pais": "BE",
+    "tipo": "education",
+    "obras": 45,
+    "temas": {
+     "asequibilidad": 10,
+     "oferta": 4,
+     "financiarizacion": 9,
+     "clima": 3,
+     "alquiler": 7,
+     "sinhogar": 2,
+     "credito": 2,
+     "ia": 4,
+     "desigualdad": 4,
+     "social": 7,
+     "transporte": 4
+    }
+   },
+   {
+    "id": "I197518295",
+    "nombre": "IZA - Institute of Labor Economics",
+    "pais": "DE",
+    "tipo": "nonprofit",
+    "obras": 44,
+    "temas": {
+     "oferta": 7,
+     "financiarizacion": 7,
+     "migracion": 4,
+     "monetaria": 4,
+     "desigualdad": 2,
+     "transporte": 2,
+     "suelo": 3
+    }
+   },
+   {
+    "id": "I111088046",
+    "nombre": "Boston University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 43,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 5,
+     "financiarizacion": 6,
+     "clima": 6,
+     "alquiler": 5,
+     "sinhogar": 2,
+     "migracion": 2,
+     "monetaria": 2,
+     "credito": 4,
+     "desigualdad": 4,
+     "demografia": 2,
+     "segregacion": 4,
+     "suelo": 1,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I1310145890",
+    "nombre": "International Monetary Fund",
+    "pais": "US",
+    "tipo": "other",
+    "obras": 43,
+    "temas": {
+     "asequibilidad": 4,
+     "oferta": 3,
+     "financiarizacion": 15,
+     "clima": 2,
+     "renta_corta": 1,
+     "migracion": 2,
+     "monetaria": 12,
+     "credito": 9,
+     "ia": 2,
+     "suelo": 1,
+     "pandemia": 10
+    }
+   },
+   {
+    "id": "I12379730",
+    "nombre": "Poznań University of Economics and Business",
+    "pais": "PL",
+    "tipo": "education",
+    "obras": 42,
+    "temas": {
+     "asequibilidad": 7,
+     "financiarizacion": 7,
+     "clima": 1,
+     "alquiler": 8,
+     "renta_corta": 1,
+     "migracion": 2,
+     "monetaria": 4,
+     "desigualdad": 2,
+     "demografia": 3,
+     "social": 1,
+     "transporte": 3,
+     "pandemia": 8
+    }
+   },
+   {
+    "id": "I205783295",
+    "nombre": "Cornell University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 42,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 7,
+     "financiarizacion": 9,
+     "alquiler": 6,
+     "renta_corta": 1,
+     "sinhogar": 1,
+     "migracion": 4,
+     "monetaria": 3,
+     "ia": 6,
+     "desigualdad": 4,
+     "demografia": 2,
+     "segregacion": 5,
+     "transporte": 3
+    }
+   },
+   {
+    "id": "I4576418",
+    "nombre": "University of Technology Malaysia",
+    "pais": "MY",
+    "tipo": "education",
+    "obras": 42,
+    "temas": {
+     "asequibilidad": 13,
+     "oferta": 3,
+     "financiarizacion": 4,
+     "informalidad": 1,
+     "ia": 3
+    }
+   },
+   {
+    "id": "I97018004",
+    "nombre": "Stanford University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 42,
+    "temas": {
+     "asequibilidad": 5,
+     "financiarizacion": 8,
+     "clima": 4,
+     "alquiler": 6,
+     "migracion": 4,
+     "monetaria": 3,
+     "segregacion": 6,
+     "suelo": 2,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I153515283",
+    "nombre": "European Central Bank",
+    "pais": "DE",
+    "tipo": "government",
+    "obras": 41,
+    "temas": {
+     "financiarizacion": 8,
+     "alquiler": 3,
+     "monetaria": 16,
+     "credito": 10,
+     "desigualdad": 8,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I168719708",
+    "nombre": "City University of Hong Kong",
+    "pais": "HK",
+    "tipo": "education",
+    "obras": 41,
+    "temas": {
+     "asequibilidad": 14,
+     "oferta": 4,
+     "financiarizacion": 5,
+     "informalidad": 1,
+     "alquiler": 4,
+     "migracion": 2,
+     "credito": 3,
+     "ia": 4,
+     "desigualdad": 3,
+     "demografia": 1,
+     "social": 4,
+     "segregacion": 3,
+     "transporte": 7,
+     "suelo": 1,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I140172145",
+    "nombre": "University of Connecticut",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 40,
+    "temas": {
+     "asequibilidad": 5,
+     "oferta": 4,
+     "financiarizacion": 4,
+     "clima": 7,
+     "alquiler": 3,
+     "monetaria": 4,
+     "credito": 2,
+     "ia": 2,
+     "desigualdad": 2,
+     "suelo": 2,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I116953780",
+    "nombre": "Tongji University",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 39,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 8,
+     "clima": 1,
+     "ia": 6,
+     "desigualdad": 3,
+     "demografia": 2,
+     "social": 1,
+     "segregacion": 3,
+     "transporte": 14,
+     "suelo": 1
+    }
+   },
+   {
+    "id": "I177725633",
+    "nombre": "Chinese University of Hong Kong",
+    "pais": "HK",
+    "tipo": "education",
+    "obras": 39,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 3,
+     "alquiler": 2,
+     "credito": 3,
+     "ia": 4,
+     "desigualdad": 5,
+     "segregacion": 3,
+     "transporte": 4
+    }
+   },
+   {
+    "id": "I27837315",
+    "nombre": "University of Michigan",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 39,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 10,
+     "alquiler": 4,
+     "sinhogar": 1,
+     "migracion": 2,
+     "monetaria": 4,
+     "credito": 2,
+     "desigualdad": 4,
+     "segregacion": 4,
+     "transporte": 2,
+     "suelo": 3,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I865915315",
+    "nombre": "Vrije Universiteit Amsterdam",
+    "pais": "NL",
+    "tipo": "education",
+    "obras": 39,
+    "temas": {
+     "oferta": 4,
+     "financiarizacion": 7,
+     "clima": 4,
+     "migracion": 2,
+     "credito": 7,
+     "desigualdad": 5,
+     "segregacion": 2
+    }
+   },
+   {
+    "id": "I1294671590",
+    "nombre": "Centre National de la Recherche Scientifique",
+    "pais": "FR",
+    "tipo": "government",
+    "obras": 38,
+    "temas": {
+     "asequibilidad": 4,
+     "financiarizacion": 5,
+     "clima": 3,
+     "informalidad": 1,
+     "alquiler": 2,
+     "renta_corta": 3,
+     "migracion": 3,
+     "monetaria": 3,
+     "credito": 2,
+     "ia": 4,
+     "desigualdad": 3,
+     "social": 3,
+     "transporte": 3,
+     "suelo": 1
+    }
+   },
+   {
+    "id": "I139322472",
+    "nombre": "Universiti Sains Malaysia",
+    "pais": "MY",
+    "tipo": "education",
+    "obras": 37,
+    "temas": {
+     "asequibilidad": 12,
+     "oferta": 4,
+     "financiarizacion": 9,
+     "migracion": 2,
+     "monetaria": 3,
+     "ia": 2,
+     "segregacion": 4,
+     "transporte": 2,
+     "suelo": 1,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I71052956",
+    "nombre": "University of Reading",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 37,
+    "temas": {
+     "oferta": 5,
+     "financiarizacion": 6,
+     "migracion": 2,
+     "monetaria": 5,
+     "credito": 4,
+     "segregacion": 2
+    }
+   },
+   {
+    "id": "I137867983",
+    "nombre": "Central University of Finance and Economics",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 36,
+    "temas": {
+     "asequibilidad": 5,
+     "oferta": 5,
+     "financiarizacion": 6,
+     "informalidad": 2,
+     "migracion": 3,
+     "monetaria": 2,
+     "desigualdad": 6,
+     "demografia": 1,
+     "transporte": 4,
+     "suelo": 1,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I40347166",
+    "nombre": "University of Chicago",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 36,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 3,
+     "financiarizacion": 7,
+     "alquiler": 5,
+     "sinhogar": 4,
+     "migracion": 4,
+     "credito": 2,
+     "demografia": 4,
+     "segregacion": 2,
+     "transporte": 2
+    }
+   },
+   {
+    "id": "I86519309",
+    "nombre": "The University of Texas at Austin",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 36,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 8,
+     "clima": 3,
+     "alquiler": 4,
+     "sinhogar": 3,
+     "migracion": 2,
+     "monetaria": 3,
+     "segregacion": 4,
+     "transporte": 6,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I165143802",
+    "nombre": "The University of Queensland",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 35,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 10,
+     "financiarizacion": 6,
+     "clima": 2,
+     "renta_corta": 1,
+     "sinhogar": 1,
+     "migracion": 2,
+     "credito": 3,
+     "ia": 2,
+     "desigualdad": 4,
+     "demografia": 2,
+     "suelo": 1,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I57093077",
+    "nombre": "Swinburne University of Technology",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 35,
+    "temas": {
+     "asequibilidad": 16,
+     "oferta": 5,
+     "financiarizacion": 5,
+     "alquiler": 4,
+     "sinhogar": 5,
+     "migracion": 3,
+     "desigualdad": 5,
+     "demografia": 3,
+     "social": 3,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I193775966",
+    "nombre": "Yonsei University",
+    "pais": "KR",
+    "tipo": "education",
+    "obras": 34,
+    "temas": {
+     "asequibilidad": 12,
+     "oferta": 4,
+     "financiarizacion": 4,
+     "alquiler": 2,
+     "monetaria": 3,
+     "desigualdad": 2,
+     "transporte": 4
+    }
+   },
+   {
+    "id": "I21250087",
+    "nombre": "Charles University",
+    "pais": "CZ",
+    "tipo": "education",
+    "obras": 34,
+    "temas": {
+     "asequibilidad": 11,
+     "financiarizacion": 12,
+     "alquiler": 2,
+     "renta_corta": 1,
+     "migracion": 3,
+     "monetaria": 7,
+     "credito": 8,
+     "desigualdad": 3,
+     "demografia": 2,
+     "transporte": 3
+    }
+   },
+   {
+    "id": "I74801974",
+    "nombre": "The University of Tokyo",
+    "pais": "JP",
+    "tipo": "education",
+    "obras": 34,
+    "temas": {
+     "oferta": 7,
+     "clima": 4,
+     "migracion": 2,
+     "desigualdad": 5,
+     "segregacion": 2,
+     "transporte": 3
+    }
+   },
+   {
+    "id": "I141596103",
+    "nombre": "University of Lisbon",
+    "pais": "PT",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "asequibilidad": 8,
+     "oferta": 4,
+     "financiarizacion": 8,
+     "informalidad": 1,
+     "renta_corta": 3,
+     "sinhogar": 1,
+     "migracion": 2,
+     "desigualdad": 4,
+     "segregacion": 4,
+     "transporte": 2,
+     "suelo": 1,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I145311948",
+    "nombre": "Johns Hopkins University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "asequibilidad": 11,
+     "financiarizacion": 6,
+     "alquiler": 2,
+     "sinhogar": 2,
+     "demografia": 2,
+     "segregacion": 5,
+     "transporte": 2,
+     "suelo": 1,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I169381384",
+    "nombre": "University of Groningen",
+    "pais": "NL",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "financiarizacion": 6,
+     "alquiler": 3,
+     "migracion": 2,
+     "monetaria": 4,
+     "credito": 4,
+     "desigualdad": 6,
+     "demografia": 1,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I18193975",
+    "nombre": "SGH Warsaw School of Economics",
+    "pais": "PL",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "financiarizacion": 9,
+     "alquiler": 6,
+     "monetaria": 11,
+     "credito": 2,
+     "demografia": 1,
+     "social": 2,
+     "pandemia": 6
+    }
+   },
+   {
+    "id": "I23574469",
+    "nombre": "Krakow University of Economics",
+    "pais": "PL",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "financiarizacion": 6,
+     "alquiler": 5,
+     "renta_corta": 1,
+     "migracion": 2,
+     "monetaria": 2,
+     "transporte": 3,
+     "pandemia": 10
+    }
+   },
+   {
+    "id": "I69737025",
+    "nombre": "Universidad de Chile",
+    "pais": "CL",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "social": 5,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I7882870",
+    "nombre": "University of Glasgow",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "asequibilidad": 9,
+     "oferta": 3,
+     "financiarizacion": 6,
+     "alquiler": 8,
+     "sinhogar": 2,
+     "monetaria": 7,
+     "credito": 4,
+     "desigualdad": 3,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I859038795",
+    "nombre": "Virginia Tech",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 4,
+     "clima": 6,
+     "migracion": 2,
+     "ia": 4,
+     "desigualdad": 3,
+     "segregacion": 2,
+     "transporte": 4
+    }
+   },
+   {
+    "id": "I86987016",
+    "nombre": "KTH Royal Institute of Technology",
+    "pais": "SE",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "financiarizacion": 7,
+     "clima": 4,
+     "alquiler": 6,
+     "monetaria": 3,
+     "demografia": 2,
+     "segregacion": 4
+    }
+   },
+   {
+    "id": "I91136226",
+    "nombre": "University of Sheffield",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 33,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 6,
+     "financiarizacion": 6,
+     "migracion": 4,
+     "credito": 3,
+     "segregacion": 3
+    }
+   },
+   {
+    "id": "I186903577",
+    "nombre": "University of Luxembourg",
+    "pais": "LU",
+    "tipo": "education",
+    "obras": 32,
+    "temas": {
+     "asequibilidad": 9,
+     "financiarizacion": 11,
+     "desigualdad": 17,
+     "demografia": 1,
+     "segregacion": 3,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I201448701",
+    "nombre": "University of Washington",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 32,
+    "temas": {
+     "asequibilidad": 15,
+     "oferta": 7,
+     "financiarizacion": 4,
+     "clima": 2,
+     "alquiler": 4,
+     "renta_corta": 2,
+     "sinhogar": 1,
+     "desigualdad": 2,
+     "demografia": 1,
+     "segregacion": 4,
+     "transporte": 3,
+     "suelo": 1,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I137902535",
+    "nombre": "North Carolina State University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 31,
+    "temas": {
+     "alquiler": 2,
+     "renta_corta": 1,
+     "ia": 7,
+     "desigualdad": 3,
+     "segregacion": 2,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I185763367",
+    "nombre": "Bank of Spain",
+    "pais": "ES",
+    "tipo": "other",
+    "obras": 31,
+    "temas": {
+     "financiarizacion": 7,
+     "alquiler": 2,
+     "monetaria": 5,
+     "credito": 11,
+     "desigualdad": 2,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I19700959",
+    "nombre": "Florida International University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 31,
+    "temas": {
+     "financiarizacion": 7,
+     "clima": 3,
+     "credito": 3,
+     "demografia": 1,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I204778367",
+    "nombre": "Norwegian University of Science and Technology",
+    "pais": "NO",
+    "tipo": "education",
+    "obras": 31,
+    "temas": {
+     "financiarizacion": 9,
+     "clima": 3,
+     "sinhogar": 2,
+     "migracion": 2,
+     "credito": 3,
+     "ia": 3,
+     "desigualdad": 2,
+     "segregacion": 2,
+     "transporte": 2,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I25112270",
+    "nombre": "Universidade Federal de Pernambuco",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 31,
+    "temas": {
+     "alquiler": 5,
+     "renta_corta": 1
+    }
+   },
+   {
+    "id": "I28407311",
+    "nombre": "University of Manchester",
+    "pais": "GB",
+    "tipo": "education",
+    "obras": 31,
+    "temas": {
+     "asequibilidad": 5,
+     "financiarizacion": 8,
+     "clima": 2,
+     "informalidad": 1,
+     "alquiler": 3,
+     "migracion": 2,
+     "monetaria": 3,
+     "credito": 4,
+     "transporte": 4,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I57502794",
+    "nombre": "Federal Reserve Bank of Philadelphia",
+    "pais": "US",
+    "tipo": "other",
+    "obras": 31,
+    "temas": {
+     "oferta": 4,
+     "financiarizacion": 5,
+     "migracion": 2,
+     "monetaria": 6,
+     "credito": 2,
+     "desigualdad": 3,
+     "segregacion": 2
+    }
+   },
+   {
+    "id": "I94625822",
+    "nombre": "Universiti Utara Malaysia",
+    "pais": "MY",
+    "tipo": "education",
+    "obras": 31,
+    "temas": {
+     "asequibilidad": 17,
+     "financiarizacion": 10,
+     "monetaria": 4,
+     "transporte": 4
+    }
+   },
+   {
+    "id": "I158842170",
+    "nombre": "Chongqing University",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 30,
+    "temas": {
+     "financiarizacion": 4,
+     "alquiler": 3,
+     "monetaria": 2,
+     "ia": 3,
+     "demografia": 1,
+     "transporte": 4,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I204250578",
+    "nombre": "University of California, Irvine",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 30,
+    "temas": {
+     "asequibilidad": 12,
+     "oferta": 8,
+     "financiarizacion": 6,
+     "alquiler": 2,
+     "renta_corta": 1,
+     "sinhogar": 1,
+     "migracion": 2,
+     "desigualdad": 3,
+     "transporte": 2,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I4210138650",
+    "nombre": "Universiti Teknologi MARA System",
+    "pais": "MY",
+    "tipo": "education",
+    "obras": 30,
+    "temas": {
+     "asequibilidad": 11,
+     "financiarizacion": 9,
+     "sinhogar": 1,
+     "monetaria": 6,
+     "demografia": 1,
+     "transporte": 3,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I4575257",
+    "nombre": "Hanyang University",
+    "pais": "KR",
+    "tipo": "education",
+    "obras": 30,
+    "temas": {
+     "oferta": 9,
+     "informalidad": 1
+    }
+   },
+   {
+    "id": "I60053951",
+    "nombre": "Universitat Politècnica de València",
+    "pais": "ES",
+    "tipo": "education",
+    "obras": 30,
+    "temas": {
+     "asequibilidad": 7,
+     "alquiler": 8,
+     "renta_corta": 3,
+     "social": 7
+    }
+   },
+   {
+    "id": "I63525965",
+    "nombre": "Western Sydney University",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 30,
+    "temas": {
+     "asequibilidad": 12,
+     "oferta": 4,
+     "financiarizacion": 4,
+     "clima": 2,
+     "sinhogar": 1,
+     "migracion": 3,
+     "desigualdad": 3,
+     "pandemia": 5
+    }
+   },
+   {
+    "id": "I69552723",
+    "nombre": "University of Pretoria",
+    "pais": "ZA",
+    "tipo": "education",
+    "obras": 30,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 3,
+     "financiarizacion": 8,
+     "clima": 2,
+     "informalidad": 1,
+     "monetaria": 5
+    }
+   },
+   {
+    "id": "I102322142",
+    "nombre": "Rutgers, The State University of New Jersey",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 4,
+     "financiarizacion": 6,
+     "alquiler": 4,
+     "sinhogar": 3,
+     "migracion": 2,
+     "ia": 2,
+     "desigualdad": 4,
+     "demografia": 1,
+     "social": 4,
+     "segregacion": 2,
+     "transporte": 3,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I118347636",
+    "nombre": "Australian National University",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "asequibilidad": 6,
+     "financiarizacion": 6,
+     "clima": 1,
+     "informalidad": 1,
+     "monetaria": 6,
+     "credito": 1,
+     "desigualdad": 5,
+     "demografia": 1,
+     "suelo": 1,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I151746483",
+    "nombre": "University of Waterloo",
+    "pais": "CA",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "asequibilidad": 11,
+     "oferta": 4,
+     "financiarizacion": 11,
+     "informalidad": 2,
+     "alquiler": 5,
+     "monetaria": 3,
+     "ia": 5,
+     "desigualdad": 3,
+     "segregacion": 3,
+     "transporte": 7,
+     "suelo": 2,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I170239107",
+    "nombre": "University of South Australia",
+    "pais": "AU",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "asequibilidad": 12,
+     "oferta": 5,
+     "alquiler": 2,
+     "renta_corta": 2,
+     "sinhogar": 1,
+     "migracion": 3,
+     "ia": 2,
+     "desigualdad": 4,
+     "demografia": 1,
+     "transporte": 3,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I19820366",
+    "nombre": "Chinese Academy of Sciences",
+    "pais": "CN",
+    "tipo": "government",
+    "obras": 29,
+    "temas": {
+     "oferta": 3,
+     "clima": 2,
+     "migracion": 3,
+     "ia": 5,
+     "desigualdad": 3,
+     "segregacion": 4,
+     "transporte": 3
+    }
+   },
+   {
+    "id": "I28046988",
+    "nombre": "Kwame Nkrumah University of Science and Technology",
+    "pais": "GH",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "asequibilidad": 10,
+     "oferta": 6,
+     "financiarizacion": 6,
+     "clima": 2,
+     "informalidad": 2,
+     "alquiler": 5,
+     "demografia": 1
+    }
+   },
+   {
+    "id": "I4405290357",
+    "nombre": "CESifo",
+    "pais": "DE",
+    "tipo": "nonprofit",
+    "obras": 29,
+    "temas": {
+     "oferta": 4,
+     "renta_corta": 1,
+     "monetaria": 3,
+     "desigualdad": 3,
+     "suelo": 2
+    }
+   },
+   {
+    "id": "I46860202",
+    "nombre": "Bank of England",
+    "pais": "GB",
+    "tipo": "other",
+    "obras": 29,
+    "temas": {
+     "financiarizacion": 13,
+     "clima": 2,
+     "monetaria": 15,
+     "credito": 10
+    }
+   },
+   {
+    "id": "I52357470",
+    "nombre": "The Ohio State University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 4,
+     "clima": 2,
+     "sinhogar": 1,
+     "migracion": 2,
+     "demografia": 3,
+     "segregacion": 2
+    }
+   },
+   {
+    "id": "I66946132",
+    "nombre": "University of Maryland, College Park",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "asequibilidad": 6,
+     "oferta": 5,
+     "alquiler": 3,
+     "sinhogar": 2,
+     "segregacion": 5,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I91045830",
+    "nombre": "Texas A&M University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 29,
+    "temas": {
+     "clima": 3,
+     "migracion": 4,
+     "demografia": 2,
+     "segregacion": 4,
+     "transporte": 4
+    }
+   },
+   {
+    "id": "I157773358",
+    "nombre": "Sun Yat-sen University",
+    "pais": "CN",
+    "tipo": "education",
+    "obras": 28,
+    "temas": {
+     "asequibilidad": 5,
+     "financiarizacion": 4,
+     "informalidad": 1,
+     "alquiler": 2,
+     "ia": 3,
+     "desigualdad": 4,
+     "demografia": 1,
+     "social": 2,
+     "segregacion": 3,
+     "transporte": 6,
+     "pandemia": 3
+    }
+   },
+   {
+    "id": "I181565077",
+    "nombre": "Georgia State University",
+    "pais": "US",
+    "tipo": "education",
+    "obras": 28,
+    "temas": {
+     "asequibilidad": 5,
+     "oferta": 4,
+     "clima": 7,
+     "renta_corta": 1,
+     "sinhogar": 1,
+     "migracion": 2,
+     "segregacion": 2,
+     "suelo": 1
+    }
+   },
+   {
+    "id": "I162148367",
+    "nombre": "Pontificia Universidad Católica de Chile",
+    "pais": "CL",
+    "tipo": "education",
+    "obras": 24,
+    "temas": {
+     "asequibilidad": 7,
+     "oferta": 3,
+     "informalidad": 2,
+     "desigualdad": 4,
+     "social": 3,
+     "transporte": 3,
+     "suelo": 3
+    }
+   },
+   {
+    "id": "I18167132",
+    "nombre": "Universidade Presbiteriana Mackenzie",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 21,
+    "temas": {
+     "renta_corta": 1,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I65285256",
+    "nombre": "Pontificia Universidad Católica del Perú",
+    "pais": "PE",
+    "tipo": "education",
+    "obras": 21,
+    "temas": {
+     "social": 2
+    }
+   },
+   {
+    "id": "I122140584",
+    "nombre": "Universidade Federal do Rio de Janeiro",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 20,
+    "temas": {
+     "clima": 2,
+     "informalidad": 2,
+     "social": 2,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I161127581",
+    "nombre": "Universidade Federal Fluminense",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 18,
+    "temas": {
+     "renta_corta": 2
+    }
+   },
+   {
+    "id": "I232641801",
+    "nombre": "Universidad Torcuato Di Tella",
+    "pais": "AR",
+    "tipo": "education",
+    "obras": 18,
+    "temas": {
+     "oferta": 3,
+     "informalidad": 2,
+     "alquiler": 3,
+     "renta_corta": 1,
+     "pandemia": 4
+    }
+   },
+   {
+    "id": "I24354313",
+    "nombre": "Universidad de Buenos Aires",
+    "pais": "AR",
+    "tipo": "education",
+    "obras": 18,
+    "temas": {}
+   },
+   {
+    "id": "I879563668",
+    "nombre": "Universidade Estadual Paulista (Unesp)",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 18,
+    "temas": {}
+   },
+   {
+    "id": "I130442723",
+    "nombre": "Universidade Federal do Rio Grande do Sul",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 17,
+    "temas": {}
+   },
+   {
+    "id": "I110200422",
+    "nombre": "Universidade Federal de Minas Gerais",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 16,
+    "temas": {
+     "informalidad": 2,
+     "sinhogar": 1,
+     "suelo": 1,
+     "pandemia": 2
+    }
+   },
+   {
+    "id": "I162096671",
+    "nombre": "Universidad de Los Andes",
+    "pais": "CO",
+    "tipo": "education",
+    "obras": 15,
+    "temas": {
+     "alquiler": 2,
+     "segregacion": 2
+    }
+   },
+   {
+    "id": "I4104125",
+    "nombre": "Universidade Federal de Santa Catarina",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 15,
+    "temas": {
+     "suelo": 1
+    }
+   },
+   {
+    "id": "I874386039",
+    "nombre": "Universidad Nacional de La Plata",
+    "pais": "AR",
+    "tipo": "education",
+    "obras": 15,
+    "temas": {}
+   },
+   {
+    "id": "I126158947",
+    "nombre": "Universidade Federal da Bahia",
+    "pais": "BR",
+    "tipo": "education",
+    "obras": 14,
+    "temas": {
+     "alquiler": 2,
+     "renta_corta": 1,
+     "ia": 3,
+     "suelo": 1
+    }
+   }
+  ],
+  "aristas": [
+   [
+    "I102322142",
+    "I135310074",
+    3
+   ],
+   [
+    "I111088046",
+    "I1321305853",
+    6
+   ],
+   [
+    "I111088046",
+    "I135310074",
+    2
+   ],
+   [
+    "I111088046",
+    "I136199984",
+    4
+   ],
+   [
+    "I111088046",
+    "I145311948",
+    2
+   ],
+   [
+    "I111088046",
+    "I205783295",
+    2
+   ],
+   [
+    "I111088046",
+    "I63966007",
+    2
+   ],
+   [
+    "I111088046",
+    "I78577930",
+    2
+   ],
+   [
+    "I111088046",
+    "I79576946",
+    2
+   ],
+   [
+    "I111088046",
+    "I95457486",
+    4
+   ],
+   [
+    "I111088046",
+    "I97018004",
+    2
+   ],
+   [
+    "I114017466",
+    "I129604602",
+    5
+   ],
+   [
+    "I114017466",
+    "I31746571",
+    14
+   ],
+   [
+    "I114017466",
+    "I57093077",
+    3
+   ],
+   [
+    "I114017466",
+    "I63525965",
+    3
+   ],
+   [
+    "I116953780",
+    "I136199984",
+    2
+   ],
+   [
+    "I116953780",
+    "I14243506",
+    2
+   ],
+   [
+    "I116953780",
+    "I168719708",
+    2
+   ],
+   [
+    "I116953780",
+    "I181679659",
+    3
+   ],
+   [
+    "I116953780",
+    "I45129253",
+    4
+   ],
+   [
+    "I116953780",
+    "I86519309",
+    2
+   ],
+   [
+    "I116953780",
+    "I889458895",
+    3
+   ],
+   [
+    "I1174212",
+    "I1321305853",
+    8
+   ],
+   [
+    "I1174212",
+    "I137902535",
+    3
+   ],
+   [
+    "I1174212",
+    "I181679659",
+    2
+   ],
+   [
+    "I1174212",
+    "I232641801",
+    2
+   ],
+   [
+    "I1174212",
+    "I28407311",
+    4
+   ],
+   [
+    "I1174212",
+    "I32971472",
+    2
+   ],
+   [
+    "I1174212",
+    "I57206974",
+    2
+   ],
+   [
+    "I1174212",
+    "I78577930",
+    2
+   ],
+   [
+    "I1174212",
+    "I86519309",
+    3
+   ],
+   [
+    "I1174212",
+    "I889458895",
+    5
+   ],
+   [
+    "I1174212",
+    "I99065089",
+    2
+   ],
+   [
+    "I118347636",
+    "I129604602",
+    8
+   ],
+   [
+    "I118347636",
+    "I1321305853",
+    2
+   ],
+   [
+    "I118347636",
+    "I165143802",
+    4
+   ],
+   [
+    "I118347636",
+    "I165779595",
+    4
+   ],
+   [
+    "I118347636",
+    "I2802905149",
+    2
+   ],
+   [
+    "I118347636",
+    "I56590836",
+    2
+   ],
+   [
+    "I118347636",
+    "I57206974",
+    2
+   ],
+   [
+    "I12379730",
+    "I140172145",
+    2
+   ],
+   [
+    "I12379730",
+    "I23574469",
+    8
+   ],
+   [
+    "I1294671590",
+    "I40120149",
+    2
+   ],
+   [
+    "I129604602",
+    "I154130895",
+    2
+   ],
+   [
+    "I129604602",
+    "I165143802",
+    5
+   ],
+   [
+    "I129604602",
+    "I165779595",
+    12
+   ],
+   [
+    "I129604602",
+    "I170239107",
+    2
+   ],
+   [
+    "I129604602",
+    "I177725633",
+    3
+   ],
+   [
+    "I129604602",
+    "I2802905149",
+    2
+   ],
+   [
+    "I129604602",
+    "I31746571",
+    12
+   ],
+   [
+    "I129604602",
+    "I45129253",
+    2
+   ],
+   [
+    "I129604602",
+    "I57206974",
+    3
+   ],
+   [
+    "I129604602",
+    "I63525965",
+    4
+   ],
+   [
+    "I129604602",
+    "I7882870",
+    2
+   ],
+   [
+    "I129604602",
+    "I82951845",
+    4
+   ],
+   [
+    "I1310145890",
+    "I1321305853",
+    4
+   ],
+   [
+    "I1310145890",
+    "I153515283",
+    5
+   ],
+   [
+    "I1310145890",
+    "I2802905149",
+    6
+   ],
+   [
+    "I1310145890",
+    "I4210140326",
+    8
+   ],
+   [
+    "I1310145890",
+    "I52357470",
+    2
+   ],
+   [
+    "I1321305853",
+    "I135310074",
+    4
+   ],
+   [
+    "I1321305853",
+    "I136199984",
+    11
+   ],
+   [
+    "I1321305853",
+    "I140172145",
+    6
+   ],
+   [
+    "I1321305853",
+    "I141945490",
+    2
+   ],
+   [
+    "I1321305853",
+    "I145311948",
+    5
+   ],
+   [
+    "I1321305853",
+    "I157725225",
+    5
+   ],
+   [
+    "I1321305853",
+    "I161318765",
+    4
+   ],
+   [
+    "I1321305853",
+    "I165779595",
+    2
+   ],
+   [
+    "I1321305853",
+    "I165932596",
+    5
+   ],
+   [
+    "I1321305853",
+    "I169381384",
+    2
+   ],
+   [
+    "I1321305853",
+    "I185261750",
+    3
+   ],
+   [
+    "I1321305853",
+    "I197518295",
+    6
+   ],
+   [
+    "I1321305853",
+    "I27837315",
+    3
+   ],
+   [
+    "I1321305853",
+    "I31746571",
+    2
+   ],
+   [
+    "I1321305853",
+    "I32971472",
+    19
+   ],
+   [
+    "I1321305853",
+    "I40347166",
+    11
+   ],
+   [
+    "I1321305853",
+    "I4210140326",
+    24
+   ],
+   [
+    "I1321305853",
+    "I57206974",
+    19
+   ],
+   [
+    "I1321305853",
+    "I57502794",
+    9
+   ],
+   [
+    "I1321305853",
+    "I63966007",
+    5
+   ],
+   [
+    "I1321305853",
+    "I66946132",
+    3
+   ],
+   [
+    "I1321305853",
+    "I78577930",
+    13
+   ],
+   [
+    "I1321305853",
+    "I79576946",
+    15
+   ],
+   [
+    "I1321305853",
+    "I91045830",
+    3
+   ],
+   [
+    "I1321305853",
+    "I95457486",
+    9
+   ],
+   [
+    "I1321305853",
+    "I97018004",
+    10
+   ],
+   [
+    "I135310074",
+    "I157725225",
+    2
+   ],
+   [
+    "I135310074",
+    "I165932596",
+    3
+   ],
+   [
+    "I135310074",
+    "I185261750",
+    3
+   ],
+   [
+    "I135310074",
+    "I205783295",
+    2
+   ],
+   [
+    "I135310074",
+    "I4210140326",
+    2
+   ],
+   [
+    "I135310074",
+    "I63966007",
+    3
+   ],
+   [
+    "I135310074",
+    "I79576946",
+    2
+   ],
+   [
+    "I136199984",
+    "I241749",
+    2
+   ],
+   [
+    "I136199984",
+    "I37461747",
+    2
+   ],
+   [
+    "I136199984",
+    "I40120149",
+    4
+   ],
+   [
+    "I136199984",
+    "I4210140326",
+    2
+   ],
+   [
+    "I136199984",
+    "I79576946",
+    5
+   ],
+   [
+    "I136199984",
+    "I909854389",
+    2
+   ],
+   [
+    "I136199984",
+    "I95457486",
+    5
+   ],
+   [
+    "I136199984",
+    "I97018004",
+    2
+   ],
+   [
+    "I137867983",
+    "I165932596",
+    2
+   ],
+   [
+    "I137867983",
+    "I63966007",
+    3
+   ],
+   [
+    "I137867983",
+    "I78988378",
+    4
+   ],
+   [
+    "I137867983",
+    "I99065089",
+    5
+   ],
+   [
+    "I137902535",
+    "I99065089",
+    2
+   ],
+   [
+    "I139264467",
+    "I889458895",
+    3
+   ],
+   [
+    "I139322472",
+    "I82724352",
+    2
+   ],
+   [
+    "I140172145",
+    "I57206974",
+    3
+   ],
+   [
+    "I140172145",
+    "I859038795",
+    2
+   ],
+   [
+    "I140172145",
+    "I887064364",
+    2
+   ],
+   [
+    "I140172145",
+    "I909854389",
+    2
+   ],
+   [
+    "I141945490",
+    "I151746483",
+    2
+   ],
+   [
+    "I141945490",
+    "I181679659",
+    2
+   ],
+   [
+    "I141945490",
+    "I78577930",
+    2
+   ],
+   [
+    "I141945490",
+    "I79576946",
+    2
+   ],
+   [
+    "I14243506",
+    "I165932596",
+    2
+   ],
+   [
+    "I14243506",
+    "I168719708",
+    5
+   ],
+   [
+    "I14243506",
+    "I74801974",
+    2
+   ],
+   [
+    "I14243506",
+    "I76130692",
+    5
+   ],
+   [
+    "I14243506",
+    "I82951845",
+    2
+   ],
+   [
+    "I14243506",
+    "I889458895",
+    4
+   ],
+   [
+    "I14243506",
+    "I98358874",
+    2
+   ],
+   [
+    "I14243506",
+    "I99065089",
+    4
+   ],
+   [
+    "I145311948",
+    "I161318765",
+    2
+   ],
+   [
+    "I145311948",
+    "I165932596",
+    2
+   ],
+   [
+    "I145311948",
+    "I169381384",
+    2
+   ],
+   [
+    "I145311948",
+    "I4210140326",
+    2
+   ],
+   [
+    "I145311948",
+    "I57502794",
+    2
+   ],
+   [
+    "I145311948",
+    "I79576946",
+    3
+   ],
+   [
+    "I151201029",
+    "I185763367",
+    3
+   ],
+   [
+    "I151201029",
+    "I24354313",
+    11
+   ],
+   [
+    "I151201029",
+    "I874386039",
+    12
+   ],
+   [
+    "I151746483",
+    "I185261750",
+    2
+   ],
+   [
+    "I153515283",
+    "I2802905149",
+    5
+   ],
+   [
+    "I153515283",
+    "I4210140326",
+    6
+   ],
+   [
+    "I154130895",
+    "I181679659",
+    2
+   ],
+   [
+    "I154130895",
+    "I32971472",
+    9
+   ],
+   [
+    "I154130895",
+    "I78988378",
+    3
+   ],
+   [
+    "I154130895",
+    "I889458895",
+    5
+   ],
+   [
+    "I154130895",
+    "I99065089",
+    4
+   ],
+   [
+    "I157725225",
+    "I204250578",
+    3
+   ],
+   [
+    "I157725225",
+    "I79576946",
+    2
+   ],
+   [
+    "I157773358",
+    "I889458895",
+    5
+   ],
+   [
+    "I161318765",
+    "I181565077",
+    2
+   ],
+   [
+    "I161318765",
+    "I241749",
+    2
+   ],
+   [
+    "I161318765",
+    "I79576946",
+    3
+   ],
+   [
+    "I161318765",
+    "I82951845",
+    2
+   ],
+   [
+    "I161318765",
+    "I95457486",
+    4
+   ],
+   [
+    "I165143802",
+    "I165779595",
+    3
+   ],
+   [
+    "I165143802",
+    "I177725633",
+    3
+   ],
+   [
+    "I165143802",
+    "I56590836",
+    4
+   ],
+   [
+    "I165143802",
+    "I57206974",
+    2
+   ],
+   [
+    "I165143802",
+    "I74801974",
+    2
+   ],
+   [
+    "I165779595",
+    "I170239107",
+    2
+   ],
+   [
+    "I165779595",
+    "I241749",
+    2
+   ],
+   [
+    "I165779595",
+    "I31746571",
+    2
+   ],
+   [
+    "I165779595",
+    "I56590836",
+    4
+   ],
+   [
+    "I165779595",
+    "I57093077",
+    3
+   ],
+   [
+    "I165779595",
+    "I57206974",
+    2
+   ],
+   [
+    "I165779595",
+    "I63525965",
+    2
+   ],
+   [
+    "I165779595",
+    "I82951845",
+    10
+   ],
+   [
+    "I165779595",
+    "I887064364",
+    5
+   ],
+   [
+    "I165932596",
+    "I177725633",
+    4
+   ],
+   [
+    "I165932596",
+    "I4210140326",
+    6
+   ],
+   [
+    "I165932596",
+    "I46860202",
+    2
+   ],
+   [
+    "I165932596",
+    "I56590836",
+    3
+   ],
+   [
+    "I165932596",
+    "I78988378",
+    4
+   ],
+   [
+    "I165932596",
+    "I79576946",
+    2
+   ],
+   [
+    "I165932596",
+    "I889458895",
+    2
+   ],
+   [
+    "I165932596",
+    "I909854389",
+    3
+   ],
+   [
+    "I165932596",
+    "I99065089",
+    2
+   ],
+   [
+    "I168719708",
+    "I20231570",
+    4
+   ],
+   [
+    "I168719708",
+    "I31746571",
+    3
+   ],
+   [
+    "I168719708",
+    "I76130692",
+    3
+   ],
+   [
+    "I168719708",
+    "I7882870",
+    2
+   ],
+   [
+    "I168719708",
+    "I78988378",
+    3
+   ],
+   [
+    "I168719708",
+    "I889458895",
+    4
+   ],
+   [
+    "I169381384",
+    "I865915315",
+    2
+   ],
+   [
+    "I170239107",
+    "I31746571",
+    4
+   ],
+   [
+    "I170239107",
+    "I57093077",
+    2
+   ],
+   [
+    "I170239107",
+    "I82951845",
+    2
+   ],
+   [
+    "I177725633",
+    "I56590836",
+    2
+   ],
+   [
+    "I177725633",
+    "I78988378",
+    4
+   ],
+   [
+    "I177725633",
+    "I889458895",
+    5
+   ],
+   [
+    "I17974374",
+    "I18167132",
+    2
+   ],
+   [
+    "I17974374",
+    "I25112270",
+    2
+   ],
+   [
+    "I181679659",
+    "I19700959",
+    2
+   ],
+   [
+    "I181679659",
+    "I27837315",
+    3
+   ],
+   [
+    "I181679659",
+    "I45129253",
+    4
+   ],
+   [
+    "I181679659",
+    "I889458895",
+    5
+   ],
+   [
+    "I181679659",
+    "I99065089",
+    3
+   ],
+   [
+    "I185261750",
+    "I4210140326",
+    4
+   ],
+   [
+    "I185261750",
+    "I530967",
+    8
+   ],
+   [
+    "I185261750",
+    "I78577930",
+    3
+   ],
+   [
+    "I185261750",
+    "I79576946",
+    2
+   ],
+   [
+    "I185261750",
+    "I95457486",
+    5
+   ],
+   [
+    "I185763367",
+    "I40120149",
+    6
+   ],
+   [
+    "I185763367",
+    "I4210140326",
+    2
+   ],
+   [
+    "I185763367",
+    "I46860202",
+    4
+   ],
+   [
+    "I185763367",
+    "I874386039",
+    3
+   ],
+   [
+    "I186903577",
+    "I241749",
+    3
+   ],
+   [
+    "I186903577",
+    "I909854389",
+    2
+   ],
+   [
+    "I193775966",
+    "I56590836",
+    2
+   ],
+   [
+    "I197518295",
+    "I32971472",
+    4
+   ],
+   [
+    "I197518295",
+    "I4210140326",
+    10
+   ],
+   [
+    "I197518295",
+    "I4405290357",
+    11
+   ],
+   [
+    "I197518295",
+    "I45129253",
+    4
+   ],
+   [
+    "I197518295",
+    "I57206974",
+    2
+   ],
+   [
+    "I197518295",
+    "I57502794",
+    4
+   ],
+   [
+    "I197518295",
+    "I909854389",
+    3
+   ],
+   [
+    "I197518295",
+    "I95457486",
+    2
+   ],
+   [
+    "I19820366",
+    "I37461747",
+    3
+   ],
+   [
+    "I19820366",
+    "I69552723",
+    2
+   ],
+   [
+    "I201448701",
+    "I205783295",
+    3
+   ],
+   [
+    "I201448701",
+    "I79576946",
+    4
+   ],
+   [
+    "I201448701",
+    "I95457486",
+    3
+   ],
+   [
+    "I20231570",
+    "I241749",
+    3
+   ],
+   [
+    "I20231570",
+    "I37461747",
+    4
+   ],
+   [
+    "I20231570",
+    "I57502794",
+    2
+   ],
+   [
+    "I20231570",
+    "I63966007",
+    2
+   ],
+   [
+    "I20231570",
+    "I76130692",
+    2
+   ],
+   [
+    "I20231570",
+    "I78577930",
+    2
+   ],
+   [
+    "I20231570",
+    "I78988378",
+    3
+   ],
+   [
+    "I20231570",
+    "I889458895",
+    6
+   ],
+   [
+    "I20231570",
+    "I99065089",
+    4
+   ],
+   [
+    "I204250578",
+    "I95457486",
+    2
+   ],
+   [
+    "I205783295",
+    "I74801974",
+    2
+   ],
+   [
+    "I205783295",
+    "I78577930",
+    2
+   ],
+   [
+    "I205783295",
+    "I859038795",
+    2
+   ],
+   [
+    "I205783295",
+    "I95457486",
+    2
+   ],
+   [
+    "I232641801",
+    "I889458895",
+    2
+   ],
+   [
+    "I241749",
+    "I4210140326",
+    2
+   ],
+   [
+    "I241749",
+    "I45129253",
+    3
+   ],
+   [
+    "I241749",
+    "I78988378",
+    3
+   ],
+   [
+    "I241749",
+    "I82951845",
+    3
+   ],
+   [
+    "I241749",
+    "I889458895",
+    2
+   ],
+   [
+    "I241749",
+    "I909854389",
+    2
+   ],
+   [
+    "I241749",
+    "I99065089",
+    2
+   ],
+   [
+    "I27837315",
+    "I40120149",
+    2
+   ],
+   [
+    "I2802905149",
+    "I32971472",
+    2
+   ],
+   [
+    "I2802905149",
+    "I4210140326",
+    5
+   ],
+   [
+    "I2802905149",
+    "I79576946",
+    2
+   ],
+   [
+    "I28407311",
+    "I889458895",
+    3
+   ],
+   [
+    "I31746571",
+    "I57093077",
+    4
+   ],
+   [
+    "I31746571",
+    "I63525965",
+    3
+   ],
+   [
+    "I31746571",
+    "I82951845",
+    3
+   ],
+   [
+    "I32971472",
+    "I40347166",
+    4
+   ],
+   [
+    "I32971472",
+    "I4210140326",
+    10
+   ],
+   [
+    "I32971472",
+    "I57206974",
+    7
+   ],
+   [
+    "I32971472",
+    "I57502794",
+    6
+   ],
+   [
+    "I32971472",
+    "I79576946",
+    2
+   ],
+   [
+    "I37461747",
+    "I889458895",
+    5
+   ],
+   [
+    "I40120149",
+    "I4210140326",
+    4
+   ],
+   [
+    "I40120149",
+    "I45129253",
+    5
+   ],
+   [
+    "I40120149",
+    "I46860202",
+    6
+   ],
+   [
+    "I40120149",
+    "I909854389",
+    3
+   ],
+   [
+    "I40347166",
+    "I4210140326",
+    3
+   ],
+   [
+    "I40347166",
+    "I57206974",
+    6
+   ],
+   [
+    "I40347166",
+    "I95457486",
+    2
+   ],
+   [
+    "I40347166",
+    "I97018004",
+    2
+   ],
+   [
+    "I4210138650",
+    "I4576418",
+    2
+   ],
+   [
+    "I4210138650",
+    "I82724352",
+    30
+   ],
+   [
+    "I4210138650",
+    "I94625822",
+    2
+   ],
+   [
+    "I4210140326",
+    "I4405290357",
+    3
+   ],
+   [
+    "I4210140326",
+    "I45129253",
+    2
+   ],
+   [
+    "I4210140326",
+    "I46860202",
+    6
+   ],
+   [
+    "I4210140326",
+    "I57206974",
+    7
+   ],
+   [
+    "I4210140326",
+    "I57502794",
+    5
+   ],
+   [
+    "I4210140326",
+    "I78577930",
+    4
+   ],
+   [
+    "I4210140326",
+    "I79576946",
+    2
+   ],
+   [
+    "I4210140326",
+    "I865915315",
+    2
+   ],
+   [
+    "I4210140326",
+    "I909854389",
+    6
+   ],
+   [
+    "I4210140326",
+    "I95457486",
+    4
+   ],
+   [
+    "I4210140326",
+    "I97018004",
+    4
+   ],
+   [
+    "I4405290357",
+    "I45129253",
+    3
+   ],
+   [
+    "I4405290357",
+    "I909854389",
+    2
+   ],
+   [
+    "I45129253",
+    "I46860202",
+    3
+   ],
+   [
+    "I45129253",
+    "I889458895",
+    2
+   ],
+   [
+    "I45129253",
+    "I909854389",
+    6
+   ],
+   [
+    "I45129253",
+    "I91136226",
+    2
+   ],
+   [
+    "I4576418",
+    "I82724352",
+    6
+   ],
+   [
+    "I46860202",
+    "I909854389",
+    4
+   ],
+   [
+    "I52357470",
+    "I66946132",
+    2
+   ],
+   [
+    "I56590836",
+    "I82951845",
+    9
+   ],
+   [
+    "I57093077",
+    "I63525965",
+    3
+   ],
+   [
+    "I57093077",
+    "I82951845",
+    5
+   ],
+   [
+    "I57206974",
+    "I66946132",
+    3
+   ],
+   [
+    "I57206974",
+    "I78577930",
+    2
+   ],
+   [
+    "I57206974",
+    "I79576946",
+    4
+   ],
+   [
+    "I57206974",
+    "I95457486",
+    2
+   ],
+   [
+    "I57206974",
+    "I97018004",
+    6
+   ],
+   [
+    "I57502794",
+    "I79576946",
+    6
+   ],
+   [
+    "I63525965",
+    "I82951845",
+    2
+   ],
+   [
+    "I63966007",
+    "I78577930",
+    2
+   ],
+   [
+    "I63966007",
+    "I889458895",
+    2
+   ],
+   [
+    "I63966007",
+    "I97018004",
+    2
+   ],
+   [
+    "I63966007",
+    "I99065089",
+    5
+   ],
+   [
+    "I66946132",
+    "I91045830",
+    2
+   ],
+   [
+    "I71052956",
+    "I86519309",
+    3
+   ],
+   [
+    "I71052956",
+    "I909854389",
+    2
+   ],
+   [
+    "I76130692",
+    "I889458895",
+    2
+   ],
+   [
+    "I78577930",
+    "I95457486",
+    2
+   ],
+   [
+    "I78577930",
+    "I97018004",
+    5
+   ],
+   [
+    "I78988378",
+    "I99065089",
+    6
+   ],
+   [
+    "I79576946",
+    "I865915315",
+    2
+   ],
+   [
+    "I79576946",
+    "I95457486",
+    2
+   ],
+   [
+    "I82724352",
+    "I94625822",
+    5
+   ],
+   [
+    "I82951845",
+    "I86987016",
+    2
+   ],
+   [
+    "I865915315",
+    "I887064364",
+    3
+   ],
+   [
+    "I86987016",
+    "I99065089",
+    2
+   ],
+   [
+    "I887064364",
+    "I99464096",
+    2
+   ],
+   [
+    "I909854389",
+    "I91136226",
+    2
+   ],
+   [
+    "I95457486",
+    "I97018004",
+    4
+   ]
+  ],
+  "ventana_red": [
+   2021,
+   2025
+  ]
+ },
+ "discursos": {
+  "periodos": [
+   [
+    2005,
+    2009
+   ],
+   [
+    2010,
+    2014
+   ],
+   [
+    2015,
+    2019
+   ],
+   [
+    2020,
+    2022
+   ],
+   [
+    2023,
+    2026
+   ]
+  ],
+  "discursos": [
+   3871,
+   4752,
+   4733,
+   2144,
+   2811
+  ],
+  "con_vivienda": [
+   612,
+   628,
+   432,
+   161,
+   201
+  ],
+  "marcos": {
+   "estabilidad": [
+    54.4,
+    64.2,
+    74.3,
+    70.2,
+    59.7
+   ],
+   "tasas": [
+    79.2,
+    78.8,
+    81.5,
+    82.0,
+    85.1
+   ],
+   "deuda": [
+    48.4,
+    54.1,
+    57.2,
+    48.4,
+    38.8
+   ],
+   "oferta": [
+    38.1,
+    43.8,
+    39.4,
+    42.2,
+    38.8
+   ],
+   "alquiler": [
+    15.5,
+    17.0,
+    26.9,
+    33.5,
+    38.8
+   ],
+   "asequibilidad": [
+    14.4,
+    19.4,
+    21.1,
+    33.5,
+    19.4
+   ],
+   "migracion": [
+    11.4,
+    13.4,
+    19.4,
+    18.6,
+    29.9
+   ],
+   "clima": [
+    12.6,
+    10.5,
+    14.1,
+    36.0,
+    24.4
+   ],
+   "desigualdad": [
+    2.0,
+    4.5,
+    12.7,
+    16.1,
+    13.4
+   ],
+   "digital": [
+    0.0,
+    0.6,
+    12.3,
+    21.7,
+    29.4
+   ]
+  },
+  "ultima_fecha": "2026-09-28"
+ }
+}
