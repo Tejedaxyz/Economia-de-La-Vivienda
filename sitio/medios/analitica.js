@@ -2,7 +2,7 @@
  *
  * Qué cuenta: visitas por página, país, dispositivo y sitio de origen, más eventos agregados del
  * examen de posicionamiento y de la práctica (nivel de entrada, avance, preguntas falladas) y las
- * descargas del libro. Qué NO cuenta: nombres, correos, respuestas individuales ni identificadores.
+ * descargas del libro y clics en enlaces marcados con data-evento (p. ej. el resumen en audio). Qué NO cuenta: nombres, correos, respuestas individuales ni identificadores.
  * Sin cookies. Respeta «Do Not Track» y Global Privacy Control. Ver README, «Métricas y privacidad».
  *
  * Para activarlo basta con poner el código de la cuenta de GoatCounter en CODIGO
@@ -40,6 +40,7 @@
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if (!a) return;
+    if (a.dataset && a.dataset.evento) { window.vivEvento(a.dataset.evento); return; }
     var h = a.getAttribute('href') || '';
     var archivo = h.split('#')[0].split('?')[0].split('/').pop();
     if (/\.pdf$/i.test(archivo)) window.vivEvento('descarga/' + archivo, a.textContent.trim().slice(0, 80));
