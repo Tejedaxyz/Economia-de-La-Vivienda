@@ -70,5 +70,5 @@ def test_paginas_al_dia_y_enlazadas():
 def test_publicacion_semanal():
     wf = (RAIZ / ".github/workflows/pages.yml").read_text(encoding="utf-8")
     assert "schedule:" in wf and "python datos/pulso/actualizar.py ||" in wf
-    assert wf.index("python sitio/construir_pulso.py") < wf.index("sitio/pulso.html _site/") < wf.index("inyectar_analitica.py")
-    assert "en/pulso.html _site/en/" in wf
+    assert wf.index("python sitio/construir_pulso.py") < wf.index("sitio/pulso.html sitio/grafo.html _site/") < wf.index("inyectar_analitica.py")
+    assert "en/pulso.html en/grafo.html _site/en/" in wf
