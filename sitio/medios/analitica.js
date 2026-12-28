@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  var CODIGO = '';
+  var CODIGO = 'vivienda';
 
   var cola = [];
   var lang = (document.documentElement.lang || 'es').slice(0, 2);
