@@ -103,6 +103,7 @@ const D={"items":[{"id":"A1-01","u":"A1","o":"A1.1","q":"Buyers in a city start 
 const T={"lang": "en", "title": "Practice · Housing Economics MX·LatAm", "brand": "← Housing&nbsp;MX·LatAm", "other": "../practica.html", "other_lab": "ES", "other_lang": "es", "other_title": "Versión en español", "h1": "Practice with immediate feedback", "lead": "Multiple-choice questions on units A1, A2 and A3. Every wrong answer names the misconception behind it and takes you to the slide where the idea lives. Practicing by recalling, not rereading, is what makes learning stick.", "privacy": "Your progress is stored only in this browser. It is not sent anywhere and does not count toward your grade.", "unit": "Unit", "all": "All", "objective": "Objective", "all_obj": "All objectives", "start": "Start", "review": "Review the ones I missed", "reset": "Clear my progress", "q": "Question", "of": "of", "next": "Next", "finish": "See summary", "correct": "Correct.", "wrong": "Not quite.", "misconc": "Misconception", "revisit": "Review", "slide": "slide", "annex": "mathematical appendix", "summary": "Summary", "score": "Correct", "by_obj": "By objective", "misconc_seen": "Misconceptions that came up", "none_err": "None. Move on to the next unit or review in a different order.", "again": "Another round", "empty": "There are no missed questions saved in this browser.", "tutor": "Stuck on an idea? The course's Socratic tutor, in GitHub Copilot, guides you with questions.", "tutor_link": "https://github.com/Tejedaxyz/Economia-de-La-Vivienda/blob/main/TUTOR.md#course-socratic-tutor-github-copilot", "tutor_lab": "How to use the tutor", "keys": "Shortcuts: 1–4 to answer, Enter to continue.", "stats": "questions", "foot": "Practice bank · CC BY 4.0 · generated from <code>evaluacion/<\/code> in the repository.", "progress": "Your progress", "seen": "seen", "mastered": "mastered", "qo": "“", "qc": "”"};
 {
 const $=id=>document.getElementById(id);
+const ev=(n,t)=>{try{window.vivEvento&&window.vivEvento(n,t)}catch(e){}};  // métricas anónimas: sitio/medios/analitica.js
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='vivienda-practica-v1';
 let mem={};try{mem=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){mem={}}
@@ -123,6 +124,7 @@ function start(soloFallas){
  if(soloFallas)pool=pool.filter(i=>mem[i.id]&&mem[i.id].last===0);
  if(!pool.length){$('stage').innerHTML=`<p class="card" style="padding:16px">${esc(T.empty)}</p>`;return}
  ronda=shuffle(pool).map(i=>({...i,ops:shuffle(i.ops)}));k=0;res=[];show();
+ ev((soloFallas?'practica/repaso/':'practica/ronda/')+(unit||'todas'));
 }
 $('go').addEventListener('click',()=>start(false));$('rev').addEventListener('click',()=>start(true));
 $('reset').addEventListener('click',()=>{mem={};save();prog()});
@@ -141,6 +143,7 @@ function show(){
 function answer(j){
  const it=ronda[k];if(res[k]!==undefined)return;
  const o=it.ops[j],ok=o.ok,c=it.ops.find(x=>x.ok);res[k]={ok,e:o.e,it};
+ if(!ok)ev('practica/fallo/'+it.id);
  const m=mem[it.id]||{n:0,b:0};m.n++;if(ok)m.b++;m.last=ok?1:0;mem[it.id]=m;save();prog();
  $('stage').querySelectorAll('.op').forEach((b,i)=>{b.disabled=true;const x=it.ops[i];b.classList.add(x.ok?'ok':(i===j?'no':'dim'))});
  const ref=`<p class="refs">${esc(T.revisit)}: <a href="${it.ref.url}">${esc(T.slide)} ${T.qo}${esc(it.ref.t)}${T.qc} (${it.u})</a>${it.ref.anexo?` · <a href="${it.ref.anexo}">${esc(T.annex)}</a>`:''}</p>`;
@@ -152,7 +155,7 @@ function answer(j){
 }
 function next(){k++;if(k<ronda.length)show();else summary()}
 function summary(){
- const n=res.length,b=res.filter(r=>r.ok).length;
+ const n=res.length,b=res.filter(r=>r.ok).length;ev('practica/fin/'+(unit||'todas'));
  const byO={};res.forEach(r=>{const x=byO[r.it.o]||(byO[r.it.o]=[0,0]);x[1]++;if(r.ok)x[0]++});
  const errs={};res.filter(r=>!r.ok).forEach(r=>{(errs[r.e]||(errs[r.e]=[])).push(r.it)});
  $('stage').innerHTML=`<section class="sum"><h2>${esc(T.summary)}</h2>
