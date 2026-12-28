@@ -126,8 +126,11 @@ def test_resumen_en_audio_bilingue():
         assert 'id="audio"' in html and h in html, f
         assert 'href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener"' in html, f
         assert 'href="https://notebooklm.link.google/FL38DI6ivVWH" target="_blank" rel="noopener"' in html, f
-        assert 'id="audiop"' in html and 'medios/resumen-audio.m4a"' in html, f
+        assert 'medios/resumen-audio.m4a"' in html and 'medios/audio-overview-en.m4a"' in html, f
+        assert html.count('<audio id="audiop') == 2 and 'data-for="audiop"' in html, f
         assert html.index('id="audio"') < html.index('id="programa"'), f
     assert "a.dataset.evento" in JS
     audio = RAIZ / "sitio/medios/resumen-audio.m4a"
     assert audio.exists() and audio.stat().st_size < 3_800_000
+    en = RAIZ / "sitio/medios/audio-overview-en.m4a"
+    assert en.exists() and en.stat().st_size < 3_800_000
