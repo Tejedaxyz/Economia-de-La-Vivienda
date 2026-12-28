@@ -95,6 +95,10 @@ Los laboratorios 0, A1 y A3 traen celdas «Comprueba tu comprensión» (`viviend
 
 [«Pulso de la disciplina»](https://tejedaxyz.github.io/Economia-de-La-Vivienda/pulso.html) muestra con datos abiertos qué tan relevante es el enfoque del curso fuera del aula: producción científica por año, región y método (OpenAlex), índices oficiales de precios de vivienda y sus métodos declarados (BIS), e interés de búsqueda (foto fija de Google Trends, con sus cambios de medición señalados). El flujo de Pages lo renueva cada lunes con `datos/pulso/actualizar.py`; `sitio/construir_pulso.py` genera las páginas en español e inglés y cada gráfica trae su ficha de medición.
 
+## Grafo de la narrativa
+
+[«Grafo de la narrativa»](https://tejedaxyz.github.io/Economia-de-La-Vivienda/grafo.html) muestra hacia dónde va la conversación mundial sobre vivienda y quién la mueve: un mapa de 19 narrativas por tamaño y momento, la presencia de América Latina en cada una, la red de coautoría entre las instituciones más activas (con sus puentes) y los marcos con que los bancos centrales hablan de vivienda (discursos del BIS). Separa predicción, juicio y acción: termina en huecos y ventajas regionales ligados a las unidades del curso. Datos: `datos/grafo/actualizar.py` (OpenAlex y BIS, renovados cada lunes); página: `sitio/construir_grafo.py`.
+
 ## Métricas y privacidad
 
 El sitio cuenta su uso de forma anónima con [GoatCounter](https://www.goatcounter.com) (código abierto, sin cookies). El módulo `sitio/medios/analitica.js` se inserta al publicar en todas las páginas: portada, fact sheet, práctica, examen de nivel, diapositivas, anexo y tareas, en los dos idiomas. Se activa al poner el código de la cuenta en `CODIGO`; vacío, no envía nada.
