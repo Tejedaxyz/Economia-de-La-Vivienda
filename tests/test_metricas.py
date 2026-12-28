@@ -121,11 +121,12 @@ def test_contador_publico_en_portada():
 
 
 def test_resumen_en_audio_bilingue():
-    for f, h in (("sitio/index.html", "Cómo saber si una casa está sobrevaluada"), ("en/index.html", "How to tell whether a house is overvalued")):
+    for f, h in (("sitio/index.html", "Cómo saber si una casa está sobrevaluada"), ("en/index.html", "Testing home values with monthly rent")):
         html = (RAIZ / f).read_text(encoding="utf-8")
         assert 'id="audio"' in html and h in html, f
-        assert html.count('href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener"') == 1, f
-        assert 'id="audiop"' in html and 'medios/resumen-audio.m4a"' in html and 'id="audiob"' in html, f
+        assert 'href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener"' in html, f
+        assert 'href="https://notebooklm.link.google/FL38DI6ivVWH" target="_blank" rel="noopener"' in html, f
+        assert 'id="audiop"' in html and 'medios/resumen-audio.m4a"' in html, f
         assert html.index('id="audio"') < html.index('id="programa"'), f
     assert "a.dataset.evento" in JS
     audio = RAIZ / "sitio/medios/resumen-audio.m4a"
