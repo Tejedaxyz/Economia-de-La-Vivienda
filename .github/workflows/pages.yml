@@ -43,12 +43,16 @@ jobs:
         run: |
           python datos/pulso/actualizar.py || echo "::warning::No se pudo actualizar el pulso; se publica la foto del repositorio"
           python sitio/construir_pulso.py
+      - name: Grafo de la narrativa (datos nuevos solo en la corrida semanal o manual; en cada cambio se usa la foto del repositorio)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python datos/grafo/actualizar.py || echo "::warning::No se pudo actualizar el grafo; se publica la foto del repositorio"
+      - run: python sitio/construir_grafo.py
       - name: Armar el sitio (misma estructura que el repositorio; inglés en en/)
         run: |
           mkdir -p _site/diapositivas/_tema
-          cp sitio/index.html sitio/hechos.html sitio/practica.html sitio/nivel.html sitio/pulso.html _site/
+          cp sitio/index.html sitio/hechos.html sitio/practica.html sitio/nivel.html sitio/pulso.html sitio/grafo.html _site/
           cp -r sitio/medios _site/medios
-          mkdir -p _site/en && cp en/index.html en/hechos.html en/practica.html en/nivel.html en/pulso.html _site/en/
+          mkdir -p _site/en && cp en/index.html en/hechos.html en/practica.html en/nivel.html en/pulso.html en/grafo.html _site/en/
           for L in "" "en/"; do
             mkdir -p _site/${L}documentos/tareas
             for u in A1 A2 A3 A4 A5 A6 B1 B2 B3 B4 B5 B6; do
