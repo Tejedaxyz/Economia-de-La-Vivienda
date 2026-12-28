@@ -91,6 +91,16 @@ El **examen de posicionamiento** ([«¿Desde dónde empiezo?»](https://tejedaxy
 
 Los laboratorios 0, A1 y A3 traen celdas «Comprueba tu comprensión» (`vivienda.autoevaluacion.comprobar`): dicen si una respuesta calculada a mano es correcta y, si no, dan una pista, sin revelar el valor.
 
+## Métricas y privacidad
+
+El sitio cuenta su uso de forma anónima con [GoatCounter](https://www.goatcounter.com) (código abierto, sin cookies). El módulo `sitio/medios/analitica.js` se inserta al publicar en todas las páginas: portada, fact sheet, práctica, examen de nivel, diapositivas, anexo y tareas, en los dos idiomas. Se activa al poner el código de la cuenta en `CODIGO`; vacío, no envía nada.
+
+- **Qué se registra:** visitas por página, país, dispositivo y sitio de origen; en el examen de posicionamiento, inicios, avance (preguntas 5, 10, 15 y 20), perfil y objetivo declarados, nivel de entrada y preguntas falladas o respondidas con «No lo sé»; en la práctica, rondas, rondas terminadas y reactivos fallados; descargas del libro y salidas a laboratorios y Codespaces.
+- **Qué no se registra:** nombres, correos, respuestas completas ni identificadores. No se puede reconstruir el recorrido de una persona.
+- **Se respeta** «Do Not Track» y Global Privacy Control: con ellos activos no se envía nada.
+
+El tráfico del repositorio (vistas, clones, sitios de referencia y rutas) se guarda cada lunes en `datos/trafico/` con el flujo `trafico`, porque GitHub solo conserva 14 días. Necesita el secreto `TRAFICO_TOKEN`: un token fine-grained limitado a este repositorio, con permiso *Administration: Read-only*.
+
 ## Curso bilingüe
 
 Todo el material existe en español e inglés: sitio, 12 presentaciones, anexo matemático, 5 tareas, 12 laboratorios y el libro. La versión en inglés vive en `en/` con la misma estructura, y cada página publicada tiene un selector **ES | EN** que lleva a la página equivalente. Las figuras se generan en ambos idiomas (`figuras_curso.py --idioma es|en|ambos`; en código, `vivienda.graficas.estilo("en")`). Los nombres de funciones, variables y campos de la ficha de medición quedan en español en ambas versiones, porque son la interfaz de la paquetería `vivienda`. `tests/test_bilingue.py` comprueba que cada material en español tenga su par en inglés con la misma estructura.

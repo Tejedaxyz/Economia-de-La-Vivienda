@@ -77,6 +77,10 @@ Document-based figures (surveys, bulletins, reports) live in `datos/hechos/` wit
 
 Every lab from A3 to B6 starts in a simulated world (`vivienda.simulaciones`) with known true parameters and checks that the estimator recovers them; `tests/test_modelos.py` verifies this on every change. Then it is repeated with frozen real data. No number from a simulated world describes Mexico or the region. Continuous integration runs all 24 notebooks (Spanish and English) from top to bottom on Linux, Windows and macOS.
 
+## Metrics and privacy
+
+The site counts its use anonymously with [GoatCounter](https://www.goatcounter.com) (open source, no cookies). The `sitio/medios/analitica.js` module is inserted at publish time into every page (home, fact sheet, practice, placement test, slides, annex and assignments) in both languages, and is switched on by setting the account code in `CODIGO`; empty, it sends nothing. It records page views by country, device and referrer; placement-test starts, progress, declared profile and goal, entry level and items missed or answered "I don't know yet"; practice rounds and missed items; book downloads and exits to labs and Codespaces. It does not record names, emails, full answers or identifiers, and it honors "Do Not Track" and Global Privacy Control. Repository traffic is saved weekly in `datos/trafico/` by the `trafico` workflow (GitHub keeps only 14 days); it needs a `TRAFICO_TOKEN` secret, a fine-grained token scoped to this repository with *Administration: Read-only*.
+
 ## AI use
 
 Every submission includes a brief first-person statement of what was asked of an AI assistant and what was checked by hand. See the course site.
