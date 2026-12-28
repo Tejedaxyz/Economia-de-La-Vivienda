@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso de la disciplina · Economía de la Vivienda MX·LatAm</title>
+<link rel="alternate" hreflang="es" href="https://tejedaxyz.github.io/Economia-de-La-Vivienda/pulso.html">
+<link rel="alternate" hreflang="en" href="https://tejedaxyz.github.io/Economia-de-La-Vivienda/en/pulso.html">
+<meta name="description" content="Tres termómetros abiertos de qué tan relevante es el enfoque de este curso fuera del aula: lo que publica la investigación, lo que miden los bancos centrales y oficinas de estadística, y lo que busca la gente. Cada gráfica trae su ficha de medición.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111110,#eeeeea);--mute:light-dark(#55554f,#a9a9a2);--con:light-dark(#d8d8d4,#2c2c2a);--con2:light-dark(#ececea,#232322);--y:#ffe600;--line:light-dark(#111110,#eeeeea);--rule:light-dark(#c4c4bf,#3d3d3a);--g:light-dark(#8a8a84,#7a7a73)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;margin-bottom:12px}
+h3{font-size:17px;font-weight:700;margin-bottom:6px}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+.in{max-width:1240px;margin:0 auto}
+.lead{max-width:76ch;color:var(--mute);font-size:17px;margin:0 0 20px}
+.note{font-size:13.5px;color:var(--mute)}
+.u{display:inline-block;font-size:12px;font-weight:800;border:1.5px solid var(--line);padding:0 5px;margin-left:6px;white-space:nowrap;text-decoration:none}
+.nav{border-bottom:2px solid var(--line);background:var(--bg)}
+.nav .in{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px);max-width:none}
+.brand{font-weight:800;white-space:nowrap;flex-shrink:0;text-decoration:none}
+.links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.links a{text-decoration:none;white-space:nowrap;font-size:15px;padding:8px 0;flex-shrink:0}
+.links a:hover{text-decoration:underline}
+.lang{flex-shrink:0;font-weight:800;border:2px solid var(--line);padding:4px 10px;text-decoration:none;font-size:14px}
+@media(min-width:901px){.nav{position:sticky;top:0;z-index:5}}
+.hero{background:var(--con);border-bottom:2px solid var(--line)}
+.hero h1{font-size:clamp(32px,4.2vw,52px);font-weight:800;max-width:22ch;margin-bottom:16px}
+.hero p{max-width:70ch;font-size:17px;margin:0 0 10px}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin-top:22px}
+.kf div{border-top:2px solid var(--line);padding-top:8px}
+.kf strong{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kf span{font-size:14px;display:block;margin-top:6px}
+.kf .y strong{background:var(--y);color:#111;display:table;padding:0 6px}
+@media(max-width:900px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ch{border:2px solid var(--line);background:var(--bg);padding:14px 14px 8px}
+.ch svg{width:100%;display:block;overflow:visible}
+.ch svg text{fill:var(--mute);font:12px "Hanken Grotesk",system-ui,sans-serif}
+.ch svg .ax{stroke:var(--rule);stroke-width:1}
+.ch svg .ln{fill:none;stroke:var(--ink);stroke-width:2.5}
+.ch svg .br{fill:var(--ink)}
+.ch svg .br2{fill:var(--g)}
+.ch svg .hl{fill:var(--y);stroke:#111;stroke-width:1}
+.ch svg .brk{stroke:var(--mute);stroke-dasharray:3 3}
+.bars{display:grid;gap:7px}
+.r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.r i{display:block;height:15px;background:var(--ink)}
+.r i.g{background:var(--g);height:9px;margin-top:3px}
+.r i.y{background:var(--y);border:1px solid #111}
+.r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.r .bb{display:flex;flex-direction:column}
+@media(max-width:520px){.r{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.6em}}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 10px}
+.leg i{display:inline-block;width:18px;height:10px;background:var(--ink);margin-right:6px;vertical-align:middle}
+.leg i.g{background:var(--g);height:6px}
+.leg i.y{background:var(--y);border:1px solid #111}
+.sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+dl.fi{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px;margin:0}
+dl.fi dt{font-weight:800}
+dl.fi dd{margin:0;font-size:14.5px}
+@media(max-width:620px){dl.fi{grid-template-columns:minmax(0,1fr)}dl.fi dd{margin-bottom:8px}}
+footer{border-top:2px solid var(--line)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in"><a class="brand" href="./">← Vivienda&nbsp;MX·LatAm</a><div class="links"><a href="#investigacion">Investigación</a><a href="#regiones">Regiones</a><a href="#metodos">Métodos</a><a href="#adopcion">Bancos centrales</a><a href="#interes">Interés público</a><a href="#fichas">Fichas</a></div><a href="en/pulso.html" class="lang" title="English version">EN</a></div></nav>
+<header class="band hero"><div class="in">
+<h1>La economía de la vivienda en el mundo: investigación en expansión e índices oficiales en 57 economías</h1>
+<p>Tres termómetros abiertos de qué tan relevante es el enfoque de este curso fuera del aula: lo que publica la investigación, lo que miden los bancos centrales y oficinas de estadística, y lo que busca la gente. Cada gráfica trae su ficha de medición.</p>
+<p class="note">Datos de OpenAlex y del BIS al 2026-12-27; se actualizan cada semana al publicar el sitio. Interés de búsqueda: foto fija de Google Trends al 27 de diciembre de 2026.</p>
+<div class="kf">
+<div><strong>16 266</strong><span>artículos sobre vivienda en 2021–2025; 2.6 veces los de 2005–2009</span></div>
+<div class="y"><strong>6.9%</strong><span>de la producción mundial tiene al menos un autor en América Latina (2021–2025)</span></div>
+<div><strong>57</strong><span>economías publican un índice oficial de precios de vivienda que compila el BIS</span></div>
+<div><strong>48</strong><span>de 60 economías declaran un índice con ajuste de calidad (hedónico, ventas repetidas, SPAR o estratificación)</span></div>
+</div>
+</div></header>
+<section class="band" id="investigacion"><div class="in">
+<h2>La investigación sobre vivienda crece más rápido que la economía en su conjunto</h2><p class="lead">Artículos con términos de vivienda en el título o el resumen (en inglés, español y portugués), por año de publicación. A la derecha, el peso de la vivienda dentro del campo de economía: artículos de vivienda por cada mil artículos de economía, econometría y finanzas.</p>
+<div class="two"><div class="ch"><h3>Artículos por año</h3><svg id="g1" role="img" aria-label="Artículos por año"></svg></div>
+<div class="ch"><h3>Por cada mil artículos de economía</h3><svg id="g2" role="img" aria-label="Por cada mil artículos de economía"></svg></div></div>
+</div></section>
+<section class="band" id="regiones"><div class="in">
+<h2>La conversación es global; América Latina pesa poco y Brasil lidera la región</h2><p class="lead">Participaciones por región y país de las instituciones de los autores, 2021–2025. Un artículo con coautores de dos regiones cuenta en ambas, así que las barras no suman el total de artículos.</p>
+<div class="two"><div class="ch"><h3>Participaciones por región</h3><div class="bars" id="reg"></div></div>
+<div class="ch"><h3>América Latina por país</h3><div class="bars" id="lat"></div></div></div>
+</div></section>
+<section class="band" id="metodos"><div class="in">
+<h2>El aprendizaje automático, los diseños causales y la econometría espacial ganan terreno; los hedónicos siguen siendo la base</h2><p class="lead">Proporción de los artículos de vivienda que mencionan cada método, 2005–2009 frente a 2021–2025. La etiqueta indica la unidad del curso donde se aprende.</p>
+<div class="ch"><h3>% de los artículos de vivienda</h3><div class="leg"><span><i class="g"></i>2005–2009</span><span><i></i>2021–2025</span></div><div class="bars" id="met"></div></div>
+</div></section>
+<section class="band" id="adopcion"><div class="in">
+<h2>Bancos centrales y oficinas de estadística miden precios de vivienda con los métodos del curso</h2><p class="lead">El Banco de Pagos Internacionales (BIS) reúne índices oficiales de precios residenciales. Sus metadatos dicen quién compila cada serie y con qué método; una economía cuenta en un método si al menos una de sus series lo declara.</p>
+<div class="two"><div class="ch"><h3>Economías que declaran cada método</h3><div class="bars" id="bm"></div></div>
+<div class="ch"><h3>Quién compila</h3><div class="bars" id="cmp"></div></div></div>
+<div class="ch" style="margin-top:18px"><h3>Variación anual real del precio de la vivienda, último trimestre disponible (%)</h3><div class="leg"><span><i class="y"></i>América Latina</span></div><svg id="g8" role="img" aria-label="Variación anual real del precio de la vivienda, último trimestre disponible (%)"></svg></div>
+<h3 style="margin-top:24px">América Latina en el BIS</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Economía</th><th>Métodos declarados</th><th>Ajuste de calidad</th><th>Compila</th></tr></thead><tbody><tr><td>Argentina</td><td>No declarado</td><td>—</td><td>Oficina nacional de estadística</td></tr><tr><td>Brasil</td><td>Basado en avalúos, Promedio, mediana u oferta</td><td>Sí</td><td>Banco central, Sector privado</td></tr><tr><td>Chile</td><td>Estratificación o ajuste de mezcla, Promedio, mediana u oferta</td><td>Sí</td><td>Banco central</td></tr><tr><td>Colombia</td><td>Ventas repetidas, Promedio, mediana u oferta</td><td>Sí</td><td>Banco central, Oficina nacional de estadística</td></tr><tr><td>México</td><td>Hedónico, Ventas repetidas</td><td>Sí</td><td>Sector privado</td></tr><tr><td>Perú</td><td>Hedónico, Promedio, mediana u oferta</td><td>Sí</td><td>Banco central</td></tr></tbody></table></div>
+</div></section>
+<section class="band" id="interes"><div class="in">
+<h2>Las búsquedas sobre crisis y asequibilidad de la vivienda suben, aun descontando los cambios de medición</h2><p class="lead">Interés de búsqueda mundial en Google, mensual, 2016–2026. Cada término está en su propia escala de 0 a 100 (100 = su mes de máximo interés), así que se comparan formas, no niveles entre términos. Las líneas punteadas marcan cambios de medición.</p>
+<div class="sm"><div class="ch"><h3>housing crisis</h3><svg data-tr="housing crisis" role="img" aria-label="Google Trends: housing crisis"></svg></div><div class="ch"><h3>housing affordability</h3><svg data-tr="housing affordability" role="img" aria-label="Google Trends: housing affordability"></svg></div><div class="ch"><h3>house prices</h3><svg data-tr="house prices" role="img" aria-label="Google Trends: house prices"></svg></div><div class="ch"><h3>crisis de vivienda</h3><svg data-tr="crisis de vivienda" role="img" aria-label="Google Trends: crisis de vivienda"></svg></div><div class="ch"><h3>precio de la vivienda</h3><svg data-tr="precio de la vivienda" role="img" aria-label="Google Trends: precio de la vivienda"></svg></div></div>
+<p class="note" style="margin-top:12px">Cambios de medición: Google mejoró su recolección en enero de 2022, y en agosto de 2025 los cinco términos saltan a la vez entre 2.5 y 8 veces. Un salto simultáneo en términos y lenguas distintos sugiere un cambio del sistema de medición, no solo de interés: compare dentro de cada tramo.</p>
+</div></section>
+<section class="band" id="fichas"><div class="in">
+<h2>Fichas de medición</h2><dl class="fi"><dt>Investigación</dt><dd>OpenAlex (CC0), API pública. Búsqueda de frase en título o resumen: &quot;house prices&quot; OR &quot;house price&quot; OR &quot;housing market&quot; OR &quot;housing markets&quot; OR &quot;housing affordability&quot; OR &quot;housing demand&quot; OR &quot;housing supply&quot; OR &quot;housing economics&quot; OR &quot;residential property prices&quot; OR &quot;precio de la vivienda&quot; OR &quot;precios de la vivienda&quot; OR &quot;mercado de vivienda&quot; OR &quot;mercado de la vivienda&quot; OR &quot;vivienda asequible&quot; OR &quot;mercado inmobiliario&quot; OR &quot;mercado imobiliário&quot; OR &quot;preço dos imóveis&quot; OR &quot;preços dos imóveis&quot; OR &quot;mercado habitacional&quot;. Campo de economía: OpenAlex field 20 (Economics, Econometrics and Finance), por tema principal. Años completos; el último año puede crecer mientras se indexa. Sesgo: OpenAlex indexa mejor revistas en inglés; los términos en español y portugués lo compensan solo en parte.</dd><dt>Regiones</dt><dd>País de las instituciones de los autores (authorships.institutions.country_code), 2021–2025. Cuenta participaciones, no artículos. Las regiones agrupan países según una clasificación propia del curso; «Otras» reúne países no asignados.</dd><dt>Métodos</dt><dd>Artículos de vivienda que además mencionan cada método en título o resumen. Proporción = artículos con el método / artículos de vivienda del mismo periodo. Una mención no implica que el método sea central en el artículo.</dd><dt>Bancos centrales</dt><dd>BIS, Residential property prices: selected (WS_SPP) y detailed (WS_DPP), archivos masivos. Métodos leídos del campo «Data compilation» de cada serie con reglas de texto públicas en datos/pulso/actualizar.py; 4 economías no traen descripción. «Ajuste de calidad» también cuenta las series marcadas como «pure price». Variación real: serie seleccionada, último trimestre disponible por economía.</dd><dt>Interés público</dt><dd>Google Trends, búsqueda web, todo el mundo, 1 de enero de 2016 a 27 de diciembre de 2026, resolución mensual; consulta individual por término. Trends no publica volúmenes sino un índice muestreado y normalizado; el último mes está incompleto. Foto fija descargada a mano: Trends no tiene una API pública abierta.</dd></dl>
+<p class="note" style="margin-top:16px">Datos y código: datos/pulso/ en el repositorio. Licencias: OpenAlex CC0; BIS con atribución; Google Trends según sus términos. <a href="https://github.com/Tejedaxyz/Economia-de-La-Vivienda/tree/main/datos/pulso">datos/pulso</a> · <a href="./">volver al curso</a></p>
+</div></section>
+<footer class="band"><div class="in note">Pulso de la disciplina · CC BY 4.0 · sitio/construir_pulso.py</div></footer>
+<script>
+const D={"oa":{"serie":[{"anio":2000,"vivienda":373,"vivienda_econ":246,"econ":100839,"latam":12},{"anio":2001,"vivienda":438,"vivienda_econ":304,"econ":105840,"latam":6},{"anio":2002,"vivienda":461,"vivienda_econ":312,"econ":115626,"latam":14},{"anio":2003,"vivienda":600,"vivienda_econ":404,"econ":125883,"latam":11},{"anio":2004,"vivienda":731,"vivienda_econ":491,"econ":134450,"latam":15},{"anio":2005,"vivienda":830,"vivienda_econ":583,"econ":145282,"latam":27},{"anio":2006,"vivienda":963,"vivienda_econ":699,"econ":157427,"latam":35},{"anio":2007,"vivienda":1276,"vivienda_econ":917,"econ":168750,"latam":53},{"anio":2008,"vivienda":1507,"vivienda_econ":1110,"econ":187670,"latam":52},{"anio":2009,"vivienda":1641,"vivienda_econ":1194,"econ":206159,"latam":67},{"anio":2010,"vivienda":1904,"vivienda_econ":1387,"econ":217402,"latam":73},{"anio":2011,"vivienda":2075,"vivienda_econ":1505,"econ":233003,"latam":79},{"anio":2012,"vivienda":2360,"vivienda_econ":1671,"econ":246530,"latam":130},{"anio":2013,"vivienda":2353,"vivienda_econ":1662,"econ":248248,"latam":113},{"anio":2014,"vivienda":2422,"vivienda_econ":1679,"econ":258976,"latam":121},{"anio":2015,"vivienda":2505,"vivienda_econ":1733,"econ":265371,"latam":146},{"anio":2016,"vivienda":2671,"vivienda_econ":1778,"econ":258931,"latam":150},{"anio":2017,"vivienda":2849,"vivienda_econ":1861,"econ":246106,"latam":167},{"anio":2018,"vivienda":2886,"vivienda_econ":1898,"econ":241251,"latam":165},{"anio":2019,"vivienda":3064,"vivienda_econ":2012,"econ":245540,"latam":206},{"anio":2020,"vivienda":2839,"vivienda_econ":1846,"econ":257669,"latam":175},{"anio":2021,"vivienda":2808,"vivienda_econ":1822,"econ":232959,"latam":180},{"anio":2022,"vivienda":2809,"vivienda_econ":1882,"econ":215671,"latam":202},{"anio":2023,"vivienda":3054,"vivienda_econ":1955,"econ":233475,"latam":223},{"anio":2024,"vivienda":3405,"vivienda_econ":2199,"econ":245627,"latam":229},{"anio":2025,"vivienda":4190,"vivienda_econ":2555,"econ":288208,"latam":281}]},"reg":[{"l":"Europa","v":5070,"y":false},{"l":"Asia oriental y Pacífico","v":4197,"y":false},{"l":"Norteamérica","v":2883,"y":false},{"l":"América Latina y el Caribe","v":1143,"y":true},{"l":"Medio Oriente y África","v":769,"y":false},{"l":"Asia meridional","v":524,"y":false},{"l":"Otras","v":201,"y":false}],"lat":[{"l":"Brasil","v":595,"y":false},{"l":"Colombia","v":127,"y":false},{"l":"Argentina","v":101,"y":false},{"l":"Chile","v":98,"y":false},{"l":"México","v":96,"y":true},{"l":"Perú","v":55,"y":false},{"l":"Ecuador","v":35,"y":false},{"l":"Uruguay","v":8,"y":false},{"l":"Costa Rica","v":6,"y":false},{"l":"Panamá","v":4,"y":false}],"met":[{"l":"Aprendizaje automático y valuación automática","u":"A5","v":7.36,"v2":0.47},{"l":"Precios hedónicos","u":"A5","v":4.09,"v2":5.79},{"l":"Diseños causales (DiD, RD, VI)","u":"A6","v":3.2,"v2":0.55},{"l":"Condiciones de crédito","u":"B1","v":1.2,"v2":0.8},{"l":"Econometría espacial","u":"A6","v":0.72,"v2":0.63},{"l":"Ventas repetidas","u":"A1","v":0.39,"v2":0.69},{"l":"Costo de uso","u":"A2","v":0.17,"v2":0.5}],"bm":[{"l":"Hedónico","v":26},{"l":"Promedio, mediana u oferta","v":18},{"l":"Basado en avalúos","v":12},{"l":"Estratificación o ajuste de mezcla","v":10},{"l":"Ventas repetidas","v":6},{"l":"SPAR (precio / avalúo)","v":4}],"cmp":[{"l":"Oficina nacional de estadística","v":39},{"l":"Banco central","v":22},{"l":"Sector privado","v":16},{"l":"Gobierno","v":8},{"l":"Empresa pública","v":2},{"l":"Organismo internacional (Eurostat)","v":2}],"bis":{"spp":[{"l":"Filipinas","v":-6.01,"y":false},{"l":"Canadá","v":-5.88,"y":false},{"l":"Turquía","v":-5.84,"y":false},{"l":"China","v":-5.79,"y":false},{"l":"Nueva Zelanda","v":-4.57,"y":false},{"l":"Luxemburgo","v":-4.54,"y":false},{"l":"Finlandia","v":-4.45,"y":false},{"l":"Israel","v":-3.47,"y":false},{"l":"Islandia","v":-3.28,"y":false},{"l":"Francia","v":-2.84,"y":false},{"l":"Indonesia","v":-2.45,"y":false},{"l":"Alemania","v":-1.95,"y":false},{"l":"Australia","v":-1.67,"y":false},{"l":"Estados Unidos","v":-1.64,"y":false},{"l":"Bélgica","v":-1.63,"y":false},{"l":"Reino Unido","v":-1.42,"y":false},{"l":"Malasia","v":-1.29,"y":false},{"l":"Austria","v":-1.14,"y":false},{"l":"India","v":-0.28,"y":false},{"l":"Marruecos","v":-0.12,"y":false},{"l":"Corea","v":0.03,"y":false},{"l":"Noruega","v":0.11,"y":false},{"l":"Sudáfrica","v":0.66,"y":false},{"l":"Grecia","v":0.66,"y":false},{"l":"Italia","v":0.97,"y":false},{"l":"Singapur","v":1.05,"y":false},{"l":"Tailandia","v":1.18,"y":false},{"l":"Países Bajos","v":1.21,"y":false},{"l":"Irlanda","v":1.28,"y":false},{"l":"Rumania","v":1.52,"y":false},{"l":"Brasil","v":1.91,"y":true},{"l":"Serbia","v":2.02,"y":false},{"l":"Estonia","v":2.58,"y":false},{"l":"Japón","v":2.87,"y":false},{"l":"Colombia","v":2.92,"y":true},{"l":"Chile","v":2.94,"y":true},{"l":"Polonia","v":3.29,"y":false},{"l":"Suiza","v":3.68,"y":false},{"l":"México","v":3.71,"y":true},{"l":"Malta","v":4.19,"y":false},{"l":"Suecia","v":4.65,"y":false},{"l":"Perú","v":4.68,"y":true},{"l":"Eslovenia","v":5.5,"y":false},{"l":"Chipre","v":5.54,"y":false},{"l":"Letonia","v":5.88,"y":false},{"l":"Chequia","v":6.43,"y":false},{"l":"Eslovaquia","v":6.67,"y":false},{"l":"Croacia","v":7.15,"y":false},{"l":"Macedonia del Norte","v":7.54,"y":false},{"l":"Dinamarca","v":7.56,"y":false},{"l":"Hungría","v":8.16,"y":false},{"l":"Hong Kong","v":8.53,"y":false},{"l":"Bulgaria","v":8.59,"y":false},{"l":"España","v":8.63,"y":false},{"l":"Rusia","v":8.84,"y":false},{"l":"Lituania","v":9.27,"y":false},{"l":"Portugal","v":12.78,"y":false}]},"tr":{"mes":["2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"terminos":["housing crisis","housing affordability","house prices","crisis de vivienda","precio de la vivienda"],"v":{"housing crisis":[13,13,15,15,16,12,11,11,13,13,14,12,12,14,14,15,15,12,12,11,12,13,16,12,12,12,15,17,15,12,11,13,15,16,15,12,12,15,15,15,15,13,13,11,14,14,16,13,14,16,17,16,12,10,11,11,11,11,10,9,9,13,13,14,14,13,12,13,15,16,15,12,14,18,19,22,22,19,16,20,21,20,20,18,17,20,22,22,23,20,18,27,27,27,25,23,22,28,27,31,28,23,22,23,25,26,28,23,25,25,30,28,25,24,23,45,56,49,54,49,46,61,72,85,100,86,54,36,54,30,36,19],"housing affordability":[3,3,3,3,3,3,2,2,2,3,2,2,3,3,5,5,6,4,3,3,3,3,3,2,3,3,3,3,3,3,3,3,3,3,2,2,3,3,3,3,3,2,2,2,2,3,3,2,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,2,2,2,2,3,3,2,3,3,4,4,5,4,3,4,4,3,3,3,3,4,4,4,3,4,3,4,4,4,5,3,3,4,5,6,5,6,5,6,6,6,6,4,4,5,6,6,6,7,8,33,28,26,31,34,32,41,53,57,96,100,56,37,46,11,8,6],"house prices":[35,42,40,36,38,43,44,41,35,36,32,36,41,34,36,39,44,42,41,37,37,42,36,31,39,38,40,43,37,37,37,41,39,37,35,33,43,40,36,37,40,39,38,40,39,34,32,32,41,38,38,37,43,45,44,43,42,40,39,35,42,44,47,49,49,47,46,46,46,47,37,38,46,47,44,44,44,44,45,49,42,41,36,33,41,39,34,36,34,37,36,35,33,30,29,28,34,34,31,31,32,32,32,35,31,28,29,29,31,32,32,34,31,32,36,72,59,50,55,68,77,76,79,91,100,98,75,77,75,32,29,30],"crisis de vivienda":[5,5,0,4,6,0,0,5,5,0,8,0,4,5,4,5,7,0,0,4,4,0,5,5,0,0,5,0,0,4,4,4,6,5,0,0,5,5,5,5,8,7,4,4,5,11,9,3,0,5,19,28,22,11,10,9,9,8,9,7,7,5,6,9,7,10,5,5,8,5,7,4,7,8,12,6,12,11,9,11,9,8,8,5,6,4,9,11,11,9,6,7,9,11,11,6,7,5,9,10,10,7,5,9,11,17,16,11,16,17,21,17,20,24,15,33,49,40,48,42,40,44,60,68,74,65,36,35,58,100,41,21],"precio de la vivienda":[11,12,10,10,11,10,7,8,11,9,10,7,10,12,10,11,11,10,9,9,10,9,9,11,11,11,12,12,11,10,10,10,12,9,11,11,11,11,12,11,13,12,10,9,12,11,11,10,13,13,14,20,20,17,15,14,14,15,13,12,13,13,13,13,13,12,11,12,12,13,12,8,14,17,17,16,17,16,15,15,16,16,14,12,16,16,16,17,16,16,13,14,16,15,15,14,16,19,17,20,17,17,15,15,18,20,16,16,19,20,19,21,21,25,22,51,51,42,51,51,53,56,57,75,100,79,52,62,75,46,36,30]}}};
+const T={"loc": "es-MX", "pre": ""};
+
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const fmt=(x,d=0)=>Number(x).toLocaleString(T.loc,{minimumFractionDigits:d,maximumFractionDigits:d});
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+function line(svg,xs,ys,o={}){
+ svg.innerHTML='';const W=svg.clientWidth||600,H=o.h||220,m={l:o.l||44,r:12,t:10,b:24};svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+ const x0=xs[0],x1=xs[xs.length-1],y1=o.max||Math.max(...ys)*1.08,X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/y1*(H-m.t-m.b);
+ const tk=o.ticks||[0,y1/2,y1].map(v=>v);
+ for(const t of tk){el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:'ax'},svg);el('text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},svg).textContent=fmt(t,o.dec||0)}
+ for(const b of (o.breaks||[])){el('line',{x1:X(b),x2:X(b),y1:m.t,y2:H-m.b,class:'brk'},svg)}
+ const lab=o.xlab||(v=>v);const step=o.xstep||5;
+ xs.forEach((v,i)=>{if(o.xticks?o.xticks.includes(v):(i%step===0||i===xs.length-1)){el('text',{x:X(v),y:H-6,'text-anchor':'middle'},svg).textContent=lab(v)}});
+ el('path',{d:ys.map((v,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+','+Y(v).toFixed(1)).join(''),class:'ln'},svg);
+ if(o.last){const i=ys.length-1;el('circle',{cx:X(xs[i]),cy:Y(ys[i]),r:4,class:'hl'},svg)}
+}
+function bars(box,rows,o={}){
+ const mx=Math.max(...rows.map(r=>Math.max(r.v,r.v2||0)))||1;
+ box.innerHTML=rows.map(r=>`<div class="r"><span>${r.l}${r.u?`<a class="u" href="${T.pre}diapositivas/${r.u}/${r.u}.html">${r.u}</a>`:''}</span><span class="bb">${r.v2!==undefined?`<i class="g" style="width:${100*r.v2/mx}%"></i>`:''}<i class="${r.y?'y':''}" style="width:${100*r.v/mx}%"></i></span><em>${o.pct?fmt(r.v,1)+'%':fmt(r.v,o.dec||0)}</em></div>`).join('');
+}
+function hbars(svg,rows){
+ svg.innerHTML='';const W=svg.clientWidth||600,bh=13,gap=4,m={l:W<520?92:132,r:44,t:6,b:22},H=m.t+m.b+rows.length*(bh+gap);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+ const lo=Math.min(0,...rows.map(r=>r.v)),hi=Math.max(0,...rows.map(r=>r.v)),X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r);
+ for(const t of [Math.ceil(lo/5)*5,0,Math.floor(hi/5)*5])el('line',{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,class:'ax'},svg),el('text',{x:X(t),y:H-6,'text-anchor':'middle'},svg).textContent=fmt(t);
+ rows.forEach((r,i)=>{const y=m.t+i*(bh+gap);el('text',{x:m.l-6,y:y+bh-2,'text-anchor':'end'},svg).textContent=r.l;
+  el('rect',{x:Math.min(X(0),X(r.v)),y,width:Math.abs(X(r.v)-X(0)),height:bh,class:r.y?'hl':'br'},svg);
+  el('text',{x:r.v<0?X(0)+4:X(r.v)+4,y:y+bh-2,'text-anchor':'start'},svg).textContent=fmt(r.v,1)});
+}
+function draw(){
+ const S=D.oa.serie,xs=S.map(s=>s.anio);
+ line($('g1'),xs,S.map(s=>s.vivienda),{last:1});
+ line($('g2'),xs,S.map(s=>s.econ?1000*s.vivienda_econ/s.econ:0),{dec:1,last:1});
+ const tm=D.tr.mes.map((m,i)=>i),lab=i=>D.tr.mes[i].slice(0,4);
+ document.querySelectorAll('svg[data-tr]').forEach(s=>line(s,tm,D.tr.v[s.dataset.tr],{h:150,max:100,ticks:[0,50,100],xticks:[0,48,96,131],xlab:lab,breaks:[72,115],l:30}));
+ hbars($('g8'),D.bis.spp);
+}
+bars($('reg'),D.reg);bars($('lat'),D.lat);bars($('met'),D.met,{pct:1});bars($('bm'),D.bm);bars($('cmp'),D.cmp);
+draw();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+</script>
+</body>
+</html>
