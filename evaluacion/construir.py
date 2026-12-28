@@ -263,6 +263,7 @@ const D=__datos__;
 const T=__txt__;
 {
 const $=id=>document.getElementById(id);
+const ev=(n,t)=>{try{window.vivEvento&&window.vivEvento(n,t)}catch(e){}};  // métricas anónimas: sitio/medios/analitica.js
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='vivienda-practica-v1';
 let mem={};try{mem=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){mem={}}
@@ -283,6 +284,7 @@ function start(soloFallas){
  if(soloFallas)pool=pool.filter(i=>mem[i.id]&&mem[i.id].last===0);
  if(!pool.length){$('stage').innerHTML=`<p class="card" style="padding:16px">${esc(T.empty)}</p>`;return}
  ronda=shuffle(pool).map(i=>({...i,ops:shuffle(i.ops)}));k=0;res=[];show();
+ ev((soloFallas?'practica/repaso/':'practica/ronda/')+(unit||'todas'));
 }
 $('go').addEventListener('click',()=>start(false));$('rev').addEventListener('click',()=>start(true));
 $('reset').addEventListener('click',()=>{mem={};save();prog()});
@@ -301,6 +303,7 @@ function show(){
 function answer(j){
  const it=ronda[k];if(res[k]!==undefined)return;
  const o=it.ops[j],ok=o.ok,c=it.ops.find(x=>x.ok);res[k]={ok,e:o.e,it};
+ if(!ok)ev('practica/fallo/'+it.id);
  const m=mem[it.id]||{n:0,b:0};m.n++;if(ok)m.b++;m.last=ok?1:0;mem[it.id]=m;save();prog();
  $('stage').querySelectorAll('.op').forEach((b,i)=>{b.disabled=true;const x=it.ops[i];b.classList.add(x.ok?'ok':(i===j?'no':'dim'))});
  const ref=`<p class="refs">${esc(T.revisit)}: <a href="${it.ref.url}">${esc(T.slide)} ${T.qo}${esc(it.ref.t)}${T.qc} (${it.u})</a>${it.ref.anexo?` · <a href="${it.ref.anexo}">${esc(T.annex)}</a>`:''}</p>`;
@@ -312,7 +315,7 @@ function answer(j){
 }
 function next(){k++;if(k<ronda.length)show();else summary()}
 function summary(){
- const n=res.length,b=res.filter(r=>r.ok).length;
+ const n=res.length,b=res.filter(r=>r.ok).length;ev('practica/fin/'+(unit||'todas'));
  const byO={};res.forEach(r=>{const x=byO[r.it.o]||(byO[r.it.o]=[0,0]);x[1]++;if(r.ok)x[0]++});
  const errs={};res.filter(r=>!r.ok).forEach(r=>{(errs[r.e]||(errs[r.e]=[])).push(r.it)});
  $('stage').innerHTML=`<section class="sum"><h2>${esc(T.summary)}</h2>

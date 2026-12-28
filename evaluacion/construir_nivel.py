@@ -368,6 +368,8 @@ const T=__txt__;
 const R=__reglas__;
 {
 const $=id=>document.getElementById(id);
+const ev=(n,t)=>{try{window.vivEvento&&window.vivEvento(n,t)}catch(e){}};  // métricas anónimas: sitio/medios/analitica.js
+const SLUG=['inicial','basico','intermedio','avanzado','muy-avanzado'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='vivienda-nivel-v1';
 let st={perfil:'otro',objetivo:'completo',horas:5,resp:{}};
@@ -382,14 +384,15 @@ const hrs=$('hrs');const ho=()=>{$('hrso').textContent=hrs.value+' '+T.hours_uni
 if(saved&&saved.resp&&Object.keys(saved.resp).length===D.items.length){$('last').hidden=false;$('last').onclick=()=>{st=saved;dashboard()}}
 let k=0;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-$('go').onclick=()=>{st.resp={};st.orden={};D.items.forEach(it=>st.orden[it.id]=shuffle([0,1,2,3]));k=0;$('hero').hidden=true;$('setup').hidden=true;$('dash').hidden=true;$('exam').hidden=false;show()};
+$('go').onclick=()=>{st.resp={};st.orden={};D.items.forEach(it=>st.orden[it.id]=shuffle([0,1,2,3]));k=0;$('hero').hidden=true;$('setup').hidden=true;$('dash').hidden=true;$('exam').hidden=false;show();
+ ev('nivel/inicio');ev('nivel/perfil/'+st.perfil);ev('nivel/objetivo/'+st.objetivo)};
 const lv=n=>T.levels[n];
 function seg(){return `<div class="seg" aria-hidden="true">${D.items.map((it,i)=>{const r=st.resp[it.id];return `<i class="${i===k?'cur':r===undefined?'':(r>=0&&it.ops[r].ok?'ok':'no')}"></i>`}).join('')}</div>`}
 function links(it){
  const u=it.u.map(x=>`<a href="diapositivas/${x}/${x}.html">${x} · ${esc(T.slides)}</a><a href="${D.unidades[x].lab}">${x} · ${esc(T.lab)}</a>`).join('');
  return `<div class="links">${u}${it.anexo?`<a href="documentos/anexo-matematico.html#${it.anexo}">${esc(T.annex)}</a>`:''}</div>`}
 function show(){
- const it=D.items[k];
+ const it=D.items[k];if((k+1)%5===0)ev('nivel/avance/'+String(k+1).padStart(2,'0'));
  $('exam').innerHTML=`${seg()}<div class="lvl">${[1,2,3,4].map(n=>n===it.n?`<b>${esc(lv(n))}</b>`:esc(lv(n))).join(' · ')}</div>
  <article class="card"><div class="top"><span><span class="badge n${it.n}">${esc(T.level)} ${it.n} · ${esc(lv(it.n))}</span>${esc(T.q)} ${k+1} ${esc(T.of)} ${D.items.length}</span><span>${it.u.join(' · ')}</span></div>
  <div class="ctx"><b>${esc(T.case_h)}</b>${esc(it.ctx)}</div>
@@ -401,7 +404,7 @@ function show(){
 }
 function answer(j){
  const it=D.items[k];if(st.resp[it.id]!==undefined)return;st.resp[it.id]=j;save();
- const ok=j>=0&&it.ops[j].ok;
+ const ok=j>=0&&it.ops[j].ok;if(j<0)ev('nivel/nose/'+it.id);else if(!ok)ev('nivel/fallo/'+it.id);
  $('exam').querySelectorAll('.op').forEach(b=>{const i=+b.dataset.j;b.disabled=true;b.classList.add(it.ops[i].ok?'ok':(i===j?'no':'dim'))});$('idk').hidden=true;
  const otras=it.ops.filter(o=>!o.ok).map(o=>`<li><b>${esc(o.t)}.</b> ${esc(o.nota)}</li>`).join('');
  $('fb').innerHTML=`<div class="fb"><p class="v ${ok?'ok':'no'}">${esc(j<0?T.idk_v:ok?T.right:T.wrong)}</p>
@@ -411,7 +414,7 @@ function answer(j){
  <div class="bridge"><h3>${esc(T.bridge)}</h3><p>${esc(it.puente)}</p></div>
  <div><h3>${esc(T.study)}</h3>${links(it)}</div></div>
  <div class="nx"><button type="button" class="btn y" id="nx">${esc(k+1<D.items.length?T.confirm:T.finish)}</button></div>`;
- $('nx').onclick=()=>{k++;if(k<D.items.length)show();else dashboard()};$('nx').focus({preventScroll:true});
+ $('nx').onclick=()=>{k++;if(k<D.items.length)show();else{dashboard();ev('nivel/fin/'+SLUG[calc().nivel])}};$('nx').focus({preventScroll:true});
  $('exam').querySelector('.seg').outerHTML=seg();
 }
 function calc(){
@@ -464,7 +467,7 @@ function dashboard(){
   return `<details class="rv"><summary><span class="m">${ok?'✓':r===-1?'·':'✗'}</span><span class="badge n${it.n}">${it.n}</span><span>${esc(it.q)}</span></summary><div class="body">
   <p class="note">${esc(it.ctx)}</p><p><b>${esc(T.your)}:</b> ${r===undefined||r<0?esc(T.idk):esc(it.ops[r].t)}</p><p><b>${esc(T.correct_is)}:</b> ${esc(cor.t)}</p><p>${esc(it.disc)}</p>${links(it)}</div></details>`}).join('')}</section>
  <div class="act no-print" style="margin-bottom:24px"><button class="btn y" type="button" id="pr">${esc(T.print)}</button><button class="btn" type="button" id="ag">${esc(T.again)}</button></div>`;
- $('pr').onclick=()=>window.print();
+ $('pr').onclick=()=>{ev('nivel/imprimir');window.print()};
  $('ag').onclick=()=>{d.hidden=true;$('hero').hidden=false;$('setup').hidden=false;window.scrollTo(0,0)};
  d.scrollIntoView({block:'start'});
 }
