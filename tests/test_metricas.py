@@ -124,6 +124,9 @@ def test_resumen_en_audio_bilingue():
     for f, h in (("sitio/index.html", "Cómo saber si una casa está sobrevaluada"), ("en/index.html", "How to tell whether a house is overvalued")):
         html = (RAIZ / f).read_text(encoding="utf-8")
         assert 'id="audio"' in html and h in html, f
-        assert html.count('href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener"') == 2, f
+        assert html.count('href="https://notebooklm.link.google/J3PZYuk3oeri" target="_blank" rel="noopener"') == 1, f
+        assert 'id="audiop"' in html and 'medios/resumen-audio.m4a"' in html and 'id="audiob"' in html, f
         assert html.index('id="audio"') < html.index('id="programa"'), f
     assert "a.dataset.evento" in JS
+    audio = RAIZ / "sitio/medios/resumen-audio.m4a"
+    assert audio.exists() and audio.stat().st_size < 3_800_000
